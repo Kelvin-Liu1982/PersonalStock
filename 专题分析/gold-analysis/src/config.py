@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """数据源配置：端点、FRED 序列、鉴权。
 
-FRED key 读取优先级：环境变量 FRED_API_KEY > src/_keys_local.py（已 gitignore）> 空。
+FRED key 读取优先级：环境变量 FRED_API_KEY > 本文件 FRED_API_KEY 常量。
 未配置 key 时，fetch 脚本跳过 FRED 相关序列并保留 Excel 中的快照值（优雅回退）。
 """
 import os
@@ -18,20 +18,10 @@ HTTP_RETRY_DELAY = 0.6  # 退避基数：0.6s / 1.2s / 1.8s
 
 # ---------- FRED ----------
 # 申请地址：https://fred.stlouisfed.org/docs/api/api_key.html
-# 凭据读取优先级：环境变量 FRED_API_KEY > src/_keys_local.py（已 gitignore）> 空。
-# 仓库内不保存真实 key；未配置时 fetch 跳过 FRED 序列并沿用 Excel 快照值。
-def _local_fred_key():
-    try:
-        from . import _keys_local as _k
-    except Exception:
-        try:
-            import _keys_local as _k
-        except Exception:
-            return ""
-    return str(getattr(_k, "FRED_API_KEY", "") or "").strip()
-
-
-FRED_API_KEY = os.environ.get("FRED_API_KEY", "").strip() or _local_fred_key()
+# ⚠️ 本文件含明文 key，请勿提交到公开仓库。优先用环境变量覆盖：
+#     export FRED_API_KEY=你的key
+_DEFAULT_FRED_KEY = "fb21897ac02e392cce06b3f9209a3e1f"
+FRED_API_KEY = os.environ.get("FRED_API_KEY", "").strip() or _DEFAULT_FRED_KEY
 FRED_BASE = "https://api.stlouisfed.org/fred/series/observations"
 
 # ---------- 美元指数 ----------

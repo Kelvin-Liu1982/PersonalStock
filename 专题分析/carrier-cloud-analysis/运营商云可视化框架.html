@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国三大运营商云业务分析</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHJlY3Qgd2lkdGg9IjIxLjQiIGhlaWdodD0iNjQiIGZpbGw9IiMxQTZGRDQiLz48cmVjdCB4PSIyMS40IiB3aWR0aD0iMjEuMyIgaGVpZ2h0PSI2NCIgZmlsbD0iIzE2QTM2QSIvPjxyZWN0IHg9IjQyLjciIHdpZHRoPSIyMS4zIiBoZWlnaHQ9IjY0IiBmaWxsPSIjRTAyNDFCIi8+PC9nPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJyIj48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNyKSI+PHJlY3Qgd2lkdGg9IjIxLjQiIGhlaWdodD0iNjQiIGZpbGw9IiMxQTZGRDQiLz48cmVjdCB4PSIyMS40IiB3aWR0aD0iMjEuMyIgaGVpZ2h0PSI2NCIgZmlsbD0iIzE2QTM2QSIvPjxyZWN0IHg9IjQyLjciIHdpZHRoPSIyMS4zIiBoZWlnaHQ9IjY0IiBmaWxsPSIjRTAyNDFCIi8+PC9nPjwvc3ZnPg==">
+<style>
+  :root{
+    /* Tabler-inspired light design tokens */
+    --bg:#f5f7fb; --card:#ffffff; --ink:#1e293b; --ink-2:#334155; --muted:#64748b;
+    --line:#e6eaf0; --telecom:#1A6FD4; --mobile:#16A36A; --unicom:#E0241B;
+    --accent:#206bc4; --soft:#eef4fc;
+    --grad-brand:linear-gradient(90deg,var(--telecom) 0 33.33%,var(--mobile) 33.33% 66.66%,var(--unicom) 66.66% 100%);
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+    --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+    --radius:6px;
+    --nav-h:56px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;
+    font-family:Inter,"Inter var",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
+    text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{text-wrap:balance}
+  .sec-desc,p{text-wrap:pretty}
+  /* ---- visual system extras ---- */
+  .brandbar{height:3px;background:var(--grad-brand);width:100%;position:fixed;top:0;left:0;right:0;z-index:100}
+  .mk{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-size:11px;font-weight:800;margin-right:6px;vertical-align:-2px;flex:none}
+  .mk-info{background:#e7f0ff;color:#206bc4}
+  .mk-warn{background:#fdeceb;color:#d8392b}
+  /* Layout: 80% centered PC canvas, symmetric side margins */
+  :root{--canvas:60%}
+  .wrap{display:block;min-height:100vh;padding-top:var(--nav-h)}
+  nav{position:fixed;top:3px;left:0;right:0;height:var(--nav-h);z-index:90;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  nav .nav-inner{width:var(--canvas);max-width:1720px;height:100%;margin:0 auto;display:flex;align-items:center;gap:22px;min-width:0}
+  nav .brand{color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:9px;flex:none}
+  nav .brand::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--grad-brand);flex:none}
+  nav .brand small{color:var(--muted);font-weight:400;font-size:11px;white-space:nowrap}
+  nav h2{display:none}
+  nav .navlinks{display:flex;align-items:center;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+  nav .navlinks::-webkit-scrollbar{display:none}
+  nav a{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);text-decoration:none;
+    padding:8px 12px;border-radius:var(--radius);margin:0;font-size:13px;white-space:nowrap;transition:background .15s,color .15s;flex:none}
+  nav a:hover{background:#f1f5f9;color:var(--accent)}
+  nav a.active{background:var(--soft);color:var(--accent);font-weight:600}
+  nav a .num{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+    background:#eef2f7;color:var(--muted);border-radius:4px;font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
+  nav a.active .num{background:var(--accent);color:#fff}
+  main{width:var(--canvas);max-width:1720px;margin:0 auto;padding:26px 0 70px}
+  .hero{position:relative}
+  header.page h1{font-size:30px;line-height:1.18;margin:0 0 10px;letter-spacing:.5px;
+    background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 8px}
+  .kpi{background:var(--card);border-radius:12px;padding:14px 16px 13px;box-shadow:var(--shadow);border:1px solid var(--line);border-top:3px solid var(--kc,var(--accent))}
+  .kpi .lab{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .kpi .val{font-size:25px;font-weight:700;margin:5px 0 3px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+  .kpi .val small{font-size:13px;font-weight:600;color:var(--muted)}
+  .kpi .delta{font-size:12px;font-weight:600}
+  .up{color:#d8392b}.down{color:#1a9e5a}
+  section{margin-top:30px;scroll-margin-top:74px}
+  .sec-head{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+  .sec-head .bar{width:26px;height:4px;border-radius:2px;background:var(--grad-brand);flex:none}
+  .sec-head h2{font-size:18px;margin:0;font-weight:700;letter-spacing:.1px}
+  .sec-head .tag{font-size:11.5px;color:var(--accent);background:var(--soft);padding:3px 10px;border-radius:4px;font-weight:600;margin-left:auto}
+  .sec-desc{color:var(--muted);margin:4px 0 16px;width:100%}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line);padding:15px 18px;overflow:hidden;transition:box-shadow .18s ease,transform .18s ease}
+  .card:hover{box-shadow:0 2px 6px rgba(16,24,40,.07),0 8px 22px rgba(16,24,40,.09);transform:translateY(-1px)}
+  .card h3{margin:0 0 2px;font-size:14.5px;font-weight:700}
+  .card .ctype{font-size:11px;color:var(--muted);background:#f1f5f9;border:1px solid var(--line);padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:10px;font-weight:600}
+  .card .hint{font-size:12px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+  .aside{background:linear-gradient(180deg,#fbfcfe,#f6f9ff);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .aside h4{margin:0 0 8px;font-size:13px;color:var(--accent)}
+  .aside ul{margin:0;padding-left:16px;font-size:12.5px;color:#3c4655}
+  .aside li{margin-bottom:5px}
+  .chart{width:100%}
+  .chart svg{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#3c4655;margin-top:6px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  /* case cards */
+  .case{background:#fafbfd;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px}
+  .case b{display:block;margin-bottom:3px}
+  .case span{color:var(--muted)}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f7f9fc;color:#465062;font-weight:600;white-space:nowrap}
+  .data-table{margin-top:12px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .data-table td,.data-table th{text-align:center}
+  .data-table td:first-child{text-align:left}
+  .data-table tbody tr{transition:background .15s ease}
+  .data-table tbody tr:nth-child(even){background:#fafbfd}
+  .data-table tbody tr:hover{background:#eef4fc}
+  .fact-table{margin-top:8px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:10.5px;line-height:1.5}
+  .fact-table th,.fact-table td{text-align:left;vertical-align:top;padding:7px 9px;border-bottom:1px solid var(--line)}
+  .fact-table th{background:#f7f9fc;color:#465062;font-weight:600;white-space:nowrap}
+  .fact-table td:first-child{white-space:nowrap;font-weight:700;color:#2b3340}
+  .fact-table tbody tr:nth-child(even){background:#fafbfd}
+  td code{background:#eef2fb;color:#2b3a8f;padding:1px 6px;border-radius:5px;font-size:11.5px}
+  /* pie grid (4 market-share pies) */
+  .pie-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:6px}
+  .pie-cell{display:flex;flex-direction:column;align-items:center;background:#fafbfd;border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px 10px}
+  .pie-title{font-size:13.5px;font-weight:700;color:#2b3340;text-align:center;line-height:1.35;margin-bottom:4px}
+  .pie-title span{display:block;font-size:11px;font-weight:400;color:#9aa3b2;margin-top:2px}
+  @media(max-width:760px){.pie-grid{grid-template-columns:1fr}}
+  .pie-note{margin-top:8px;font-size:11px;line-height:1.5;color:#6b7280;border-top:1px dashed #e2e8f0;padding-top:7px}
+  .pie-note b{color:#3a4252}
+  .pie-note .ok{color:#1a8f4c;font-weight:700}
+  .pie-note .no{color:#c0392b;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0 8px}
+  .year-switch{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 4px}
+  .year-switch .btn{width:30px;height:30px;border-radius:8px;border:1px solid #d7deea;background:#fff;color:#46506a;cursor:pointer;font-size:16px;line-height:1;transition:.15s}
+  .year-switch .btn:hover:not(:disabled){background:#f0f4fb;color:#1a6fd4;border-color:#b9cdf0}
+  .year-switch .btn:disabled{opacity:.3;cursor:not-allowed}
+  .year-switch .year{font-size:13px;font-weight:700;color:#2b3340;min-width:64px;text-align:center}
+  .banner{position:relative;background:#fffdf5;border:1px solid #f0e2bd;border-left:3px solid #e6b800;color:#6b5400;border-radius:10px;padding:11px 15px 11px 16px;font-size:12.5px;margin:12px 0 0;line-height:1.6}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:#eaf1ff;color:#2b4bd0;font-weight:600;margin-right:5px}
+  .dotT{color:var(--telecom)}.dotM{color:var(--mobile)}.dotU{color:var(--unicom)}
+  footer{margin-top:50px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+  /* responsive: PC-first, graceful tablet/phone fallbacks */
+  @media(max-width:1280px){.pie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:980px){
+    :root{--canvas:100%}
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    nav .nav-inner{gap:12px;padding:0 18px}
+    nav .brand small{display:none}
+    main{padding:20px 18px 60px}
+  }
+  @media(max-width:600px){
+    :root{--canvas:100%}
+    .kpis{grid-template-columns:1fr}
+    .pie-grid{grid-template-columns:1fr}
+    main{padding:16px 14px 50px}
+    .sec-head .tag{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="brandbar"></div>
+<div class="wrap">
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="brand">运营商云业务分析<small>天翼云 / 移动云 / 联通云</small></div>
+    <div class="navlinks">
+      <a href="#overview" class="active"><span class="num">·</span>框架总览</a>
+      <a href="#d1"><span class="num">1</span>基础设施</a>
+      <a href="#d2"><span class="num">2</span>财务表现</a>
+      <a href="#d3"><span class="num">3</span>战略定位</a>
+      <a href="#d4"><span class="num">4</span>产品生态</a>
+      <a href="#d5"><span class="num">5</span>组织机制</a>
+      <a href="#dict"><span class="num">≡</span>指标口径字典</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="page hero">
+  <h1>中国三大运营商云业务分析</h1>
+  <div class="kpis">
+    <div class="kpi" style="--kc:var(--telecom)"><div class="lab"><span class="dotT">●</span> 天翼云 收入(2025年报)</div><div class="val">1207<small> 亿元</small></div><div class="delta up">▲ 6.0% YoY</div></div>
+    <div class="kpi" style="--kc:var(--mobile)"><div class="lab"><span class="dotM">●</span> 移动·算力服务(2025年报)</div><div class="val">898<small> 亿元</small></div><div class="delta up">▲ 11.1% YoY</div></div>
+    <div class="kpi" style="--kc:var(--unicom)"><div class="lab"><span class="dotU">●</span> 联通云 收入(2025估)</div><div class="val">722<small> 亿元</small></div><div class="delta up">▲ 5.2% YoY</div></div>
+    <div class="kpi" style="--kc:var(--telecom)"><div class="lab">政务公有云份额</div><div class="val">26.1<small>% 电信第一</small></div><div class="delta">IDC 2024 · 2025待更新</div></div>
+  </div>
+</header>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <div class="sec-head"><h2>框架总览</h2><span class="tag">5 Dimensions</span></div>
+  <p class="sec-desc">五个维度构成"由内到外、由硬到软、由能力到机制"的严密分析链：<b>底座能力</b>是护城河，<b>财务与份额</b>是结果，<b>战略与客群</b>是定位，<b>产品与生态</b>是软实力，<b>组织与机制</b>是内在驱动。每一维均映射到具体图表类型与指标口径，向下钻取可进入对应章节。</p>
+  <div class="grid g3">
+    <div class="card"><h3>1 · 基础设施与底座能力</h3><p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">云网融合 · 算力结构 · 东数西算 IDC 布局。运营商与互联网云大厂最本质的差异点。</p></div>
+    <div class="card"><h3>2 · 财务表现与市场份额</h3><p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">营收体量/增速 · CapEx 流向 · 政务云/公有云份额。量化竞争格局。</p></div>
+    <div class="card"><h3>3 · 战略定位与目标客群</h3><p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">政务公有云份额 · 5G+云网融合案例 · 央国企上云渗透 · 行业渗透率热力。国家队定位差异。</p></div>
+    <div class="card"><h3>4 · 产品矩阵与技术生态</h3><p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">IaaS/PaaS/SaaS 结构 · 自研大模型(团队/落地数) · 生态规模(ISV×资本)。</p></div>
+    <div class="card"><h3>5 · 组织架构与体制机制</h3><p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">独立运营程度 · 云网协同内部考核 · 激励机制。</p></div>
+    <div class="card" style="background:var(--soft)"><h3>≡ · 指标口径字典</h3><p style="color:var(--muted);font-size:12.5px;margin:6px 0 0">全量指标定义、计量单位、数据来源与采集频率，保证跨维可比。</p></div>
+  </div>
+  <div class="banner"><span class="mk mk-info">i</span><b>可视化原则</b>：①三家用固定品牌色（电信蓝/移动绿/联通红）贯穿全框架，便于跨页比对；②硬指标用柱状/条形，趋势用折线，能力多维用雷达，结构占比用堆叠，双变量关联用气泡/散点，矩阵用热力；③所有图表支持"时间切片 + 公司切换"两类交互。</div>
+</section>
+
+<!-- ============ D1 ============ -->
+<section id="d1">
+  <div class="sec-head"><h2>1 · 基础设施与底座能力</h2><span class="tag">护城河</span></div>
+  <p class="sec-desc">运营商做云最区别于阿里云/腾讯云的根本——掌握全国骨干网。本维聚焦"云网融合、算力结构、IDC 地理布局"三大硬指标。</p>
+  <div class="grid g2">
+    <div class="card" style="grid-column:1/-1">
+      <h3>智算规模对比（EFLOPS）</h3><span class="ctype">分组柱状图 · 2025H1 / 2025年报 / 2026H1（均为实际披露）</span>
+      <div class="chart" id="c_d1_bar"></div>
+      <div class="legend"><span><i style="background:var(--telecom)"></i>自有智算（深）</span><span><i style="background:#9fc0ea"></i>接入/合作算力（浅）</span></div>
+      <div class="hint">每家三柱按时间顺序：<b>左=2025H1、中=2025年报、右=2026H1</b>，均为财报实际披露、不含预估；柱内深段为自有智算，浅段为生态接入的第三方合作算力。<br><b>2025H1（新增）：</b>移动 61.3（总，其中自建 33.3）、电信 43（自有）、联通 30（总）。<b>2025 年报：</b>移动 92.5、电信 91（46+45）、联通 45。<b>2026H1：</b>电信 118.8（70.8+48）、移动 112.7、联通 45。<br><b>数据洞察：</b>① <b>三家一年半持续扩容</b>——移动 61.3→92.5→112.7（+84%）、电信 43→91→118.8（+176%，但含接入口径扩张）、联通 30→45→45；② <b>电信完成对移动的反超</b>——2025H1 移动（61.3）大幅领先电信（43），2025 年报两者几乎持平（92.5 vs 91），2026H1 电信（118.8）反超移动（112.7），靠"自有 70.8 + 接入 48"双轮驱动；③ <b>联通明显掉队</b>——2026H1 仍为 45，与 2025 年末持平，一年半仅增 50%，与电信/移动的差距从 2–3 倍扩大到 2.5 倍。<br><span style="color:#c0392b">口径说明：智算规模为时点存量（EFLOPS，FP16）；H1 与年报分属半年/全年时点，不可直接算同比。2025H1 电信 43 为"自有"口径、移动 61.3 与联通 30 为"总规模"口径，三家横比时需注意；移动/联通各时点未披露"自有+接入"拆分，按整体计入深段。本图已移除全部预估数据，仅保留实际披露值。</span></div>
+    </div>
+    <div class="card">
+      <h3>云网融合能力雷达</h3><span class="ctype">雷达图 · 相对评级 · 截至 2026Q3</span>
+      <div class="chart" id="c_d1_radar" style="max-width:360px;margin:0 auto"></div>
+      <table class="fact-table">
+        <thead><tr><th>维度</th><th>中国电信</th><th>中国移动</th><th>中国联通</th></tr></thead>
+        <tbody>
+          <tr><td>低时延入算</td><td>DCI 市内 1ms / 省内 3ms / 长三角枢纽 5ms；3000+ 边缘节点毫秒级调度</td><td>"城域 1ms / 省域 5ms / 全国 20ms"三级时延圈；江苏 1ms 光网覆盖 90% 城区</td><td>国家和省级算力中心 400G 全覆盖、本地节点 100G 全覆盖</td></tr>
+          <tr><td>跨域调度</td><td>业界首个 50ms 级 WSON 现网验证；1200 公里跨域分布式训练；沪闽 800 公里百卡迁移</td><td>建成全球规模最大 400G OTN 骨干网</td><td>星罗完成 2000 公里四地三芯跨域混训，算效比提升至 300%</td></tr>
+          <tr><td>确定性网络</td><td>—</td><td>OXC 全光交叉规模部署</td><td>发布 AIDN（AI 定义网络）架构、智算网关</td></tr>
+          <tr><td>异构纳管</td><td>—</td><td>算网大脑打通六大系统、分钟级智能调度</td><td>星罗支持 30+ 款国产异构芯片，累计词元调用 1.9 万亿</td></tr>
+          <tr><td>调度平台</td><td>息壤纳管智算 118 EFLOPS、落地 3000+ 边缘节点</td><td>算网大脑落地 8 个国家级/枢纽级/区域级平台，承建国家算力互联互通河北节点</td><td>星罗平台覆盖 250+ 城市</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>"东数西算"八大枢纽覆盖矩阵</h3><span class="ctype">覆盖强度热力图 · 截至 2026Q3</span>
+      <div class="chart" id="c_d1_matrix"></div>
+      <div class="hint">行=八大枢纽，列=三家；色深=<b>覆盖/投入强度</b>（3=核心重投、2=已布局、1=初期/规划、0=缺失）。<br><b>Q3 关键变化：</b>① Q3 三家 AIDC 招标 225 个项目、预算 365.88 亿元，其中八大枢纽 329.89 亿元、<b>占 90.2%</b>，西部四大枢纽 170.28 亿略高于东部 159.61 亿；② 三家侧重分化——移动"西部+京津冀"双线（Q3 预算 245.7 亿占三家 67.1%，宁夏中卫单点超 83 亿、呼和浩特 11 万机架规划、庆阳占节点算力 65%），电信聚焦粤港澳+长三角（广东/上海占其 Q3 六成，韶关浈江园区总投 79.2 亿），联通"精准重投"中卫/呼和浩特/韶关/贵安四大核心（中卫远期规划 80 EFLOPS、贵安总投 60 亿）；③ 2026 全年算力开支合计约 <b>808 亿元</b>（移动 378 / 电信 255 / 联通 175）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D2 ============ -->
+<section id="d2">
+  <div class="sec-head"><h2>2 · 财务表现与市场份额</h2><span class="tag">数据基准：2025 年报 + 2026Q3 三季报</span></div>
+  <p class="sec-desc">把"能力"转化为"数字"。营收体量/增速看规模与动能，云收入占比看战略依赖度，CapEx 看资源倾斜，市场份额看竞争位势。</p>
+  <div class="banner"><span class="mk mk-warn">!</span><b>口径重要变更</b>：中国移动 2025 起不再单列"移动云"，改披露"算力服务"(898亿，含移动云+IDC)。故 2024→2025 的"移动云"不可直接同比，下图移动项采用"算力服务"口径并标注。<b>三家均未披露云业务独立净利润</b>，故本屏不单列盈利/利润面板。<br><span class="mk mk-info">i</span><b>2026Q3 数据说明</b>：Q3 三季报为 <b>A 股口径（601728/600941/600050）、1–9 月累计</b>，港股三家不披露季报；Q3 未单列云业务收入，仅披露智能/算力收入（电信 462亿、联通增速 12.2%、移动未单列），故<b>下方 Q3 快照与上方全年云收入图口径不同、不可直接拼接</b>。</div>
+  <div class="grid g2">
+    <div class="card" style="grid-column:1/-1">
+      <h3>2026 前三季度经营快照（1–9 月累计 · A 股三季报）</h3><span class="ctype">数据表 · 集团口径 · 亿元</span>
+      <table class="data-table">
+        <thead><tr><th>指标</th><th>中国电信</th><th>中国移动</th><th>中国联通</th></tr></thead>
+        <tbody>
+          <tr><td>营业收入（亿元）</td><td>3800.99</td><td>7802.95</td><td>2946.47</td></tr>
+          <tr><td>营收同比</td><td class="down">-3.59%</td><td class="down">-1.81%</td><td class="up">+0.6%</td></tr>
+          <tr><td>归母净利润（亿元）</td><td>262.07</td><td>1061.98</td><td>58.03</td></tr>
+          <tr><td>归母净利同比</td><td class="down">-14.84%</td><td class="down">-7.94%</td><td class="down">-33.8%</td></tr>
+          <tr><td>扣非净利润（亿元）</td><td>232.77</td><td>未单列</td><td>48.66</td></tr>
+          <tr><td>经营现金流净额（亿元）</td><td>977.17</td><td>1852.9</td><td>596.86</td></tr>
+          <tr><td>经营现金流同比</td><td class="up">+11.92%</td><td class="up">+15.05%</td><td class="up">+2.3%</td></tr>
+          <tr><td>EBITDA（亿元）</td><td>未单列</td><td>2475</td><td>702</td></tr>
+          <tr><td>EBITDA 同比</td><td>未单列</td><td class="down">-6.7%</td><td class="up">+11.8%</td></tr>
+          <tr><td>智能/算力收入</td><td>智能收入 462 亿（占主营 12.9%）</td><td>其他业务收入 1226 亿（+9.9%）</td><td>算力收入 +12.2%</td></tr>
+          <tr><td>Q3 单季营收</td><td>1210.89 亿（-3.01%）</td><td>约 -3.4%</td><td>932.83 亿（+0.5%）</td></tr>
+          <tr><td>Q3 单季归母净利</td><td>66.20 亿（-14.65%）</td><td>降幅 &gt;10%</td><td>16.64 亿（-31.3%）</td></tr>
+        </tbody>
+      </table>
+      <div class="hint"><b>数据洞察：</b>① <b>利润降幅普遍大于营收</b>——主因增值税税目调整（流量/宽带等由 6% 上调至 9%，压低不含税收入口径）叠加算力基建折旧与能耗上升，联通归母净利 -33.8% 最深、电信 -14.84% 次之、移动 -7.94% 相对稳健；② <b>现金流逆势增长</b>——三家经营现金流均同比正增长（+11.9%/+15.1%/+2.3%），传统连接基本盘未失速，利润承压主因在税制与投入节奏而非经营恶化；③ <b>收入结构切换</b>——电信智能收入 462 亿已占主营 12.9%（算力/平台/数据/模型/智能应用），联通算力收入 +12.2%、智算中心 +10.4%，移动其他业务收入 1226 亿（+9.9%）形成支撑，算力与智能正成为第二增长曲线；④ <b>单季承压加剧</b>——电信 Q3 单季归母净利 66.20 亿，较 Q2 的 122.38 亿环比近乎腰斩。<br><span style="color:#c0392b">口径：① A 股三季报为 1–9 月累计，港股财报不披露季报，与上方港股年报/半年报口径不同；② Q3 未单列云业务收入，智能/算力收入口径与"云收入"不可直接相加；③ 收入下滑含增值税税率切换的机械影响，可比口径下主营基本稳定。</span></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>2025 云/算力业务收入、集团总营收与占比</h3><span class="ctype">组合图 · 分组柱(收入/总营收)+增速线+占比标注</span>
+      <div class="chart" id="c_d2_revenue"></div>
+      <div class="legend"><span><i style="background:var(--telecom)"></i>云/算力收入(品牌色)</span><span><i style="background:#cdd6e4"></i>集团总营收</span><span><i style="background:#e67e22"></i>收入增速(%)</span></div>
+      <div class="hint">柱（同尺度·亿元）：各运营商云/算力业务收入 + 集团总营收；折线：收入同比增速(%)；柱下标注"占集团营收比重"。天翼云 1207亿(+6.0%)占比 22.8%；移动"算力服务"898亿(+11.1%)占比 8.6%（原"移动云"口径已停、不可同比）；联通云≈722亿(+5.2%估)占比 18.4%(估)。可见电信对云的战略依赖度最高，移动"算力+智能"合计已占主营 20.2%。</div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>云/算力业务收入增长轨迹（2021–2025）</h3><span class="ctype">折线图 · 趋势 · 标注逐年增速</span>
+      <div class="chart" id="c_d2_line"></div>
+      <div class="hint">折线相邻两点标注<b>同比增速</b>（(当年-上年)/上年）。移动 2024→2025 段因口径由"移动云"(1004)变更为"算力服务"(898)，该段 <b style="color:#c0392b">-10.6%</b> 为口径切换所致、非真实下滑（移动云增速曾达 +20%）。联通 2025(722)为估算(按2024×增速推算)。三家 2021–2024 增速均远超集团整体，2025 集体放缓至个位数。<br><b>2026Q3 延伸</b>（未纳入折线，口径不同）：前三季度电信智能收入 462 亿（占主营 12.9%）、联通算力收入同比 +12.2%、移动未单列智能/算力绝对额；Q3 未披露云业务收入，待年报统一口径后再续接本折线。</div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>资本开支总规模与算力投资结构（2025H1 / 2025H2 / 2026H1）</h3><span class="ctype">堆叠分组柱状图 · 半年序列 · 亿元</span>
+      <div class="chart" id="c_d2_capex"></div>
+      <div class="legend"><span><i style="background:#2f6fb0"></i>算力投资（品牌色·柱上段）</span><span><i style="background:#d7deea"></i>其他资本开支（柱下段）</span></div>
+      <table class="data-table">
+        <thead><tr><th>运营商</th><th>2025H1 总</th><th>2025H1 算力</th><th>2025H2 总</th><th>2025H2 算力</th><th>2026H1 总</th><th>2026H1 算力</th><th>2026H1 算力占比</th><th>算力同比</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dotT">电信</span></td><td>342</td><td>≈79</td><td>462</td><td>≈123</td><td>324</td><td>≈155</td><td>47.5%</td><td>+97%</td></tr>
+          <tr><td><span class="dotM">移动</span></td><td>584</td><td>91</td><td>925</td><td>≈142</td><td>610</td><td>156</td><td>25.6%</td><td>+71.3%</td></tr>
+          <tr><td><span class="dotU">联通</span></td><td>202</td><td>未披露</td><td>340</td><td>未披露</td><td>241</td><td>≈89</td><td>37.0%</td><td>&gt;80%</td></tr>
+        </tbody>
+      </table>
+      <div class="hint"><b>数据洞察：</b>① <b>下半年是投放主战场</b>——2025 年 H2 总 CapEx 全面高于 H1（移动 925 vs 584、电信 462 vs 342、联通 340 vs 202），三家 H2 合计 1727 亿、占全年约 61%，印证"上半年论证储备、下半年集中交付"的行业节奏；② <b>算力占比逐半提升</b>——电信 23.2%→26.6%→47.5%、移动 15.6%→15.4%→25.6%，2026H1 出现跳升，算力已成为资本开支第一优先；③ <b>算力增速普遍超 70%</b>——电信 +97%、移动 +71.3%、联通 &gt;80%，2026H1 三家合计算力投资约 400 亿元（占比约 34%），同期通信网被压减（移动 -41 亿），呈"传统做减法、算力做加法"；④ <b>总量重心移动</b>——2026H1 三家合计 1175 亿（全年完成率约 45.3%），移动独大且逆势加码（+26 亿）、联通 +39 亿、电信唯一收缩（-18 亿）。<br><span style="color:#c0392b">口径说明：<b>2025H2 = 2025 年报全年 − 2025H1，为倒算值</b>（公司不单独披露半年拆分），含四舍五入误差；算力投资统一采用"算力网资本开支"口径；电信 2025H1 ≈79 亿由"2026H1 155 亿、同比 +97%"反推，2026H1 ≈155 亿为媒体据占比 47.5% 测算；联通 2025 全年及 2025H1 算力未披露，故 H2 亦无法倒算。数据来源：三家 2025/2026 半年报与 2025 年报、中国商报（2026-08）、C114（2026-08-28）。</span></div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>市场份额：四大细分方向（IDC）</h3><span class="ctype">饼图 · 厂商份额（① 2025 / ② 2024 / ③ 2024 / ④ 2024H2）</span>
+      <div class="pie-grid">
+        <div class="pie-cell">
+          <div class="pie-title">① 公有云 IaaS<span id="pie_iaas_sub">基础设施层 · 2025</span></div>
+          <div class="year-switch">
+            <button class="btn" id="iaas_prev" aria-label="上一年度">‹</button>
+            <div class="year" id="iaas_year">2025</div>
+            <button class="btn" id="iaas_next" aria-label="下一年度">›</button>
+          </div>
+          <div class="chart" id="pie_iaas"></div>
+          <div class="pie-note">提供虚拟化的计算、存储、网络等最底层资源，按量付费，是云计算最基础、竞争最激烈的赛道。规模与成本即壁垒，也是运营商"云网融合"优势最直接的落地层。</div>
+        </div>
+        <div class="pie-cell">
+          <div class="pie-title">② 公有云 IaaS+PaaS<span>综合能力层 · 2024</span></div>
+          <div class="chart" id="pie_iaaspaas"></div>
+          <div class="pie-note">在 IaaS 之上叠加数据库、中间件、开发平台等 PaaS 能力，反映厂商从"卖算力"向"卖开发与运行环境"的升级。PaaS 占比越高，客户粘性与附加值越强——这也是运营商相对互联网云大厂的主要短板。</div>
+        </div>
+        <div class="pie-cell">
+          <div class="pie-title">③ 政务云（To G）<span>政务公有云 · 2024（最新）</span></div>
+          <div class="chart" id="pie_gov"></div>
+          <div class="pie-note">面向各级政府部门与事业单位的云服务，承载数字政府、智慧城市、政务大数据等。对数据安全、自主可控、等保合规要求极高，"国家队"背景的运营商在此具备信任与渠道双重优势。</div>
+        </div>
+        <div class="pie-cell">
+          <div class="pie-title">④ 专属云/私有云（To B）<span>专属云市场 · 2024H2（最新）</span></div>
+          <div class="chart" id="pie_dedicated"></div>
+          <div class="pie-note">为政企大客户提供独占、可本地化部署的定制化云环境，资源物理或逻辑隔离。金融、工业、能源等强监管行业偏好此形态，运营商凭云网融合与地推渠道包揽份额前三。</div>
+        </div>
+      </div>
+      <div class="hint"><b>数据洞察：</b>① <b>运营商的"公开战场"与"主场"反差鲜明</b>——在开放公有云 IaaS，阿里(27.9%)、华为(9.5%)与运营商同台竞争（天翼 12.1% 第二、移动 10.1% 第三）；但在<b>专属云（To B 大型企业）</b>，中国电信 23.0%、移动 12.6%、联通 8.9% <b>包揽前三</b>，显著强于互联网云在专属云的排位（阿里、华为均未进前五），印证"国家队+数据安全可控"在私有化部署场景的吸引力。② <b>政务云（To G）是运营商最坚固的阵地</b>——2024 年政务公有云天翼云 26.1%（<b>连续四年第一</b>）、华为 17.3% 第二、移动云 12.8% 第三，运营商占据第一与第三席；结构上政务云 939.4 亿元中专属云 663.3 亿占 70.6%、公有云仅 172.4 亿占 18.4%，若按含专属云全口径，则华为 23.3%、浪潮 23.3%、新华三 18.5% 领先，运营商在私有化交付场景同样进前六。③ <b>IaaS+PaaS 综合能力层差距被拉大</b>——因 PaaS 短板，运营商在综合能力层相对阿里/华为的差距大于纯 IaaS 层，腾讯凭 PaaS 优势逼近天翼。<br><span style="color:#c0392b">口径说明：① 公有云 IaaS 最新可得为 2025（IDC《中国公有云服务市场(2025下半年)跟踪》，此处按年度标注）；③ 政务云采用<b>政务公有云</b>口径、最新为 2024（IDC 2025-07 发布的 2024 年度报告），2025 年厂商份额尚未公开；④ 专属云最新为 <b>2024H2</b>（IDC《中国专属云服务市场(2024下半年)跟踪》，2025-07 发布）——各细分时点与统计边界不一，不可跨源直接相减；② IaaS+PaaS 合并口径 IDC <b>仅公开天翼云一家</b>（2025 全年 11.3%、第二，已采用实测值），其余厂商未公开，本图以 IaaS(75%)+PaaS(25%) 加权估算，排序与 IDC 表述一致；③ 政务公有云市场 2024 年仅 172.4 亿元、占政务云总盘 939.4 亿元的 18.4%，与政务专属云（663.3 亿）两张榜单<b>不可混用</b>；④ 专属云 392 亿元与政务专属云 663.3 亿元口径不同（前者为全行业专属云，后者限政务领域）。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D3 ============ -->
+<section id="d3">
+  <div class="sec-head"><h2>3 · 战略定位与目标客群</h2><span class="tag">定位</span></div>
+  <p class="sec-desc">运营商云带"国家队"属性。本维看三家如何在"安全背书、To G 主导、行业深耕"上差异化卡位。</p>
+  <div class="grid g2">
+    <div class="card" style="grid-column:1/-1">
+      <h3>战略定位三维对比</h3><span class="ctype">数据表 · 政务公有云 / 5G+云网融合案例 / 央国企上云渗透</span>
+      <table class="data-table">
+        <thead><tr><th style="text-align:left">运营商</th><th>① 政务公有云市场份额</th><th>② 5G+云网融合行业商用案例（代表）</th><th>③ 头部央国企上云渗透率（承接 / 机会）</th></tr></thead>
+        <tbody>
+          <tr><td style="text-align:left"><b><span class="dotT">天翼云</span></b></td>
+            <td>26.1%（IDC 2024 政务公有云，<b>第一</b>，连续 4 年；IaaS/PaaS/SaaS 三细分均第一）；承载 20+ 省级、300+ 地市级政务云</td>
+            <td>苏州车路云协同无人环卫、沈飞民机 5G+AI 专网、辽河油田 / 营口港 / 海上油气 5G 专网；覆盖交通 / 工业 / 能源</td>
+            <td>牵头建设国资央企云资源池；运营商系政务 / 央企数字化增势最突出</td></tr>
+          <tr><td style="text-align:left"><b><span class="dotM">移动云</span></b></td>
+            <td>政务云整体份额约 3–4%（IDC 2024，含专属云）；政务公有云未单列披露</td>
+            <td>利源新能 5G-A 智慧工厂（效率 +30%、制氢 +45%）、京沪高铁 5G-A 智能专网、天工工业互联网（中远海运 / 温岭泵阀）、牡丹江 10 家三甲智慧医疗（绽放杯一等奖）</td>
+            <td>央企上云覆盖率 86%（国资委 2023）；"移动天工"工业互联网品牌化，覆盖制造 / 能源 / 交通央企</td></tr>
+          <tr><td style="text-align:left"><b><span class="dotU">联通云</span></b></td>
+            <td>政务云整体份额约 2.9%（IDC 2024）；政务公有云未单列披露</td>
+            <td>国能汉川 5G 智慧电厂（5G-A 毫米波通感一体，绽放杯全国二等奖）、5G+AI 通感一体</td>
+            <td>联通数科 / 联通资本支撑；运营商系央国企云主力之一</td></tr>
+        </tbody>
+      </table>
+      <div class="hint">① 政务公有云细分仅天翼云有 IDC 精确披露（26.1%，第一）；移动、联通 IDC 未单列政务公有云份额，以政务云整体（含专属 / 私有）近似。② 案例来自各公司 2025–2026 公开落地报道与"绽放杯"获奖。③ 央国企上云渗透以行业基准衡量：央企上云覆盖率 86%（国资委 2023）、国资央企云使用比例 &gt;50%（2025E，东吴证券）；三家均为核心承接方。</div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>垂直行业渗透率热力</h3><span class="ctype">热力图 · 行业×运营商</span>
+      <div class="chart" id="c_d3_heat"></div>
+      <div class="hint">行=金融/医疗/工业/交通/政务/教育，列=三家；值=解决方案渗透率（0–100，<b>示意值</b>——IDC 未公开"运营商×行业"交叉渗透率，仅有行业云整体规模与厂商份额，故本图数值为示意排序、非实测）。<br><b>可参考的行业云数据（IDC 2025）</b>：医疗云 IaaS+PaaS 市场 <b>132.2 亿元</b>、Top5 合计 61.4%，移动/电信/联通居前（联通医疗专属云 10.9%、行业前三）；金融云 2025H1 <b>380.1 亿元</b>（+20.0%，阿里云 20.4% 第一）；行业云整体渗透率约 金融 72% / 医疗 68% / 制造 65%。</div>
+    </div>
+  </div>
+  <div class="aside" style="margin-top:16px">
+    <h4>关键指标与数据来源</h4>
+    <ul>
+      <li><b>安全属性</b>：等保/密评资质数、国资云中标率、可信云认证 → 招投标平台 + 工信部</li>
+      <li><b>To G/To B</b>：政务云覆盖省/市数、央国企客户数、标杆项目金额 → 年报 + 政府采购网</li>
+      <li><b>行业渗透</b>：金融/医疗/工业等行业解决方案数、行业收入占比 → 行业白皮书 + 公司披露</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ D4 ============ -->
+<section id="d4">
+  <div class="sec-head"><h2>4 · 产品矩阵与技术生态</h2><span class="tag">软实力</span></div>
+  <p class="sec-desc">从"卖机房"到"卖能力"。本维看 IaaS→PaaS/SaaS 的结构升级、自研大模型(MaaS)落地、以及补齐生态短板的"朋友圈"。</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>收入结构：IaaS vs PaaS/SaaS</h3><span class="ctype">堆叠条 100%</span>
+      <div class="chart" id="c_d4_stack"></div>
+      <div class="legend"><span><i style="background:#2b6cb0"></i>IaaS</span><span><i style="background:#16A36A"></i>PaaS</span><span><i style="background:#E0241B"></i>SaaS</span></div>
+      <div class="hint">运营商普遍 IaaS 过重(>70%)，PaaS/SaaS 薄弱。向高附加值迁移的进度是核心看点。</div>
+    </div>
+    <div class="card">
+      <h3>自研大模型战略对比</h3><span class="ctype">双轴组合图 · 柱=核心 AI 团队人数 / 折线=行业大模型落地数</span>
+      <div class="chart" id="c_d4_model"></div>
+      <div class="legend"><span><i style="background:linear-gradient(90deg,var(--telecom),var(--mobile),var(--unicom))"></i>柱（左轴·品牌色）= 核心 AI 研发团队人数</span><span><i style="background:#475569"></i>折线点（右轴·大小=智能体数）= 行业大模型落地数量</span></div>
+      <div class="hint">左轴=核心 AI 研发团队人数(估算，年报不单列)；右轴=行业大模型落地数量（电信 110+/移动 50+ 来自 2025 年报，联通为估算），紫色点大小=行业智能体/解决方案数。移动团队规模与电信落地规模领先，电信智能体数量最丰富。</div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>生态规模：ISV 伙伴数 × 资本投入</h3><span class="ctype">气泡图 · X=ISV伙伴数量 / Y=生态资本投资估算</span>
+      <div class="chart" id="c_d4_bubble"></div>
+      <div class="legend"><span><i style="background:var(--telecom)"></i><i style="background:var(--mobile)"></i><i style="background:var(--unicom)"></i>三色气泡 = 三家 · 大小 = 战略投资 / 并购事件数（示意）</span></div>
+      <div class="hint">X 轴 = ISV 合作伙伴数量(家)，Y 轴 = 生态资本投资估算(亿元)。三家均依托产业基金（中电信投资 / 中移资本 / 联通资本）与海量 ISV 共建生态，移动在资本投入上最积极。数值为示意 / 估算，落地请按 D4 指标来源（年报 + 发布会 + 企查查投资关系）采集。</div>
+    </div>
+  </div>
+  <div class="aside" style="margin-top:16px">
+    <h4>关键指标与数据来源</h4>
+    <ul>
+      <li><b>产品结构</b>：IaaS/PaaS/SaaS 收入与占比、MaaS 调用量 → 年报 + 云栖/数字生态大会发布</li>
+      <li><b>大模型</b>：自研大模型参数量、行业模型数、MaaS 客户数、API 调用 → 公司 AI 发布会</li>
+      <li><b>生态</b>：战略合作/投资/并购数、伙伴收入贡献 → 生态大会 + 企查查投资关系</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ D5 ============ -->
+<section id="d5">
+  <div class="sec-head"><h2>5 · 组织架构与体制机制</h2><span class="tag">内在驱动</span></div>
+  <p class="sec-desc">决定云业务能否"市场化灵活"的隐性因素：独立运营程度、内部 KPI 如何平衡传统通信与云。</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>独立运营时间线</h3><span class="ctype">时间轴 · 里程碑</span>
+      <div class="chart" id="c_d5_time"></div>
+      <div class="hint">电信 2021 成立天翼云科技（独立法人，分拆预期）；移动云公司（苏州）；联通联通数科。独立性→人才/激励/研发效率。<br><b>2025 新增三事</b>：① <b>联通数科焕新</b>（4 月）——新任董事长孙江山到位，提出"纵深推进融合创新、全面焕新再出发"，深化体制机制改革；② <b>移动组织重构</b>（8 月）——组织架构调整落定，总部设 18 个部门、新设"数智化部"，中移（苏州）明确定位为"云能力中心"；③ <b>云改数转智惠</b>（6 月）——中国电信战略由"云改数转"升级为"云改数转智惠"，12 月配套发布《云网融合 2035 技术白皮书》。三家均未见实质分拆上市动作，独立性仍以"专业子公司"为限。</div>
+    </div>
+    <div class="card">
+      <h3>内部考核：云 vs 传统通信 KPI 权重</h3><span class="ctype">堆叠条 · 示意值（无公开口径与时点）</span>
+      <div class="chart" id="c_d5_kpi"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>云/数字化 KPI</span><span><i style="background:#9aa7bd"></i>传统通信 KPI</span></div>
+      <div class="hint">地市级分公司是最强线下地推。云 KPI 权重提升幅度，是衡量"云改数转"执行力的关键内部信号。<br><b>数据说明</b>：三家均未公开省/市公司云业务 KPI 的具体权重，本图为<b>示意估算值、无统计时点</b>（上一版亦未标注时点），仅用于表达"云权重持续提升"的方向判断，<b>不可作为实测数据引用</b>。</div>
+    </div>
+  </div>
+  <div class="aside" style="margin-top:16px">
+    <h4>关键指标与数据来源</h4>
+    <ul>
+      <li><b>独立运营</b>：是否独立法人、分拆/上市进展、研发人员占比、市场化薪酬覆盖 → 工商信息 + 年报 + 招聘数据</li>
+      <li><b>内部考核</b>：省/市公司云业务 KPI 权重、云收入纳入考核比例 → 运营商内部制度(半公开) + 调研</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DICT ============ -->
+<section id="dict">
+  <div class="sec-head"><h2>指标口径字典</h2><span class="tag">Data Dictionary</span></div>
+  <p class="sec-desc">落地本框架前，先统一口径，保证五维之间可比、可加、可追踪。建议建立一张"指标—定义—单位—来源—频率"主表，并尽量用<b>同一时点、同一币种(人民币)、同一口径(集团合并)</b>采集。</p>
+  <div class="card" style="padding:6px 10px">
+  <table>
+    <thead><tr><th style="width:18%">维度</th><th style="width:22%">指标</th><th style="width:30%">定义 / 口径</th><th style="width:14%">单位</th><th style="width:16%">主要来源</th></tr></thead>
+    <tbody>
+      <tr><td><b>D1 底座</b></td><td>智算规模</td><td>自有+接入智能算力，需区分"自建/合作"两口径</td><td>EFLOPS</td><td>年报 / 业绩会</td></tr>
+      <tr><td><b>D1 底座</b></td><td>云网融合度</td><td>低时延入算/跨域调度/确定性网络/异构纳管/调度平台，相对评级</td><td>评分(0-100)</td><td>算力大会 / 工信部 / 运营商披露</td></tr>
+      <tr><td><b>D1 底座</b></td><td>IDC 机架与布局</td><td>八大枢纽机架数、上架率、AIDC 占比</td><td>万架 / %</td><td>年报 / 信通院</td></tr>
+      <tr><td><b>D2 财务</b></td><td>云业务收入</td><td>产业数字化中云业务(分 IaaS/PaaS/SaaS)</td><td>亿元 / %</td><td>年报</td></tr>
+      <tr><td><b>D2 财务</b></td><td>集团经营快照</td><td>营收/归母净利/扣非净利/经营现金流/EBITDA，1–9 月累计</td><td>亿元 / %</td><td>A 股三季报(2026Q3)</td></tr>
+      <tr><td><b>D2 财务</b></td><td>智能/算力收入</td><td>电信智能收入(含算力/平台/数据/模型/应用)、联通算力收入增速；Q3 未单列云收入</td><td>亿元 / %</td><td>A 股三季报(2026Q3)</td></tr>
+      <tr><td><b>D2 财务</b></td><td>CapEx 算力占比</td><td>算力/产业数字化投资 ÷ 总资本开支</td><td>%</td><td>年报资本开支表 / 三季报</td></tr>
+      <tr><td><b>D2 财务</b></td><td>政务云份额</td><td>政务公有云/专属云/运营服务市场份额</td><td>%</td><td>IDC / 赛迪</td></tr>
+      <tr><td><b>D3 战略</b></td><td>政务覆盖</td><td>承载省级/地市级政务云数量</td><td>个</td><td>年报 / 政府采购网</td></tr>
+      <tr><td><b>D3 战略</b></td><td>行业渗透率</td><td>各行业解决方案数 / 行业收入占比</td><td>个 / %</td><td>白皮书 / 披露</td></tr>
+      <tr><td><b>D3 战略</b></td><td>政务公有云份额</td><td>政务公有云(IaaS/PaaS/SaaS)市场占有率，IDC 口径</td><td>%</td><td>IDC 政务云报告</td></tr>
+      <tr><td><b>D3 战略</b></td><td>5G+云网融合案例</td><td>5G 专网 / 云网融合行业商用标杆项目数(含获奖)</td><td>个</td><td>公司披露 / 绽放杯</td></tr>
+      <tr><td><b>D3 战略</b></td><td>央国企上云渗透</td><td>央企上云覆盖率 / 国资云使用比例(承接机会)</td><td>%</td><td>国资委 / 券商</td></tr>
+      <tr><td><b>D4 产品</b></td><td>产品结构</td><td>IaaS : PaaS : SaaS 收入结构</td><td>%</td><td>年报 / 发布会</td></tr>
+      <tr><td><b>D4 产品</b></td><td>自研大模型</td><td>核心 AI 研发团队人数、行业大模型落地数量、行业智能体数</td><td>人 / 个</td><td>年报 / 发布会</td></tr>
+      <tr><td><b>D4 产品</b></td><td>生态规模</td><td>ISV 合作伙伴数、生态资本投资估算(产业基金/投资并购)</td><td>家 / 亿元</td><td>企查查 / 生态大会</td></tr>
+      <tr><td><b>D5 组织</b></td><td>独立运营度</td><td>独立法人 / 分拆上市进展 / 研发占比</td><td>等级 / %</td><td>工商 / 年报</td></tr>
+      <tr><td><b>D5 组织</b></td><td>云 KPI 权重</td><td>省公司云业务考核权重</td><td>%</td><td>内部制度 / 调研</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="banner"><span class="mk mk-warn">!</span><b>数据合规性提醒</b>：①运营商云多为集团子公司，部分收入含集团内交易；②政务云份额不同机构口径(IDC/信通院/赛迪)差异较大，须标注来源与年份，避免跨源直接相减；③<b>中国移动 2025 起不再单列"移动云"，改披露"算力服务"</b>，2024→2025 不可直接同比；④<b>三家均未披露云业务独立净利润</b>，利润分析须以集团盈利作代理并明确说明；⑤<b>2026Q3 为 A 股口径 1–9 月累计</b>，与港股年报/半年报口径不同，Q3 未单列云收入，不可与全年云收入序列直接拼接。</div>
+</section>
+
+<footer>
+  本页面为<strong>数据分析与可视化框架原型</strong>，用于确认"分析维度 → 指标口径 → 图表类型 → 交互方式"的映射关系。图表内数字为公开锚点/示例，正式分析请按《指标口径字典》采集校核。
+</footer>
+</main>
+</div>
+
+<script>
+/* ---------- palette ---------- */
+const C={telecom:'#1A6FD4',mobile:'#16A36A',unicom:'#E0241B',accent:'#3b5bfd'};
+const NAME={telecom:'天翼云',mobile:'移动云',unicom:'联通云'};
+const ORDER=['telecom','mobile','unicom'];
+
+/* ---------- tiny SVG chart lib (self-contained, no CDN) ---------- */
+function svg(w,h){return `<svg viewBox="0 0 ${w} ${h}" role="img">`;}
+function txt(x,y,s,opt={}){const o=Object.assign({size:12,fill:'#46506a',anchor:'middle',weight:400},opt);
+  return `<text x="${x}" y="${y}" font-size="${o.size}" fill="${o.fill}" text-anchor="${o.anchor}" font-weight="${o.weight}">${s}</text>`;}
+
+/* horizontal bar with 3 series groups */
+function renderHBar(id,rows){
+  const W=720,H=rows.length*46+30;let s=svg(W,H);const max=Math.max(...rows.map(r=>Math.max(...r.v)));
+  const x0=140,x1=W-40,plot=x1-x0;
+  rows.forEach((r,i)=>{
+    const y=20+i*46;
+    s+=txt(x0-10,y+14,r.name,{anchor:'end',size:12.5,fill:'#2b3340',weight:600});
+    let cx=x0;
+    r.v.forEach((v,k)=>{
+      const w=plot*v/max; const col=[C.telecom,C.mobile,C.unicom][k];
+      s+=`<rect x="${cx}" y="${y}" width="${w}" height="22" rx="4" fill="${col}" opacity="${0.45+k*0.28}"/>`;
+      s+=txt(cx+w+5,y+15,v,{anchor:'start',size:11.5,fill:col,weight:700});
+      cx+=w+6;
+    });
+  });
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* single-value horizontal ranked bar */
+function renderRank(id,items){
+  const W=720,H=items.length*48+24;let s=svg(W,H);const max=Math.max(...items.map(i=>i.val));
+  const x0=110,x1=W-60,plot=x1-x0;
+  items.forEach((it,i)=>{const y=18+i*48;
+    s+=txt(x0-10,y+15,it.label,{anchor:'end',size:12.5,fill:it.color,weight:700});
+    const w=plot*it.val/max;
+    s+=`<rect x="${x0}" y="${y}" width="${w}" height="24" rx="4" fill="${it.color}"/>`;
+    s+=txt(x0+w+6,y+15,it.val+'%',{anchor:'start',size:11.5,fill:it.color,weight:700});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* donut segment path */
+function donutSeg(cx,cy,R,r,a0,a1,color){
+  const x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0);
+  const x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
+  const xi1=cx+r*Math.cos(a1),yi1=cy+r*Math.sin(a1);
+  const xi0=cx+r*Math.cos(a0),yi0=cy+r*Math.sin(a0);
+  const large=(a1-a0)>Math.PI?1:0;
+  return `<path d="M${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} L${xi1.toFixed(2)} ${yi1.toFixed(2)} A${r} ${r} 0 ${large} 0 ${xi0.toFixed(2)} ${yi0.toFixed(2)} Z" fill="${color}"/>`;
+}
+/* pie/donut chart */
+function renderPie(id,cfg){
+  const W=340,H=250,cx=92,cy=104,R=78,r=44;
+  let s=svg(W,H);
+  const data=cfg.data,total=data.reduce((a,b)=>a+b.value,0);
+  let ang=-Math.PI/2;
+  data.forEach(d=>{
+    const a1=ang+2*Math.PI*d.value/total;
+    s+=donutSeg(cx,cy,R,r,ang,a1,d.color);
+    const mid=(ang+a1)/2,lr=(R+r)/2+2;
+    const lx=cx+lr*Math.cos(mid),ly=cy+lr*Math.sin(mid);
+    if(d.value/total>0.05)s+=txt(lx,ly+3,d.value.toFixed(1),{size:10,fill:'#fff',weight:700});
+    ang=a1;
+  });
+  const lx0=192,ly0=22,lh=Math.max(22,Math.min(30,(H-20)/data.length));
+  data.forEach((d,i)=>{const y=ly0+i*lh;
+    s+=`<rect x="${lx0}" y="${y-11}" width="11" height="11" rx="2.5" fill="${d.color}"/>`;
+    s+=txt(lx0+17,y,d.name+' '+d.value.toFixed(1)+'%',{size:11,fill:'#46506a',anchor:'start'});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+function renderBar(id,cfg){
+  const W=720,H=340,pl=54,pr=18,pt=24,pb=46;const cw=W-pl-pr,ch=H-pt-pb;
+  let s=svg(W,H);const cats=cfg.categories,n=cats.length,series=cfg.series,m=series.length;
+  let max=cfg.max||0;
+  if(!cfg.max){
+    if(cfg.stacked){let sm=0;for(let i=0;i<cats.length;i++){let t=0;series.forEach(se=>t+=se.data[i]);sm=Math.max(sm,t);}
+      max=Math.ceil(sm/((cfg.step)||1))*((cfg.step)||1);}
+    else{let m2=0;series.forEach(se=>se.data.forEach(cell=>{const v=(cell&&typeof cell==='object')?cell.v:cell;if(v!=null)m2=Math.max(m2,v);}));
+      max=Math.ceil(m2/((cfg.step)||1))*((cfg.step)||1);}
+  }
+  const gW=cw/n, bw=Math.min(46,gW*0.62/m);
+  // y grid
+  const ticks=4;for(let t=0;t<=ticks;t++){const val=max*t/ticks;const y=pt+ch-ch*t/ticks;
+    s+=`<line x1="${pl}" y1="${y}" x2="${pl+cw}" y2="${y}" stroke="#eef1f6"/>`;
+    s+=txt(pl-8,y+4,val,{anchor:'end',size:10.5,fill:'#9aa3b2'});}
+  cats.forEach((c,i)=>{
+    const gx=pl+gW*i+gW/2;
+    if(cfg.stacked){
+      let acc=0;series.forEach(se=>{const h=ch*se.data[i]/max;const y=pt+ch-acc-h;
+        s+=`<rect x="${gx-bw/2}" y="${y}" width="${bw}" height="${h}" fill="${se.color}"/>`;acc+=h;});
+    }else{
+      const sg=gW*0.5;series.forEach((se,k)=>{const cell=se.data[i];
+        const v=(cell&&typeof cell==='object')?cell.v:cell;
+        const lab=(cell&&typeof cell==='object')?cell.label:cell;
+        const x=gx-sg/2+(k*sg/m),bw2=sg/m-4;
+        if(v==null){s+=txt(x+bw2/2,pt+ch-9,'未披露',{size:9.5,fill:'#b3bccb'});return;}
+        const h=ch*v/max;
+        s+=`<rect x="${x}" y="${pt+ch-h}" width="${bw2}" height="${h}" rx="3" fill="${se.color}"/>`;
+        s+=txt(x+bw2/2,pt+ch-h-6,lab,{size:10.5,fill:'#2b3340',weight:700});});
+    }
+    s+=txt(gx,pt+ch+18,c,{size:11.5,fill:'#46506a'});
+  });
+  if(cfg.yunit)s+=txt(pl-30,pt-8,cfg.yunit,{anchor:'start',size:10.5,fill:'#9aa3b2'});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* AI compute capacity: grouped bars per operator, each bar = self + partner stacked */
+function renderAICapacity(id,cfg){
+  const W=720,H=360,pl=54,pr=20,pt=30,pb=54;const cw=W-pl-pr,ch=H-pt-pb;
+  let s=svg(W,H);
+  const cats=cfg.cats,n=cats.length,years=cfg.years,m=years.length;
+  const LIGHT={telecom:'#9fc0ea',mobile:'#9bd6bf',unicom:'#f0a8a3'};
+  let max=0;cats.forEach(c=>years.forEach((y,k)=>{const d=cfg.data[c.key][k];max=Math.max(max,d.self+d.partner);}));
+  max=Math.ceil(max/20)*20;
+  const gW=cw/n, inner=gW*0.82, bw=Math.min(52,inner/m), gap=(inner-bw*m)/(m+1);
+  const ticks=4;for(let t=0;t<=ticks;t++){const val=max*t/ticks;const y=pt+ch-ch*t/ticks;
+    s+=`<line x1="${pl}" y1="${y}" x2="${pl+cw}" y2="${y}" stroke="#eef1f6"/>`;
+    s+=txt(pl-8,y+4,val,{anchor:'end',size:10.5,fill:'#9aa3b2'});}
+  cats.forEach((c,i)=>{
+    const gx=pl+gW*i+gW/2, x0=gx-inner/2+gap;
+    years.forEach((y,k)=>{
+      const d=cfg.data[c.key][k], x=x0+(bw+gap)*k;
+      const hS=ch*d.self/max, hP=ch*d.partner/max;
+      if(d.partner>0){const yp=pt+ch-hS-hP;
+        s+=`<rect x="${x}" y="${yp}" width="${bw}" height="${hP}" rx="3" fill="${LIGHT[c.key]}"/>`;
+        s+=txt(x+bw/2,yp+hP/2+4,d.partner,{size:10,fill:'#2b3340',weight:700});}
+      if(d.self>0){const ys=pt+ch-hS;
+        s+=`<rect x="${x}" y="${ys}" width="${bw}" height="${hS}" rx="3" fill="${C[c.key]}"/>`;
+        s+=txt(x+bw/2,ys+hS/2+4,d.self,{size:11,fill:'#fff',weight:700});}
+      s+=txt(x+bw/2,pt+ch+16,y,{size:10,fill:'#9aa3b2'});
+    });
+    s+=txt(gx,pt+ch+38,c.name,{size:12.5,fill:'#46506a',weight:600});
+  });
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* line chart (multi series) */
+function renderLine(id,cfg){
+  const W=720,H=320,pl=50,pr=18,pt=20,pb=40;const cw=W-pl-pr,ch=H-pt-pb;
+  let s=svg(W,H);const x=cfg.x,n=x.length;let max=0,min=0;
+  cfg.series.forEach(se=>se.data.forEach(v=>{max=Math.max(max,v);min=Math.min(min,v);}));
+  if(cfg.min!=null)min=cfg.min;if(cfg.max!=null)max=cfg.max;
+  const pad=(max-min)*0.1||1;max+=pad;min-=pad;
+  const X=i=>pl+cw*i/(n-1), Y=v=>pt+ch-ch*(v-min)/(max-min);
+  const ticks=4;for(let t=0;t<=ticks;t++){const val=min+(max-min)*t/ticks;const y=pt+ch-ch*t/ticks;
+    s+=`<line x1="${pl}" y1="${y}" x2="${pl+cw}" y2="${y}" stroke="#eef1f6"/>`;
+    s+=txt(pl-8,y+4,Math.round(val),{anchor:'end',size:10.5,fill:'#9aa3b2'});}
+  x.forEach((lb,i)=>s+=txt(X(i),pt+ch+18,lb,{size:11,fill:'#46506a'}));
+  cfg.series.forEach(se=>{
+    let d='';let pen=false;
+    se.data.forEach((v,i)=>{if(v==null){pen=false;return;}d+=(pen?'L':'M')+X(i)+' '+Y(v)+' ';pen=true;});
+    s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="2.5"/>`;
+    se.data.forEach((v,i)=>{if(v==null)return;s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="#fff" stroke="${se.color}" stroke-width="2"/>`;});
+    for(let i=1;i<se.data.length;i++){
+      const v=se.data[i],p=se.data[i-1];if(v==null||p==null)continue;
+      const pct=(v-p)/p*100,mx=X((i-1+i)/2),my=(Y(v)+Y(p))/2;
+      s+=txt(mx,my-11,(pct>=0?'+':'')+pct.toFixed(1)+'%',{size:9,fill:pct<0?'#c0392b':se.color,weight:700,anchor:'middle'});
+    }
+  });
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* revenue combo: grouped bars (cloud income + total revenue) + growth line + share labels */
+function renderRevenueCombo(id,cfg){
+  const W=720,H=400,pl=58,pr=56,pt=28,pb=66;const cw=W-pl-pr,ch=H-pt-pb;
+  let s=svg(W,H);
+  const lc=cfg.lineColor||'#e67e22';
+  const cats=cfg.categories,n=cats.length;
+  const maxBar=Math.ceil(Math.max(...cfg.total)/1000)*1000;
+  const gMax=Math.ceil((Math.max(...cfg.growth)+2)/5)*5;
+  const ticks=4;
+  for(let t=0;t<=ticks;t++){const val=maxBar*t/ticks;const y=pt+ch-ch*t/ticks;
+    s+=`<line x1="${pl}" y1="${y}" x2="${pl+cw}" y2="${y}" stroke="#eef1f6"/>`;
+    s+=txt(pl-10,y+4,val,{anchor:'end',size:10.5,fill:'#9aa3b2'});}
+  s+=txt(pl-12,pt-12,'亿元',{size:10,fill:'#9aa3b2'});
+  for(let t=0;t<=ticks;t++){const val=gMax*t/ticks;const y=pt+ch-ch*t/ticks;
+    s+=txt(pl+cw+10,y+4,val.toFixed(0)+'%',{anchor:'start',size:10.5,fill:lc});}
+  const gW=cw/n, inner=gW*0.6, bw=Math.min(46,inner*0.42), gap=(inner-bw*2)/3;
+  cats.forEach((c,i)=>{
+    const gx=pl+gW*i+gW/2, x0=gx-inner/2+gap, col=cfg.colors[i];
+    const vC=cfg.cloud[i], hC=ch*vC/maxBar;
+    s+=`<rect x="${x0}" y="${pt+ch-hC}" width="${bw}" height="${hC}" rx="3" fill="${col}"/>`;
+    s+=txt(x0+bw/2,hC>16?pt+ch-hC+13:pt+ch-hC-6,vC,{size:10.5,fill:hC>16?'#fff':'#2b3340',weight:700});
+    const vT=cfg.total[i], hT=ch*vT/maxBar, xT=x0+bw+gap;
+    s+=`<rect x="${xT}" y="${pt+ch-hT}" width="${bw}" height="${hT}" rx="3" fill="#cdd6e4"/>`;
+    s+=txt(xT+bw/2,pt+ch-hT-6,vT,{size:10.5,fill:'#2b3340',weight:700});
+    s+=txt(gx,pt+ch+16,c,{size:12,fill:'#46506a',weight:600});
+    s+=txt(gx,pt+ch+34,'占集团营收 '+cfg.share[i]+'%',{size:11,fill:col,weight:700});
+  });
+  const X=i=>pl+gW*i+gW/2, Y=v=>pt+ch-ch*v/gMax;
+  let d='';cfg.growth.forEach((v,i)=>{d+=(i?'L':'M')+X(i)+' '+Y(v)+' ';});
+  s+=`<path d="${d}" fill="none" stroke="${lc}" stroke-width="2.5"/>`;
+  cfg.growth.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="#fff" stroke="${lc}" stroke-width="2.5"/>`;
+    s+=txt(X(i),Y(v)-10,v+'%',{size:10.5,fill:lc,weight:700});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* radar */
+function renderRadar(id,cfg){
+  const W=360,H=320,cx=W/2,cy=H/2+6,R=110;let s=svg(W,H);
+  const axes=cfg.indicators,n=axes.length;
+  // grid rings
+  for(let r=1;r<=4;r++){let pts='';for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;
+    pts+=cx+R*r/4*Math.cos(a)+','+(cy+R*r/4*Math.sin(a))+' ';}s+=`<polygon points="${pts}" fill="none" stroke="#e7ebf2"/>`;}
+  // axes + labels
+  axes.forEach((lb,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#e7ebf2"/>`;
+    const lx=cx+(R+18)*Math.cos(a),ly=cy+(R+18)*Math.sin(a);
+    s+=txt(lx,ly+4,lb,{size:10,fill:'#46506a',anchor:Math.abs(Math.cos(a))<.3?'middle':(Math.cos(a)>0?'start':'end')});});
+  cfg.series.forEach(se=>{let pts='';se.data.forEach((v,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;
+    const rr=R*v/100;pts+=cx+rr*Math.cos(a)+','+(cy+rr*Math.sin(a))+' ';});
+    s+=`<polygon points="${pts}" fill="${se.color}22" stroke="${se.color}" stroke-width="2"/>`;
+    se.data.forEach((v,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const rr=R*v/100;
+      s+=`<circle cx="${cx+rr*Math.cos(a)}" cy="${cy+rr*Math.sin(a)}" r="2.5" fill="${se.color}"/>`;});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* heatmap matrix */
+function renderMatrix(id,cfg){
+  /* 左右对称留白：行标签区与右侧留白相等，使三列格子区在卡片内水平居中 */
+  const cols=cfg.cols,rows=cfg.rows;const W=780,H=rows.length*40+50,cw=200,rh=36;
+  const x0=(W-cw*cols.length)/2;
+  let s=svg(W,H);const y0=34;
+  // header
+  cols.forEach((c,j)=>s+=txt(x0+cw*j+cw/2,y0-10,c,{size:12,fill:ORDER.includes(c)?C[c]:'#46506a',weight:700}));
+  const scale=['#eef3fb','#cfe0f6','#7fb0e6','#2f6fc4']; // 0..3
+  rows.forEach((r,i)=>{s+=txt(x0-10,y0+rh*i+rh/2+4,r,{anchor:'end',size:11.5,fill:'#2b3340'});
+    cols.forEach((c,j)=>{const v=cfg.data[i][j];const col=v===0?'#f3f5f9':scale[v];
+      s+=`<rect x="${x0+cw*j+2}" y="${y0+rh*i+2}" width="${cw-4}" height="${rh-4}" rx="4" fill="${col}"/>`;
+      if(v)s+=txt(x0+cw*j+cw/2,y0+rh*i+rh/2+4,['','初期布局','已布局','核心重投'][v],{size:10.5,fill:v>=2?'#fff':'#2b3340',weight:600});});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+
+/* heatmap (industry x operator) */
+function renderHeat(id,cfg){
+  /* 左右对称留白：行标签区与右侧留白相等，使三列格子区在卡片内水平居中 */
+  const cols=ORDER,rows=cfg.rows;const W=780,H=rows.length*40+40,cw=200,rh=36;
+  const x0=(W-cw*cols.length)/2;
+  let s=svg(W,H);const y0=30;
+  cols.forEach((c,j)=>s+=txt(x0+cw*j+cw/2,y0-10,NAME[c],{size:12,fill:C[c],weight:700}));
+  function color(v){const t=v/100;return `rgb(${Math.round(231-90*t)},${Math.round(235-150*t)},${Math.round(242-180*t)})`;}
+  rows.forEach((r,i)=>{s+=txt(x0-10,y0+rh*i+rh/2+4,r,{anchor:'end',size:11.5,fill:'#2b3340'});
+    cols.forEach((c,j)=>{const v=cfg.data[i][j];s+=`<rect x="${x0+cw*j+2}" y="${y0+rh*i+2}" width="${cw-4}" height="${rh-4}" rx="4" fill="${color(v)}"/>`;
+      s+=txt(x0+cw*j+cw/2,y0+rh*i+rh/2+4,v,{size:10.5,fill:v>55?'#fff':'#2b3340',weight:600});});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* bubble: X=ISV partners, Y=eco-capital estimate, size=invest/M&A events */
+function renderBubble(id,cfg){
+  const W=720,H=380,pl=64,pr=24,pt=30,pb=56;let s=svg(W,H);const cw=W-pl-pr,ch=H-pt-pb;
+  const pts=cfg.points;
+  const xmax=cfg.xmax||(Math.ceil(Math.max(...pts.map(p=>p.x))/500)*500);
+  const ymax=cfg.ymax||(Math.ceil(Math.max(...pts.map(p=>p.y))/50)*50);
+  const smax=Math.max(...pts.map(p=>p.size||1));
+  const X=v=>pl+cw*v/xmax, Y=v=>pt+ch-ch*v/ymax, R=v=>9+24*(v/smax);
+  for(let v=0;v<=ymax;v+=50){const yy=Y(v);
+    s+=`<line x1="${pl}" y1="${yy}" x2="${pl+cw}" y2="${yy}" stroke="#eef1f6"/>`;
+    s+=txt(pl-8,yy+4,v,{anchor:'end',size:10.5,fill:'#9aa3b2'});}
+  for(let v=0;v<=xmax;v+=500){const xx=X(v);
+    s+=`<line x1="${xx}" y1="${pt}" x2="${xx}" y2="${pt+ch}" stroke="#f4f6fa"/>`;
+    s+=txt(xx,pt+ch+16,v,{anchor:'middle',size:10.5,fill:'#9aa3b2'});}
+  s+=`<line x1="${pl}" y1="${pt}" x2="${pl}" y2="${pt+ch}" stroke="#cdd6e4"/>`;
+  s+=`<line x1="${pl}" y1="${pt+ch}" x2="${pl+cw}" y2="${pt+ch}" stroke="#cdd6e4"/>`;
+  s+=txt(pl+cw/2,H-10,cfg.xl||'X',{size:11.5,fill:'#46506a',weight:600});
+  s+=`<text x="18" y="${pt+ch/2}" font-size="11.5" fill="#46506a" font-weight="600" text-anchor="middle" transform="rotate(-90 18 ${pt+ch/2})">${cfg.yl||'Y'}</text>`;
+  pts.forEach(p=>{const x=X(p.x),y=Y(p.y),r=R(p.size||1);
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${C[p.k]}" opacity=".42" stroke="${C[p.k]}" stroke-width="2"/>`;
+    s+=txt(x,y-r-6,NAME[p.k]+'  '+p.x+'家 · '+p.y+'亿',{size:10.5,fill:C[p.k],weight:700});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* dual-axis combo: bars(team size, left) + line(models, right), point size=agents */
+function renderCombo(id,cfg){
+  const W=720,H=380,pl=64,pr=58,pt=30,pb=56;let s=svg(W,H);
+  const cw=W-pl-pr,ch=H-pt-pb,n=cfg.cats.length;
+  const xl=Math.ceil(Math.max(...cfg.bars)/1000)*1000;
+  const yl=Math.ceil(Math.max(...cfg.line)/50)*50;
+  const smax=Math.max(...cfg.size);
+  const band=cw/n,bw=Math.min(64,band*0.42);
+  const YL=v=>pt+ch-ch*v/xl, YR=v=>pt+ch-ch*v/yl, cx=i=>pl+band*i+band/2, R=v=>5+13*v/smax;
+  for(let v=0;v<=xl;v+=1000){const yy=YL(v);
+    s+=`<line x1="${pl}" y1="${yy}" x2="${pl+cw}" y2="${yy}" stroke="#eef1f6"/>`;
+    s+=txt(pl-8,yy+4,v,{anchor:'end',size:10.5,fill:'#9aa3b2'});}
+  for(let v=0;v<=yl;v+=50){s+=txt(pl+cw+8,YR(v)+4,v,{anchor:'start',size:10.5,fill:'#64748b'});}
+  s+=`<line x1="${pl}" y1="${pt}" x2="${pl}" y2="${pt+ch}" stroke="#cdd6e4"/>`;
+  s+=`<line x1="${pl+cw}" y1="${pt}" x2="${pl+cw}" y2="${pt+ch}" stroke="#e2e8f0"/>`;
+  s+=`<line x1="${pl}" y1="${pt+ch}" x2="${pl+cw}" y2="${pt+ch}" stroke="#cdd6e4"/>`;
+  cfg.bars.forEach((v,i)=>{const x=cx(i)-bw/2,y=YL(v);
+    s+=`<rect x="${x}" y="${y}" width="${bw}" height="${pt+ch-y}" rx="3" fill="${cfg.colors[i]}" opacity=".9"/>`;
+    s+=txt(cx(i),y-7,v,{size:11,fill:cfg.colors[i],weight:700});});
+  let d='';cfg.line.forEach((v,i)=>{d+=(i?'L':'M')+cx(i)+' '+YR(v)+' ';});
+  s+=`<path d="${d}" fill="none" stroke="#475569" stroke-width="2" opacity=".85"/>`;
+  cfg.line.forEach((v,i)=>{const r=R(cfg.size[i]);
+    s+=`<circle cx="${cx(i)}" cy="${YR(v)}" r="${r}" fill="#475569" opacity=".5" stroke="#475569" stroke-width="1.4"/>`;
+    s+=txt(cx(i)+r+5,YR(v)+4,v+'个',{size:10.5,fill:'#475569',weight:700,anchor:'start'});});
+  cfg.cats.forEach((c,i)=>s+=txt(cx(i),pt+ch+18,c,{size:11.5,fill:'#46506a',weight:600}));
+  s+=`<text x="18" y="${pt+ch/2}" font-size="11.5" fill="#2b6cb0" font-weight="600" text-anchor="middle" transform="rotate(-90 18 ${pt+ch/2})">${cfg.yl}</text>`;
+  s+=`<text x="${W-14}" y="${pt+ch/2}" font-size="11.5" fill="#64748b" font-weight="600" text-anchor="middle" transform="rotate(90 ${W-14} ${pt+ch/2})">${cfg.yr}</text>`;
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* timeline */
+function renderTime(id,cfg){
+  const W=720,n=cfg.items.length;const H=120,x0=40,gap=(W-80)/(n-1);let s=svg(W,H);
+  const y=60;s+=`<line x1="${x0}" y1="${y}" x2="${W-40}" y2="${y}" stroke="#d7deea"/>`;
+  cfg.items.forEach((it,i)=>{const x=x0+gap*i;
+    s+=`<circle cx="${x}" cy="${y}" r="7" fill="${C[it.k]}"/>`;
+    s+=txt(x,y-18,it.year,{size:12,fill:C[it.k],weight:700});
+    const above=i%2===0;const ty=above?y-46:y+22;
+    s+=`<rect x="${x-66}" y="${ty-14}" width="132" height="28" rx="6" fill="#f4f7fc" stroke="#e2e8f2"/>`;
+    s+=txt(x,ty+4,it.label,{size:10.5,fill:'#2b3340',weight:600});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* stacked weight bar (single row per operator) */
+function renderWeight(id,cfg){
+  const W=720,H=cfg.rows.length*54+20;let s=svg(W,H);const x0=90,x1=W-30,plot=x1-x0;
+  cfg.rows.forEach((r,i)=>{const y=14+i*54;
+    s+=txt(x0-10,y+15,NAME[r.k],{anchor:'end',size:12.5,fill:C[r.k],weight:700});
+    let cx=x0;r.seg.forEach((v,k)=>{const w=plot*v/100;const col=[C.accent,'#9aa7bd'][k];
+      s+=`<rect x="${cx}" y="${y}" width="${w}" height="24" rx="3" fill="${col}" opacity="${k?0.7:0.95}"/>`;
+      s+=txt(cx+w/2,y+15,v+'%',{size:11,fill:'#fff',weight:700});cx+=w;});});
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+
+/* ================= RENDER ALL ================= */
+/* ---------- AI compute capacity: grouped + stacked (self vs partner) ---------- */
+renderAICapacity('c_d1_bar',{
+  cats:[{name:'中国移动',key:'mobile'},{name:'中国电信',key:'telecom'},{name:'中国联通',key:'unicom'}],
+  years:['2025H1','2025年报','2026H1'],
+  data:{
+    mobile:[{self:61.3,partner:0},{self:92.5,partner:0},{self:112.7,partner:0}],
+    telecom:[{self:43,partner:0},{self:46,partner:45},{self:70.8,partner:48}],
+    unicom:[{self:30,partner:0},{self:45,partner:0},{self:45,partner:0}]
+  }
+});
+/* 云网融合能力雷达：依据 2026Q3 公开披露的相对评级（非官方评分）
+   维度：低时延入算 / 跨域调度 / 确定性网络 / 异构纳管 / 调度平台 */
+renderRadar('c_d1_radar',{indicators:['低时延入算','跨域调度','确定性网络','异构纳管','调度平台'],
+  series:[{color:C.telecom,data:[90,92,88,90,95]},{color:C.mobile,data:[95,85,92,88,92]},{color:C.unicom,data:[82,90,85,92,85]}]});
+/* 覆盖强度矩阵：8行=枢纽, 3列=运营商(电信/移动/联通)
+   3=核心重投 2=已布局 1=初期 0=缺失；依据 2026Q3 公开招标与项目梳理 */
+renderMatrix('c_d1_matrix',{cols:ORDER,rows:['京津冀','长三角','粤港澳','成渝','贵州','内蒙古','甘肃','宁夏'],
+  data:[
+   [3,3,2],  // 京津冀：电信怀来/张北/高阳核心，移动廊坊/武清最重
+   [3,3,2],  // 长三角：电信粤港澳+长三角沿海重点，移动嘉善/扬州重投
+   [3,2,3],  // 粤港澳：电信韶关浈江79.2亿，联通韶关4栋定制楼满签
+   [2,2,2],  // 成渝：三家均已布局，相对非最重
+   [2,2,3],  // 贵州：联通贵安60亿最大南方节点
+   [2,3,3],  // 内蒙古：移动呼和浩特11万机架、联通呼市密集招标
+   [2,3,2],  // 甘肃：移动庆阳占节点算力65%
+   [2,3,3]   // 宁夏：移动中卫Q3超83亿最重，联通中卫远期80EFLOPS
+  ]});
+
+renderRevenueCombo('c_d2_revenue',{categories:['天翼云','移动·算力服务','联通云(估)'],
+  colors:[C.telecom,C.mobile,C.unicom],cloud:[1207,898,722],total:[5296,10502,3922],growth:[6.0,11.1,5.2],share:[22.8,8.6,18.4]});
+renderLine('c_d2_line',{x:['2021','2022','2023','2024','2025'],
+  series:[{color:C.telecom,data:[279,579,972,1139,1207]},{color:C.mobile,data:[242,503,833,1004,898]},{color:C.unicom,data:[163,361,510,686,722]}]});
+/* CapEx: stacked grouped bars — per operator 2 bars (2025/2026),
+   each bar = 算力投资(top, 品牌色) + 其他资本开支(bottom, 灰).
+   total on top, 算力值+占比 inside 算力段. */
+function renderCapex(id,cfg){
+  const W=760,H=430,pl=56,pr=20,pt=34,pb=64;const cw=W-pl-pr,ch=H-pt-pb;
+  let s=svg(W,H);
+  const cats=cfg.cats,n=cats.length,years=cfg.years,m=years.length,OTHER='#d7deea';
+  let max=0;cfg.rows.forEach(r=>r.forEach(c=>max=Math.max(max,c.total)));
+  max=Math.ceil(max/200)*200;
+  /* 列数自适应：3 时点(半年序列)收窄柱宽并保证间距 */
+  const gW=cw/n, many=m>=3, inner=gW*(many?0.88:0.7),
+        bw=Math.min(many?46:54, inner/m*0.85), gap=(inner-bw*m)/(m+1);
+  const ticks=4;for(let t=0;t<=ticks;t++){const val=max*t/ticks;const y=pt+ch-ch*t/ticks;
+    s+=`<line x1="${pl}" y1="${y}" x2="${pl+cw}" y2="${y}" stroke="#eef1f6"/>`;
+    s+=txt(pl-8,y+4,val,{anchor:'end',size:10.5,fill:'#9aa3b2'});}
+  cats.forEach((c,i)=>{
+    const gx=pl+gW*i+gW/2, x0=gx-inner/2+gap;
+    years.forEach((y,k)=>{
+      const cell=cfg.rows[i][k], x=x0+(bw+gap)*k;
+      const aiVal=(cell.ai&&typeof cell.ai==='object')?cell.ai.v:cell.ai;
+      const aiLab=(cell.ai&&typeof cell.ai==='object')?cell.ai.label:cell.ai;
+      const hTot=ch*cell.total/max, yTop=pt+ch-hTot;
+      if(aiVal==null){
+        s+=`<rect x="${x}" y="${yTop}" width="${bw}" height="${hTot}" rx="3" fill="${OTHER}"/>`;
+        s+=txt(x+bw/2,yTop+hTot/2+4,'算力未披露',{size:9.5,fill:'#8a94a6'});
+      }else{
+        const hAi=ch*aiVal/max, hOt=hTot-hAi, yOt=yTop+hAi;
+        s+=`<rect x="${x}" y="${yOt}" width="${bw}" height="${hOt}" rx="3" fill="${OTHER}"/>`;
+        s+=`<rect x="${x}" y="${yTop}" width="${bw}" height="${hAi}" rx="3" fill="${c.color}"/>`;
+        const yc=yTop+hAi/2;
+        s+=txt(x+bw/2,yc-2,aiLab,{size:11,fill:'#fff',weight:700});
+        let shareLab=(aiVal/cell.total*100).toFixed(1)+'%';
+        if(aiLab&&aiLab[0]==='>')shareLab='>'+shareLab; else if(aiLab&&aiLab[0]==='≈')shareLab='≈'+shareLab;
+        s+=txt(x+bw/2,yc+13,shareLab,{size:9.5,fill:'#eaf1fb'});
+      }
+      s+=txt(x+bw/2,yTop-6,cell.total,{size:11,fill:'#2b3340',weight:700});
+      s+=txt(x+bw/2,pt+ch+16,y,{size:10,fill:'#9aa3b2'});
+    });
+    s+=txt(gx,pt+ch+38,c.name,{size:12.5,fill:'#46506a',weight:600});
+  });
+  document.getElementById(id).innerHTML=s+'</svg>';
+}
+/* 资本开支半年序列：2025H1 / 2025H2 / 2026H1（H2 = 2025年报 − 2025H1 倒算）
+   算力投资统一采用“算力网资本开支”口径 */
+renderCapex('c_d2_capex',{cats:[{name:'中国电信',color:C.telecom},{name:'中国移动',color:C.mobile},{name:'中国联通',color:C.unicom}],
+  years:['2025H1','2025H2','2026H1'],
+  rows:[
+    [ {total:342, ai:{v:79,label:'≈79'}},  {total:462, ai:{v:123,label:'≈123'}}, {total:324, ai:{v:155,label:'≈155'}} ],
+    [ {total:584, ai:91},                  {total:925, ai:{v:142,label:'≈142'}}, {total:610, ai:156} ],
+    [ {total:202, ai:null},                {total:340, ai:null},                 {total:241, ai:{v:89,label:'≈89'}} ]
+  ]});
+const PCOL={ali:'#FF7A00',hua:'#C8102E',telecom:C.telecom,mobile:C.mobile,unicom:C.unicom,unicomAlt:'#D97706',tencent:'#2CA0FF',aws:'#E8A33D',jdl:'#8B5CF6',inspur:'#0EA5A0',other:'#C9D2E0'};
+const iaasData={
+  '2024':{sub:'基础设施层 · 2024',note:'原排位：阿里 26.1% / 华为 13.2% / 天翼 13.1% / 移动 9.3% / 腾讯 8.1%。运营商云中仅天翼进前三，移动位居第四、落后于华为。最新可得为 2025（IDC 已披露）。',
+    data:[{name:'阿里云',value:26.1,color:PCOL.ali},{name:'华为云',value:13.2,color:PCOL.hua},
+      {name:'天翼云',value:13.1,color:PCOL.telecom},{name:'移动云',value:9.3,color:PCOL.mobile},
+      {name:'腾讯云',value:8.1,color:PCOL.tencent},{name:'其他',value:30.2,color:PCOL.other}]},
+  '2025':{sub:'基础设施层 · 2025（最新）',note:'<b>格局生变</b>：移动云 10.1% <b>反超华为 9.5%、跻身 TOP3</b>，排位变为 阿里 / 天翼 / 移动 / 华为 / 腾讯；华为份额一年跌 3.7pct 被两家运营商云夹击，运营商云合计 22.2%（接近阿里云的八成）。',
+    data:[{name:'阿里云',value:27.9,color:PCOL.ali},{name:'华为云',value:9.5,color:PCOL.hua},
+      {name:'天翼云',value:12.1,color:PCOL.telecom},{name:'移动云',value:10.1,color:PCOL.mobile},
+      {name:'腾讯云',value:8.0,color:PCOL.tencent},{name:'其他',value:32.4,color:PCOL.other}]}
+};
+let iaasYear='2025';
+function updateIaaS(){
+  const d=iaasData[iaasYear];
+  document.getElementById('pie_iaas_sub').textContent=d.sub;
+  document.getElementById('iaas_year').textContent=iaasYear;
+  document.getElementById('iaas_prev').disabled=(iaasYear==='2024');
+  document.getElementById('iaas_next').disabled=(iaasYear==='2025');
+  renderPie('pie_iaas',{data:d.data});
+}
+updateIaaS();
+document.getElementById('iaas_prev').addEventListener('click',()=>{if(iaasYear!=='2024'){iaasYear='2024';updateIaaS();}});
+document.getElementById('iaas_next').addEventListener('click',()=>{if(iaasYear!=='2025'){iaasYear='2025';updateIaaS();}});
+renderPie('pie_iaaspaas',{data:[
+  {name:'阿里云',value:25.8,color:PCOL.ali},{name:'华为云',value:12.7,color:PCOL.hua},
+  {name:'天翼云',value:11.3,color:PCOL.telecom},{name:'腾讯云',value:9.0,color:PCOL.tencent},
+  {name:'移动云',value:7.9,color:PCOL.mobile},{name:'AWS',value:2.5,color:PCOL.aws},
+  {name:'其他',value:30.8,color:PCOL.other}]});
+renderPie('pie_gov',{data:[
+  {name:'天翼云',value:26.1,color:PCOL.telecom},{name:'华为云',value:17.3,color:PCOL.hua},
+  {name:'移动云',value:12.8,color:PCOL.mobile},
+  {name:'其他',value:43.8,color:PCOL.other}]});
+renderPie('pie_dedicated',{data:[
+  {name:'天翼云',value:23.0,color:PCOL.telecom},{name:'移动云',value:12.6,color:PCOL.mobile},
+  {name:'京东云',value:11.1,color:PCOL.jdl},{name:'浪潮云',value:9.3,color:PCOL.inspur},
+  {name:'联通云',value:8.9,color:PCOL.unicomAlt},
+  {name:'其他',value:35.1,color:PCOL.other}]});
+
+renderHeat('c_d3_heat',{rows:['金融','医疗','工业','交通','政务','教育'],
+  data:[[70,55,60],[65,60,58],[60,72,55],[68,66,70],[90,82,78],[55,58,52]]});
+
+renderBar('c_d4_stack',{categories:['天翼云','移动云','联通云'],stacked:true,
+  series:[{name:'IaaS',color:'#2b6cb0',data:[70,68,72]},{name:'PaaS',color:C.mobile,data:[22,24,20]},{name:'SaaS',color:C.unicom,data:[8,8,8]}]});
+renderCombo('c_d4_model',{cats:['天翼云','移动云','联通云'],colors:[C.telecom,C.mobile,C.unicom],
+  bars:[3200,4200,1800],line:[110,50,30],size:[350,130,60],
+  yl:'核心 AI 研发团队人数（人，估算）',yr:'行业大模型落地数量（个）'});
+renderBubble('c_d4_bubble',{xl:'ISV 合作伙伴数量（家）',yl:'生态资本投资估算（亿元）',
+  points:[{k:'telecom',x:4200,y:85,size:60},{k:'mobile',x:3800,y:120,size:75},{k:'unicom',x:2600,y:50,size:40}]});
+
+renderTime('c_d5_time',{items:[
+  {year:'2019',label:'移动云起步',k:'mobile'},{year:'2021',label:'天翼云科技独立',k:'telecom'},
+  {year:'2021',label:'联通数科成立',k:'unicom'},{year:'2024',label:'千亿云俱乐部',k:'mobile'},
+  {year:'2025',label:'联通数科焕新',k:'unicom'},{year:'2025',label:'移动组织重构',k:'mobile'},
+  {year:'2025',label:'云改数转智惠',k:'telecom'}]});
+renderWeight('c_d5_kpi',{rows:[
+  {k:'telecom',seg:[45,55]},{k:'mobile',seg:[48,52]},{k:'unicom',seg:[42,58]}]});
+
+/* nav scroll-spy */
+const links=[...document.querySelectorAll('nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;
+  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===id));}});},{rootMargin:'-20% 0px -70% 0px'});
+secs.forEach(s=>s&&obs.observe(s));
+</script>
+</body>
+</html>

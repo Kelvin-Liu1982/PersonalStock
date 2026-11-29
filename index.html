@@ -24,13 +24,14 @@ h1{font-size:26px;font-weight:700;margin-bottom:8px;letter-spacing:.5px}
 @media (max-width:900px){.actions{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.actions{grid-template-columns:1fr}}
 
-/* ===== 大宗商品分析 · 快捷小卡（置顶，独立于标的卡片） ===== */
-.quicklinks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 32px;text-align:left}
-@media (max-width:900px){.quicklinks{grid-template-columns:repeat(2,1fr)}}
+/* ===== 专题分析 · 快捷小卡（置顶，独立于标的卡片） ===== */
+.quicklinks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 32px;text-align:left}
+@media (max-width:1100px){.quicklinks{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:700px){.quicklinks{grid-template-columns:1fr}}
 .qcard{
   --cat:var(--acc2);
   display:flex;align-items:center;gap:12px;padding:14px 18px;
+  min-width:0;
   background:var(--card);border:1px solid var(--line);
   border-left:4px solid var(--cat);border-radius:12px;
   box-shadow:0 2px 6px rgba(20,30,50,.05);
@@ -57,8 +58,8 @@ h1{font-size:26px;font-weight:700;margin-bottom:8px;letter-spacing:.5px}
   <h1 data-page-node-id="JDgTo3Ok9oOSVbuhKHlpgc">业绩追踪看板</h1>
   <p class="lead" data-page-node-id="QU07Bts81LMEfCk6mj2qpd">点击下方入口进入对应标的追踪页面</p>
 
-  <section class="quicklinks" aria-label="大宗商品分析">
-    <a class="qcard" href="./大宗商品分析/gold-analysis/output/gold-terminal.html" style="--cat:var(--ind-gold)" title="国际黄金价格深度分析 · TERMINAL">
+  <section class="quicklinks" aria-label="专题分析">
+    <a class="qcard" href="./专题分析/gold-analysis/output/gold-terminal.html" style="--cat:var(--ind-gold)" title="国际黄金价格深度分析 · TERMINAL">
       <span class="q-tag">贵金属</span>
       <span class="q-body">
         <span class="q-name">国际黄金</span>
@@ -66,7 +67,7 @@ h1{font-size:26px;font-weight:700;margin-bottom:8px;letter-spacing:.5px}
       </span>
       <span class="q-arrow" aria-hidden="true">→</span>
     </a>
-    <a class="qcard" href="./大宗商品分析/oil-analysis/output/crude_oil_dashboard.html" style="--cat:var(--ind-oil)" title="原油五维度分析">
+    <a class="qcard" href="./专题分析/oil-analysis/output/crude_oil_dashboard.html" style="--cat:var(--ind-oil)" title="原油五维度分析">
       <span class="q-tag">能源</span>
       <span class="q-body">
         <span class="q-name">原油五维度</span>
@@ -79,6 +80,14 @@ h1{font-size:26px;font-weight:700;margin-bottom:8px;letter-spacing:.5px}
       <span class="q-body">
         <span class="q-name">航运周报</span>
         <span class="q-desc">Drewry · 运价与停航 · 四大来源</span>
+      </span>
+      <span class="q-arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="qcard" href="./专题分析/carrier-cloud-analysis/运营商云可视化框架.html" style="--cat:var(--ind-telecom)" title="中国三大运营商云业务分析 · 五大维度">
+      <span class="q-tag">云业务</span>
+      <span class="q-body">
+        <span class="q-name">运营商云</span>
+        <span class="q-desc">移动云 · 天翼云 · 联通云 五维对比</span>
       </span>
       <span class="q-arrow" aria-hidden="true">→</span>
     </a>

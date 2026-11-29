@@ -16,8 +16,12 @@
 
 页面上的死 SVG 已全部改为数据驱动：改数据请改 Excel 后跑本脚本，
 不要手改 HTML 里这两个标记之间的内容（下次构建会被覆盖）。
+
+另有两处静态占位在构建时同步为最新值（首屏一致性）：「上涨驱动权重」脚注、
+EVENT 条三字段（eventDate / eventText / eventSource）。
 """
 import argparse
+import html as html_mod
 import json
 import os
 import re
@@ -32,6 +36,11 @@ MARK_GOLD = re.compile(r"/\*GOLD_DATA_START\*/[\s\S]*?/\*GOLD_DATA_END\*/")
 MARK_PANEL = re.compile(r"/\*GOLD_PANEL_DATA_START\*/[\s\S]*?/\*GOLD_PANEL_DATA_END\*/")
 # 「上涨驱动权重」脚注（央行购金最新季度）的静态占位，构建时同步，避免首屏闪现旧季度
 MARK_WFOOT = re.compile(r'(<div class="wfoot" id="wfootCb"[^>]*>)[\s\S]*?(</div>)')
+
+# EVENT 条三个静态占位（eventDate / eventText / eventSource）：定时任务每天写入新事件后
+# 同步替换，使 JS 未执行时（源码/预览）首屏也显示最新事件，消除"源码与渲染不一致"。
+# 运行时 applyData() 仍会再刷一次，此处只求首屏一致；占位不含 eventPct（涨跌幅显示已下线）。
+MARK_EVENT_FIELD = lambda f: re.compile(r'(data-field="%s"[^>]*>)[^<]*(</span>)' % f)
 
 # 可视化编辑器会给每个节点注入 data-page-node-id（本文件 471 个，约 +2 万字符）。
 # 它是编辑器的节点追踪标记，对渲染无用，部署前可清掉。
@@ -350,6 +359,19 @@ def main():
                + str(_a4.get("date", "")) + " 净买 " + _a4v
                + "t（WGC 口径）；黄金占全球央行储备比重自 1996 年来首超美债。")
         new_html = MARK_WFOOT.sub(lambda m: m.group(1) + _wf + m.group(2), new_html, count=1)
+
+    # EVENT 条静态占位同步（默认显示的选中事件 = xlsx「黄金事件流」首行）
+    _n_ev = 0
+    for _k in ("eventDate", "eventText", "eventSource"):
+        _v = gold.get(_k)
+        if not _v:
+            continue
+        _esc = html_mod.escape(str(_v), quote=False)
+        new_html, _n = MARK_EVENT_FIELD(_k).subn(
+            lambda m, _e=_esc: m.group(1) + _e + m.group(2), new_html, count=1)
+        _n_ev += _n
+    if _n_ev:
+        print(f"  EVENT 条占位同步 × {_n_ev}（{gold.get('eventDate', '')}）")
 
     if args.strip_node_ids:
         new_html, removed = strip_node_ids(new_html)
