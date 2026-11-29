@@ -125,7 +125,7 @@ def build_region_svg(region):
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" '
          f'font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">',
          f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-         f'<text x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">'
+         f'<text class="chart-title" x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">'
          f'各区域煤矿资源储量对比（单位：亿吨）</text>']
     # 图例
     lx = ml + pw

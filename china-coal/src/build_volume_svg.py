@@ -140,7 +140,7 @@ def build_trend_q(series, fname, title, color="#c53030"):
            f'font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">']
     svg.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     # 顶部标题：双击放大时仍可见，弹窗内与 modal 标题视觉重复但可接受
-    svg.append(f'<text x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
+    svg.append(f'<text class="chart-title" x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
     for k in range(5):
         yv = vmin + (vmax - vmin) * k / 4
         yy = yp(yv)
@@ -183,7 +183,7 @@ def build_trend_y(series, fname, title, color="#c53030", unit="万吨"):
            f'font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">']
     svg.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     # 顶部标题：双击放大时仍可见，弹窗内与 modal 标题视觉重复但可接受
-    svg.append(f'<text x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
+    svg.append(f'<text class="chart-title" x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
     for k in range(5):
         yv = vmin + (vmax - vmin) * k / 4
         yy = yp(yv)
@@ -242,7 +242,7 @@ def build_trend_ratio(series, fname, title, color="#15616d", mode="annual"):
            f'font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">']
     svg.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     # 顶部标题：双击放大时仍可见，弹窗内与 modal 标题视觉重复但可接受
-    svg.append(f'<text x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
+    svg.append(f'<text class="chart-title" x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
     for k in range(5):
         yv = vmin + (vmax - vmin) * k / 4
         yy = yp(yv)

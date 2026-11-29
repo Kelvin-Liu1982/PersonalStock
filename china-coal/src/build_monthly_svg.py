@@ -132,7 +132,7 @@ def build_trend_m(series, fname, title, color="#c53030", unit="万吨", series2=
            f'font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">']
     svg.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     # 顶部标题：双击放大时仍可见，弹窗内与 modal 标题视觉重复但可接受
-    svg.append(f'<text x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
+    svg.append(f'<text class="chart-title" x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
     # 年份图例（右上角）
     xr = ml + pw
     svg.append(f'<text x="{xr}" y="24" font-size="11" fill="#64748b" text-anchor="end">2025同期</text>')
@@ -213,7 +213,7 @@ def build_trend_m_multi(labels, data, fname, title, series_meta, unit="万吨", 
            f'font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">']
     svg.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
     # 顶部标题：双击放大时仍可见，弹窗内与 modal 标题视觉重复但可接受
-    svg.append(f'<text x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
+    svg.append(f'<text class="chart-title" x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
     # 年份图例（右上角，颜色仅作示意）
     xr = ml + pw
     svg.append(f'<text x="{xr}" y="24" font-size="11" fill="#64748b" text-anchor="end">2025同期（虚线）</text>')
@@ -327,10 +327,10 @@ if __name__ == "__main__":
     selfs25 = load_monthly_col(ws1, "D", 2025)
     equip25 = load_monthly_col(ws2, "G", 2025)
 
-    build_trend_m(prod, "svg/trend_m_prod.svg", "商品煤产量（2026 vs 2025同期·万吨）", "#c53030", "万吨", prod25)
-    build_trend_m(sales, "svg/trend_m_sales.svg", "商品煤销量（2026 vs 2025同期·万吨）", "#15616d", "万吨", sales25)
-    build_trend_m(selfs, "svg/trend_m_selfsales.svg", "自产商品煤销量（2026 vs 2025同期·万吨）", "#2e9e6b", "万吨", selfs25)
-    build_trend_m(equip, "svg/trend_m_equip.svg", "煤矿装备产值（2026 vs 2025同期·亿元）", "#d98a14", "亿元", equip25)
+    build_trend_m(prod, "svg/trend_m_prod.svg", "商品煤产量", "#c53030", "万吨", prod25)
+    build_trend_m(sales, "svg/trend_m_sales.svg", "商品煤销量", "#15616d", "万吨", sales25)
+    build_trend_m(selfs, "svg/trend_m_selfsales.svg", "自产商品煤销量", "#2e9e6b", "万吨", selfs25)
+    build_trend_m(equip, "svg/trend_m_equip.svg", "煤矿装备产值", "#d98a14", "亿元", equip25)
 
     build_spark([v for _, v in prod], "svg/spark_m_prod.svg", "#c53030")
     build_spark([v for _, v in sales], "svg/spark_m_sales.svg", "#15616d")
@@ -347,7 +347,7 @@ if __name__ == "__main__":
         "E": ("硝铵", "#d98a14"),
         "F": ("尿素", "#7a5cc8"),
     }
-    build_trend_m_multi(labels, chem, "svg/trend_m_chem.svg", "煤化工主要产品产量（2026 vs 2025同期·万吨）", chem_meta, "万吨", chem25)
+    build_trend_m_multi(labels, chem, "svg/trend_m_chem.svg", "煤化工主要产品产量", chem_meta, "万吨", chem25)
     build_spark([v for _, v in chem["D"]], "svg/spark_m_chem.svg", "#2e9e6b")  # 以甲醇为主序列
 
     print("✅ 完成（未写回 xlsx）")

@@ -105,8 +105,8 @@ def build_trend_svg(dates, vals, fname, W=1000, H=420, title=None, week_labels=N
 
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">']
     svg.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
-    # 顶部标题：双击放大时仍可见，弹窗内与 modal 标题视觉重复但可接受
-    svg.append(f'<text x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
+    # 顶部标题：双击放大时仍可见，弹窗内由 CSS 隐藏，只保留 modal 动态标题
+    svg.append(f'<text class="chart-title" x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
     # y 网格
     for k in range(5):
         yv = vmin + (vmax - vmin) * k / 4
@@ -122,13 +122,19 @@ def build_trend_svg(dates, vals, fname, W=1000, H=420, title=None, week_labels=N
     for i in valid_idx:
         svg.append(f'<circle cx="{xs_all[i]:.1f}" cy="{yp(vals[i]):.1f}" r="2.6" fill="#c53030" stroke="#fff" stroke-width="1"/>')
     # x 轴标签：优先用 B 列「年份-周」（如 2026-W37）；点较多，每 4 点标注一次，
-    # 并确保末点也标注。无周标签时回退为「每月第一个日期」(YYYY/MM/DD)。
+    # 并确保末点也标注。同一年份只完整显示当年第一个标签（2026-W2），
+    # 后续标签省略年份（W6 / W11…）；跨年时下一年首个标签再补全年份。
+    # 无周标签时回退为「每月第一个日期」(YYYY/MM/DD)。
     if week_labels and len(week_labels) == n:
         idxs = list(range(0, n, 4))
         if idxs[-1] != n - 1:
             idxs.append(n - 1)
+        seen_years = set()
         for i in idxs:
-            lab = week_labels[i]
+            raw_lab = week_labels[i]
+            year = raw_lab.split("-", 1)[0]
+            lab = raw_lab if year not in seen_years else raw_lab.split("-", 1)[1]
+            seen_years.add(year)
             x = xs_all[i]
             # 首/末标签贴近绘图区边缘时改用 start/end 对齐，
             # 否则 text-anchor="middle" 会让文字溢出 viewBox 被裁掉（如 2026-W43）。
@@ -217,7 +223,7 @@ def main():
     dates, vals, wlabels = load_series(OUT_XLSX)
     print(f"📊 从 xlsx 读取 {len(dates)} 个周度观测点（价格=0 为无数据占位，不绘制）")
     build_trend_svg(dates, vals, OUT_SVG,
-                    title="秦皇岛港5500动力煤现货价（2026·周度·仅CCTD口径）",
+                    title="秦皇岛5500现货价（周度）",
                     week_labels=wlabels)
     build_spark(vals, OUT_SPARK)
     # 当年截止目前均价 + 最新周度 → 名称分档着色（替代原「情景假设框架」）

@@ -526,7 +526,7 @@ def _foot_text(unit, note, show_title):
 
 
 def multi_svg(cid, title, unit, blocks, colors, vfmt=None, W=780, H=300, note="",
-              hl=False, show_title=False, zero=False):
+              hl=False, show_title=False, zero=False, tickfmt=None):
     """blocks: [(name, dates, vals)] 共用一个 y 轴。zero=True 时 y 轴下限压到 0（计数类）。"""
     vfmt = vfmt or (lambda v: f"{v:,.0f}")
     Y0 = 58 if show_title else 40
@@ -545,7 +545,7 @@ def multi_svg(cid, title, unit, blocks, colors, vfmt=None, W=780, H=300, note=""
                  f'stroke="{C_LINE}" stroke-width="0.7"/>')
         p.append(f'<text x="{X0 - 7}" y="{y + 3.5:.1f}" text-anchor="end" font-size="12" '
                  f'fill="{C_DIM}" font-family="-apple-system,PingFang SC,sans-serif">'
-                 f'{esc(fmt_tick(t))}</text>')
+                 f'{esc(fmt_tick(t) if tickfmt is None else tickfmt(t))}</text>')
     for x, lab in date_ticks(all_dates, X0, X1, t0, t1, W):
         p.append(f'<text x="{x:.1f}" y="{Y1 + 17}" text-anchor="middle" font-size="12" '
                  f'fill="{C_DIM}" font-family="-apple-system,PingFang SC,sans-serif">'
@@ -2252,7 +2252,8 @@ def build_sse():
     s2 = multi_svg("s2", "CCFI 综合指数", "点",
                    [("CCFI 综合", dc, col(cc, "ccfi"))], [C_BLUE], W=560, hl=True)
     s3 = multi_svg("s3", "SCFI / CCFI 即期溢价倍数", "倍",
-                   [("即期溢价", drr, col(rr, "ratio"))], [C_AMBER], W=560, hl=True)
+                   [("即期溢价", drr, col(rr, "ratio"))], [C_AMBER], W=560, hl=True,
+                   vfmt=lambda v: f"{v:.1f}", tickfmt=lambda v: f"{v:.1f}")
     s4 = bar_svg("s4", "SCFI 综合周环比", "%", dw, col(ww, "scfi_wow"), W=560, H=300)
 
     sign, nstr = _streak(c("scfi"))
@@ -2303,9 +2304,11 @@ def build_sse():
                   + kpi_idx()
                   + '<div class="chart-grid">'
                   + chart_ann("SCFI 综合指数（2021-01 起）", s1, s1_ann,
-                              f"{n_period} 期 · 末年橙圈为最新一期 · 点击图例隐藏、双击放大")
+                              f"{n_period} 期 · 末年橙圈为最新一期 · 点击图例隐藏、双击放大",
+                              wide=True)
                   + chart_ann("CCFI 综合指数", s2, s2_ann,
-                              f"{len(cc)} 期 · 末年橙圈为最新一期 · 点击图例隐藏、双击放大")
+                              f"{len(cc)} 期 · 末年橙圈为最新一期 · 点击图例隐藏、双击放大",
+                              wide=True)
                   + chart_ann("SCFI 综合周环比（近 104 期）", s4, s4_ann,
                               "正值红、负值绿 · 全样本极值见注解")
                   + chart_ann("SCFI / CCFI 即期溢价倍数", s3, s3_ann,

@@ -81,8 +81,8 @@ def build_svg_base(series_list, title, yunit, fname, W=1000, H=420, xlabels=None
     xs = [ml + (pw * i / (n - 1)) for i in range(n)]
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="-apple-system,Segoe UI,PingFang SC,sans-serif">'.format(W=W, H=H)]
     svg.append(f'<rect width="{W}" height="{H}" fill="#ffffff"/>')
-    # 顶部标题：双击放大时仍可见，弹窗内与 modal 标题视觉重复但可接受
-    svg.append(f'<text x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
+    # 顶部标题：双击放大 / 长期趋势专区可见；弹窗内由 CSS 隐藏，只保留 modal 动态标题
+    svg.append(f'<text class="chart-title" x="{ml}" y="22" fill="#1f2733" font-size="14" font-weight="700">{title}</text>')
     allv = [v for _, vals, _ in series_list for v in vals if v is not None]
     ymin, ymax = min(allv), max(allv)
     pad = (ymax - ymin) * 0.15 or 1

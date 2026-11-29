@@ -45,7 +45,7 @@ ANN = {
     2015: ("410", "供给侧前底", "trough"),
     2022: ("1280", "周期峰值", "peak"),
     2025: ("697", "近年低点", "trough"),
-    2026: ("786", "1-8月·回升", "peak"),
+    2026: ("843", "1-11月·回升", "peak"),
 }
 
 # ── 大周期拐点（产业政策转向）：竖虚线 + 菱形标记
@@ -104,7 +104,7 @@ def build(years, vals, loss, lt, phases):
              '-apple-system,BlinkMacSystemFont,\'Segoe UI\',\'PingFang SC\',\'Microsoft YaHei\',sans-serif">')
 
     # 标题
-    s.append(f'<text x="{ML}" y="22" fill="{INK}" font-size="14" font-weight="700">'
+    s.append(f'<text class="chart-title" x="{ML}" y="22" fill="{INK}" font-size="14" font-weight="700">'
              '2002–2026 年秦皇岛 Q5500 动力煤年均价与周期阶段</text>')
 
     # ── 顶部阶段色带

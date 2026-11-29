@@ -245,9 +245,9 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 | sheet | 来源 | 频率 | 内容 |
 |---|---|---|---|
-| `WCI` | [World Container Index](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry) | 每周四 | 综合 + 周环比 + 4 条上海出口航线（47 期） |
-| `IACI` | [Intra-Asia Container Index](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/intra-asia-container-index) | 每周四 | 综合 + 周环比 + 8 条航线（25 期，自 2026-06-04） |
-| `CST` | [Cancelled Sailings Tracker](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker) | 每周五 | 覆盖周数 / 计划 / 停航 / 停航率 / 三干线结构 / 营运率（47 期） |
+| `WCI` | [World Container Index](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry) | 每周四 | 综合 + 周环比 + 4 条上海出口航线（48 期） |
+| `IACI` | [Intra-Asia Container Index](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/intra-asia-container-index) | 每周四 | 综合 + 周环比 + 8 条航线（26 期，自 2026-06-04） |
+| `CST` | [Cancelled Sailings Tracker](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker) | 每周五 | 覆盖周数 / 计划 / 停航 / 停航率 / 三干线结构 / 营运率（48 期） |
 | `RST` | [Red Sea Diversion Tracker](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/red-sea-diversion-tracker) | 每两周（周二） | 经苏伊士 / 经好望角 周度通航艘数 + 亚欧运力占比（59 周） |
 | `分析要点` | 上述四源 | 随各期 | 官方原文提炼，键＝(数据截止, 来源) |
 
@@ -270,6 +270,12 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 ### 单位约定（与拆分前的单表不同）
 
+> **2026-11-28 更新**：录入 26 Nov 期 WCI（$4,032，官方跌 3%；按公布指数 4176→4032 精确为
+> −3.45%；RTM 3,485 / LAX 6,437 / GOA 4,802 / NYC 7,615）、IACI（$1,503，+4.09%；8 条航线
+> 全部取官网正文）、CST 27 Nov 版（W49–W53，725 计划 / 47 停航 / 6%，跨太 48% / 亚欧 26% /
+> 跨大西洋 26%，94% 执行率）。三源同期写入以通过 ISO 周对齐校验；payload
+> `数据源/drewry_2026-11-26.json`。
+>
 > **2026-11-23 更新**：录入 CST 20 Nov 版（W48–W52，724 计划 / 42 停航 / 6%，跨太 48% / 亚欧 33% /
 > 跨大西洋 19%，94% 执行率）。因构建时强制 `set(WCI 周) == set(CST 周)`，同期补录 WCI 19 Nov 版
 > （$4,176，-3%；RTM 3,496 / LAX 7,026 / GOA 4,436 / NYC 8,194）及其官方要点。
@@ -295,7 +301,7 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 对应 IACMI 报告里的 Key signals 版式。
 
 > **CST 日期口径**：CST 每周五发布，比 WCI/IACI（周四）**晚 1 天**，所以 CST 表按**自己的周五日期**记录
-> （例如同一期 WCI 记 `2026-11-19`、CST 记 `2026-11-20`）。跨表合并按 ISO 周，两个日期都保留在记录里：
+> （例如同一期 WCI 记 `2026-11-26`、CST 记 `2026-11-27`）。跨表合并按 ISO 周，两个日期都保留在记录里：
 > `d` 为 WCI 侧（统一键）、`d_cst` 为 CST 侧，CST 块的三张图用 `d_cst` 成图。
 > 停航率是「未来五周」的**前瞻**值，不是当周实际执行率。
 >
@@ -315,8 +321,8 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 | sheet | 列 | 覆盖 |
 |---|---|---|
-| `SCFI&CCFI` | 日期 / SCFI 综合 / SCFI 周环比 / CCFI 综合 / CCFI 周环比 / SCFI÷CCFI 即期溢价倍数 | 2021-01-08 起 **292 期** |
-| `SCFI 分线` | 日期 / 欧洲 / 地中海 / 美西 / 美东 / 波斯湾 / 舱位利用率(定性) / 市场行情简评 | 仅当年，2026 年内 **45 期** |
+| `SCFI&CCFI` | 日期 / SCFI 综合 / SCFI 周环比 / CCFI 综合 / CCFI 周环比 / SCFI÷CCFI 即期溢价倍数 | 2021-01-08 起 **293 期** |
+| `SCFI 分线` | 日期 / 欧洲 / 地中海 / 美西 / 美东 / 波斯湾 / 舱位利用率(定性) / 市场行情简评 | 仅当年，2026 年内 **46 期** |
 
 页面两大块（`build_sse()`）：
 
@@ -327,6 +333,11 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 > 排版自 2026-11-24 起与其余两张周报页统一：左侧两项垂直菜单 + 右侧全宽内容区，两块纵向堆叠；
 > 综合块四图与分线块三图+9期表均按 2 列等宽排布（分线表与波斯湾图并排）。
+>
+> **2026-11-28 更新（27 Nov 期）**：SCFI **3569.54**（+1.88%，官方表述 +1.9%）、CCFI **1906.81**
+> （−0.85%，取自上海航交所《航运指数丨2026.11.27》）。分线：欧洲 2435（TEU，+8.1%）、
+> 地中海 4261（TEU，+15.9%）、美西 6357（FEU，−5.3%）、美东 8262（FEU，−5.9%）、
+> 波斯湾 6786（TEU，+1.7%）。写入方式沿用 XML 直接补行，保留 `C/E/F` 列公式与缓存值。
 > `id="sseidx"` / `id="sseroute"` 保留供深链引用；本期要点沿用 `kps_block()` 的 `<details>` 默认折叠。
 
 > 两块底部的 `.note` 口径说明已删除（与「本期要点」重复）；图卡内 `.ann` 数据注解保留。
