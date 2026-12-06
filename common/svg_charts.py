@@ -252,7 +252,8 @@ def make_pct_stacked_bar_svg(title, labels, routes, shares, colors, W=780, H=330
     o = ['<svg viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Microsoft YaHei,sans-serif">' % (W, H)]
     o.append('<rect x="0" y="0" width="%d" height="%d" fill="#ffffff"/>' % (W, H))
     o.append('<text x="%d" y="20" fill="#1f2733" font-size="14" font-weight="700">%s</text>' % (padL, title))
-    o.append('<text x="%d" y="36" fill="#9aa6b2" font-size="10">单位：%% · 100%% 堆叠 · 样本 %d %s · %s ~ %s · 数据源：%s</text>' % (padL, n, ptype, labels[0], labels[-1], src_note))
+    if src_note:
+        o.append('<text x="%d" y="36" fill="#9aa6b2" font-size="10">单位：%% · 100%% 堆叠 · 样本 %d %s · %s ~ %s · 数据源：%s</text>' % (padL, n, ptype, labels[0], labels[-1], src_note))
     # 图例（顶部一行，右对齐）
     legW = sum(len(nm) * 10 + 26 for nm in routes)
     lx = W - padR - legW

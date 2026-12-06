@@ -38,3 +38,7 @@ reports/materials/
 
 # ---- WorkBuddy 本地记忆（不入库）----
 .workbuddy/
+
+# ---- 表格处理中间素材（工具生成，可重建，不入库）----
+.sheet-materials/
+

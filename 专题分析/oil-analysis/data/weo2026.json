@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "title": "WEO 2026 · 石油展望专题",
+    "subtitle": "IEA《World Energy Outlook 2026》石油需求、供应、价格与投资全景",
+    "source": "IEA World Energy Outlook 2026（2026-11 发布，564 页）",
+    "sourceFile": "/Users/sto1/Downloads/WorldEnergyOutlook2026.pdf",
+    "updated": "2026-11-30",
+    "note": "所有数值均来自报告文字层（PyMuPDF 提取）；情景锚点为报告原文，未做插值推算。mb/d = 百万桶/日。"
+  },
+  "kpis": [
+    {"label": "2025 全球石油需求", "value": "102", "unit": "mb/d", "sub": "基准年", "dir": "flat"},
+    {"label": "峰值供应损失", "value": "16.1", "unit": "mb/d", "sub": "2026 危机峰值", "dir": "down"},
+    {"label": "2026 需求破坏", "value": "3.7", "unit": "mb/d", "sub": "3–10 月同比", "dir": "down"},
+    {"label": "CPS 2050 需求", "value": "114", "unit": "mb/d", "sub": "现行政策情景", "dir": "up"},
+    {"label": "NZE 2050 需求", "value": "28", "unit": "mb/d", "sub": "净零情景", "dir": "down"},
+    {"label": "CPS 2035 油价", "value": "85", "unit": "USD/bbl", "sub": "供需平衡价", "dir": "up"}
+  ],
+  "demand_path": {
+    "years": [2025, 2030, 2035, 2050],
+    "series": [
+      {"name": "CPS 现行政策", "values": [102, null, 106, 114], "color": "#dc2626", "note": "需求持续上升，石化/航空/重卡抵消乘用车节油"},
+      {"name": "STEPS 已声明政策", "values": [102, 103, 102, 96], "color": "#2563eb", "note": "2030 约 103 见顶，之后缓降"},
+      {"name": "ARC 额外响应", "values": [102, null, 97, 85], "color": "#16a34a", "note": "进口国加速去依赖，EV 替代 >11 mb/d"},
+      {"name": "NZE 净零", "values": [102, null, null, 28], "color": "#7c3aed", "note": "油气需求年均降约 4% 至 2035"}
+    ],
+    "yLabel": "全球石油需求 (mb/d)",
+    "source": "报告 p19/p41/p67/p80/p162/p224/p269：四情景需求锚点（未插值）"
+  },
+  "crisis": {
+    "title": "2026 霍尔木兹危机：史无前例的供应冲击",
+    "metrics": [
+      {"label": "峰值供应损失", "value": 16.1, "unit": "mb/d", "desc": "相对冲突前水平，1970 年以来最大"},
+      {"label": "累计原油损失", "value": 2.8, "unit": "十亿桶", "desc": "截至 11 月，累计天然气损失 600 亿方"},
+      {"label": "需求破坏", "value": 3.7, "unit": "mb/d", "desc": "3–10 月同比：中东 −10%、亚洲 −5%"},
+      {"label": "全球去库", "value": 1.9, "unit": "mb/d", "desc": "3–10 月平均，IEA 协同释放 4 亿桶"},
+      {"label": "危机前过剩", "value": 2.2, "unit": "mb/d", "desc": "2025H2 供过于求，库存超 80 亿桶"}
+    ],
+    "buffers": [
+      {"label": "海峡流量损失", "value": -16.1, "type": "loss"},
+      {"label": "绕行管线", "value": 3.0, "type": "buffer"},
+      {"label": "非海湾增产", "value": 2.5, "type": "buffer"},
+      {"label": "库存释放", "value": 1.9, "type": "buffer"},
+      {"label": "需求压减", "value": 3.7, "type": "buffer"},
+      {"label": "其他因素", "value": 1.2, "type": "buffer"}
+    ],
+    "chinaImports": {"feb": 11.6, "jun": 6.0, "note": "海运原油进口从 2 月 11.6 砍至 6 月约 6 mb/d"},
+    "diesel": {"peak": 200, "premium": 85, "note": "柴油突破 200 美元/桶；9 月西北欧较原油溢价 85 美元，为 2025 均值 4 倍"},
+    "source": "报告 p17/p42-44"
+  },
+  "supply_regions": {
+    "title": "STEPS 情景：区域供应变化（2025→2035）",
+    "items": [
+      {"name": "美国", "v2025": 22.0, "v2035": 24.0, "v2050": null, "note": "2030 年代初见顶后回落"},
+      {"name": "加拿大", "v2025": 6.4, "v2035": 7.0, "v2050": null, "note": "致密油与出口能力扩张"},
+      {"name": "圭亚那", "v2025": null, "v2035": null, "v2050": null, "delta": 0.8, "note": "Stabroek 区块，占中南美增量 35%"},
+      {"name": "巴西", "v2025": null, "v2035": null, "v2050": null, "delta": 0.7, "note": "盐下项目，占中南美增量 30%"},
+      {"name": "委内瑞拉", "v2025": 1.0, "v2035": 1.5, "v2050": null, "note": "需累计 700 亿美元上游投资"},
+      {"name": "阿联酋", "v2025": 4.4, "v2035": 5.8, "v2050": null, "note": "2026-05 退出 OPEC，较 WEO-2025 高 1.4"},
+      {"name": "沙特", "v2025": 12.0, "v2035": 12.0, "v2050": null, "note": "NGL 占比升至约 30%"},
+      {"name": "俄罗斯", "v2025": 10.6, "v2035": 9.2, "v2050": 8.0, "note": "制裁与投资不足"},
+      {"name": "中国", "v2025": 4.5, "v2035": 3.5, "v2050": null, "note": "资源基础成熟"},
+      {"name": "墨西哥", "v2025": 1.8, "v2035": 1.2, "v2050": null, "note": "成熟资源基础"},
+      {"name": "欧洲", "v2025": null, "v2035": 2.4, "v2050": null, "note": "年均 −4%，挪威 −30%/英国 −45%"}
+    ],
+    "opecShare": {"v2025": 46, "v2035": 42, "v2050": 46, "note": "OPEC+ 占全球供应份额 (%)"},
+    "source": "报告 p225-227"
+  },
+  "prices": {
+    "title": "油价路径 (USD/桶, 2025 年币值)",
+    "series": [
+      {"scenario": "CPS", "v2035": 85, "v2050": 100, "color": "#dc2626"},
+      {"scenario": "STEPS / ARC", "v2035": null, "v2050": null, "color": "#2563eb", "note": "市场明显宽松，ARC 接近边际成本"}
+    ],
+    "preCrisis": 65,
+    "key": "CPS 与 STEPS 2035 需求差 4% → 价格差 13%",
+    "source": "报告 p67/p80/p118"
+  },
+  "structural": {
+    "title": "结构性趋势：电气化与替代",
+    "items": [
+      {"label": "EV 节油 2025", "value": 1.8, "unit": "mb/d"},
+      {"label": "EV 节油 2026", "value": 2.3, "unit": "mb/d"},
+      {"label": "中国 EV 节油 2026", "value": 1.5, "unit": "mb/d"},
+      {"label": "EV 销量占比 2026", "value": 28, "unit": "%"},
+      {"label": "生物燃料替代 2025", "value": 2.5, "unit": "mboe/d"},
+      {"label": "成品油需求 2035", "value": 83, "unit": "mb/d", "base": "2025=86"}
+    ],
+    "refining": "STEPS：成品油需求 86→83 mb/d；汽柴油合计 −3；航煤与石化原料增长，但 NGL 满足大部分原料增量",
+    "source": "报告 p37/p45/p227"
+  },
+  "investment": {
+    "title": "投资刚性：低需求 ≠ 低投资",
+    "metrics": [
+      {"label": "上游年均投资", "value": 550, "unit": "十亿美元", "desc": "过去五年，近 90% 仅弥补产量衰减"},
+      {"label": "油田自然衰减", "value": 8.5, "unit": "%/年", "desc": "中东以外更高"},
+      {"label": "ARC 2035 新供应", "value": 9, "unit": "mb/d", "desc": "需求下降仍需新项目"},
+      {"label": "CPS 2035 新供应", "value": 17, "unit": "mb/d", "desc": "含尚未批准项目"}
+    ],
+    "byScenario": [
+      {"name": "CPS", "change": 25},
+      {"name": "STEPS", "change": 0},
+      {"name": "ARC", "change": 0},
+      {"name": "NZE", "change": -60}
+    ],
+    "note": "上游油气投资 2021–2035 变化 (%)：CPS +25%、STEPS/ARC 持平、NZE −60%",
+    "source": "报告 p69/p79"
+  },
+  "takeaways": [
+    {"t": "情景分化达 4 倍", "d": "2050 需求从 114（CPS）到 28 mb/d（NZE），长期油价与上游资产估值高度依赖政策路径假设。"},
+    {"t": "低需求 ≠ 低投资", "d": "即便 ARC 需求下降，2035 仍需 9 mb/d 新供应；上游资本开支刚性支撑油服/装备需求。"},
+    {"t": "中国是 swing factor", "d": "2020–25 占全球油气进口约 30%，危机中石油进口 −10%，其政策选择显著影响全球平衡表。"}
+  ]
+}

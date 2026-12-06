@@ -224,6 +224,11 @@ def _by_week(dct, name):
     return out
 
 
+# 临时开关：仅当 CST 尚未发布而 WCI/IACI 已发布时，允许 WCI 领先 CST 一周。
+# 默认 False，保持原有严格校验；由 --allow-wci-ahead 显式开启，不伪造 CST 数据。
+ALLOW_WCI_AHEAD = False
+
+
 def read_drewry():
     """三张表按 ISO 周合并成一条时间序列。
 
@@ -239,11 +244,17 @@ def read_drewry():
 
     # 周序必须一一对应；两边差几天要落在「周四 vs 周五」的正常范围内
     if set(wci) != set(cst):
-        only_w = sorted(k for k in set(wci) - set(cst))[:6]
-        only_c = sorted(k for k in set(cst) - set(wci))[:6]
-        raise RuntimeError(
-            "WCI 与 CST 的周序不匹配（WCI %d 周 / CST %d 周）。"
-            "仅 WCI 有：%s；仅 CST 有：%s" % (len(wci), len(cst), only_w, only_c))
+        only_w = sorted(k for k in set(wci) - set(cst))
+        only_c = sorted(k for k in set(cst) - set(wci))
+        tolerant = (ALLOW_WCI_AHEAD and not only_c and len(only_w) == 1
+                    and only_w[0] == max(wci))
+        if not tolerant:
+            raise RuntimeError(
+                "WCI 与 CST 的周序不匹配（WCI %d 周 / CST %d 周）。"
+                "仅 WCI 有：%s；仅 CST 有：%s" % (len(wci), len(cst),
+                                          only_w[:6], only_c[:6]))
+        print(f"⚠ WCI 领先 CST 一周（{only_w[0]}），本期 CST 块沿用上期数据，"
+              f"待 CST 发布后须重渲染")
     bad = []
     for k in sorted(set(wci) & set(cst)):
         gap = _ord(cst[k][0]) - _ord(wci[k][0])
@@ -2439,7 +2450,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Drewry / Alphaliner / SSE 周报页生成器")
     ap.add_argument("--only", choices=(*BUILDERS, "all"), default="all",
                     help="只重建指定页面；默认 all（三页全量重建）")
+    ap.add_argument("--allow-wci-ahead", action="store_true",
+                    help="允许 WCI 领先 CST 一周（CST 未发布时临时渲染，不伪造数据）")
     args = ap.parse_args(argv)
+    global ALLOW_WCI_AHEAD
+    ALLOW_WCI_AHEAD = args.allow_wci_ahead
 
     targets = list(BUILDERS) if args.only == "all" else [args.only]
     results = []

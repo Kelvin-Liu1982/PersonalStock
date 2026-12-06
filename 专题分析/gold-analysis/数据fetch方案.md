@@ -810,3 +810,126 @@ GOLD_PANEL_DATA.goldMonthly
 - **全量 13/13 PASS**；`node --check` 全部内联脚本正常；build_html 幂等（185,537 字符）；HTTP 200；
   Chrome 截图确认右侧涨跌幅消失、日期中性色、其余元素布局正常。
 - 备份：`~/.Trash/gold-terminal-before-evpct-del-*.html`。非 git，仅本地未推送（automation 为本机定时任务，非远程）。
+
+---
+
+## 十四、IFS 央行购金数据更新至 2026-10（2026-12-06）
+
+> 用户初给 `World_official_gold_holdings_as_of_Nov2026_IFS.xlsx`（**存量**：各国持仓吨数），
+> 澄清后确认文件给错，改用同目录 `Changes_latest_as_of_Nov2026_IFS.xlsx`（**流量**：净购金/净卖出）。
+> 两者口径不同：看板三张央行图全部走流量表，存量表未纳入看板。
+
+### 14.1 更新内容
+- `python3 src/fetch_cb_ifs.py`（自动备份 xlsx 到 `data/_bak-gold_data-*.xlsx`）→
+  `python3 src/build_html.py`。脚本识别 2026-10 列（第 300 列，16 国非零）正常。
+- 三表结果：
+  - 「央行购金月度」：新增 **10 月 +40.3t**（最大买家 China +25.8t），全年 1–10 月合计 +291.6t。
+  - 「央行购金国别」：China YTD **+129.1t**（1–10 月，最大单月买入 +25.8t 在 10 月）、
+    Poland +139.8t；Russia −71.5t / Turkey −83.3t 为最大卖家。
+  - 「央行购金年度」：2026 YTD **291.5t**（截至 10 月），2025 全年 308.2t。
+- `cbH1Summary` 等数据驱动字段自动更新为「2026 年至今 +292t」。
+
+### 14.2 静态口径文案同步（构建期不覆盖，需手改）
+这三处在数据块之外、`build_html.py` 不会自动刷新，下次换新月份需一并改：
+1. `title="点击展开 2026 年 1–9 月央行购金国别结构"` → 1–10 月（虽有 JS `_st()` 动态覆盖，fallback 仍需一致）。
+2. 读数提示 `IFS 官方口径 1–7 月合计 150.5t` → `1–10 月合计 291.5t`。
+3. `cbPanelMeta` 静态值 `截至 2026-09` → `2026-10`（JS 会动态写，fallback 同步）。
+> 图 1 标题 `1–10 月`、面板 meta、stat 卡月份均为 JS 数据驱动，无需手改。
+
+### 14.3 校验
+- `fetch_cb_ifs.py --dry-run` 显示「覆盖至 10 月」；xlsx 三表核对无误。
+- **全量 11/11 PASS**（新目录 tools 实际只有 11 个脚本；`test_macro_factors.js` /
+  `test_template_single.js` 两目录均不存在，非失败）；`build_html.py` 幂等（184,904 字符）；
+  HTTP 200；展开面板截图确认图 1 China +129.1t、图 2 十月柱 +40.3t、面板 meta「截至 2026-10」。
+- ⚠️ Node 写死路径 `22.22.2-6` 已失效（环境升到 `22.23.4-6`），改用 PATH 中的 `node`。
+- 备份：`~/.Trash/gold-terminal-before-ifs-oct-*.html` + xlsx 自动备份。非 git，仅本地未推送。
+
+### 14.4 ⚠️ 项目路径变更
+本项目已从 `大宗商品分析追踪/gold-analysis` 迁至 **`业绩追踪看板/专题分析/gold-analysis`**。
+工作记忆中的路径类条目以新路径为准；旧路径仅作历史。
+
+---
+
+## 十五、宏观因子刷新 · 力矩阵 8 状态灯（2026-12-06 11:17）
+
+用户：「执行下代码更新最新的数据到 8 个维度」。
+
+### 15.1 链路与结果
+`python3 src/fetch_macro.py`（抓 FRED DFII10/T10YIE/DCOILWTICO + Yahoo DX-Y.NYB/GC=F/^VIX + 缓存 GPR）
+→ `python3 src/build_html.py`。`build_forces()` 从「宏观因子现值/时序」派生近 4 周变化 → `GOLD_PANEL_DATA.forces` → JS 填 `#fsig_*`。
+
+| 因子 | 旧值 → 新值 | 近 4 周 | 日期 |
+|---|---|---|---|
+| A2 10Y TIPS 实利率 | 2.86% → **2.95%** | +0.32 | 2026-12-03 |
+| A3 ICE DXY | 103.41 → **104.90** | +2.60 | 2026-12-04 |
+| A4 央行购金 (WGC) | 321.2t | — | Q3'26（未变） |
+| A5 GPR 地缘风险 | 164.0 MA30 | +7.8 | 2026-11-02（缓存，无新数据） |
+| A6 金油比 | 44.6 → **41.8** 桶/盎司 | — | 2026-12-01 |
+| A7 通胀预期 | 2.24% → **2.11%** | −0.12 | 2026-12-04 |
+| A8 VIX | 19.3 → **21.7** | −4.0 | 2026-12-04 |
+
+8 个状态灯：GPR ▲+7.8 避险升温 / 通胀预期 ▼−0.12 回落 / DXY ▲+2.60（推涨侧「未生效」、压制侧「压制生效」镜像）/ TIPS ▲+0.32（推涨未生效、压制生效镜像）/ 10Y 名义 5.10% ▼−0.07 / VIX ▼−4.0 风险偏好回升。
+
+### 15.2 力矩阵数据层级（答疑结论）
+每个维度 4 层：① 维度名+权重徽标（**静态** HTML）② 状态灯（**数据驱动**，构建期派生）③ 机制说明（**静态**）④ 例证（**混合**，4 条由 `D`/`macroLatest` 动态改写，其余静态；「例证截至」角标 JS 扫 `.eg` 年月自动更新，仅反映文案年份、非数据新鲜度）。
+⚠️ 状态灯更新需 `fetch_macro.py && build_html.py`；仅点「刷新实时金价」只影响 10Y 名义利率格（tickerUst）。
+
+### 15.3 校验与发现
+- DOM stub 实跑：8 个 `#fsig_*` 全部渲染出最新值（无「—」）；截图确认布局无溢出/重叠。
+- **全量 11/11 PASS**；`build_html.py` 幂等（180,271 字符）；HTTP 200。
+- ⚠️ 发现 `tools/test_cncb_card_sync.js` 写死**旧路径**（大宗商品分析追踪/gold-analysis），迁移后 ENOENT → 已改为 `path.join(__dirname,'..','output','gold-terminal.html')`，备份在 `~/.Trash/`。
+- ⚠️ 确认 A1「历史周期定位」区块在当前版本**已不存在**（注释「与 A1 共用」为残留），故只有 1 张 hist-chart、div 200；`renderHist()` 用 `querySelectorAll` 遍历，1 张自洽，非本次回归。
+- 备份：`~/.Trash/test_cncb_card_sync-before-pathfix-*.js`。非 git，仅本地未推送。
+
+---
+
+## 十六、GPR 地缘风险数据更新（2026-12-06 11:28）
+
+用户问 `gpr_daily_recent.xlsx` 用在哪、数据只到 11-02 是否需更新。
+
+### 16.1 用途与流向
+GPR（Caldara-Iacoviello 地缘政治风险指数，报纸词频代理指标，用 MA30 平滑）是 **A5 宏观因子**，流向两处：
+1. 宏观因子卡 A5（现值徽章 + 52 周 mini sparkline）；
+2. **力矩阵「推涨①避险需求」状态灯**（`#fsig_bullSafe`：现值 + 近 4 周变化 + 信号 tag + 来源）。
+数据源 `https://www.matteoiacoviello.com/gpr_files/data_gpr_daily_recent.xls`，`fetch_macro.py` 下载到 `GPR_CACHE`，默认复用缓存，`--force-gpr` 强制重下，`--no-gpr` 跳过。
+
+### 16.2 本次更新
+- ⚠️ **文件名/格式坑**：磁盘上 `gpr_daily_recent.xlsx` 实为 **BIFF8 .xls 内容**（openpyxl 报 `BadZipFile`，须用 xlrd 读），只是扩展名被改成 .xlsx；且内容停在 11-02。**config 指向 `.xls`**，故脚本从不读 `.xlsx`。
+- 官方源 HTTP HEAD：`last-modified 2026-12-04`、3,282,432 字节 → 官方已更新，本地旧版确实过期。
+- 执行 `python3 src/fetch_macro.py --force-gpr` → 下载新 `.xls`（3,282,432 B）→ `build_html.py` 重建。
+- 结果：A5 **164.0（11-02）→ 158.3（12-01）**，近 4 周变化 +7.7，状态灯仍「避险升温」。
+- 旧 `.xlsx` 副本备份至 `~/.Trash/gpr_daily_recent-old-*.xlsx`；**未删除 data/ 下的 `.xlsx`**（用户刚放入，无代码引用，留待用户决定）。
+
+### 16.3 校验
+- xlsx A5 现值/时序/状态灯三处一致（158.3 / 12-01）；**全量 11/11 PASS**；build_html 幂等（180,267 字符）。
+- 待用户决定：是否删除 `data/gpr_daily_recent.xlsx` 旧副本（避免与脚本用的 `.xls` 混淆）。
+
+### 16.4 automation 频率说明
+用户确认 EVENT 任务改为**每周六 09:00** 是主动决定（一周一次足够），保持现状，不再改回每日。
+
+---
+
+## 十七、力矩阵 8 状态灯全部对齐最新数据（2026-12-06 11:40）
+
+用户：「力矩阵状态灯也按新数据更新一下」。
+
+### 17.1 核对结果
+上一轮 `--force-gpr` 时 `fetch_macro.py` 已重抓 A2–A8 全部因子并重建，故 8 灯里 7 个已是最新：
+GPR 158.3+7.7 / DXY 104.90+2.60（镜像×2）/ TIPS 2.95%+0.32（镜像×2）/ 通胀预期 2.11%−0.12 / VIX 21.7−4.0。
+
+**唯一陈旧**：`fsig_bearHike`（压制③加息预期）来源不是宏观因子表，而是**行情快照** `tickerUst/tickerUstChg`（FRED DGS10，由 `fetch_gold_data.py` 抓），仍停留在 5.10%/−0.07（asOf 2026-09）。
+
+### 17.2 处理
+`fetch_gold_data.py --fred`（该模式只写 tickerUst/tickerUstChg/dxyBroad/usDebtGdp，不碰 event 等字段）→ `build_html.py`：
+`tickerUst 5.10%→5.08%`、`tickerUstChg −0.07→+0.01` → `fsig_bearHike` 从「加息压力缓和」翻转为「**加息压力升**」。
+另刷新 dxyBroad=124.0（参考字段，不覆盖 tickerDxy）、usDebtGdp=121.1%、interestGdp=3.94%。
+
+### 17.3 ⚠️ 状态灯数据源分两路（维护时勿漏）
+- **7 灯**：A2–A8 宏观因子 → `fetch_macro.py` + `build_html.py`
+- **1 灯**（bearHike 10Y 名义利率）：行情快照 tickerUst → `fetch_gold_data.py --fred` + `build_html.py`
+> 只跑 `fetch_macro.py` 不会更新 bearHike；只点浏览器「刷新实时金价」只改内存spot，同样不碰它。
+> 完整刷新需两条命令都跑，或跑 `fetch_gold_data.py && fetch_macro.py && build_html.py`。
+
+### 17.4 校验
+8 灯 forces 块全部为新值、无「—」；截图确认（GPR 158.3+7.7 / 加息预期 5.08%+0.01 加息压力升 / 其余一致）；**全量 11/11 PASS**；HTTP 200；180,261 字符。
+备份：`~/.Trash/gold_data-before-fred-*.xlsx`。非 git，仅本地未推送。

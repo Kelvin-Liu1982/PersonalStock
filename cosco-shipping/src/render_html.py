@@ -193,10 +193,12 @@ footer.foot2{margin-top:34px;text-align:center;color:var(--todo);font-size:11px}
       <div class="hd"><div class="idx">1</div><h3>集装箱航运主业</h3></div>
       <div class="desc">核心基本盘，占总营收约 96%。</div>
       <div class="metric"><span class="k">单季货运量</span><span class="right"><span class="v" data-val="qvol25"></span><span class="spark" data-spark="qvol" data-color="#c8102e"></span><button class="tbtn" onclick="openChart('qvol','季度航运货运量（单季）')">趋势</button></span></div>
-      <div class="metric"><span class="k">单箱收入</span><span class="right"><span class="v" data-val="qrev25"></span><span class="spark" data-spark="qrev" data-color="#c8102e"></span><button class="tbtn" onclick="openChart('qrev','国际航线单箱收入（季度）')">趋势</button></span></div>
+      <div class="metric"><span class="k">外贸单箱收入</span><span class="right"><span class="v" data-val="qrev25"></span><span class="spark" data-spark="qrev" data-color="#c8102e"></span><button class="tbtn" onclick="openChart('qrev','国际航线单箱收入（季度）')">趋势</button></span></div>
+      <div class="metric"><span class="k">内贸单箱收入</span><span class="right"><span class="v" data-val="qdom25"></span><span class="spark" data-spark="qdom" data-color="#d98a14"></span><button class="tbtn" onclick="openChart('qrev_dom','内贸单箱收入（季度）')">趋势</button></span></div>
       <div class="metric"><span class="k">单箱EBIT</span><span class="right"><span class="v" data-val="q_ebit25"></span><span class="spark" data-spark="q_ebit" data-color="#15616d"></span><button class="tbtn" onclick="openChart('q_ebit','单箱EBIT（季度）')">趋势</button></span></div>
-      <div class="metric"><span class="k">航线结构占比</span><span class="right"><span class="v" style="font-size:11px;white-space:normal" data-val="route_mix25"></span><button class="tbtn" onclick="openChart('routemix','航线结构占比')">趋势</button></span></div>
-      <div class="note">传导逻辑：收入 ≈ <b>货运量</b> × <b>单箱运价</b>，落到单箱就是「单箱收入 − 单箱成本 = <b>单箱EBIT</b>」。三季度已兑现：量 721.15 万TEU（+4.5%）、单箱收入 1,381 美元/TEU（+31.3%）、<b>单箱EBIT 440 美元/TEU</b>、单季归母 172.30 亿元（+80.7%），利润几乎全由价格贡献。口径：<b>单箱EBIT = 单季营业利润 ÷ 单季货运量 ÷ 7.1</b>，分子为合并口径（含码头分部约 +16 美元/TEU），季报无分部拆分，故绝对水平略高、趋势可用。</div>
+      <div class="metric"><span class="k">航线结构占比</span><span class="right"><span class="v" style="font-size:11px;white-space:normal" data-val="route_mix25"></span><button class="tbtn" onclick="openChart('routemix','航线结构占比（2021–2025 年报）')">趋势</button></span></div>
+      <div class="metric"><span class="k">航线结构占比（季）</span><span class="right"><span class="v" style="font-size:11px;white-space:normal" data-val="route_mix_q"></span></span></div>
+      <div class="note">传导逻辑：收入 ≈ <b>货运量</b> × <b>单箱运价</b>，落到单箱就是「单箱收入 − 单箱成本 = <b>单箱EBIT</b>」。三季度已兑现：量 721.15 万TEU（+4.5%）、外贸单箱收入 1,658 美元/TEU（+29.9%）、内贸 2,224 元/TEU（+6.6%）、<b>单箱EBIT 440 美元/TEU</b>、单季归母 172.30 亿元（+80.7%），利润几乎全由价格贡献。口径：<b>单箱EBIT = 单季营业利润 ÷ 单季货运量 ÷ 7.1</b>，分子为合并口径（含码头分部约 +16 美元/TEU），季报无分部拆分，故绝对水平略高、趋势可用。</div>
     </div>
 
     <!-- 2 港口码头业务 -->
@@ -272,6 +274,7 @@ footer.foot2{margin-top:34px;text-align:center;color:var(--todo);font-size:11px}
         <div class="svg-grid">
           <div class="imgbox" id="chart-qvol" data-img="qvol"></div>
           <div class="imgbox" id="chart-qrev" data-img="qrev"></div>
+          <div class="imgbox" id="chart-qrev-dom" data-img="qrev_dom"></div>
           <div class="imgbox" id="chart-q-ebit" data-img="q_ebit"></div>
           <div class="imgbox" id="chart-routemix" data-img="routemix" style="grid-column:span 2"></div>
         </div>

@@ -4,7 +4,8 @@
 //    （原断言写死 2,410t / 23 / 103t / 9 月储备 7,747，xlsx 更新到 2026-10 后即误报 FAIL）。
 //    B/C 的期望值来自脚本自己注入的固定数据，仍可硬编码。
 const fs = require('fs');
-const P = '/Users/sto1/WorkBuddy/大宗商品分析追踪/gold-analysis/output/gold-terminal.html';
+const path = require('path');
+const P = path.join(__dirname, '..', 'output', 'gold-terminal.html');
 const html = fs.readFileSync(P, 'utf8');
 const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 

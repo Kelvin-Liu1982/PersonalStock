@@ -26,6 +26,10 @@ SRC  = os.path.join(ROOT, "数据源")  # 所有 Excel 数据源集中存放
 XLSX = os.path.join(SRC, "中远海控_行业供需与运价数据.xlsx")
 # Drewry 三大周报（WCI / IACI / CST）与 Red Sea Diversion Tracker 已独立成表
 DR_XLSX = os.path.join(SRC, "中远海控_Drewry周报数据.xlsx")
+# 卡片2 需求端：全国港口吞吐量(月) / 海关出口总额(月) 的新数据源（2026-12 起）
+PORT_XLSX = os.path.join(SRC, "中远海控_港口码头业务数据.xlsx")
+# 临时开关：CST 尚未发布而 WCI 已发布时，允许 WCI 领先一周；默认严格校验。
+ALLOW_WCI_AHEAD = os.environ.get("ALLOW_WCI_AHEAD") == "1"
 OUT  = os.path.join(ROOT, "output", "cosco-dashboard.html")
 os.makedirs(os.path.join(ROOT, "output"), exist_ok=True)
 
@@ -69,14 +73,16 @@ def op_sheet_rows(name):
     ws = opwb[name]
     return [list(r) for r in ws.iter_rows(values_only=True)]
 
-# 季度货运量明细(2021-)：单季货运量 / 同比 / 累计 / 外贸单箱收入 / 单季归母净利
-qv = op_sheet_rows("季度货运量明细(2021-)")
+# 季度货运明细(2021-)：A 季度 / B 单季货运量 / C 同比 / D 累计 /
+# E 外贸单箱收入(USD/TEU) / F 内贸单箱收入(元/TEU) / G 单季归母净利 / H 简评
+qv = op_sheet_rows("季度货运明细(2021-)")
 _qv_rows = [r for r in qv[1:] if r[1] is not None]
-qvol_dates = [str(r[1]) for r in _qv_rows]                       # "2021 Q1" ...
-qvol       = [float(r[2]) for r in _qv_rows]                       # 单季货运量(万TEU)
-qvol_yoy   = [float(r[3]) for r in _qv_rows]                       # 货运量同比(%)
-qvol_cum   = [float(r[4]) for r in _qv_rows]                       # 累计货运量(万TEU)
-qrev       = [float(r[5]) for r in _qv_rows]                       # 外贸单箱收入(USD/TEU)
+qvol_dates = [str(r[0]) for r in _qv_rows]                       # "2021 Q1" ...
+qvol       = [float(r[1]) for r in _qv_rows]                       # 单季货运量(万TEU)
+qvol_yoy   = [float(r[2]) for r in _qv_rows]                       # 货运量同比(%)
+qvol_cum   = [float(r[3]) for r in _qv_rows]                       # 累计货运量(万TEU)
+qrev       = [float(r[4]) for r in _qv_rows]                       # 外贸单箱收入(USD/TEU)
+qdom       = [float(r[5]) for r in _qv_rows]                       # 内贸单箱收入(元/TEU)
 qnp        = [float(r[6]) for r in _qv_rows]                       # 单季归母净利润(亿元RMB)
 
 # ---------- Drewry 周度 tracker：卡片4 的 WCI / 分航线 / 停航率 / 分航线结构 ----------
@@ -124,13 +130,18 @@ def _drewry_weekly():
     cst_wk = {}
     for d, rec in cst.items():
         cst_wk[_wk(d)] = rec
-    if set(_wk(d) for d in wci) != set(cst_wk):
-        raise RuntimeError(
-            "WCI 与 CST 的 ISO 周序列不一致（WCI %d 周 / CST %d 周）："
-            % (len(wci), len(cst))
-            + "仅 WCI 有 %s；仅 CST 有 %s"
-            % (sorted(set(_wk(d) for d in wci) - set(cst_wk))[:5],
-               sorted(set(cst_wk) - set(_wk(d) for d in wci))[:5]))
+    only_w = sorted(set(_wk(d) for d in wci) - set(cst_wk))
+    only_c = sorted(set(cst_wk) - set(_wk(d) for d in wci))
+    if only_w or only_c:
+        tolerant = (ALLOW_WCI_AHEAD and not only_c and len(only_w) == 1
+                    and only_w[0] == max(_wk(d) for d in wci))
+        if not tolerant:
+            raise RuntimeError(
+                "WCI 与 CST 的 ISO 周序列不一致（WCI %d 周 / CST %d 周）："
+                % (len(wci), len(cst))
+                + "仅 WCI 有 %s；仅 CST 有 %s" % (only_w[:5], only_c[:5]))
+        print("⚠ WCI 领先 CST 一周（%s）：CST 相关序列该周留空，待发布后重渲染"
+              % (only_w[0],))
     dates, out = [], {k: [] for k in keys}
     for d in sorted(wci):
         a, b = wci[d], cst_wk.get(_wk(d), {})
@@ -241,8 +252,29 @@ def _sse_wide():
 
 
 fr = _sse_wide()
-de = sheet_rows("需求端-港口吞吐量&出口")
-de = [de[0]] + [r for r in de[1:] if r[0] not in (None, "")]   # 去掉尾部空行（编辑器易产生），避免 float(None) 崩
+
+# 2026-12 起：需求端整段（港口吞吐量 / 出口 / 各同比）改从
+# 「中远海控_港口码头业务数据.xlsx」的「港口吞吐量&出口」sheet 读取；
+# 原「中远海控_行业供需与运价数据.xlsx」的「需求端-港口吞吐量&出口」已移除。
+def _demand_rows():
+    wb = openpyxl.load_workbook(PORT_XLSX, data_only=True)
+    ws = wb["港口吞吐量&出口"]
+    hdr = {str(ws.cell(1, c).value).strip(): c
+           for c in range(1, ws.max_column + 1) if ws.cell(1, c).value}
+    cols = ["年月", "全国港口集装箱吞吐量(万TEU)", "港口集装箱吞吐量同比(%)",
+            "中国海关出口总额(亿美元)", "出口同比(%)", "对东盟出口同比(%)",
+            "对欧盟出口同比(%)", "对美国出口同比(%)"]
+    out = [["年月", "吞吐量", "吞吐量同比", "出口额", "出口同比", "对东盟同比",
+            "对欧盟同比", "对美国同比"]]
+    for r in range(2, ws.max_row + 1):
+        d = ws.cell(r, hdr["年月"]).value
+        if not d:
+            continue
+        out.append([str(d).strip()[:7]] +
+                   [ws.cell(r, hdr[k]).value for k in cols[1:]])
+    return out
+
+de = _demand_rows()
 su = sheet_rows("供给端-运力&闲置率")
 def _qkey(s):
     m=re.search(r"(\d{4})\s*Q(\d)", str(s)); return (int(m.group(1)),int(m.group(2))) if m else (0,0)
@@ -511,6 +543,7 @@ for _d, _v in zip(qvol_dates, qvol):
                   if (_op is not None and _v) else None)
 _qe = next((x for x in reversed(q_ebit) if x is not None), None)
 _qr = next((x for x in reversed(qrev) if x is not None), None)
+_qd = next((x for x in reversed(qdom) if x is not None), None)
 # 分红（2021-2025，A+H 全体股东）
 div_years=[str(d["报告期"]).replace("年","") for d in fin_div]
 div_ps=[fnum(d["全年每股分红(元)"]) for d in fin_div]
@@ -529,23 +562,32 @@ cost_vol=[fnum(d["货运量(万TEU)"]) for d in fin_cost]
 # 燃油费/租船费估算：财报核心数据.xlsx · 成本结构(集装箱航运业务) 已单列 2021–2025 列，直接读取（列名无 (2025) 后缀）
 cost_fuel=[fnum(d["燃油费估算(亿元)"]) for d in fin_cost]
 cost_charter=[fnum(d["租船费估算(亿元)"]) for d in fin_cost]
-# 港口码头业务（2021-2025，来源：财报核心数据.xlsx 港口码头业务表）
+# 港口码头业务（2021-2025）：收入/总吞吐量 2026-12 起改读
+# 「中远海控_港口码头业务数据.xlsx · 年度港口吞吐量 (2021-)」B/F 列；
+# 成本/毛利率/毛利/营收占比仍来自财报核心数据.xlsx 港口码头业务表。
 fin_port = sheet_to_dicts("港口码头业务")
 port_years=[str(d["报告期"]).replace("年","") for d in fin_port]
-port_rev=[fnum(d["码头业务收入(亿元)"]) for d in fin_port]
+_annual_port_rows = list(openpyxl.load_workbook(PORT_XLSX, data_only=True)
+                         ["年度港口吞吐量 (2021-)"].iter_rows(values_only=True))
+_annual_port = {str(r[0]).strip()[:4]: (r[1], r[5]) for r in _annual_port_rows[1:] if r[0]}
+port_rev=[fnum(_annual_port.get(y, (None, None))[1]) for y in port_years]
 port_cost=[fnum(d["码头业务成本(亿元)"]) for d in fin_port]
 port_gm=[fnum(d["码头业务毛利率(%)"]) for d in fin_port]
 port_gp=[fnum(d["码头业务毛利(亿元)"]) for d in fin_port]
-port_thru=[fnum(d["码头总吞吐量(万TEU)"]) for d in fin_port]
-port_share=[fnum(d["营收占比(%)"]) for d in fin_port]
+port_thru=[fnum(_annual_port.get(y, (None, None))[0]) for y in port_years]
+# 码头营收占合并营收为派生指标：码头业务收入 ÷ 合并营业收入 × 100。
+# 原财报核心数据 G 列是静态快照；改为随 port_rev / fin_rev_a 联动计算。
+port_share=[(r / fy * 100) if r is not None and fy else None
+            for r, fy in zip(port_rev, fin_rev_a)]
 
 # ---------- 计算最新快照值（供卡片文本） ----------
 def pct(x, d=1): return f"{x*100:.{d}f}%"
 
 # 航线结构占比（集装箱航运业务，分航线箱量与收入，2021–2025 全年，来源：中远海控_货运量与航线结构数据.xlsx）
 ROUTE_XLSX = os.path.join(SRC, "中远海控_货运量与航线结构数据.xlsx")
-_rows = [list(r) for r in openpyxl.load_workbook(ROUTE_XLSX, read_only=True, data_only=True)
-         ["分航线箱量与收入明细"].iter_rows(values_only=True)]
+_route_wb = openpyxl.load_workbook(ROUTE_XLSX, read_only=True, data_only=True)
+_rows = [list(r) for r in _route_wb["年度分航线箱量与收入明细 (2021-)"].iter_rows(values_only=True)]
+_qroute_rows = [list(r) for r in _route_wb["季度分航线箱量与收入明细(2021-)"].iter_rows(values_only=True)]
 ROUTE_FY = ["2021", "2022", "2023", "2024", "2025"]
 ROUTE_SHORT = {"跨太平洋 (美线)": "美线", "亚欧 (欧地线)": "欧地线",
                "亚洲区域内 (近洋线)": "近洋线", "中国大陆 (内贸线)": "内贸线",
@@ -554,11 +596,10 @@ ROUTE_NAMES = ["美线", "欧地线", "近洋线", "内贸线", "其它国际"]
 _yby = {}  # year -> list of (short_name, vol, rev_rmb)
 for rec in _rows[1:]:
     name, period, vol, vol_yoy, rev, rev_usd, pb_u, pb_r = rec
-    if not str(period).strip().endswith("FY"):
+    yr = str(period).strip().replace("FY", "")
+    if yr not in ROUTE_FY or name not in ROUTE_SHORT:
         continue
-    if name not in ROUTE_SHORT:
-        continue
-    _yby.setdefault(str(period).replace("FY", "").strip(), []).append(
+    _yby.setdefault(yr, []).append(
         (ROUTE_SHORT[name], float(vol or 0), float(rev or 0)))
 route_vol = {nm: [] for nm in ROUTE_NAMES}
 route_rev = {nm: [] for nm in ROUTE_NAMES}
@@ -583,10 +624,10 @@ route_mix25 = "/".join(f"{nm}{s:.0f}%" for nm, s in _route_mix25)
 # 分航线货运量：取表内**最新非 FY 期次**（季报/半年报口径），供卡1「货运量分航线」行
 # 说明：季报不拆分航线，故该行期次通常落后于卡内其它行的最新季；表内无该期时置空，不猜数
 _route_q = {}          # period -> {short_name: vol}
-for rec in _rows[1:]:
+for rec in _qroute_rows[1:]:
     name, period, vol = rec[0], rec[1], rec[2]
     _p = str(period).strip()
-    if _p.endswith("FY") or name not in ROUTE_SHORT:
+    if not _p or name not in ROUTE_SHORT:
         continue
     try:
         _route_q.setdefault(_p, {})[ROUTE_SHORT[name]] = float(vol)
@@ -600,6 +641,14 @@ def _period_key(p):
 
 ROUTE_QP = max(_route_q, key=_period_key) if _route_q else None
 ROUTE_QV = _route_q.get(ROUTE_QP, {}) if ROUTE_QP else {}
+# 最新季度货运量份额（卡片「航线结构占比（季）」用；无趋势图）
+# 顺序与年度指标保持一致：沿用 2025 年报份额的降序航线顺序，不按季度自身份额重排。
+_q_tot = sum(ROUTE_QV.values())
+_route_order = [nm for nm, _ in _route_mix25]
+route_mix_q = ("/".join(f"{nm}{ROUTE_QV.get(nm, 0) / _q_tot * 100:.0f}%"
+                        for nm in _route_order if nm in ROUTE_QV)
+               if _q_tot else "待更新")
+route_q_period = ROUTE_QP or "—"
 qroute_txt = "/".join("%s %.0f" % (nm.replace("线", "").replace("其它国际", "其它"),
                                    ROUTE_QV[nm])
                       for nm in ROUTE_NAMES if nm in ROUTE_QV) if ROUTE_QV else "待更新"
@@ -653,14 +702,17 @@ VALUES = {
     # 航线结构占比（来源：中远海控_货运量与航线结构数据.xlsx 分航线箱量与收入明细）
     "route_year": "2025",
     "route_mix25": route_mix25,
+    "route_mix_q": route_mix_q,
+    "route_q_period": route_q_period,
     # 季度航运货运量（来源：中远海控_货运量与航线结构数据.xlsx 季度货运量明细(2021-)）
     "qvol25": f"{qvol[-1]:.2f}",
     "qvol_chg": ("+%.2f%%" if qvol_yoy[-1]>=0 else "%.2f%%") % (qvol_yoy[-1]*100),
     "qvol_dir": "up" if qvol_yoy[-1]>=0 else "down",
     "qvol_cum25": f"{qvol_cum[-1]:.2f} 万TEU",
     "qvol_q": qvol_dates[-1],
-    # 单箱链路（季）：国际航线单箱收入 / 单箱EBIT（合并营业利润口径）
+    # 单箱链路（季）：外贸/内贸单箱收入 / 单箱EBIT（合并营业利润口径）
     "qrev25": (f"{_qr:,.0f} 美元/TEU" if _qr is not None else "待更新"),
+    "qdom25": (f"{_qd:,.0f} 元/TEU" if _qd is not None else "待更新"),
     "q_ebit25": (f"{_qe:,.0f} 美元/TEU" if _qe is not None else "待更新"),
     # 港口码头业务（来源：财报核心数据.xlsx 港口码头业务表）
     "port_rev25": f"{port_rev[-1]:.1f}亿",
@@ -967,7 +1019,6 @@ def make_demand_yoy_svg(dates, series, ylo=-0.20, yhi=0.30, W=780, H=340):
     o = ['<svg viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Microsoft YaHei,sans-serif">' % (W, H)]
     o.append('<rect x="0" y="0" width="%d" height="%d" fill="#ffffff"/>' % (W, H))
     o.append('<text x="%d" y="19" fill="#1f2733" font-size="14" font-weight="700">分区域出口同比增速（月频）</text>' % padL)
-    o.append('<text x="%d" y="34" fill="#9aa6b2" font-size="10">单位：%% · 样本 %d 期 · %s ~ %s · 数据源：中远海控_行业供需与运价数据.xlsx · 需求端-港口吞吐量&amp;出口</text>' % (padL, n, dates[0], dates[-1]))
     T = 5
     for g in range(T + 1):
         val = ylo + (yhi - ylo) * g / T
@@ -1096,7 +1147,8 @@ def make_multi_line_svg(title, unit, labels, series, colors, vfmt=None, W=780, H
     o = ['<svg viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Microsoft YaHei,sans-serif">' % (W, H)]
     o.append('<rect x="0" y="0" width="%d" height="%d" fill="#ffffff"/>' % (W, H))
     o.append('<text x="%d" y="19" fill="#1f2733" font-size="14" font-weight="700">%s</text>' % (padL, title))
-    o.append('<text x="%d" y="34" fill="#9aa6b2" font-size="10">单位：%s · 样本 %d %s · %s ~ %s · 数据源：%s</text>' % (padL, unit, n, ptype, labels[0], labels[-1], src_note))
+    if src_note:
+        o.append('<text x="%d" y="34" fill="#9aa6b2" font-size="10">单位：%s · 样本 %d %s · %s ~ %s · 数据源：%s</text>' % (padL, unit, n, ptype, labels[0], labels[-1], src_note))
     # 图例（顶部一行）
     step = min(170, plotW // max(1, len(series)))
     for i, (nm, _) in enumerate(series):
@@ -1158,7 +1210,7 @@ def _fmt_signed_pct(v, d=1):
     """同比标注：带正负号，如 +9.8% / -4.4%（涨=红、跌=绿在上层调用处着色）。"""
     return "%+.{0}f%%".format(d) % (v * 100)
 
-def make_monthly_yoy_svg(title, unit, labels, values, color_now, color_prev="#9aa6b2", y_lo=None, y_hi=None, yoy=None, W=780, H=300):
+def make_monthly_yoy_svg(title, unit, labels, values, color_now, color_prev="#9aa6b2", y_lo=None, y_hi=None, yoy=None, W=780, H=300, note=True):
     """月度对比折线图：按年分组，每年一条线，x 轴固定为 1–12 月。
     y_lo / y_hi 可同时指定以收紧纵轴区间（如 2500–3300）放大数据带；
     若指定的区间装不下数据，会自动向外扩展，保证所有点都在画布内。
@@ -1203,8 +1255,9 @@ def make_monthly_yoy_svg(title, unit, labels, values, color_now, color_prev="#9a
     o = ['<svg viewBox="0 0 %d %d" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Microsoft YaHei,sans-serif">' % (W, H)]
     o.append('<rect x="0" y="0" width="%d" height="%d" fill="#ffffff"/>' % (W, H))
     o.append('<text x="%d" y="19" fill="#1f2733" font-size="14" font-weight="700">%s</text>' % (padL, title))
-    o.append('<text x="%d" y="34" fill="#9aa6b2" font-size="10">单位：%s · 月度值（x 轴=1–12 月）%s · 数据源：中远海控_行业供需与运价数据.xlsx · 需求端-港口吞吐量&amp;出口</text>'
-             % (padL, unit, " · 点旁标注=同比%" if yoy_map else ""))
+    if note:
+        o.append('<text x="%d" y="34" fill="#9aa6b2" font-size="10">单位：%s · 月度值（x 轴=1–12 月）%s · 数据源：中远海控_行业供需与运价数据.xlsx · 需求端-港口吞吐量&amp;出口</text>'
+                 % (padL, unit, " · 点旁标注=同比%" if yoy_map else ""))
     _step = _nice_step(yhi - ylo)
     _val = ylo
     while _val <= yhi + 1e-6:
@@ -1329,9 +1382,9 @@ _theta_title = "SCFI / CCFI 即期溢价倍数（%s 周度）" % (
 # C2 五航线即期运价 / C3 舱位利用率：同步移除（明细见 sse-weekly.html 分线块）
 
 # C4 需求：全国港口吞吐量（月度绝对值，独立 SVG；纵轴收紧到 2500–3300 以放大数据带）
-CHARTS["demand_thru"] = make_monthly_yoy_svg("全国港口吞吐量（月度）", "万TEU", de_dates, thru, C_THRU, y_lo=2500, y_hi=3300, yoy=thru_y)
+CHARTS["demand_thru"] = make_monthly_yoy_svg("全国港口吞吐量（月度）", "万TEU", de_dates, thru, C_THRU, y_lo=2500, y_hi=3300, yoy=thru_y, note=False)
 # C4b 需求：海关出口总额（月度，独立 SVG）
-CHARTS["demand_exp"]  = make_monthly_yoy_svg("海关出口总额（月度）", "亿美元", de_dates, exp, C_EXP)
+CHARTS["demand_exp"]  = make_monthly_yoy_svg("海关出口总额（月度）", "亿美元", de_dates, exp, C_EXP, note=False)
 
 # C5 需求：分区域出口同比（内联 SVG 多线图，复刻 matplotlib）
 CHARTS["demand_yoy"]=make_demand_yoy_svg(de_dates, [(exp_y,C_TY,"总出口"),(asean_y,C_ASEAN,"东盟"),(eu_y,C_EUY,"欧盟"),(us_y,C_USY,"美国")])
@@ -1390,14 +1443,16 @@ _CMAP = {"美线": "#c8102e", "欧地线": "#15616d", "近洋线": "#2e9e6b", "�
 _ROUTE_NOTE = "中远海控_货运量与航线结构数据.xlsx · 分航线箱量与收入明细"
 CHARTS["routemix"] = make_pct_stacked_bar_svg(
     "航线结构占比：各航线货运量份额（年度堆叠）", ROUTE_FY, ROUTE_NAMES,
-    route_vshare, [_CMAP[nm] for nm in ROUTE_NAMES], src_note=_ROUTE_NOTE)
+    route_vshare, [_CMAP[nm] for nm in ROUTE_NAMES], src_note="")
 
 # C13 港口码头业务：4 个年度指标各一张内联 SVG 折线图（2021–2025，来源：财报核心数据.xlsx·港口码头业务）
 _PNOTE = "中远海控_财报核心数据.xlsx · 港口码头业务"
-CHARTS["port_rev"]   = make_line_svg_wide("码头业务收入", "亿元", port_years, port_rev,   "#15616d", vfmt=lambda v:f"{v:.1f}", ptype="年", src_note=_PNOTE)
+_APNOTE = "中远海控_港口码头业务数据.xlsx · 年度港口吞吐量 (2021-)"
+_SNOTE = "码头业务收入 ÷ 合并营业收入（脚本计算）"
+CHARTS["port_rev"]   = make_line_svg_wide("码头业务收入", "亿元", port_years, port_rev,   "#15616d", vfmt=lambda v:f"{v:.1f}", ptype="年", src_note=_APNOTE)
 CHARTS["port_gm"]    = make_line_svg_wide("码头业务毛利率", "%", port_years, port_gm,    "#c8102e", vfmt=lambda v:f"{v:.1f}", ptype="年", src_note=_PNOTE)
-CHARTS["port_thru"]  = make_line_svg_wide("码头总吞吐量", "万TEU", port_years, port_thru, "#2e9e6b", vfmt=lambda v:f"{v:.0f}", ptype="年", src_note=_PNOTE)
-CHARTS["port_share"] = make_line_svg_wide("码头营收占合并营收", "%", port_years, port_share, "#d98a14", vfmt=lambda v:f"{v:.1f}", ptype="年", src_note=_PNOTE)
+CHARTS["port_thru"]  = make_line_svg_wide("码头总吞吐量", "万TEU", port_years, port_thru, "#2e9e6b", vfmt=lambda v:f"{v:.0f}", ptype="年", src_note=_APNOTE)
+CHARTS["port_share"] = make_line_svg_wide("码头营收占合并营收", "%", port_years, port_share, "#d98a14", vfmt=lambda v:f"{v:.1f}", ptype="年", src_note=_SNOTE)
 
 # ---------- 维度7 宏观与政策环境：5 项核心数据（2021–2025 年度近似） ----------
 # 成本驱动（指数化）: 燃油 / 租船 / EU 碳价；运力与需求（水平值）: 红海绕行 + 欧美PMI
@@ -1425,13 +1480,16 @@ CHARTS["qvol"]=make_qvol_svg(qvol_dates, qvol_yoy, qvol)
 _QSRC = "中远海控_货运量与航线结构数据.xlsx · 外贸单箱收入；营业利润见 财报核心数据.xlsx · 季度核心数据"
 CHARTS["qrev"] = make_multi_line_svg(
     "国际航线单箱收入（季度）", "美元/TEU", qvol_dates,
-    [("单箱收入", qrev)], ["#c8102e"],
-    vfmt=lambda v: f"{v:,.0f}", src_note=_QSRC, ptype="季", xstep=4, W=780, H=330)
+    [("外贸单箱收入", qrev)], ["#c8102e"],
+    vfmt=lambda v: f"{v:,.0f}", src_note="", ptype="季", xstep=4, W=780, H=330)
+CHARTS["qrev_dom"] = make_multi_line_svg(
+    "内贸单箱收入（季度）", "元/TEU", qvol_dates,
+    [("内贸单箱收入", qdom)], ["#d98a14"],
+    vfmt=lambda v: f"{v:,.0f}", ptype="季", xstep=4, W=780, H=330, src_note="")
 CHARTS["q_ebit"] = make_multi_line_svg(
     "单箱EBIT（季度）", "美元/TEU", qvol_dates,
     [("单箱EBIT", q_ebit)], ["#15616d"],
-    vfmt=lambda v: f"{v:,.0f}", ptype="季", xstep=4, W=780, H=330,
-    src_note="单季营业利润（东方财富 RPT_DMSK_FN_INCOME）÷ 单季货运量 ÷ 7.1 · 合并口径含码头分部")
+    vfmt=lambda v: f"{v:,.0f}", ptype="季", xstep=4, W=780, H=330, src_note="")
 
 # ---------- 序列化 ----------
 SERIES = {
@@ -1452,8 +1510,8 @@ SERIES = {
     "macro_redsea_ae":rst_ae,
     "macro_pmi":m_pmi,
     "rst_dates":rst_d,
-    "qvol_dates":qvol_dates, "qvol":qvol, "qvol_yoy":qvol_yoy, "qvol_cum":qvol_cum, "qrev":qrev, "qnp":qnp,
-    "q_ebit":q_ebit,
+    "qvol_dates":qvol_dates, "qvol":qvol, "qvol_yoy":qvol_yoy, "qvol_cum":qvol_cum,
+    "qrev":qrev, "qdom":qdom, "qnp":qnp, "q_ebit":q_ebit,
 }
 _thru_nn = [(d, t, y) for d, t, y in zip(de_dates, thru, thru_y) if t is not None]
 _lt = _thru_nn[-1]                       # 最新有吞吐量数据的月份（9 月吞吐量未发布时为 8 月）
@@ -1557,7 +1615,7 @@ FREQ = {
     # 月频：港口吞吐量、海关出口总额、分区域出口同比增速
     "demand_thru":"月","demand_exp":"月","demand_yoy":"月",
     # 季频：季度航运货运量 / 单箱收入 / 单箱EBIT、全球运力供给、停航率、财务单季
-    "qvol":"季","qrev":"季","q_ebit":"季","fin_rev_q":"季","fin_np_q":"季","fin_gm_q":"季",
+    "qvol":"季","qrev":"季","qrev_dom":"季","q_ebit":"季","fin_rev_q":"季","fin_np_q":"季","fin_gm_q":"季",
     # 年频：财务年度、股东回报、成本结构、航线结构占比、港口码头、宏观与政策
     "fin_rev":"年","fin_np":"年","fin_gm":"年","fin_ocf":"年","fin_dar":"年","fin_roe":"年","fin_eps":"年",
     "dividend":"年","cost_breakdown":"年","cost_total":"年","cost_fuel":"年","cost_charter":"年","cost_perbox":"年",

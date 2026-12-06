@@ -3,7 +3,7 @@
     "baseDate": "2026-10-14",
     "source": "Argus Media (filtered crude feed, page 1)",
     "sourceUrl": "https://www.argusmedia.com/en/news-and-insights/latest-market-news?filter_language=en-gb&filter_commodity=crude:crude+oil,condensate&page=1",
-    "lastFetched": "2026-11-27",
+    "lastFetched": "2026-12-05",
     "note": "原油快讯抓取域。Argus 站点有 AWS WAF 挑战（非浏览器请求一律返回 gokuProps 挑战页），由 src/fetch/news/argus.py 经 tools/fetch_argus_news.cjs 无头 Chromium 渲染后解析；抓取 filtered 完整 feed 第一页（≈最近 27 条），按 URL 去重写回本文件。",
     "fetchMode": "整页完整 feed（headless 浏览器渲染，按 URL 去重）"
   },

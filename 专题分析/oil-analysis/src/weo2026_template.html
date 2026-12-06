@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEO 2026 · 石油展望专题</title>
+<style>
+:root{
+ --bg:#edf1f6; --card:#fff; --ink:#16202b; --sub:#5a6675; --line:#e4e9f0;
+ --soft:#f6f8fb; --accent:#0f766e; --accent2:#1e3a5f; --pos:#c0392b; --neg:#16a34a;
+ --warn:#d97706; --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 22px -10px rgba(16,24,40,.12);
+ --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1360px;margin:0 auto;padding:22px 22px 8px}
+header.top{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+header.top h1{font-size:19px;font-weight:750;letter-spacing:.2px}
+header.top .sub{font-size:12.5px;color:var(--sub);margin-top:3px}
+header.top .meta{font-size:11.5px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.85}
+.kpi .l{font-size:11px;color:var(--sub);font-weight:600;letter-spacing:.3px}
+.kpi .v{font-size:22px;font-weight:760;margin:4px 0 2px}
+.kpi .v small{font-size:12px;color:var(--sub);font-weight:600;margin-left:2px}
+.kpi .c{font-size:11.5px;color:var(--sub)}
+.kpi .c.up{color:var(--pos)}.kpi .c.down{color:var(--neg)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:13.5px;color:var(--accent2);font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.card h3::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--accent);flex:none}
+.card .desc{font-size:11.5px;color:var(--sub);margin-bottom:10px}
+.chart{width:100%;overflow-x:auto}
+svg{display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:8px;font-size:11.5px;color:var(--ink-soft,#334155)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:600;font-size:11px;letter-spacing:.2px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--pos);font-weight:650}.neg{color:var(--neg);font-weight:650}
+.note{font-size:11.5px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.takes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.take{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.take b{font-size:12.5px;color:var(--accent2);display:block;margin-bottom:4px}
+.take span{font-size:11.5px;color:var(--ink-soft,#334155);line-height:1.5}
+footer{font-size:11px;color:var(--sub);text-align:center;padding:10px 0 18px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.takes{grid-template-columns:1fr}}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1 id="ttl"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="meta" id="meta"></div>
+</header>
+<section class="kpis" id="kpis"></section>
+<section class="grid">
+  <div class="card wide"><h3>四情景全球石油需求路径</h3><div class="desc" id="demandDesc"></div><div class="chart" id="demandChart"></div><div class="legend" id="demandLegend"></div><div class="note" id="demandNote"></div></div>
+  <div class="card"><h3 id="crisisTitle"></h3><div class="chart" id="crisisChart"></div><div class="note" id="crisisNote"></div></div>
+  <div class="card"><h3>危机关键读数</h3><table id="crisisTable"></table><div class="note" id="crisisExtra"></div></div>
+  <div class="card wide"><h3 id="supplyTitle"></h3><div class="chart" id="supplyChart"></div><div class="note" id="supplyNote"></div></div>
+  <div class="card"><h3 id="priceTitle"></h3><div class="chart" id="priceChart"></div><div class="note" id="priceNote"></div></div>
+  <div class="card"><h3 id="structTitle"></h3><div class="chart" id="structChart"></div><div class="note" id="structNote"></div></div>
+  <div class="card wide"><h3 id="invTitle"></h3><div class="chart" id="invChart"></div><div class="note" id="invNote"></div></div>
+  <div class="card wide"><h3>投资研究要点</h3><div class="takes" id="takes"></div></div>
+</section>
+<footer id="foot"></footer>
+</div>
+<script>
+const D=/*WEO_DATA*/{};
+const NS="http://www.w3.org/2000/svg";
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function el(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;}
+function svgBase(w,h){const s=el("svg",{viewBox:`0 0 ${w} ${h}`,width:w,height:h,"font-family":"inherit"});return s;}
+function noData(host,msg){host.innerHTML='<div style="font-size:12px;color:#94a3b8;padding:18px 4px">'+(msg||"本图暂无数据")+"</div>";}
+
+/* 通用折线（多序列，允许 null 断点），数据驱动 SVG */
+function lineChart(host,cfg){
+  const {years,series,yLabel,w=620,h=270}=cfg;
+  if(!years||!years.length||!series||!series.some(s=>(s.values||[]).some(v=>v!=null))){noData(host);return;}
+  const pad={l:52,r:18,t:16,b:34};const iw=w-pad.l-pad.r,ih=h-pad.t-pad.b;
+  const all=series.flatMap(s=>(s.values||[]).filter(v=>v!=null));
+  if(!all.length){noData(host);return;}
+  const ymin=Math.min(...all),ymax=Math.max(...all);const span=Math.max(1,ymax-ymin);const lo=Math.max(0,ymin-span*0.15),hi=ymax+span*0.15;
+  const X=i=>pad.l+(years.length===1?iw/2:iw*i/(years.length-1));
+  const Y=v=>pad.t+ih-(v-lo)/(hi-lo)*ih;
+  const s=svgBase(w,h);
+  for(let g=0;g<=4;g++){const v=lo+(hi-lo)*g/4,y=Y(v);s.appendChild(el("line",{x1:pad.l,x2:w-pad.r,y1:y,y2:y,stroke:"#eef2f7","stroke-width":1}));s.appendChild(el("text",{x:pad.l-8,y:y+3,"text-anchor":"end","font-size":10,fill:"#94a3b8"},v.toFixed(0)));}
+  years.forEach((yr,i)=>s.appendChild(el("text",{x:X(i),y:h-10,"text-anchor":"middle","font-size":10.5,fill:"#5a6675"},yr)));
+  s.appendChild(el("text",{x:4,y:12,"font-size":10,fill:"#94a3b8"},yLabel||""));
+  series.forEach(se=>{
+    const pts=(se.values||[]).map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean);
+    if(!pts.length)return;
+    if(pts.length>1)s.appendChild(el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:se.color||"#2563eb","stroke-width":2.2,"stroke-linejoin":"round"}));
+    pts.forEach(p=>s.appendChild(el("circle",{cx:p[0],cy:p[1],r:3.4,fill:"#fff",stroke:se.color||"#2563eb","stroke-width":2})));
+  });
+  host.appendChild(s);
+}
+
+/* 横向条形（带正负） */
+function divergingBar(host,cfg){
+  const {items,w=600,rowH=26,labelW=96}=cfg;
+  if(!items||!items.length){noData(host);return;}
+  const val=o=>(o.delta!=null?o.delta:(o.value!=null?o.value:(o.v2035!=null&&o.v2025!=null?o.v2035-o.v2025:null)));
+  const h=items.length*rowH+30;const s=svgBase(w,h);const cx=labelW+(w-labelW-20)/2;const max=Math.max(...items.map(o=>Math.abs(val(o))).filter(v=>isFinite(v)),1);
+  const half=(w-labelW-20)/2-6;
+  s.appendChild(el("line",{x1:cx,x2:cx,y1:8,y2:h-18,stroke:"#cbd5e1","stroke-width":1}));
+  items.forEach((o,i)=>{
+    const d=val(o);
+    if(d==null||!isFinite(d)){return;}
+    const y=14+i*rowH;const len=Math.abs(d)/max*half;const pos=d>=0;
+    s.appendChild(el("text",{x:labelW-6,y:y+11,"text-anchor":"end","font-size":11,fill:"#334155"},o.name));
+    s.appendChild(el("rect",{x:pos?cx:cx-len,y:y+2,width:Math.max(1,len),height:14,rx:3,fill:pos?"#c0392b":"#16a34a",opacity:.85}));
+    s.appendChild(el("text",{x:pos?cx+len+5:cx-len-5,y:y+13,"text-anchor":pos?"start":"end","font-size":10.5,fill:pos?"#c0392b":"#16a34a"},(d>0?"+":"")+d.toFixed(1)));
+  });
+  host.appendChild(s);
+}
+
+/* 柱组（按情景） */
+function groupBar(host,cfg){
+  const {items,key,unit,w=560,h=230}=cfg;
+  if(!items||!items.length){noData(host);return;}
+  const vals=items.map(o=>o[key]).filter(v=>v!=null&&isFinite(v));if(!vals.length){noData(host);return;}
+  const pad={l:40,r:16,t:16,b:36};const iw=w-pad.l-pad.r,ih=h-pad.t-pad.b;const hi=Math.max(...vals)*1.2,lo=Math.min(0,...vals);
+  const s=svgBase(w,h);
+  for(let g=0;g<=4;g++){const v=lo+(hi-lo)*g/4,y=pad.t+ih-(v-lo)/(hi-lo)*ih;s.appendChild(el("line",{x1:pad.l,x2:w-pad.r,y1:y,y2:y,stroke:"#eef2f7"}));s.appendChild(el("text",{x:pad.l-6,y:y+3,"text-anchor":"end","font-size":10,fill:"#94a3b8"},v.toFixed(0)));}
+  items.forEach((o,i)=>{
+    const v=o[key];if(v==null)return;
+    const bw=iw/items.length*0.6,x=pad.l+iw*(i+0.5)/items.length-bw/2,y=pad.t+ih-(v-lo)/(hi-lo)*ih,bh=pad.t+ih-y;
+    s.appendChild(el("rect",{x,y,width:bw,height:bh,rx:3,fill:v>=0?"#0f766e":"#c0392b",opacity:.85}));
+    s.appendChild(el("text",{x:x+bw/2,y:y-4,"text-anchor":"middle","font-size":10.5,fill:"#334155"},(v>0?"+":"")+v+(unit||"")));
+    s.appendChild(el("text",{x:x+bw/2,y:h-10,"text-anchor":"middle","font-size":10.5,fill:"#5a6675"},o.name));
+  });
+  host.appendChild(s);
+}
+
+/* 初始化 */
+function init(){
+  document.getElementById("ttl").textContent=D.meta.title;
+  document.getElementById("sub").textContent=D.meta.subtitle;
+  document.getElementById("meta").innerHTML=`来源：${esc(D.meta.source)} · 更新 ${esc(D.meta.updated)}<br>${esc(D.meta.note)}`;
+  document.getElementById("foot").textContent=`${D.meta.source} · 数据来源与更新频率：报告发布于 2026-11，本页为一次性专题梳理`;
+  // KPI
+  const kp=document.getElementById("kpis");
+  (D.kpis||[]).forEach(k=>{
+    const d=document.createElement("div");d.className="kpi";
+    const ccls=k.dir==="up"?"up":(k.dir==="down"?"down":"");
+    d.innerHTML=`<div class="l">${esc(k.label)}</div><div class="v">${esc(k.value)}<small>${esc(k.unit)}</small></div><div class="c ${ccls}">${esc(k.sub)}</div>`;
+    kp.appendChild(d);
+  });
+  // 需求路径
+  document.getElementById("demandDesc").textContent=D.demand_path.source;
+  lineChart(document.getElementById("demandChart"),{years:D.demand_path.years,series:D.demand_path.series,yLabel:D.demand_path.yLabel,w:1240,h:300});
+  const lg=document.getElementById("demandLegend");
+  D.demand_path.series.forEach(se=>{const a=document.createElement("span");a.innerHTML=`<i style="background:${se.color}"></i>${esc(se.name)}`;lg.appendChild(a);});
+  document.getElementById("demandNote").textContent=D.demand_path.series.map(s=>s.name+"："+s.note).join(" | ");
+  // 危机
+  document.getElementById("crisisTitle").textContent=D.crisis.title;
+  divergingBar(document.getElementById("crisisChart"),{items:D.crisis.buffers,w:600});
+  document.getElementById("crisisNote").textContent="缓冲分解（mb/d）：负值=海峡流量损失，正值=各缓冲项对冲。数据覆盖 2026-03 至 10 月。";
+  const ct=document.getElementById("crisisTable");
+  ct.innerHTML="<thead><tr><th>指标</th><th style='text-align:right'>数值</th><th>说明</th></tr></thead><tbody>"+
+    D.crisis.metrics.map(m=>`<tr><td>${esc(m.label)}</td><td class="num">${esc(m.value)} ${esc(m.unit)}</td><td style="font-size:11px;color:#5a6675">${esc(m.desc)}</td></tr>`).join("")+"</tbody>";
+  document.getElementById("crisisExtra").innerHTML=`中国进口：${D.crisis.chinaImports.feb} → ${D.crisis.chinaImports.jun} mb/d。${D.crisis.diesel.note}。来源：${esc(D.crisis.source)}`;
+  // 供应
+  document.getElementById("supplyTitle").textContent=D.supply_regions.title;
+  divergingBar(document.getElementById("supplyChart"),{items:D.supply_regions.items.filter(o=>o.v2025!=null||o.delta!=null),w:1240});
+  const op=D.supply_regions.opecShare;
+  document.getElementById("supplyNote").innerHTML=`OPEC+ 份额：${op.v2025}% → ${op.v2035}% → ${op.v2050}%（${esc(op.note)}）。圭亚那/巴西以增量列出。来源：${esc(D.supply_regions.source)}`;
+  // 价格
+  document.getElementById("priceTitle").textContent=D.prices.title;
+  const cps=D.prices.series.find(s=>s.scenario==="CPS")||{};
+  groupBar(document.getElementById("priceChart"),{items:[{name:"危机前",v:D.prices.preCrisis},{name:"CPS 2035",v:cps.v2035},{name:"CPS 2050",v:cps.v2050}].filter(o=>o.v!=null),key:"v",w:560,h:230});
+  document.getElementById("priceNote").innerHTML=`${esc(D.prices.key)}。STEPS/ARC：${esc(D.prices.series[1].note)}。来源：${esc(D.prices.source)}`;
+  // 结构
+  document.getElementById("structTitle").textContent=D.structural.title;
+  groupBar(document.getElementById("structChart"),{items:D.structural.items.map(o=>({name:o.label.replace(/\s\d{4}/,""),v:o.value})),key:"v",w:560,h:230});
+  document.getElementById("structNote").innerHTML=`${esc(D.structural.refining)}。来源：${esc(D.structural.source)}`;
+  // 投资
+  document.getElementById("invTitle").textContent=D.investment.title;
+  groupBar(document.getElementById("invChart"),{items:D.investment.byScenario,key:"change",unit:"%",w:1240,h:240});
+  document.getElementById("invNote").innerHTML=D.investment.metrics.map(m=>`${esc(m.label)} ${esc(m.value)} ${esc(m.unit)}（${esc(m.desc)}）`).join(" | ")+" | "+esc(D.investment.note)+"。来源："+esc(D.investment.source);
+  // 要点
+  const tk=document.getElementById("takes");
+  (D.takeaways||[]).forEach(t=>{const d=document.createElement("div");d.className="take";d.innerHTML=`<b>${esc(t.t)}</b><span>${esc(t.d)}</span>`;tk.appendChild(d);});
+}
+init();
+</script>
+</body>
+</html>

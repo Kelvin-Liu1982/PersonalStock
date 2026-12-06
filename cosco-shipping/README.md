@@ -33,7 +33,8 @@ cosco-shipping/
 │   ├── fix_alphaliner_sheet.py   # 一次性：创建「供给端-Alphaliner周报(摘要)」表
 │   └── fix_export_cols.py        # 幂等：按海关总署口径修正出口四列
 ├── 数据源/                        # 看板读取的全部数据源（已提交）
-│   ├── 中远海控_行业供需与运价数据.xlsx   # 吞吐/出口/运力/停航率（Drewry、Alphaliner、SSE 均已拆出）
+│   ├── 中远海控_行业供需与运价数据.xlsx   # 运力/闲置率、停航率（港口/出口已拆出）
+│   ├── 中远海控_港口码头业务数据.xlsx   # 全国港口吞吐量(月) + 海关出口总额(月) + 各同比
 │   ├── 中远海控_Drewry周报数据.xlsx       # WCI/IACI/CST/RST 四表 + 分析要点
 │   ├── 中远海控_Alphaliner周报数据.xlsx   # 全球 / COSCO 两表 + 分析要点
 │   ├── 中远海控_SSE周报数据.xlsx          # SCFI&CCFI 综合 + SCFI 分线（当年）
@@ -245,9 +246,9 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 | sheet | 来源 | 频率 | 内容 |
 |---|---|---|---|
-| `WCI` | [World Container Index](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry) | 每周四 | 综合 + 周环比 + 4 条上海出口航线（48 期） |
-| `IACI` | [Intra-Asia Container Index](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/intra-asia-container-index) | 每周四 | 综合 + 周环比 + 8 条航线（26 期，自 2026-06-04） |
-| `CST` | [Cancelled Sailings Tracker](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker) | 每周五 | 覆盖周数 / 计划 / 停航 / 停航率 / 三干线结构 / 营运率（48 期） |
+| `WCI` | [World Container Index](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry) | 每周四 | 综合 + 周环比 + 4 条上海出口航线（49 期） |
+| `IACI` | [Intra-Asia Container Index](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/intra-asia-container-index) | 每周四 | 综合 + 周环比 + 8 条航线（27 期，自 2026-06-04） |
+| `CST` | [Cancelled Sailings Tracker](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/cancelled-sailings-tracker) | 每周五 | 覆盖周数 / 计划 / 停航 / 停航率 / 三干线结构 / 营运率（49 期） |
 | `RST` | [Red Sea Diversion Tracker](https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/red-sea-diversion-tracker) | 每两周（周二） | 经苏伊士 / 经好望角 周度通航艘数 + 亚欧运力占比（59 周） |
 | `分析要点` | 上述四源 | 随各期 | 官方原文提炼，键＝(数据截止, 来源) |
 
@@ -260,7 +261,7 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 ```bash
 # ① 数据 + 官方分析要点 → xlsx（先关掉 Excel，脚本会检测 ~$ 锁文件）
-.venv/bin/python src/drewry_ingest.py 数据源/drewry_2026-11-13.json
+.venv/bin/python src/drewry_ingest.py 数据源/drewry_2026-12-04.json
 # ② + ③ 图表与分析注解 → HTML（只重建 Drewry 页）
 .venv/bin/python src/build_weekly_pages.py --only drewry
 ```
@@ -275,6 +276,17 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 > 全部取官网正文）、CST 27 Nov 版（W49–W53，725 计划 / 47 停航 / 6%，跨太 48% / 亚欧 26% /
 > 跨大西洋 26%，94% 执行率）。三源同期写入以通过 ISO 周对齐校验；payload
 > `数据源/drewry_2026-11-26.json`。
+>
+> **2026-12-06 更新（04 Dec 期）**：CST **37/723＝5%**（上期 47/725＝6%），覆盖 W50–W1；
+> 取消结构转向跨大西洋西行 43% / 跨太东行 41% / 亚欧 16%，营运率 95%，Gemini 停航率 3%。
+> 与 WCI/IACI 03 Dec 期同属 ISO W49，**三表恢复严格对齐**，此后重建不再需要
+> `--allow-wci-ahead`。payload `数据源/drewry_2026-12-04.json`。
+>
+> **2026-12-04 更新（03 Dec 期）**：WCI **$4,308**（+6.85%，官方 +7%；热那亚 5,577 /
+> 鹿特丹 3,994 / 纽约 7,405 / 洛杉矶 6,696）、IACI **$1,513**（+0.67%，官方 +1%；8 条航线
+> 3308/2248/2269/1104/117/216/50/155）已落库。CST 04 Dec 尚未发布，故本次用显式开关
+> `--allow-wci-ahead`（`build_tracker.py` 为环境变量 `ALLOW_WCI_AHEAD=1`）渲染：允许 WCI 领先
+> CST 一周，CST 块沿用 27 Nov 期，不伪造数据。默认严格校验不变，CST 发布后须去掉开关重渲染。
 >
 > **2026-11-23 更新**：录入 CST 20 Nov 版（W48–W52，724 计划 / 42 停航 / 6%，跨太 48% / 亚欧 33% /
 > 跨大西洋 19%，94% 执行率）。因构建时强制 `set(WCI 周) == set(CST 周)`，同期补录 WCI 19 Nov 版
@@ -321,8 +333,8 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 | sheet | 列 | 覆盖 |
 |---|---|---|
-| `SCFI&CCFI` | 日期 / SCFI 综合 / SCFI 周环比 / CCFI 综合 / CCFI 周环比 / SCFI÷CCFI 即期溢价倍数 | 2021-01-08 起 **293 期** |
-| `SCFI 分线` | 日期 / 欧洲 / 地中海 / 美西 / 美东 / 波斯湾 / 舱位利用率(定性) / 市场行情简评 | 仅当年，2026 年内 **46 期** |
+| `SCFI&CCFI` | 日期 / SCFI 综合 / SCFI 周环比 / CCFI 综合 / CCFI 周环比 / SCFI÷CCFI 即期溢价倍数 | 2021-01-08 起 **294 期** |
+| `SCFI 分线` | 日期 / 欧洲 / 地中海 / 美西 / 美东 / 波斯湾 / 舱位利用率(定性) / 市场行情简评 | 仅当年，2026 年内 **47 期** |
 
 页面两大块（`build_sse()`）：
 
@@ -333,6 +345,10 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 > 排版自 2026-11-24 起与其余两张周报页统一：左侧两项垂直菜单 + 右侧全宽内容区，两块纵向堆叠；
 > 综合块四图与分线块三图+9期表均按 2 列等宽排布（分线表与波斯湾图并排）。
+>
+> **2026-12-05 更新（04 Dec 期）**：SCFI **3606.44**（+1.03%，官方 +1.0%）、CCFI **1885.80**
+> （−1.10%，取自上海航交所《航运指数丨2026.12.04》）；欧洲 2623、地中海 4394、美西 6091、
+> 美东 8096、波斯湾 6961。写入方式同前：XML 直接补行，保留 C/E/F 公式与缓存值。
 >
 > **2026-11-28 更新（27 Nov 期）**：SCFI **3569.54**（+1.88%，官方表述 +1.9%）、CCFI **1906.81**
 > （−0.85%，取自上海航交所《航运指数丨2026.11.27》）。分线：欧洲 2435（TEU，+8.1%）、
@@ -380,17 +396,20 @@ SSE 两项），右侧全宽内容区，滚动自动高亮当前块；≤1100px 
 
 | 文件 | 用途 |
 |---|---|
-| 中远海控_行业供需与运价数据.xlsx | 运价(SCFI/CCFI 各航线)、港口吞吐量、出口总额、运力/闲置率、停航率联盟结构、成本与宏观指标等（Drewry 相关表已于 2026-11-13 拆出） |
+| 中远海控_行业供需与运价数据.xlsx | 运力/闲置率、停航率联盟结构、成本与宏观指标等（Drewry、SSE、港口码头/出口已于 2026-12 拆出） |
+| 中远海控_港口码头业务数据.xlsx | **卡片2 需求端 + 年频港口**：`港口吞吐量&出口`（年月 / 全国港口集装箱吞吐量(万TEU) / 海关出口总额(亿美元) / 各同比 G:H:I）、`年度港口吞吐量 (2021-)`（B 总吞吐量、F 码头业务收入） |
 | 中远海控_Drewry周报数据.xlsx | **Drewry 四大免费追踪器**：`WCI` / `IACI` / `CST` / `RST` 四张数据表 + `分析要点` |
 | 中远海控_Alphaliner周报数据.xlsx | **Alphaliner**：`全球` / `COSCO` 两张数据表 + `分析要点`（每周六取一次快照） |
 | 中远海控_SSE周报数据.xlsx | **上海航交所**：`SCFI&CCFI`（综合指数，2021 起 290 期）+ `SCFI 分线`（五航线 + 舱位利用率定性 + 周报正文，仅当年） |
-| 中远海控_货运量与航线结构数据.xlsx | 分航线箱量与收入占比、季度航运货运量明细等 |
+| 中远海控_货运量与航线结构数据.xlsx | 年度/季度货运明细、年度/季度分航线箱量与收入（2026 Q1–Q3 已按官方财报校准） |
 | 中远海控_财报核心数据.xlsx | 营收/归母净利/毛利率/ROE/**营业利润**（年度+季度，营业利润由东财 OPERATE_PROFIT 补入，供单箱EBIT 使用）、成本结构、港口码头业务、分红 |
 | 中远海控_回购明细.xlsx | 2026 年 A 股 / H 股回购明细 |
 | 中远海控_宏观与政策环境数据.xlsx | PMI、燃油价、租船费率、EU ETS、红海绕航比例等宏观近似指标（**年度**值，2021–2025） |
 | 运价指数_周度_2021-2025.csv | SCFI/CCFI 周度长历史及 SCFI/CCFI 即期溢价倍数（θ），供分位带计算 |
 | WCI_分航线_周度_2025.csv | WCI 四条上海出口航线（鹿特丹/洛杉矶/热那亚/纽约，USD/FEU）**2025 年离线历史快照，不参与任何看板构建**；由雪球周度运价对照表三张截图转录（**52 期，25 年 W1–W53，2025-01-02 ~ 12-25**，日期按当周周四 WCI 发布日映射，7 天等距；环比自洽 196 条 + 跨截图衔接 8 条比对全通过），其末期与 `WCI` 表 `2026-01-01` 行四列数值完全一致（圣诞/新年周同值），**未来并表须去重** |
 
+> **2026-12 表结构变更**：`build_tracker.py` 季度货运明细改读「季度货运明细(2021-)」（A 季度、B 单季箱量…F 单季归母净利、G 简评），年度分航线改读「年度分航线箱量与收入明细 (2021-)」（B 列纯年份，非 `YYYY FY`），季度分航线仍在「季度分航线箱量与收入明细(2021-)」。需求端月频序列全部改读 `中远海控_港口码头业务数据.xlsx·港口吞吐量&出口`，`de_dates` 延至 2026-10；分区域出口增速取该表 G/H/I（对东盟/欧盟/美国同比），码头业务收入(年)与码头总吞吐量(年)改读同一文件 `年度港口吞吐量 (2021-)` 的 F/B 列，其余年频成本/毛利率/占比仍来自财报核心数据。`码头营收占合并营收` 自 2026-12 起改为脚本计算（码头业务收入 ÷ 合并营业收入 × 100），不依赖静态快照。
+>
 > **2026-11-14 清理说明**：迁移期的 4 个临时转录 CSV（`Drewry_停航率_2026.csv`、`IACI_分航线_周度_2026.csv`、`IACI_周度_2026.csv`、`WCI_分航线_周度_2026.csv`）已删除——数据均已完整落入 `中远海控_Drewry周报数据.xlsx` 的 `CST` / `IACI` / `WCI` 表（分别 46 / 24 / 46 期，覆盖各 CSV 的全部区间）。`output/volume-price.html`（已废弃旧量价页，无页面引用）同步删除；生成器 `src/build_volume_price.py` 仅留档保留。仍保留的 `WCI_周度_2025-2026.csv` 含 2025-11-13 ~ 12-25 的 WCI 综合指数，xlsx `WCI` 表起点为 2026-01-01，**该段为独有历史数据，故未删**。
 
 > **舱位利用率口径（2026-11 起）**：该指标**无公开周度数值来源**——Sea-Intelligence《Sunday Spotlight》、Linerlytica 等机构的装载率仅在付费报告中以文字描述出现，上海航交所周报亦不稳定给出数字。故本表统一记为三档定性标签：**紧张（≥95%）/ 平衡（85%–95%）/ 宽松（<85%）**，依据周报正文判定；当周未披露则**留空**，看板不做跨周顺延（避免显示无来源的数值）。看板对应图表为阶梯图，非百分比折线。
