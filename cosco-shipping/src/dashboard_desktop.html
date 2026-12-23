@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中远海控 · 经营与业绩追踪</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f41;--muted:#607384;--teal:#106570;--line:#dfe7ed;--red:#cc3046;--green:#148259;--blue:#326bbb}
+body{margin:0;min-width:1050px;background:#f3f6f9;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{max-width:1800px;margin:auto;padding:0 28px}
+header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:5}
+nav,.row,.head,.choices,.legend,summary,.delta{display:flex;align-items:center}
+nav{height:58px;gap:22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:18px;border-right:1px solid var(--line);padding-right:22px}
+h1 b{color:var(--teal);letter-spacing:1px}
+a,button{color:var(--muted);text-decoration:none;cursor:pointer;font:inherit}
+button{background:none;border:0;padding:0}
+a:hover,button:hover{color:var(--teal)}
+nav a[href^="#"]{line-height:55px;border-bottom:3px solid transparent}
+nav a.active{border-color:var(--teal);font-weight:650;color:var(--teal)}
+.links{margin-left:auto;display:flex;gap:16px;font-size:13px;align-items:center}
+.links strong{background:#e5f3f2;color:var(--teal);padding:5px 11px;border-radius:6px}
+section{scroll-margin-top:121px;margin:18px 0 30px}
+.row,.head,.delta{justify-content:space-between;gap:8px}
+h2{font-size:20px}
+h2 small{font-size:13px;color:var(--muted);font-weight:400;margin-left:12px}
+time{font-size:13px;color:var(--muted)}
+details{background:#e7f3f3;border-left:3px solid var(--teal);border-radius:5px 9px 9px 5px;margin:11px 0 14px;padding:11px 16px}
+summary{list-style:none;cursor:pointer;gap:18px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary b,summary:after{color:var(--teal);font-size:13px}
+summary:after{content:'展开 ﹀';margin-left:auto}
+details[open] summary:after{content:'收起 ︿'}
+details p{padding:9px 0 0 70px;color:#445e69;line-height:1.9}
+.cards,.grid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+article{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:0;box-shadow:0 2px 4px #163a5004}
+.cards article{padding:14px clamp(12px,1.2vw,22px);position:relative}
+.label{color:#466073;font-weight:550}
+.label:before,.key:before{content:'';display:inline-block;background:var(--c);width:9px;height:9px;border-radius:50%;margin-right:7px}
+.value{font-size:clamp(26px,2.1vw,32px);font-weight:650;letter-spacing:-.7px;line-height:1.45}
+small,.note,footer{color:var(--muted);font-weight:400;font-size:12px;letter-spacing:0}
+.value small{margin-left:7px}
+.delta{font-size:13px;line-height:1.7}
+.delta svg{width:41%;height:37px}.up{color:var(--red)}.down{color:var(--green)}
+.toolbar{margin:15px 0 10px}
+h3{font-size:15px}
+.choices{background:#e8eef3;padding:3px;border-radius:8px;gap:2px;font-size:13px}
+.choices button{padding:4px 14px;border-radius:6px}
+.choices .on{background:var(--teal);color:white}
+.head{min-height:27px}
+.head small{margin-right:auto}
+.zoom{font-size:18px;line-height:24px;width:28px;border-radius:5px;background:#f3f6f8}
+.legend{gap:15px;height:31px;font-size:12px}
+.key{color:#445c70}.off{opacity:.45;text-decoration:line-through}
+.plot{position:relative;height:225px}
+.plot svg{display:block;cursor:crosshair}
+.plot text{fill:var(--muted);font-size:12px}
+.note{margin-top:6px}
+.cross{position:absolute;top:8px;bottom:27px;border-left:1px dashed #526573;pointer-events:none}
+.tip{position:absolute;top:10px;background:#112b40ed;border-radius:7px;color:white;padding:8px 12px;font-size:12px;line-height:1.8;pointer-events:none;white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:right;margin-top:7px;font-size:13px}
+th,td{padding:4px 7px;white-space:nowrap}
+th{font-weight:500;background:#f4f7fa;color:var(--muted)}
+td{border-top:1px solid #edf1f4}
+td:first-child,th:first-child{text-align:left}
+.table tbody tr:first-child{background:#e9f6f4;font-weight:600}
+tbody tr:hover{background:#e2eef9}
+td span{display:inline-block;min-width:66px;font-size:12px}
+footer{padding-bottom:26px}
+dialog{width:92vw;border:none;border-radius:14px;padding:0}
+dialog::backdrop{background:#152c41a3}
+dialog .plot{height:70vh}
+@media(max-width:1200px){td,th{padding:5px 3px;font-size:12px}td span{min-width:53px;font-size:11px}article{padding:12px}.delta{font-size:12px}main,nav{padding:0 18px}}
+
+.plot{overflow:hidden}
+.trend .legend{padding:4px 0}
+.trend .legend button:disabled{opacity:1}
+nav{white-space:nowrap}
+nav .links{gap:14px}
+h1 b{letter-spacing:0}
+.cards+.grid,.grid+.grid,.table,.grid+.table,.cards+.table,.cards+.row{margin-top:14px}
+.cards+.row{margin-bottom:10px}
+.label small{float:right}
+.delta{min-height:37px}
+.delta span{font-weight:550}
+.delta svg{max-width:128px}
+.head .choices button{padding:3px 10px}
+.legend{flex-wrap:wrap;height:auto;min-height:34px;gap:4px 14px}
+.key{white-space:nowrap}
+.key b{font-weight:600;color:var(--ink);margin-left:4px}
+.plot{height:clamp(210px,16vw,280px)}
+.tip{z-index:2}
+.plot .dot{pointer-events:none;position:absolute;border:2px solid white;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%)}
+dialog article{padding:20px}
+details p{padding-left:0}
+summary:after{white-space:nowrap}
+#reports a{display:block;border:1px solid var(--line);background:white;border-radius:12px;padding:12px 16px;min-width:0;color:var(--ink)}
+#reports a:hover{border-color:var(--teal);box-shadow:0 3px 12px #1065700c}
+#reports b{color:var(--teal);font-weight:650}
+#reports .row{gap:5px}
+#reports .stats{margin:9px 0 4px;font-size:12px;color:var(--muted);white-space:nowrap;flex-wrap:wrap}
+.stats strong{color:var(--ink);font-size:16px;margin-left:5px}
+#reports small{display:block}
+#reports .arrow{margin-left:auto;color:var(--teal)}
+.table td,.table th{padding:7px 9px}
+.table .head{margin-bottom:9px}
+.more{color:var(--teal);font-size:13px;font-weight:500}
+.mix{display:flex;border-radius:5px;overflow:hidden;height:25px;color:white;font-size:12px;text-align:center;line-height:25px}
+.mixrow{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;font-size:13px;margin:14px 0}
+.mixrow b{font-weight:500}
+.mix span{overflow:hidden;white-space:nowrap}
+.stack .key{cursor:default}
+.stack .legend{margin:4px 0}
+@media(max-width:1250px){
+ nav{gap:14px}nav .links{gap:10px}h1{padding-right:14px;font-size:16px}
+ .table td,.table th{padding:6px 4px}
+ #reports a{padding:11px 10px}#reports .stats strong{font-size:14px}
+ .head .choices button{padding:3px 6px}
+}
+
+nav{gap:clamp(12px,1.3vw,24px)}
+nav .links{gap:12px}
+select{font:inherit;font-size:13px;color:var(--teal);background:white;border:1px solid #cddbe3;border-radius:7px;padding:6px 10px;cursor:pointer}
+.controls{display:flex;align-items:center;gap:12px}
+#rates .label small{font-size:12px}
+.compare{display:grid;gap:4px;font-size:13px}
+.compare div{display:flex;justify-content:space-between;color:var(--muted)}
+.compare div:first-child{color:var(--ink);font-weight:600}
+#freshness summary span{flex-wrap:wrap}
+#routeDetail td:last-child{font-weight:650}
+#ratePlots article{margin-top:10px}
+#costControl select{padding:4px 8px}
+#shipView button{padding-inline:10px}
+#shipping .toolbar{margin-top:8px}
+.compare span{font-weight:600}
+#rates .value{margin:3px 0 7px}
+#rates .note{border-top:1px solid #edf1f4;padding-top:6px;margin-top:10px}
+.tag{font-size:12px;color:var(--teal);background:#e2f3f0;border-radius:5px;padding:3px 7px;margin-left:7px;vertical-align:middle}
+#bridgeGrid .plot text{font-size:13px}
+#bridgeGrid .plot{height:clamp(215px,17vw,285px)}
+#bridgeGrid .plot svg{cursor:zoom-in}
+#bridgeGrid .legend{display:none}
+#bridgeGrid .note{font-size:13px}
+#bridgeGrid .note b{font-weight:600}
+#routeDetail tbody tr:first-child,#effects tbody tr:first-child{background:none;font-weight:400}
+#routeDetail tbody tr:hover,#effects tbody tr:hover{background:#e2eef9}
+#routeDetail th,#routeDetail td{padding:8px 5px}
+#routeDetail td:first-child,#effects td:first-child{font-weight:550}
+#split .mixrow{grid-template-columns:64px 1fr;margin:10px 0}
+#split .mix{height:23px;line-height:23px}
+#effects td{padding:7px 4px}
+#effects .legend{justify-content:space-between}
+.track{position:relative;width:clamp(80px,9vw,185px);height:15px;background:linear-gradient(90deg,#f2f6f9 49.5%,#bccbd6 49.5%,#bccbd6 50.5%,#f2f6f9 50.5%);border-radius:3px}
+.track i{position:absolute;height:100%;border-radius:2px}
+#lanes .note,#shipping .note{line-height:1.7}
+dialog .plot{height:67vh}
+@media(max-width:1350px){
+ nav{font-size:13px;gap:12px}nav .links{gap:8px;font-size:12px}
+ h1{font-size:16px;padding-right:12px}
+ #routeDetail{padding:12px}#routeDetail td,#routeDetail th{font-size:12px;padding:7px 3px}
+ .compare{font-size:12px}
+}
+@media(max-width:1150px){
+ nav .links strong{display:none}nav{gap:10px}nav .links{gap:7px}nav h1{font-size:15px;padding-right:9px}
+ #effects td,#effects th{font-size:12px;padding:6px 3px}
+}
+#finance [hidden]{display:none!important}
+#financeTabs{margin:12px 0;width:max-content}
+#financialDetail a{color:var(--teal);text-decoration:underline}
+#financialDetail .note{line-height:1.8}
+#fleet .note,#cost .note{line-height:1.75}
+#costControl{color:var(--muted);font-size:13px}
+#fleet .head .choices button{padding:3px 8px}
+#fleet .head .choices{margin-left:auto}
+#fleet .head .choices{flex-shrink:0}
+#costNote a{color:var(--teal);text-decoration:underline}
+@media(max-width:1160px){nav{gap:8px}}
+#port .note,#macro .note{line-height:1.75}
+#port a,#macro a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#macro [hidden]{display:none!important}
+#industryTable.events :is(th,td){text-align:left;white-space:normal;line-height:1.8;padding:12px}
+#industryTable.events tbody tr:first-child{background:transparent;font-weight:400}
+#industryTable.events td:first-child{font-weight:600;width:14%}
+#industryRange:empty{display:none}
+#highlights article{padding-block:10px}
+#highlights .delta svg{height:31px;width:36%}
+#highlights .delta{min-height:31px}
+#highlights .delta div{white-space:nowrap}
+#freshness{background:white;border:1px solid var(--line);padding:10px 15px}
+#freshness summary span{display:flex;gap:18px;align-items:center}
+#freshness summary small{margin-left:10px}
+.state{font-size:12px;font-weight:500;font-style:normal;white-space:nowrap}
+.state:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:currentColor}
+.s0{color:#107462}.s1,.revision{color:#98610d}.s2{color:#b2374b}
+#sourceGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0;gap:9px}
+#sourceGrid>div{background:#f5f8fb;border-radius:7px;padding:9px 11px;font-size:13px}
+#sourceGrid time{color:var(--ink)}
+#sourceGrid .row{flex-wrap:wrap;gap:2px;margin-bottom:3px}
+#freshness a{text-decoration:underline}
+#revisions p{padding:6px;font-size:13px}
+.revision{margin-left:3px}
+#cashCompare{background:#e7f3f3;border-left:3px solid var(--teal);margin:12px 0;padding:10px 16px;border-radius:6px}
+#cashCompare b{color:var(--teal)}
+#rates .note{line-height:1.7}
+@media(max-width:1200px){#sourceGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#highlights .delta svg{width:30%}}
+#analysisBar{border-top:1px solid #edf1f4;background:#fbfcfd}
+#analysisBar>.row{height:47px;max-width:1800px;padding:0 28px;margin:auto}
+#analysisBar label{font-weight:600;font-size:13px}
+.stepper{display:flex;align-items:center;background:white;border:1px solid #cedde5;border-radius:7px}
+.stepper select{border:0;padding:4px 7px;font-weight:650}
+.stepper button{font-size:19px;width:28px;line-height:28px;color:var(--teal)}
+#analysisBar .choices button{padding:3px 13px}
+#restoreQuarter{font-size:13px;color:var(--teal)}
+#analysisBar button:disabled,.choices button:disabled{opacity:.42;cursor:default}
+.fold{background:white;border:1px solid var(--line);padding:10px 15px;margin:12px 0 0;border-radius:9px}
+.fold>summary{font-size:13px;color:var(--teal);font-weight:600}
+.fold>.table{box-shadow:none;border:none;padding:0;margin-top:8px}
+.fold>.table>.head h3{font-size:13px;color:var(--muted)}
+#costCards[hidden],#industryTableFold.plain>summary{display:none}
+#industryTableFold.plain{padding-top:7px}
+main [hidden]{display:none!important}
+#shipping .toolbar{margin-bottom:0}
+@media(max-width:1200px){#analysisBar>.row{padding:0 18px}#analysisBar .controls{gap:8px}}
+#forecast .note{line-height:1.8}
+#forecast .note a,#forecast details a{color:var(--teal);text-decoration:underline}
+#forecast .head h3{white-space:nowrap}
+#forecast .cases{display:grid;grid-template-columns:1.03fr 1fr;gap:14px}
+#forecast .cases td,#forecast .cases th{padding:5px 7px}
+#forecast .cases td:nth-child(3),#forecast .cases th:nth-child(3){background:#e9f6f4;color:var(--teal);font-weight:650}
+#forecast .cases tr.total{font-weight:650;background:#f5f8fa}
+#forecast .cases .total td{padding-block:9px}
+#forecast input{width:clamp(70px,6.4vw,116px);font:inherit;text-align:right;padding:4px 6px;border:1px solid #cfdae3;border-radius:5px;background:white;color:var(--ink);appearance:textfield}
+#forecast input::-webkit-inner-spin-button{appearance:none}
+#forecast input:focus{outline:2px solid var(--teal)}
+#forecast input:invalid{border-color:var(--red);background:#fff1f1}
+#forecast input.changed{color:var(--blue);font-weight:600}
+#forecast .fxbar{font-size:13px;padding:10px 0 0;border-top:1px solid var(--line);margin-top:10px;line-height:1.9}
+#forecast .fxbar b{color:var(--teal)}
+#forecast .grid+.note{margin-top:10px}
+#forecast #eParams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#eParams label{color:var(--muted);font-size:13px}
+#forecast #eParams :is(input,select){width:100%;margin-top:5px;height:34px;padding:5px 8px;border:1px solid #cfdae3;border-radius:5px;font:inherit;font-weight:600;background:white;color:var(--ink)}
+#forecast #eParams .changed{color:var(--blue)}
+#forecast #eParams :invalid{border-color:#b74430}
+#forecast .driver td,#forecast .driver th{padding:8px 4px}
+#forecast .driver tr>:nth-child(3),#forecast .eBest{background:#e9f6f4;color:var(--teal);font-weight:650}
+#forecast .driver tbody tr:nth-last-child(-n+2){font-weight:650}
+#caseCards,#testMetrics{margin-bottom:14px}
+#caseCards article:nth-child(3) .value{font-size:clamp(18px,1.56vw,25px);line-height:1.9}
+#forecast .cases .fold{padding:7px 6px}
+#forecast .cases .note,#forecast .cases+.note,#forecast .fold+.note{margin-top:10px}
+#forecast .cases table{table-layout:fixed}
+#forecast .cases th:first-child{width:41%}
+#forecast .cases input{width:100%;max-width:116px}
+#driverCharts .plot{height:185px}
+#driverBridge{margin-top:14px}
+#driverBridge .value{font-size:clamp(21px,1.9vw,28px)}
+#forecast #eParams{margin:12px 0}
+#forecast #eResult .fxbar{margin-bottom:6px}
+#forecast .eBest{padding:4px 8px;border-radius:5px}
+@media(max-width:1230px){#forecast #eParams label{font-size:12px}}
+#forecast .warn{color:#966214}
+#forecast .cards article{padding-block:11px}
+#forecast summary span{font-size:13px}
+#forecast .fold summary{font-size:13px}
+@media(max-width:1230px){#forecast .cases td,#forecast .cases th{padding:5px 3px}#forecast .cases article{padding:12px}nav{gap:8px}}
+#parentBridge{margin-bottom:12px}
+#parentBody td:last-child{width:24%}
+#parentBody tbody tr:last-child{font-weight:650;background:#e9f6f4}
+#parentBody .track{width:100%}
+#parentBody{padding-top:8px}
+#industryExtra article:only-child{grid-column:1/-1}
+#fleetMore,#industryExtra{margin-top:12px}
+#macro .events th:nth-child(2),#macro .events td:nth-child(2){width:22%}
+#macro .events th:nth-child(3),#macro .events td:nth-child(3){width:19%}
+#macro .events th:last-child,#macro .events td:last-child{width:26%}
+#cashFold a,#returnFold a,#buyFold a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header><nav><h1><b>中远海控</b> 主看板</h1>
+<a href="#overview" class="active">概览</a><a href="#outlook">运价前瞻</a><a href="#forecast">业绩预测</a><a href="#finance">财务</a><a href="#shipping">航运经营</a><a href="#lanes">分航线</a><a href="#fleet">运力</a><a href="#port">码头</a><a href="#macro">供需</a>
+<div class="links"><a href="drewry-weekly.html">Drewry 周报</a><a href="alphaliner-weekly.html">Alphaliner 周报</a><a href="sse-weekly.html">SSE 周报</a><strong>主看板</strong></div></nav>
+<div id="analysisBar"><div class="row">
+<div class="controls"><label for="globalQuarter">分析季度</label>
+<div class="stepper"><button id="quarterBack" aria-label="上一季度">‹</button><select id="globalQuarter"></select><button id="quarterNext" aria-label="下一季度">›</button></div>
+<div class="choices" id="globalBasis"></div><button id="restoreQuarter">恢复最新</button></div>
+<small id="timeBasis"></small>
+</div></div></header>
+<main>
+<section id="overview">
+<div class="row"><h2>经营概览<small>601919.SH　01919.HK</small></h2><div class="controls"><time></time><div id="overviewMode" class="choices"></div></div></div>
+<details><summary><b>本季要点</b><span></span></summary><p></p></details>
+<div class="cards" id="highlights"></div>
+<details id="freshness"><summary><b>数据更新状态</b><span></span></summary>
+<div id="sourceGrid"></div>
+<div class="note">复核日是下一期的建议检查期限。状态按本地快照、上海日期与各来源的更新周期估算，超过周期仅提示复核。SCFI 和 CCFI 按交易所 <a href="https://www.sse.net.cn/cninfo/notice/index/202512/t20251205_1411578.jsp" target="_blank" rel="noopener">2026</a>、<a href="https://www.sse.net.cn/cninfo/notice/index/202611/t20261124_1480695.jsp" target="_blank" rel="noopener">2027</a> 年发布日历跳过停发日，其他来源按经验窗口判断。页面不自动抓取新数据。</div></details>
+<div class="row toolbar"><h3>最新行业周报</h3><small>不随财报季度变化 · 点击查看周报</small></div>
+<div class="cards" id="reports"></div>
+</section>
+<section id="outlook">
+<div class="row"><h2>季度运价前瞻<small></small></h2><small>CCFI 较上季全季为预测基准</small></div>
+<details><summary><b>运价变化</b><span></span></summary><p></p></details>
+<div class="cards" id="rates"></div>
+<details class="fold" id="rateTableFold"><summary>季度运价趋势与经营明细</summary>
+<div class="row toolbar"><h3>历史运价</h3><div class="choices" id="ratePeriod"></div></div>
+<div id="ratePlots"></div><article class="table" id="rateTable"></article>
+<div class="note">按发布日归季，停发周不补值。SCFI / CCFI 为同日比值的季度均值。WCI 仅用连续周报。前瞻季不展示事后财务结果。</div></details>
+</section>
+<section id="forecast">
+<div class="row"><h2>业绩预测<small></small></h2><div class="choices" id="forecastTabs"></div></div>
+<details><summary><b>测算口径</b><span></span></summary><p></p></details>
+<div id="forecastBody"></div>
+</section>
+<section id="finance">
+<div class="row"><h2>财务表现<small></small></h2><div class="choices" id="period"></div><div class="choices" id="cashPeriod" hidden></div></div>
+<div class="choices" id="financeTabs"></div>
+<div id="incomePanel">
+<div class="row toolbar"><div class="choices" id="measures"></div><small>悬停对照同一报告期 · 双击图表放大</small></div>
+<details id="parentBridge"><summary><b>归母变动归因</b><span></span></summary><div id="parentBody"></div></details>
+<div class="grid" id="finPlots"></div>
+<details class="fold"><summary>财务明细与口径</summary><article class="table" id="finTable"></article>
+<details id="revisions" hidden><summary><b>追溯调整</b><span>主表沿用原报告口径，查看归母净利润后续调整记录</span></summary><div></div></details>
+<div class="note">† 表示所属年度有后续追溯调整。历史业绩以各年当年年报为准。同比按表内同口径数据计算，后续追溯调整见财报工作簿「追溯调整」页。净利率按归母口径计算。</div></details>
+</div>
+<div id="financialDetail" hidden>
+<div class="cards" id="cashCards"></div>
+<div id="cashCompare" hidden></div>
+<div class="grid" id="cashPlots"></div>
+<div class="note" id="cashNote"></div>
+<details class="fold" id="cashFold"><summary>现金流明细</summary><article class="table" id="cashTable"></article></details>
+<details class="fold" id="returnFold" hidden><summary>分红实施与年报统计口径</summary><article class="table" id="paidTable"></article><article class="table" id="reportedTable"></article></details>
+<details class="fold" id="buyFold" hidden><summary>A/H 股回购批次、注销与 H 股逐日记录</summary><article class="table" id="batchTable"></article><article class="table" id="dailyTable"></article></details>
+</div>
+</section>
+<section id="shipping">
+<div class="row"><h2>航运经营与盈利分析<small></small></h2><div id="shipView" class="choices"></div></div>
+<div id="bridge">
+<details><summary><b>利润变化</b><span></span></summary><p></p></details>
+<div class="grid" id="bridgeGrid"></div>
+<div class="note">左图按航运 EBIT 分解货量与单箱盈利贡献，右图解释单箱 EBIT 变化。成本及其他损益包含航运业务营业成本和其他影响 EBIT 的项目。</div></div>
+<div id="unit" hidden>
+<div class="row toolbar"><h3>集团集装箱航运业务</h3><div class="choices" id="shipPeriod"></div></div>
+<details><summary><b>量价变化</b><span></span></summary><p></p></details>
+<div class="grid" id="shipPlots"></div>
+<details class="fold"><summary>航运经营明细与单箱收入口径</summary><article class="table" id="unitTable"></article>
+<div class="note">航运业务收入含航线以外收入。单箱 EBIT 与业务单箱收入均使用集团货量，EBIT 利润率以航运业务收入为分母。单箱收入减 EBIT 包含成本及其他损益。</div></details></div>
+<div id="cost" hidden>
+<div class="row toolbar"><span id="costControl"></span><div id="costRange" class="choices"></div></div>
+<details><summary><b>分析口径</b><span></span></summary><p></p></details>
+<div class="cards" id="costCards"></div>
+<div class="grid" id="costPlots"></div>
+<details class="fold" id="costTableFold"><summary>成本与盈利明细</summary><article class="table" id="costTable"></article></details>
+<div class="note" id="costNote"></div>
+</div>
+</section>
+<section id="lanes">
+<div class="row"><h2>分航线经营分析<small>集团口径 · 单季</small></h2><small id="laneContext"></small></div>
+<article class="table" id="routeDetail"></article>
+<details class="fold"><summary>近六季货量结构与各航线量价贡献</summary><div class="grid"><article id="split" class="stack"></article><article id="effects"></article></div>
+<div class="note">收入贡献统一用人民币计算，采用对称分解。国际航线的人民币单箱收入变化含汇率影响。各航线收入合计与航运业务总收入范围不同。</div></details>
+<details class="fold" id="laneHistory"><summary>分航线单箱收入趋势与年度结构</summary><div class="row toolbar"><h3>分航线单箱收入趋势</h3><div class="choices" id="laneRange"></div></div>
+<div class="grid" id="lanePlots"></div>
+<div class="row toolbar"><h3>年度航线结构</h3><small>所选季度及此前完整年度</small></div>
+<div class="grid"><article class="stack" id="routes"></article><article id="routeTable"></article></div></details>
+</section>
+<section id="fleet">
+<div class="row"><h2>公司运力与船队结构<small></small></h2><div class="choices" id="fleetRange"></div></div>
+<details><summary><b>运力变化</b><span></span></summary><p></p></details>
+<div class="cards" id="fleetCards"></div>
+<div class="grid" id="fleetPlots"></div>
+<details class="fold" id="fleetTableFold"><summary>全球份额、手持订单与船队快照明细</summary><div class="grid" id="fleetMore"></div><article class="table" id="fleetTable"></article></details>
+<div class="note">Alphaliner 按运营商统计，快照间隔不固定。标 * 的快照自有与租入之和不等于总运力，两项及自有占比留空。订单未扣未来退租与拆船。<a class="more" href="alphaliner-weekly.html">查看 Alphaliner 周报 ↗</a></div>
+</section>
+<section id="port">
+<div class="row"><h2>港口码头经营与毛利贡献<small></small></h2><div class="controls"><div class="choices" id="portView"></div><div class="choices" id="portPeriod"></div></div></div>
+<details><summary><b>经营变化</b><span></span></summary><p></p></details>
+<div class="cards" id="portCards"></div><div class="grid" id="portPlots"></div>
+<details class="fold" id="portTableFold"><summary>码头业务明细</summary><article class="table" id="portTable"></article></details><div class="note" id="portNote"></div>
+</section>
+<section id="macro">
+<div class="row"><h2>行业供需与政策环境<small></small></h2><div class="choices" id="industryTabs"></div></div>
+<div class="row toolbar"><div class="choices" id="industryRange"></div><small id="industryCaption"></small></div>
+<div class="cards" id="industryCards"></div>
+<div class="grid" id="industryPlots"></div>
+<details class="fold" id="industryMore"><summary>分地区出口与欧美制造业 PMI</summary><div class="grid" id="industryExtra"></div></details>
+<details class="fold" id="industryTableFold"><summary>行业数据明细</summary><article class="table" id="industryTable"></article></details>
+<div class="note" id="industryNote"></div>
+</section>
+<footer class="row">中远海控 · 公司定期报告及行业周报　金额除特别说明外均为人民币<a href="#overview">返回顶部 ↑</a></footer>
+</main>
+<dialog aria-label="图表放大"></dialog>
+<script>
+__DATA_JS__
+const $=s=>document.querySelector(s),last=a=>a.at(-1);
+const S=__SERIES__,F=__FIN__,R=__ROUTE__,M=__MACRO__,C=__COST__.annual,P=__PORT__;
+const colors=['#106570','#326bbb','#cc4055','#d18a23','#7960af'];
+const fmt=(v,n=2)=>Number.isFinite(v)?v.toLocaleString('zh-CN',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';
+const change=(x,y)=>Number.isFinite(x)&&y>0?(x/y-1)*100:null;
+function delta(v,suffix='%'){
+ if(!Number.isFinite(v))return '—';
+ return `<span class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${fmt(v)}${suffix}</span>`;
+}
+function choices(el,labels,initial,select){
+ el.innerHTML='';
+ labels.forEach((text,i)=>{
+   const b=document.createElement('button');b.textContent=text;el.append(b);
+   b.onclick=()=>{for(const k of el.children){k.classList.toggle('on',k===b);k.setAttribute('aria-pressed',k===b)}select(i)};
+ });
+ el.children[initial].click()
+}
+function summary(id,short,long){
+ $(id+' summary span').innerHTML=short;$(id+' details p').innerHTML=long;
+}
+function spark(arr,color){
+ if(!Number.isFinite(last(arr)))return '';
+ const vs=arr.filter(Number.isFinite),min=Math.min(...vs),span=Math.max(...vs)-min||1;
+ const path=arr.map((v,i)=>v==null?'':(i&&arr[i-1]!=null?'L':'M')+(3+i*110/(arr.length-1||1))+' '+(33-(v-min)*28/span)).join(' ');
+ return `<svg viewBox="0 0 116 38" aria-hidden="true"><path d="${path}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/><circle cx="113" cy="${33-(last(arr)-min)*28/span}" r="3" fill="${color}"/></svg>`;
+}
+function cards(id,items,lag=1,label='同比'){
+ $(id).innerHTML=items.map(([name,unit,arr,pp],i)=>{
+ const v=last(arr),prev=arr.at(-1-lag),color=colors[i%4];
+ return `<article style="--c:${color}"><div class="label">${name}</div><div class="value">${fmt(v)}<small>${unit}</small></div>
+ <div class="delta"><div>${label} ${pp?(Number.isFinite(v)&&Number.isFinite(prev)?delta(v-prev,' 个百分点'):'—'):delta(change(v,prev))}</div>${spark(arr.slice(-12),color)}</div></article>`
+ }).join('')
+}
+function rows(dates,cols){
+ return dates.map((d,t)=>({d,t,...Object.fromEntries(Object.entries(cols).map(([k,arr])=>[k,arr[t]]))}))
+}
+const values=(rows,key)=>rows.map(r=>r[key]).filter(Number.isFinite);
+function append(parent,html){
+  const el=document.createElement('article');
+  $(parent).append(el);
+  el.innerHTML=html;
+  return el;
+}
+const charts=[];
+document.addEventListener('toggle',event=>{
+  const el=event.target;
+  if(el.tagName==='DETAILS'&&el.open)requestAnimationFrame(()=>{
+    for(const c of charts)if(el.contains(c.plot))draw(c);
+  });
+},true);
+const observer=new ResizeObserver(entries=>{
+  for(const e of entries){
+    const c=charts.find(x=>x.plot===e.target);
+    if(c && e.contentRect.width)draw(c);
+  }
+});
+function chart(parent,title,unit,group,series){
+  const el=append(parent,`<div class="head"><h3>${title}</h3><small>${unit}</small><button class="zoom" title="放大图表" aria-label="放大${title}">⛶</button></div>
+   <div class="legend"></div><div class="plot"></div><div class="note"></div>`);
+  const plot=el.querySelector('.plot'),legend=el.querySelector('.legend'),zoom=el.querySelector('.zoom');
+  const c={el,plot,group,unit,series,rows:[],note:el.querySelector('.note')};
+  charts.push(c);observer.observe(plot);
+  for(const s of series){
+    const btn=document.createElement('button');
+    btn.className='key';
+    btn.style.setProperty('--c',s.color);
+    btn.textContent=s.name;
+    if(series.length>1){
+      btn.title='点击显示或隐藏';
+      btn.onclick=()=>{
+        if(!s.hide&&series.filter(x=>!x.hide).length===1)return;
+        s.hide=!s.hide;
+        btn.classList.toggle('off',s.hide);
+        draw(c);
+      };
+    }else {
+      btn.disabled=true;
+      btn.style.cursor='default';
+    }
+    legend.append(btn);
+  }
+  const dialog=$('dialog'),placeholder=document.createComment(title);
+  zoom.onclick=plot.ondblclick=()=>{
+    if(dialog.open){dialog.close();return}
+    clearTips();
+    el.replaceWith(placeholder);
+    dialog.append(el);
+    zoom.textContent='×';
+    zoom.title='关闭';zoom.setAttribute('aria-label','关闭');
+    dialog.onclose=()=>{
+      clearTips();
+      placeholder.replaceWith(el);
+      zoom.textContent='⛶';
+      zoom.title='放大图表';zoom.setAttribute('aria-label','放大'+title);
+      draw(c);
+    };
+    dialog.showModal();
+    draw(c);
+  };
+  plot.onmousemove=e=>{
+    if(!c.x)return;
+    const px=e.clientX-plot.getBoundingClientRect().left;
+    const row=c.rows.reduce((a,b)=>Math.abs(c.x(a)-px)<Math.abs(c.x(b)-px)?a:b);
+    for(const target of charts)if(target.group===group&&(!dialog.open||target===c))hover(target,row);
+  };
+  plot.onmouseleave=clearTips;
+  return c;
+}
+function clearTips(){document.querySelectorAll('.tip,.cross,.dot').forEach(el=>el.remove())}
+function display(c,v){return fmt(v,c.group==="costFX"?4:2)+(v!=null&&c.unit==='%'?'%':'')}
+function hover(c,r){
+  c.plot.querySelectorAll('.tip,.cross,.dot').forEach(el=>el.remove());
+  if(!c.x)return;
+  const px=c.x(r);
+  for(const s of c.series)if(!s.hide&&r[s.key]!=null)c.plot.insertAdjacentHTML('beforeend',`<i class="dot" style="left:${px}px;top:${c.y(r[s.key])}px;background:${s.color}"></i>`);
+  const lines=c.series.filter(s=>!s.hide).map(s=>(c.group==='finance'&&c.series.length===1?c.el.querySelector('h3').textContent:s.name)+'　'+display(c,r[s.key])).join('<br>');
+  c.plot.insertAdjacentHTML('beforeend',`<div class="cross" style="left:${px}px"></div><div class="tip">${r.d}<br>${lines}${c.extra?'<br>'+c.extra(r):''}</div>`);
+  const tip=c.plot.lastChild;
+  tip.style.left=(px+tip.offsetWidth+12>c.plot.clientWidth?px-tip.offsetWidth-9:px+9)+'px';
+}
+function draw(c){
+  if(c.plot?.closest('details:not([open])'))return;
+  if(c.custom){c.custom();return}
+  const {plot,rows}=c,series=c.series.filter(s=>!s.hide);
+  const vals=series.flatMap(s=>values(rows,s.key));
+  const w=plot.clientWidth,h=plot.clientHeight,left=57,right=w-(c.volume?55:18),bottom=h-28;
+  if(!vals.length || !w){plot.textContent='所选区间暂无数据';c.x=null;return}
+  const lo=Math.min(...vals),hi=Math.max(...vals);
+  const pad=(hi-lo||Math.abs(hi)||1)*.09;
+  const min=lo<0?lo-pad:Math.max(0,lo-pad),max=hi+pad;
+  const x=r=>rows.length===1?(left+right)/2:left+(right-left)*(r.t-rows[0].t)/(last(rows).t-rows[0].t||1);
+  const y=v=>bottom-(bottom-11)*(v-min)/(max-min);
+  c.x=x;c.y=y;
+  let svg=`<svg width="${w}" height="${h}" role="img" aria-label="${c.el.querySelector('h3').textContent}">`;
+  function tick(v){
+    const label=fmt(v===0?0:v,gap<1?2:gap%1?1:0);
+    svg+=`<path d="M${left} ${y(v)}H${right}" stroke="${v===0?'#acbcca':'#e7edf2'}"/><text x="${left-9}" y="${y(v)+4}" text-anchor="end">${label}</text>`;
+  }
+  const step=(max-min)/4,base=10**Math.floor(Math.log10(step));
+  const gap=[1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*base>=step*.85)*base;
+  for(let i=Math.ceil(min/gap);i<=Math.floor(max/gap);i++)tick(i*gap);
+  // Leave room at both ends for full dates, including the most recent period.
+  const stride=Math.max(1,Math.ceil(88*(rows.length-1)/(right-left)));
+  const indices=[0];
+  for(let i=stride;i<rows.length-1;i+=stride){
+    const edge=String(rows[i].d).length>=10?130:87;
+    if(right-x(rows[i])>=edge && x(rows[i])-x(rows[last(indices)])>=(indices.length===1?edge:82))indices.push(i);
+  }
+  if(rows.length>1)indices.push(rows.length-1);
+  for(const i of indices){
+    const r=rows[i];
+    svg+=`<text x="${x(r)}" y="${h-5}" text-anchor="${i===rows.length-1?'end':i?'middle':'start'}">${r.d}</text>`;
+  }
+  if(c.volume){
+    const limit=Math.max(5,Math.ceil(Math.max(...values(rows,'yoy').map(Math.abs))/5)*5);
+    const mid=(bottom+11)/2,scale=(bottom-11)/(2*limit);
+    const bw=Math.min(26,(right-left)/rows.length*.56);
+    for(const r of rows)if(Number.isFinite(r.yoy)){
+      const height=r.yoy*scale;
+      svg+=`<rect x="${x(r)-bw/2}" y="${mid-Math.max(0,height)}" width="${bw}" height="${Math.abs(height)}" rx="2" fill="${height>=0?'#cc3046':'#148259'}" opacity=".19"/>`;
+    }
+    svg+=`<path d="M${left} ${mid}H${right}" stroke="#a6b6bf" stroke-dasharray="3 3"/>`;
+    for(const v of [-limit,0,limit])svg+=`<text x="${right+16}" y="${mid-v*scale+4}">${v}%</text>`;
+  }
+  for(const s of series){
+    let path='',prev=false,end;
+    for(const r of rows){
+      const v=r[s.key];
+      if(v==null){prev=false;continue}
+      path+=(prev?'L':'M')+x(r)+' '+y(v);
+      prev=true;end=r;
+    }
+    if(!end)continue;
+    svg+=`<path d="${path}" stroke="${s.color}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>`;
+    for(const r of rows){
+      if(r[s.key]==null || (rows.length>24 && r!==end))continue;
+      const cx=x(r),cy=y(r[s.key]);
+      if(s.key==='order'&&r.orderEstimate){
+        svg+=`<path d="M${cx} ${cy-5}l5 5 -5 5 -5 -5Z" fill="${r.orderBasis==='插值'?'white':s.color}" stroke="${s.color}" stroke-width="1.8"/>`;
+      }else{
+        svg+=`<circle cx="${cx}" cy="${cy}" r="${r===end?4.5:3}" fill="${r===end?s.color:'white'}" stroke="${r===end?'white':s.color}" stroke-width="1.7"/>`;
+      }
+    }
+  }
+  plot.innerHTML=svg+'</svg>';
+}
+
+function line(parent,group,title,unit,data,defs,foot=''){
+ const series=defs.map(([key,name,color],i)=>({key,name,color:colors[color??i]}));
+ const c=chart(parent,title,unit,group,series);c.rows=data;
+ c.el.classList.add('trend');
+ c.note.textContent=foot;
+ c.el.querySelectorAll('.key').forEach((b,i)=>{
+   const v=last(data)[series[i].key];
+   b.insertAdjacentHTML('beforeend',`<b>${display(c,v)}</b>`)
+ });
+ draw(c);return c
+}
+function reset(id){
+ for(let i=charts.length-1;i>=0;i--)if($(id).contains(charts[i].el)){observer.unobserve(charts[i].plot);charts.splice(i,1)}
+ $(id).replaceChildren();
+}
+function table(el,title,labels,body,limit=5){
+ let open=false;
+ function render(){
+  el.innerHTML=`<div class="head"><h3>${title}</h3>${body.length>limit?`<button class="more">${open?'收起':'查看全部 '+body.length+' 期'} ${open?'︿':'﹀'}</button>`:''}</div>
+  <table><thead><tr>${labels.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${body.slice(0,open?body.length:limit).map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const btn=el.querySelector('button');if(btn)btn.onclick=()=>{open=!open;render()};
+ }
+ render()
+}
+function stack(el,title,dates,names,vals){
+ el.innerHTML=`<div class="head"><h3>${title}</h3><small>占比 %</small></div><div class="legend">${names.map((name,i)=>`<span class="key" style="--c:${colors[i]}">${name}</span>`).join('')}</div>`+
+ dates.map((d,j)=>`<div class="mixrow"><b>${d}</b><div class="mix">${names.map((name,i)=>{
+ const v=vals[i][j];return `<span style="background:${colors[i]};width:${v}%" title="${d} · ${name} ${fmt(v,1)}%">${fmt(v,1)}</span>`
+ }).join('')}</div></div>`).join('')
+}
+__PERIOD_JS__
+__OVERVIEW_JS__
+$('#reports').innerHTML=__PULSE__.map(x=>`<a href="${x.href}"><div class="row"><b>${{DREWRY:'Drewry',ALPHALINER:'Alphaliner'}[x.tag]||x.tag}</b> · ${x.name}<span class="arrow">↗</span></div>
+<div class="row stats">${x.items.map(([n,v])=>`<span>${n}<strong>${v}</strong></span>`).join('')}</div><small>${x.asof}</small></a>`).join('');
+const finSets=[
+ [['rev','营业收入','亿元',0],['np','归母与扣非净利润','亿元',2]],
+ [['gm','毛利率','%',0],['nm','归母净利率','%',1]],
+ [['roe','摊薄 ROE','%',0],['eps','基本每股收益','元 / 股',1]]
+];
+function parentBridge(annual,mode){
+ const data=report.scope(annual?F.annual:F.q);
+ const cur=last(data),old=data.at(-1-(annual?1:report.lag));
+ const label=$('#parentBridge summary span'),body=$('#parentBody');
+ body.replaceChildren();
+ if(!cur.bridge||!old?.bridge){
+   label.textContent=cur.period+' · 缺少'+mode+'可比财报，暂不分解';return;
+ }
+ const parts=[['ship','航运 EBIT'],['other','其他税前损益及抵销'],['tax','所得税影响'],['minority','少数股东损益影响']];
+ const diff=k=>cur.bridge[k]-old.bridge[k];
+ const total=cur.np-old.np;
+ if(Math.max(Math.abs(cur.bridge.basis),Math.abs(old.bridge.basis))>1e-7)parts.push(['basis','分季口径调整']);
+ const rest=total-diff('ship');
+ label.innerHTML=`${cur.period} 归母${mode}变动 ${delta(total,' 亿元')}，航运 EBIT 贡献 ${delta(diff('ship'),' 亿元')}，其余合计 ${delta(rest,' 亿元')}。`;
+ const link=x=>`<a class="more" target="_blank" rel="noopener" href="${x.bridge.url}">${x.period} ↗</a>`;
+ const max=Math.max(...parts.map(([k])=>Math.abs(diff(k))),.001);
+ body.innerHTML=`<table><thead><tr><th>项目 · 亿元</th><th>${link(old)}</th><th>${link(cur)}</th><th>${mode}贡献</th><th>变动方向</th></tr></thead><tbody>
+ ${parts.map(([k,n])=>`<tr><td>${n}</td><td>${fmt(old.bridge[k],4)}</td><td>${fmt(cur.bridge[k],4)}</td><td>${delta(diff(k),'')}</td><td><div class="track"><i style="left:${50+Math.min(diff(k),0)*50/max}%;width:${Math.abs(diff(k))*50/max}%;background:var(--${diff(k)<0?'green':'red'})"></i></div></td></tr>`).join('')}
+ <tr><td>归母净利润</td><td>${fmt(old.np,4)}</td><td>${fmt(cur.np,4)}</td><td>${delta(total,'')}</td><td></td></tr></tbody></table>
+ <div class="note">按财报人民币口径计算。其他税前损益及抵销为集团利润总额减航运 EBIT。所得税和少数股东损益按对归母的影响列示，费用增加为负。${annual?'':'单季由本年累计差分，与财务主表分季值的差异单列。'}分项按未取整值加总。</div>`;
+}
+let view=0;
+choices($('#period'),['近 8 季','近 12 季','全部季度','年度'],1,i=>{
+ const annual=i===3,data=report.scope(annual?F.annual:F.q).slice(-([8,12,Infinity,Infinity][i])).map((r,t)=>({...r,d:r.period,t}));
+ $('#incomePanel').dataset.title=data[0].d+' — '+last(data).d+(annual?' · 年报':' · 单季');
+ if(!$('#incomePanel').hidden)$('#finance h2 small').textContent=$('#incomePanel').dataset.title;
+ const mode=annual?'同比':report.label;
+ if(mode==='环比')for(const row of data){
+   const prior=F.q[F.q.findIndex(x=>x.period===row.d)-1];
+   row.rev_yoy=change(row.rev,prior?.rev);
+   row.np_yoy=change(row.np,prior?.np);
+ }
+ parentBridge(annual,mode);
+ const modes=['营收与利润','利润率','ROE 与 EPS'].slice(0,annual?3:2);
+ choices($('#measures'),modes,view<modes.length?view:0,j=>{
+   view=j;reset('#finPlots');
+   for(const [key,name,unit,col] of finSets[j]){
+     const series=key==='np'?[['np','归母',2],['deduct','扣非归母',1]]:[[key,last(data).d,col]];
+     const c=line('#finPlots','finance',name,unit,data,series);
+     if(key==='np'||key==='rev')c.extra=x=>mode+'增速　'+delta(x[key+'_yoy']);
+   }
+ });
+ const labels=['报告期','营收（亿）','营收'+mode,'归母（亿）','归母'+mode,'扣非（亿）','毛利率','归母净利率'];
+ if(annual)labels.push('经营现金流（亿）','负债率','ROE','EPS');
+ const revisions=__QUARTERLY__.overview.adjustments;
+ const affected=data.filter(x=>revisions[x.d.slice(0,4)]);
+ $('#revisions').hidden=!affected.length;
+ $('#revisions div').innerHTML=Object.entries(revisions).filter(([y])=>affected.some(x=>x.d.startsWith(y))).map(([y,items])=>'<p><b>'+y+' 年</b>　'+items.map(x=>x.report+'　'+fmt(x.old,4)+' → '+fmt(x.new,4)+' 亿元（'+x.reason+'）').join('<br>　　　　　　')+'</p>').join('');
+ const periodLabel=d=>revisions[d.slice(0,4)]?d+'<span class="revision" title="所属年度后续有追溯调整，详见表下记录">†</span>':d;
+ table($('#finTable'),annual?'年度财务明细':'单季财务明细',labels,data.slice().reverse().map(r=>[periodLabel(r.d),fmt(r.rev),delta(r.rev_yoy),fmt(r.np),delta(r.np_yoy),fmt(r.deduct),fmt(r.gm)+'%',fmt(r.nm)+'%',...(annual?[fmt(r.ocf),fmt(r.dar)+'%',fmt(r.roe)+'%',fmt(r.eps)]:[])]))
+});
+report.render(()=>{
+ const annual=$('#period button:last-child');
+ annual.disabled=!report.scope(F.annual).length;
+ annual.title=annual.disabled?'所选季度前暂无完整年度':'';
+ const current=$('#period .on');
+ (current.disabled?$('#period button:nth-child(2)'):current).click();
+});
+__PORT_INDUSTRY_JS__
+__FLEET_COST_JS__
+__ANALYSIS_JS__
+__FORECAST_JS__
+__FINANCIAL_JS__
+const tabs=[...document.querySelectorAll('nav a[href^="#"]')];
+function active(){
+ const atBottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+ const current=atBottom?last(tabs):tabs.filter(a=>$(a.hash).getBoundingClientRect().top<=128).at(-1)||tabs[0];
+ tabs.forEach(a=>a.classList.toggle('active',a===current))
+}
+addEventListener('scroll',active,{passive:true});active();
+$('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()};
+</script>
+</body>
+</html>

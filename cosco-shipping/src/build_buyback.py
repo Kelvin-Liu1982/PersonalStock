@@ -17,7 +17,7 @@ from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "数据源", "中远海控_回购明细.xlsx")
+OUT = os.path.join(ROOT, "output", "中远海控_回购历史对照.xlsx")
 
 HEAD_FILL = PatternFill("solid", fgColor="1F2733")
 HEAD_FONT = Font(color="FFFFFF", bold=True, size=11)

@@ -27,8 +27,8 @@ Drewry 四大追踪器 → 本地 Excel 落库
 
 用法
 ----
-  python src/drewry_ingest.py 数据源/drewry_2026-12-04.json          # 写入
-  python src/drewry_ingest.py 数据源/drewry_2026-12-04.json --dry-run # 只打印
+  python src/drewry_ingest.py /tmp/drewry_import.json          # 写入
+  python src/drewry_ingest.py /tmp/drewry_import.json --dry-run # 只打印
 """
 from __future__ import annotations
 

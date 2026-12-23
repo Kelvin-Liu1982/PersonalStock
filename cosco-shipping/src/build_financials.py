@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-构建中远海控(601919/01919) 2021-2025 年度 + 2021Q1~2026Q1 季度 核心财务数据 Excel。
+生成旧版接口对照表，禁止覆盖年报复核主表。
+中远海控(601919/01919) 2021-2025 年度 + 2021Q1~2026Q1 季度 核心财务数据 Excel。
 
 重要口径说明（本文件解决的核心问题）：
   季报原始披露为【累计值】——
@@ -28,7 +29,7 @@ from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT = os.path.join(ROOT, "数据源", "中远海控_财报核心数据.xlsx")
+OUT = os.path.join(ROOT, "output", "中远海控_东财历史对照.xlsx")
 CACHE = os.path.join(ROOT, "财报原始数据_缓存.json")
 
 # ---------- 1) 抽取东方财富业绩报表（带回退缓存） ----------
