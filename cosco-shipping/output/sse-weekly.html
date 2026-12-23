@@ -24,7 +24,8 @@ section{scroll-margin-top:70px;margin:18px 0 30px}
 .row,.head,.delta{justify-content:space-between;gap:8px}
 h2{font-size:20px}
 h2 small{font-size:13px;color:var(--muted);font-weight:400;margin-left:12px}
-time{font-size:13px;color:var(--muted)}
+time{font-size:12px;color:var(--muted);text-align:right;line-height:1.55}
+time b{color:var(--teal);font-size:13px}
 details{background:#e7f3f3;border-left:3px solid var(--teal);border-radius:5px 9px 9px 5px;margin:11px 0 14px;padding:11px 16px}
 summary{list-style:none;cursor:pointer;gap:18px;font-weight:500}
 summary::-webkit-details-marker{display:none}
@@ -90,7 +91,7 @@ dialog::backdrop{background:#152c41a3}
 dialog .plot{height:70vh}
 @media(max-width:1200px){td,th,#history td{padding:5px 3px;font-size:12px}td span{min-width:53px;font-size:11px}article{padding:12px}.delta{font-size:12px}main,nav{padding:0 18px}}
 </style>
-<header><nav><h1><b>SSE</b> 运价周报</h1><a class="active" href="#sseidx">综合指数</a><a href="#sseroute">分航线</a>
+<header><nav><h1><b>SSE</b> 周报</h1><a class="active" href="#sseidx">综合指数</a><a href="#sseroute">分航线</a>
 <div class="links"><a href="drewry-weekly.html">Drewry 周报</a><a href="alphaliner-weekly.html">Alphaliner 周报</a><strong>SSE 周报</strong><a href="cosco-dashboard.html">返回主看板 ↗</a></div></nav></header>
 <main>
 <section id="sseidx">
@@ -130,7 +131,7 @@ function streak(a,k){
   return n>1?'连'+(sign>0?'涨':'跌')+n+'期':'';
 }
 function overview(id,a,title,body){
-  $(id+' time').textContent='上海航运交易所　·　更新至 '+last(a).d;
+  $(id+' time').innerHTML='数据截止 <b>'+last(a).d+'</b><br>上海航运交易所 · 每周五';
   $(id+' summary').innerHTML='<b>本期要点</b>'+title;
   $(id+' details p').innerHTML=body;
 }

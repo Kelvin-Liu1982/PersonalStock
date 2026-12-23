@@ -515,11 +515,11 @@ def weekly_page(name, title, sections, foot, sync=False):
     reports = "".join(f'<strong>{label} 周报</strong>' if label == name else
                       f'<a href="{label.lower()}-weekly.html">{label} 周报</a>'
                       for label in ("Drewry", "Alphaliner", "SSE"))
-    button = ('<button class="al-sync-btn" id="al-btn" onclick="syncAlphaliner(this)">'
-              '同步 Alphaliner TOP100</button>') if sync else ""
+    # 手动同步 Alphaliner TOP100 按钮暂时完全移除（不渲染按钮与配套脚本）
+    button = ""
     return (page.replace("__NAME__", name).replace("__TITLE__", title)
             .replace("__SECTIONS__", links).replace("__REPORTS__", reports)
-            .replace("__BUTTON__", button).replace("__SYNC__", AL_SYNC_BLOCK if sync else "")
+            .replace("__BUTTON__", button).replace("__SYNC__", "")
             .replace("__BODY__", "".join(body for _, _, body in sections) + foot))
 
 
