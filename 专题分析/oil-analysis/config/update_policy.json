@@ -1,0 +1,24 @@
+{
+  "aeoEdition":2026,
+  "inputs":{
+    "rig_count":["src.fetch.supply.rig_count","*.xlsx"],
+    "opec_momr":["src.fetch.supply.oecd_stocks","*.pdf"],
+    "eia_steo":["src.extract.eia_steo_price","*.pdf"],
+    "iea_oil":["src.extract.iea_oil","*.pdf","--write"],
+    "eia_aeo":["src.extract.eia_aeo","*.xlsx","--write"],
+    "pmi_manufacturing.xlsx":["src.fetch.demand.pmi_gdp",""],
+    "cn_crude_import and processing.xlsx":["china",""]
+  },
+  "manual":{
+    "ieaOmrMonths":["IEA OMR",15,0],
+    "opecMomrMonths":["OPEC MOMR",15,0],
+    "eiaSteoMonths":["STEO 需求",15,0],
+    "eiaSteoPriceMonths":["STEO Table 2",15,0],
+    "rigMonths":["钻井平台",10,1],
+    "oecdMonths":["OECD 库存",15,2],
+    "pmiMonths":["PMI",8,1],
+    "cnImportMonths":["中国进口",15,1],
+    "cnProcMonths":["中国加工",20,1],
+    "imfWoeMonths":["IMF WEO",25,0,[1,4,7,10]]
+  }
+}

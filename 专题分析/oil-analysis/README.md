@@ -7,10 +7,22 @@
 
 ---
 
+当前离线测试入口及旧脚本迁移关系见[动态测试验证报告](docs/dynamic_test_validation.md)。下文历史记录中的旧图表脚本仅供追溯。
+
+使用 `.venv/bin/python tools/run_offline_tests.py` 在临时副本中运行离线回归。分组命令、依赖和验证结果见 [P2 测试改造报告](docs/p2_test_validation.md)。
+
 ## 快速开始
 
+[自动更新与离线验收](docs/automatic_updates.md) · [运行报告](output/oil_update.json)
+
+后台任务未启用。`python run.py check` 查看待办，`python run.py update` 按期更新，`python run.py status` 查看运行结果。
+
+[周批次、数据治理和动态分析](docs/weekly_analysis.md) · [数据目录](output/oil_data_inventory.html) · [分析导出](output/oil_analysis.json)
+
+构建需要 Node.js。七组日度数据随 EIA 新周报集中采集，保留日频观测。
+
 ```bash
-# 1) 日常刷新：抓线上数据 + 重新渲染（不需要任何第三方库）
+# 1) 周报发布后采集并生成看板、分析与目录
 python run.py build
 
 # 2) 本地预览
@@ -70,14 +82,9 @@ python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
 │   │   ├── geo/                OVX（Yahoo ^OVX）
 │   │   ├── macro/              美元指数、联邦基金利率、10Y 国债
 │   │   ├── shocks/             跳变事件与已实现波动率
-│   │   └── news/
-│   │       ├── argus.py        原油快讯整页完整抓取 → news.json 的 crudeNews（优先无头浏览器通道，回落 urllib + WAF 探测）
-│   │       └── __init__.py
-│   ├── tools/
-│   │   └── fetch_argus_news.cjs  Node 无头浏览器渲染脚本（playwright-core + chromium-1217，绕过 AWS WAF）
 │   ├── score/
-│   │   ├── dims.py     五维压力分模型（0–100）与综合分
-│   │   └── geo.py      地缘恐慌指数 I_geo（0–4），渲染期计算
+│   │   ├── governance.js    指标归属、时效与权重
+│   │   └── engine.js        逐日评分与贡献计算
 │   ├── pipeline/
 │   │   ├── build_dataset.py    ETL 编排：抓取 → 派生 → 打分 → 汇总 → 注入
 │   │   └── build_html.py       渲染单文件 HTML
@@ -87,7 +94,6 @@ python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
 │   ├── raw/            原始下载件（MOMR / OMR / STEO / WOO /《Oil 20XX》/《AEO 20XX》PDF · AEO Narrative Figures xlsx、Rig Count Excel、中国原油 xlsx、制造业 PMI xlsx）—— 不可再生，务必保留；文件名不要手工改（管线按文件名解析期号）
 │   ├── processed/      各抓取器解析后的中间产物，可由 raw 完全重算
 │   └── dataset/        合并后的域数据，按主题分文件 —— build_html 的唯一输入
-│       └── news.json   原油快讯（crudeNews + crudeNewsMeta），半手工域，baseDate=2026-10-14
 │
 ├── assets/vendor/      前端库原件（Chart.js + ECharts），构建时复制到 output/vendor/
 └── output/             发布产物（单文件 HTML + vendor），全部可重建，已 gitignore
@@ -103,24 +109,45 @@ pdfplumber
 
 1. **价格基准** — Brent / WTI / 汽油价，并由此确定**日度日期轴**
 2. **跨维派生** — 收益率、20 日年化波动率、裂解价差、BW 价差（其余四维都要引用）
-3. **各维度抓取** — 供给侧 / 地缘 / 宏观 / 突发，各产出本维度序列与预警
+3. **各维度抓取** — 供给侧 / 地缘 / 宏观 / 突发，各产出本维度序列
 4. **压力分** — `src/score/dims.py` 统一计算五维 0–100 与综合分
-5. **汇总** — 预警合并、相关系数矩阵、KPI
+5. **汇总** — 相关系数矩阵、KPI
 6. **离线注入** — 读 `data/processed/*.json`，拼上无 API 的离线数据
 
 ---
 
+## 市场总览
+
+总览由 `overview_data.js` 读取带日期的观察值，`overview.js` 负责桌面端的多视图和跳转。供给、需求、地缘、宏观和其他突发方向只读各自的既有结果，未引入合成方向或额外评分。
+
+- 1D 和 5D 按有效观测回溯。日历月和年取目标日或之前最近有效观测。历史不足时卡片变化留空，图表展示可用区间及起止日期。双油累计收益使用共同报价日，回撤从区间内滚动高点计算。
+- 价格、OVX、宏观指标和价差复用关联性模块的原始日期。RV20 使用其他突发模块的完整窗口。历史分位排除当前值，至少需要 20 个先前样本。库存展示前五年同周或同月位置，至少三个可比样本，预测期剩余产能不参与历史排名。
+- 综合风险、模型评分依据、贡献使用既有模型记录。瀑布图的 1、5、20、60 期独立于顶部区间，贡献变化等于各维度评分变化乘原权重。按未舍入值加总，局部放大纵轴并标注实际值。历史评分未重算。
+- 日度数据落后超过 7 天、周报超过 14 天、一般月度数据超过 2 个月提示核验。机构预测单独检查发布周期。
+- 使用 `.venv/bin/python run.py html` 离线构建，`node tools/verify_overview_data.js` 校验口径。安装 Playwright 的环境使用 `node tools/verify_overview.js` 校验区间、图表、跳转、旧快照和桌面宽度，支持 `CHROMIUM_PATH` 指定浏览器。
+
+### 桌面端图表导航
+
+| 模块 | 操作 |
+|---|---|
+| 市场总览 | 展开贡献表的维度行核对评分明细，点击独立方向跳转专题。价差卡直达地缘政治。 |
+| 供给侧 | 全球产量的「产量变化归因」展示分项贡献。钻井图可切换全球、区域及国家明细。 |
+| 需求侧 | 美国汽油供需图可选库存、表观需求或零售端价差。 |
+| 地缘政治 | 通过供应缓冲链接查看供给侧的剩余产能预测。 |
+| 宏观金融 | 利率与利差共用图表。Brent 联动对照近 20 个共同观测期，统计详情进入关联性。 |
+| 其他突发 | 价格冲击图可切换频率与方向或异常日历，点击日历可定位原始价格。 |
+| 关联性 | 滚动相关性与稳定性共用周期设置，强度分位取绝对值计算。 |
+| 未来展望 | 需求预测与修订、机构分歧两图共用报告口径与目标年。两年累计变化需同期报告。 |
+
+### 市场总览的独立方向研判
+
+短期比较商业原油库存和汽油消化，中期比较全球产量和中国加工与进口，中长期比较石油钻井和需求前瞻。每个来源只使用一次。同源结论冲突、缺期或过期时暂停该期限研判，供需相反显示多空分化。产能缓冲、地缘、宏观、价格冲击、关联性与机构修订只提供对照。切换行情区间不改变研判期限。风险变化采用同期重算分数，综合方向不写入评分。有效期以行情截止日为基准，具体阈值见看板判断规则，未经回测。
+
+离线验证可运行 `node tools/verify_overview_signals.js` 和 `node tools/verify_home_report.js`，后者需要 Playwright 与 Chromium。
+
 ## 五维度口径
 
-| 维度         | 压力分来源              | 主要数据源                                                                                                         |
-| ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
-| 供给侧 supply | 裂解价差 z-score × 16  | EIA 周报（库存/产量/开工率）、<span style="color:rgb(248, 136, 37)">OPEC MOMR</span> 表 5-7、EIA STEO 剩余产能、Baker Hughes 钻井数 |
-| 需求侧 demand | 汽油价 z-score × 13   | EIA 成品油供应量、制造业 PMI（中美欧）、IMF WEO GDP 预期、中国加工量/进口量                                                              |
-| 地缘政治 geo   | 渲染期由 I_geo（0–4）归一化 | Yahoo ^OVX、Brent−WTI 价差、OPEC 剩余产能                                                                             |
-| 宏观金融 macro | 美元指数 z-score × 17  | FRED：DTWEXBGS、DFF、DGS10（DFF 仅上图不入分：政策利率为阶梯序列，z-score 会退化）                                                     |
-| 其他突发 other | 近 20 日跳变次数 × 26    | Brent 单日收益率、20 日年化波动率                                                                                         |
-
-**I_geo（0–4）** = OVX 分项（>45 记 2，35–45 记 1）+ BW 价差分项（>7 记 1）+ 剩余产能分项（<2 Mb/d 记 1）。在渲染期计算并注入 SNAPSHOT，不落库——若日后改到 ETL 期落库，需把 `igeo` / `igeoBreak` 加进 `dataio.GROUPS`。
+综合风险使用 24 个指标。供给占 25%，需求、地缘政治、宏观金融各占 20%，其他突发占 15%。构建和实时刷新共用同一计算引擎，历史按 Brent 原始观测日回算。详见[评分口径与复核](src/score/README.md)。
 
 ---
 
@@ -168,11 +195,11 @@ pdfplumber
 | 中国原油进口量                                    | 万吨/月，月度（分年度）   | 中国原油进口量（cn_crude_import and processing.xlsx（sheet 中国原油进口量）手动）                                                                                                                                                                                                                                                                                                                           | `src/fetch/demand/refinery.py`                                                                                                   | 图表·表观消费指标 / KPI「中国原油进口」                                                                                                                                                                |
 | 美国汽油库存                                     | 百万桶，周度         | <span style="color:rgb(222, 60, 54)">EIA 周度石油周报</span> `PET.WGTSTUS1.W`                                                                                                                                                                                                                                                                                    | `src/fetch/supply/eia_weekly.py`                                                                                                 | 维度 KPI「汽油库存」（未单独成图）                                                                                                                                                                    |
 | 美开工率                                       | %，月度均值         | EIA `PET.WPULEUS3.W` 月度均值（同"美国炼厂开工率"序列）                                                                                                                                                                                                                                                                                                                    | `src/fetch/supply/eia_weekly.py`                                                                                                 | 维度 KPI「美开工率」（需求侧顶部）                                                                                                                                                                    |
-| IEA 全球石油需求增速预测（逐月 OMR 修正）                  | 百万桶/日，年度同比增量   | IEA《Oil Market Report》各期 PDF（源文件原为 data/raw/iea_omr/，**2026-10-22 已清理出仓库**：该目录在 src/ 与 tools/ 中零引用，数值以下列手工维护文件为唯一事实源）：文末「Tables」章节的 **Table 2「Summary of Global Oil Demand」** 的 **World 行年度列**（⚠️ 不是 Table 1，Table 1 是「World Oil Supply and Demand」供需/库存总表；取两年年值相减得同比增量 Δ。最新 **10 月期（2026-10-14 发布）**：Δ2026 = **−2.62**、Δ2027 = **+2.0**（对应全球需求 2026 年 102.38、2027 年 104.38 mb/d；9 月期为 −2.5 / +2.6，即 2026 下调 120 kb/d、2027 下调 560 kb/d）。⚠️ 该页 Table 2 需订阅，10 月期数值取自报告 Highlights 正文「fall by 2.6 mb/d on average in 2026」「partial recovery of 2 mb/d」+ Argus 交叉校验（102.38 / 104.38），本地 `data/raw/iea_omr/` PDF 仅到 7 月期）                                                                                                                                 | 手工维护于 `data/dataset/iea_forecast.json`（`ieaOmr2026Demand` / `ieaOmr2027Demand`）；无独立 extract 脚本                                   | 图表·未来展望「IEA 全球石油需求增速预测（逐月 OMR 修正）」                                                                                                                                                     |
-| OPEC 全球石油需求增速预测（逐月 MOMR 修正）                | 百万桶/日，年度同比增量   | OPEC《Monthly Oil Market Report》各期 PDF（源文件 data/raw/opec_momr/）：章节「World Oil Demand」的 **Table 4-1「World oil demand in 2026」/ Table 4-2「World oil demand in 2027」** 的 **Total World 行 Change 列**（表头 `2026/25`、`2027/26` 即同比增量；10 月期 0.18 与 2.55，见看板 0.2 / 2.6）                                                                                                | `原 opec_momr.py（已下线，口径见「已下线口径留档」）`（原解析脚本已于 2026-10-23 移出仓库，口径见「已下线口径留档」）+ 手工维护于 `data/dataset/opec_forecast.json`；无独立 extract 脚本        | 图表·未来展望「OPEC 全球石油需求增速预测（逐月 MOMR 修正）」                                                                                                                                                   |
+| IEA 全球石油需求增量预测（逐月 OMR 修正）                  | 百万桶/日，年度同比增量   | IEA《Oil Market Report》各期 PDF（源文件原为 data/raw/iea_omr/，**2026-10-22 已清理出仓库**：该目录在 src/ 与 tools/ 中零引用，数值以下列手工维护文件为唯一事实源）：文末「Tables」章节的 **Table 2「Summary of Global Oil Demand」** 的 **World 行年度列**（⚠️ 不是 Table 1，Table 1 是「World Oil Supply and Demand」供需/库存总表；取两年年值相减得同比增量 Δ。最新 **10 月期（2026-10-14 发布）**：Δ2026 = **−2.62**、Δ2027 = **+2.0**（对应全球需求 2026 年 102.38、2027 年 104.38 mb/d；9 月期为 −2.5 / +2.6，即 2026 下调 120 kb/d、2027 下调 560 kb/d）。⚠️ 该页 Table 2 需订阅，10 月期数值取自报告 Highlights 正文「fall by 2.6 mb/d on average in 2026」「partial recovery of 2 mb/d」+ Argus 交叉校验（102.38 / 104.38），本地 `data/raw/iea_omr/` PDF 仅到 7 月期）                                                                                                                                 | 手工维护于 `data/dataset/iea_forecast.json`（`ieaOmr2026Demand` / `ieaOmr2027Demand`）；无独立 extract 脚本                                   | 图表·未来展望「IEA 全球石油需求增量预测（逐月 OMR 修正）」                                                                                                                                                     |
+| OPEC 全球石油需求增量预测（逐月 MOMR 修正）                | 百万桶/日，年度同比增量   | OPEC《Monthly Oil Market Report》各期 PDF（源文件 data/raw/opec_momr/）：章节「World Oil Demand」的 **Table 4-1「World oil demand in 2026」/ Table 4-2「World oil demand in 2027」** 的 **Total World 行 Change 列**（表头 `2026/25`、`2027/26` 即同比增量；10 月期 0.18 与 2.55，按记录原值展示）                                                                                                | `原 opec_momr.py（已下线，口径见「已下线口径留档」）`（原解析脚本已于 2026-10-23 移出仓库，口径见「已下线口径留档」）+ 手工维护于 `data/dataset/opec_forecast.json`；无独立 extract 脚本        | 图表·未来展望「OPEC 全球石油需求增量预测（逐月 MOMR 修正）」                                                                                                                                                   |
 | IEA《Oil 20XX》中期需求路径对比（至 2030）              | 百万桶/日，年度（多版次）  | IEA《Oil 2023 / 2024 / 2025》PDF（源文件 data/raw/iea_oil/）：各版「**Demand**」章的表「**Global / World oil demand by product**」（Oil 2023 表题为 Global、2024 起改 World）之 **Total products 行年度列**（⚠️ 同页另有一张「Growth in world oil demand by product」图，不含 Total products 行，勿取；各版按各自增长区间首年对齐到 2022–2030 窗口）                                                                        | `src/extract/iea_oil.py`（逐版扫描 PDF，可用 `--write` 回写）                                                                               | 图表·未来展望「IEA《Oil 20XX》中期需求路径对比（至 2030）」                                                                                                                                                 |
 | OPEC《World Oil Outlook》长期需求路径对比（2025–2050） | 百万桶/日，年度（多版次）  | OPEC《World Oil Outlook 2023 / 2024 / 2025 / 2026》PDF（源文件 data/raw/opec_woo/）：第 3 章「**Demand**」的 **Table 3.2「Global oil demand by sector」** 之 **World 行年度列**（2026 版 2030–2050 = 113.3 / 119.0 / 121.7 / 123.1 / 124.1；⚠️ 旧版次 Table 3.2 表题不同——2023、2025 版为「Long-term oil demand by region」，2024 版为「Long-term oil demand in the Reference Case」，引用时需连同版次一起说明） | 手工维护于 `data/dataset/opec_forecast.json`（`opecWooDemand` / `opecWoo2025` / `opecWoo2024` / `opecWoo2023`）；无专用 extract 脚本          | 图表·未来展望「OPEC《World Oil Outlook》长期需求路径对比（2025–2050）」                                                                                                                                    |
-| EIA 全球石油需求增速预测（逐月 STEO 修正）                 | 百万桶/日，年度同比增量   | EIA《Short-Term Energy Outlook》各期 PDF（源文件 data/raw/eia_steo/steo_jan26…sep26.pdf）：章节「Global Oil Markets」的 **Table 3e「World Petroleum and Other Liquid Fuels Consumption」** 的 **World total** 行年度列（2025 / 2026 / 2027 三年年值相减得同比增量 Δ；2026 年 −1.7、2027 年 +2.4，见 9 月期。注意口径是 Petroleum **and other liquid fuels**，含生物燃料等其他液体燃料，非纯原油）                             | 手工维护于 `data/dataset/eia_forecast.json`（`eiaSteo2026Demand` / `eiaSteo2027Demand`）；无独立 extract 脚本，逐期 PDF 由 `run.py html` 前的核对脚本复算 | 图表·未来展望「EIA 全球石油需求增速预测（逐月 STEO 修正）」                                                                                                                                                    |
+| EIA 全球石油需求增量预测（逐月 STEO 修正）                 | 百万桶/日，年度同比增量   | EIA《Short-Term Energy Outlook》各期 PDF（源文件 data/raw/eia_steo/steo_jan26…sep26.pdf）：章节「Global Oil Markets」的 **Table 3e「World Petroleum and Other Liquid Fuels Consumption」** 的 **World total** 行年度列（2025 / 2026 / 2027 三年年值相减得同比增量 Δ；2026 年 −1.7、2027 年 +2.4，见 9 月期。注意口径是 Petroleum **and other liquid fuels**，含生物燃料等其他液体燃料，非纯原油）                             | 手工维护于 `data/dataset/eia_forecast.json`（`eiaSteo2026Demand` / `eiaSteo2027Demand`）；无独立 extract 脚本，逐期 PDF 由 `run.py html` 前的核对脚本复算 | 图表·未来展望「EIA 全球石油需求增量预测（逐月 STEO 修正）」                                                                                                                                                    |
 | 美国液体燃料消费长期路径（至 2050）                       | 百万桶/日，年度（情景）   | EIA《AEO 2026》官方配套 `AEO2026_Narrative_Figures.xlsx`：sheet `14_RefinThruPut` 的 **U.S. total product supplied**（`PSD000:fa_Total`，11 情景，逐年原值）；图：淡扇面 = 宏观增长同一维度对称的高/低情形（High / Low Economic Growth），实线 = 基准 Counterfactual Baseline                                                                                                                            | `src/extract/eia_aeo.py` `--write`                                                                                               | 图表·未来展望「EIA《Annual Energy Outlook 2026》美国液体燃料消费路径（至 2050）」                                                                                                                             |
 | IMF 油价基准假设（逐期 WEO 修正）                        | 美元/桶，年度（季度期次）  | IMF《World Economic Outlook》各期（源文件原为 data/raw/imf_weo/202601.pdf / 202604.pdf / 202607.pdf，**2026-10-22 已清理出仓库**：该目录零引用，油价面板的唯一事实源已是 pmi_gdp.py 的 `WOE_OIL_VINTAGES` 矩阵；**2025 辑四期无本地 PDF，取自官方发布报道 / WEO 数据库附录**）：「**全球假设**」中的石油价格基准值，口径 = **Brent / 迪拜法塔赫 / WTI 三品种简单平均**（⚠️ assumption 而非 forecast，由期货曲线推导；WEO 不做供需平衡）。**油价面板含 2025 辑 + 2026 辑共八期**：2025 辑四期对 2025/2026 的假设 = 69.76/67.96（1月）→ 66.94/62.38（4月）→ 68.18/64.33（7月）→ 68.92/65.84（10月）；2026 辑四期对 2026/2027 的假设 = 62.13/62.17（1月）→ 82.22/75.97（4月）→ 89.27/78.70（7月）→ **95.74/87.39**（10月）。⚠️ **按 WEO 辑（2025 / 2026）分组**，卡片右上角年份按钮切换各辑独立成图（2025 辑目标年 2025+2026、2026 辑目标年 2026+2027），2026 在 2025 辑为次年、2026 辑为当年，分属不同页面不撞线；2025 实际 **67.74** 作参考线 | 手工维护于 `src/fetch/demand/pmi_gdp.py` 的 `WOE_OIL_VINTAGES` 期次矩阵（**2025 四期 + 2026 四期；GDP 增速用独立 `WOE_VINTAGES` 矩阵，仅 2026 四期**，两套矩阵共用同一套期次轴）→ `data/processed/imf_woe_oil.json` → `data/dataset/imf_forecast.json` | 图表·未来展望「IMF 油价基准预测（逐期 WEO 修正）」 |
 | EIA 油价基准预测（逐月 STEO 修正）                       | 美元/桶，年度（月度期次）  | EIA《Short-Term Energy Outlook》各期 PDF（源文件 data/raw/eia_steo/steo_jan26…oct26.pdf）数据表区 **Table 2「Energy Prices」** Crude Oil 段的 **Brent Spot Average** 行**年度列**（2025 / 2026 / 2027；⚠️ 同行的季度列 2025Q1–2027Q4 多数期次里已有历史值，读成"预测"会高估先见之明，故图只取年度列）。十期数值：2026 年 55.87 → 57.69 → 78.84 → 96.00 → 94.85 → 95.39 → 81.91 → 86.81 → 91.01 → **96.32**，2027 年 54.02 → 53.00 → 64.47 → 76.09 → 79.39 → 79.39 → 64.76 → 69.39 → 73.74 → **83.74**；2025 实际 **69.04** 作参考线 | `src/extract/eia_steo_price.py`（读 `data/raw/eia_steo/steo_*.pdf` 表 2）→ `data/processed/eia_steo_price.json` → `data/dataset/eia_forecast.json`（`eiaSteoPrice*`） | 图表·未来展望「EIA 油价基准预测（逐月 STEO 修正）」 |
@@ -190,13 +217,14 @@ pdfplumber
 
 ### 未来展望
 
-「未来展望」一个 tab 内按 **IEA / OPEC / EIA 三家 × 月度滚动 / 年度长期** 排成 6 张卡（左列月度、右列长期，<920px 回落单列），2026-10-14 起末尾追加第 4 组 **原油价格预测**（`grid2` 一行两图：outlook7 IMF + outlook8 EIA）。数据全部离线，不参与在线重抓。
+桌面端采用四张主卡、五张辅助卡和八张整行图，共 26 个视图。计算逻辑位于 `forecast_data.js`，展示逻辑位于 `forecast.js`。下表中的 outlook1 至 outlook8 为原始数据组编号。当前需求图合并了三家月报，价格展望分别展示 EIA 与 IMF，中长期路径按 IEA、OPEC、美国 EIA 分列。
 
-> ⚠️ **油价预测全球只有 IMF 与 EIA 两家**（IEA OMR / OPEC MOMR / OPEC WOO 均只做需求预测，逐份 PDF 核实过），故第 4 组专收油价：
-> - **outlook7（IMF）**：WEO「全球假设」中的油价基准值，口径 = Brent / Dubai Fateh / WTI **三品种简单平均**（由期货曲线推导的 **assumption**，非供需预测），**季度**频率（1/4/7/10 月四期）；
-> - **outlook8（EIA）**：STEO 表 2 的 Brent 现货均价预测，**单一品种**口径，**月度**频率（本地 10 期 PDF）。
->
-> 两家绝对值差 1~14 美元，**不可混线对照**，只比逐期修订路径（`eiaSteoPriceMeta.口径` 已写明）。
+- 顶部需求均值和市场总览逐目标年选取三家最近共同报告月。各自最新模式保留各机构期次，缺失或跨月时不计算三家统计。两年合计使用三家均有连续两个目标年的同一期数据。
+- 需求增量按百万桶/日展示，修订按万桶/日展示。差分检查连续自然月或连续季度，重复月份、数组不对齐、缺失值不参与相应计算。连续修订在缺期或方向改变时重计，持平归零。
+- `iea_forecast.json` 的 `forecastPublished` 保存已核实到日的报告日期。IEA 2026-10 发布日据本项目 OMR 记录，IMF 同期据 WEO 版本说明。未知日期仅按报告月截断。月度或季度报告相隔一个周期标记进入更新月，两个周期起标记待核验。只表示本地收录情况。
+- OPEC 2026-10 两项目标值恢复为下表来源记录的 0.18 与 2.55。IEA 部分历史期为约数，2027 年预测的 10 月修订按所存序列为 −60 万桶/日，文档记载为 −56 万桶/日，保留差异待核实。数据不进入评分或独立方向信号。
+- EIA 用 Brent 现货年均价，IMF 用 Brent、Dubai、WTI 简单均价假设，各自仅显示与报告当年匹配的已实现参考值。美国 AEO 的情景范围不用于全球预测汇总。
+- 运行 `.venv/bin/python run.py html` 生成页面，再用 Node 运行 `tools/verify_forecast_data.js`、`tools/verify_forecast_signals.js`。浏览器测试 `tools/verify_forecast.js` 使用 Playwright，可通过 `CHROMIUM_PATH` 指定本机 Chromium。
 
 | 面板       | 报告                         | 序列键（`data/dataset/`）                                                                                           | 页尾文案键                      |
 | -------- | -------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------- |
@@ -209,48 +237,24 @@ pdfplumber
 | outlook7 | IMF《World Economic Outlook》 | `imf_forecast.json`：`imfOilEditions`（=["2025","2026"] 按钮顺序）/ `imfOilByEdition`（={辑年:{months,price,actual,meta}}，每辑独立成图） | `imfOilByEdition[...].meta.oilSrc` |
 | outlook8 | EIA《STEO》表 2（油价）        | `eia_forecast.json`：`eiaSteoPriceMonths` / `eiaSteoBrent2026` / `eiaSteoBrent2027` / `eiaSteoBrentActual2025` / `eiaSteoPriceMeta` | `eiaSteoPriceMeta.steoSrc` |
 
-**参考线口径（两张油价图不同，勿混）**：
-
-- **outlook7（IMF）** = **本辑当年实际**（按辑取 `actual[edKey]`，口径同预测线，用于「WEO 逐期修订 vs 该年真实落点」）。2025 辑 → 2025 实际 **67.74**（WEO 披露的石油现货价格指数年均值）；2026 辑 → 需 2026 官方全年实际，而 2026 年尚未走完、`OIL_ACTUAL` 未收录 → **该辑暂无参考线**（不拿年内迄今值冒充全年实际）。待 WEO 披露后往 `OIL_ACTUAL` 加一行即自动出现。
-  ⚠️ 2026-10-15 订正：此前 `actual` 是**全局**的、前端取「最新已实年份」，导致 2026 辑也画 2025 实际 67.74 —— 与该辑主题（2026/2027 假设）无关，属跨年串味；现改为按辑取当年。
-- **outlook7（IMF）** = **本辑当年实际**（按辑取 `actual[edKey]`，口径同预测线，用于「WEO 逐期修订 vs 该年真实落点」）。2025 辑 → 2025 实际 **67.74**（WEO 披露的石油现货价格指数年均值）；2026 辑 → 需 2026 官方全年实际，而 2026 年尚未走完、`OIL_ACTUAL` 未收录 → **该辑暂无参考线**（不拿年内迄今值冒充全年实际）。待 WEO 披露后往 `OIL_ACTUAL` 加一行即自动出现。
-  ⚠️ 2026-10-15 订正：此前 `actual` 是**全局**的、前端取「最新已实年份」，导致 2026 辑也画 2025 实际 67.74 —— 与该辑主题（2026/2027 假设）无关，属跨年串味；现改为按辑取当年。
-- **outlook8（EIA）** = **当年（2026）实际**（与 outlook7 同一逻辑，按「当年」取而非「上年」）。2026 年未走完 → STEO 表 2 的 2026 年度 Brent 实际未出 → **暂无参考线**（原「2025 实际 69.04」线已于 2026-10-15 移除）。待 2026 实际出来后加进 `actual`（`eiaSteoBrentActual*`）即自动出现。
-- ⚠️ 原「② 看板实测 Brent 当年年内日均」橙虚线已于 2026-10-14 应需求移除（两张油价图都不需要），相关 `brentYtdAverage()` 辅助函数一并删除。
-
-**outlook8 的线型与配色**（2026-10-15 统一）：2026 / 2027 **两条都是实线**，且与 outlook7 的 **2026 辑同色** —— 2026 = `#dc2626`（红）、2027 = `#2563eb`（蓝）。原为 EIA 身份色（2026 琥珀 `#d97706`、2027 青 `#0891b2` 且为虚线），与 outlook7 同名的 2026/2027 线观感不一致。回归测试见 `tools/verify_eia_oil.js`。
-- ⚠️ 原「② 看板实测 Brent 当年年内日均」橙虚线已于 2026-10-14 应需求移除（两张油价图都不需要），相关 `brentYtdAverage()` 辅助函数一并删除。
-
-**页尾「数据：取自 …」六条文案的规范句式**（2026-10-06 统一，改文案请照此格式，不要退回 `<b>数据：</b>…（mb/d）` 那种写法）：
-
-```
-数据：取自 <报告简称>「<章节名>」章节 <Table 号>「<表标题>」的 <行名> 行 <列义>列（源文件 <path>/）。
-```
-
-| 面板       | 现文案（与看板页尾逐字一致）                                                                                                                                                     | 长度  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --- |
-| outlook1 | 数据：取自 OMR「Tables」章节 Table 2「Summary of Global Oil Demand」的 World 行年度列（源文件原 data/raw/iea_omr/，2026-10-22 已清理出仓库）。                                                                      | 93  |
-| outlook2 | 数据：取自各版《Oil 20XX》「Demand」章节的「Global / World oil demand by product」表的 Total products 行年度列（Oil 2023 版表题为 Global、2024 起改 World；源文件 data/raw/iea_oil/）。                | 147 |
-| outlook3 | 数据：取自 MOMR「World Oil Demand」章节 Table 4-1 / Table 4-2「World oil demand in 2026 / 2027」的 Total World 行 Change 列（源文件 data/raw/opec_momr/）。                            | 135 |
-| outlook4 | 数据：取自《World Oil Outlook 2026》第 3 章「Demand」Table 3.2「Global oil demand by sector, 2025–2050」的 World 行年度列（旧版次表题不同；源文件 data/raw/opec_woo/）。                           | 136 |
-| outlook5 | 数据：取自 STEO「Global Oil Markets」章节 Table 3e「World Petroleum and Other Liquid Fuels Consumption」的 World total 行年度列（源文件 data/raw/eia_steo/）。                           | 136 |
-| outlook6 | 数据：取自《Annual Energy Outlook 2026》配套 AEO2026_Narrative_Figures.xlsx 的 sheet「14_RefinThruPut」中「U.S. total product supplied」系列（Series = PSD000:fa_Total，11 档情景）的行年度列。 | 162 |
-
-> ⚠️ outlook1~6 的 `…Src` 文案**没有 extract 脚本写入**（`run.py extract` 只刷新数值键），所以直接改 `data/dataset/*.json` 再跑 `python run.py html` 即可，跑 extract 不会覆盖。
->   **outlook7 / outlook8 是例外**：`imfOilByEdition[...].meta.oilSrc` 由 `src/fetch/demand/pmi_gdp.py` 的 `WOE_OIL_VINTAGES` 期次矩阵派生写入、`eiaSteoPriceMeta.steoSrc` 由 `src/extract/eia_steo_price.py` 生成（都经 `data/processed/*.json` 中转），改文案要改对应脚本并重跑 `run.py extract`（outlook8 走 `run.py build` 亦可，build_dataset 的 `_offline_demand` 会一并带入）。
->
 > ⚠️ 2026-10-14 修 `dataio.save_data`：改为**按域合并写**（磁盘上属于该域、且未被本次数据覆盖的键原样保留）。此前 `eia_forecast.json` 这类「手工维护键 + 脚本产出键」混居的域，只要脚本产出任一键，整域就被覆盖——当天 `eiaSteoMonths` / `eiaAeo*` / `eiaForecastMeta` 就是这么丢失的（已从事会话记录按 10-07 22:33 最后落盘状态恢复）。iea / opec 两域仍是纯手工维护（build_dataset 不产出它们的任何键，合并写等于不碰）。
 >
-> ⚠️ 月度图 2026-02 处的**竖线由 `*WarOnset` 键绘制**（代码内 markLine），文案里不再描述竖线。
+> 历史 `*WarOnset` 字段保留，报告月图不标注具体冲突爆发时间。
 >
 > ⚠️ 长期图的多版次对照（outlook2 的 Oil 2023/2024/2025、outlook4 的 WOO 2023–2026）是**手工维护**的，改版次时页码/表题会变（典型：WOO 的 Table 3.2 在 2023/2025 版叫「Long-term oil demand by region」、2024 版叫「…in the Reference Case」），引用时须连同版次一起说明。
+
+#### 预测组合与分期限研判
+
+`forecast_signals.js` 只读预测数据。顶部固定展示行情年、次年和中长期路径。卡片右侧解读随目标年、机构或 WEO 辑更新。EIA 组合逐目标年取需求和 Brent 均有值的最新报告月，要求相邻上月也有值。修订幅度达到 5 万桶/日或 1 美元/桶时区分上调和下调，两项同向才标记偏多或偏空，月报相隔两个周期时仅作历史对照。以上分档用于描述，未经交易回测。
+
+三机构修订分别检查本期和近三期，两个窗口均需至少两家同向且均值达到同向阈值。极差和均值偏离中位数只描述分歧。低基数判断基于同一期相邻年度增量之和。机构、IMF 和跳转页面不作为额外投票，所有预测解读均不回写评分。运行 `node tools/verify_forecast_signals.js` 验证组合与缺期保护。
 
 ### 地缘政治
 
 | 指标                           | 单位 / 频率     | 原始数据源                                            | 抓取脚本                          | 看板位置                                                                                        |
 | ---------------------------- | ----------- | ------------------------------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------- |
-| OVX 原油波动率指数                  | 指数，日度       | Yahoo `^OVX`（curl + 浏览器 UA，query2 主 / query1 兜底） | `src/fetch/geo/ovx.py`        | 图表·OVX 副图 / I_geo 入分                                                                        |
-| ICE 布伦特 投机净持仓（Managed Money） | 手，周度→日度前向填充 | CFTC 持仓报告（disaggregated）管理基金多头−空头                | `src/fetch/geo/cftc_cot.py`   | 图表·投机净持仓（仅观测，未计入 I_geo）                                                                     |
+| OVX 原油波动率指数                  | 指数，日度       | Yahoo `^OVX`（curl + 浏览器 UA，query2 主 / query1 兜底） | `src/fetch/geo/ovx.py`        | 图表·OVX 副图 / 地缘评分 入分                                                                        |
+| ICE 布伦特 投机净持仓（Managed Money） | 手，周度→日度前向填充 | CFTC 持仓报告（disaggregated）管理基金多头−空头                | `src/fetch/geo/cftc_cot.py`   | 图表·投机净持仓（仅观测，未计入 地缘评分）                                                                     |
 | Brent 12 个月期限结构（近月−远月）       | 美元/桶，日度     | Yahoo `BZ=F`（近月连续）与 `BZ{mc}{yy}.NYM`（远月合约）收盘价    | `src/fetch/geo/brent_term.py` | 图表·期限结构（与地缘维度其余图**同款画法**：维度色 #dc2626 实线 + 渐变填充；backwardation / contango 的方向语义在 tooltip 里给出） |
 
 **期限结构的三条使用须知：**
@@ -261,29 +265,33 @@ pdfplumber
 
 ### 宏观金融
 
-维度 KPI 芯片另含：广义美元指数 / 10Y 美债收益率。**逻辑链&#x20;**：美元走强 + 利率上行 → 大宗商品承压，布伦特易走弱；美元走弱 + 流动性宽松 → 原油获得金融溢价
+看板包含宏观压力评分、广义美元、利率与期限利差、Brent 联动四张图，共 16 个视图。顶部四主两辅卡片可跳转到对应图表。图表区间只改变展示，组合研判始终使用最新可用观测。
 
-| 指标               | 单位 / 频率  | 原始数据源（序列号）      | 抓取 / 维护脚本                                  | 看板位置                                                                              |
-| ---------------- | -------- | --------------- | ------------------------------------------ | --------------------------------------------------------------------------------- |
-| 联邦基金有效利率（DFF）    | %，日度     | FRED `DFF`      | `src/fetch/macro/fred_macro.py`            | 图表·利率主图（阶梯线 `stepped`）                                                            |
-| 10 年期美债收益率       | %，日度     | FRED `DGS10`    | `src/fetch/macro/fred_macro.py`            | 图表·利率主图（与 DFF **同轴**，两线之间填充 = 期限利差面积；利差另以**独立虚线**走右轴 bp——跌破零线即倒挂，该区间虚线转红，右轴零线为分界） |
-| 广义美元指数（DTWEXBGS） | 指数，日度    | FRED `DTWEXBGS` | `src/fetch/macro/fred_macro.py`            | 图表·汇率图左轴（水平线）/ KPI「广义美元指数」/ **macro 维度压力分唯一入分序列**（z-score × 17）                   |
-| 美元指数 5 日变动       | %，日度（派生） | 由 DTWEXBGS 派生   | `src/fetch/macro/fred_macro.py` `derive()` | 图表·汇率图右轴 / 触发「美元指数 5 日变动 ≥2%」预警                                                   |
+- FRED 原生观测由 `src/fetch/macro/fred_macro.py` 维护，按序列依次尝试 CSV、官方历史表和本地缓存。宏观压力按广义美元、长端利率、政策利率与利差计分。
+- 联邦基金有效利率 DFF 与 10 年期美国国债固定期限收益率 DGS10 按共同日期对照，利差为 (DGS10 − DFF) × 100 bp。短端贡献取 DFF 变化的相反数。
+- `src/pipeline/templates/macro_signals.js` 按三条序列共同观测日回看 5、20、60 期，分别采用美元 0.5%、1%、2% 和利率 10、20、35 bp 的变化阈值。20 期为主，美元走强偏空，走弱偏多。若长短端方向显著相反或美元与利率冲突，标记待确认。回退缓存、样本不足、滞后超过 7 天或窗口跨度超过 12、40、110 天时暂停相应研判。
+- Brent 共同期变化、20 和 60 期相关性以及利差归因用于解释。组合信号不回写评分，阈值未经收益回测。离线验证使用 `node tools/verify_macro_signals.js` 和 `node tools/verify_macro.js`，后者需要 Playwright 与 Chromium。
 
-> 注：DFF 为阶梯型政策利率（仅在议息日跳变，252 个交易日内通常只有个位数取值），因此**只上图、不入压力分** —— z-score 对阶梯序列会退化成「长期常数 + 议息日突刺」；利率端的连续代理由 10Y 美债承担。利率图两序列同为 %，故**同轴**而非左右双轴（同单位双轴会扭曲利差的视觉读数）。宏观金融两张图配置 `from:"2024-01"` **全窗口展示**（其余日度图仍走 RANGE=252 滚动窗口）。
+### 其他突发
 
----
+`src/pipeline/templates/other.js` 提供突发压力评分、价格冲击与跳变、已实现波动率三张桌面图。频率分布和异常日历位于价格冲击图内。固定窗口指标用全部历史计算后再截取图表区间。星号表示首尾月份在区间内不完整。
 
-## 预警规则
+- 突发压力使用 Brent 原始观测，综合 20 期波动率、跳变次数、最大绝对涨跌幅和短期波动加速度。
+- 统计图使用 Brent 原生观测日。收益率按相邻观测价格计算。绝对涨跌幅达到 3% 触发预警，达到 5% 归为极端跳变，按未舍入值判定。标准化冲击使用当期之前 20 期收益的均值和总体标准差。
+- 已实现波动率按完整 5、20、60、120 期收益总体标准差乘 √252 计算。上下行贡献使用正负收益平方占比。事件明细跟踪跳变后 1、3、5、10、20 期收益，以跳变当日价格为基点。跨过跳变前价格才认定反转，未到期标记为待观察。
+- `src/pipeline/templates/other_signals.js` 对比最近 5、20、60 期。主判断看 20 期跳变次数是否占优、同向跳变绝对幅度占比是否至少 55%、同期价格是否同向变化至少 1%。5 期反向时暂不定向。冲击强度对比相邻 20 期，波动扩张要求 RV5 ＞ RV20 ＞ RV60。四维对照仅展示当前环境，后续收益仅供复盘，均不参与评分。规则未经收益回测。使用 `node tools/verify_other_signals.js` 检查方向、反转和缺失数据处理。
+- 一年以内的交易日历按周连续展示，更长区间按年分行。点击有效日期可定位至价格图。运行 `node tools/verify_other_data.js` 核对统计口径，运行 `node tools/verify_other.js` 验证桌面交互，后者需要 Playwright 和 Chromium。
 
-| 触发条件           | 维度   | 等级         |
-| -------------- | ---- | ---------- |
-| Brent 单日变动 ≥3% | 其他突发 | ≥5% 为 high |
-| 20 日年化波动率 ≥45% | 地缘政治 | high       |
-| 美元指数 5 日变动 ≥2% | 宏观金融 | mid        |
-| 库欣库存周变动 ≥2 百万桶 | 供给侧  | ≥4 为 high  |
+### 关联性与宏观金融联动
 
-合并顺序固定为 **突发 → 地缘 → 宏观 → 供给侧**，再按日期倒序、截断至最近 60 条。改动任一环节都会改变页面渲染结果。
+宏观金融保留趋势对照、相对表现、日度 Pearson 摘要及原有解读。点击「查看完整关联性分析」会带入所选宏观指标、Brent 和全局时间区间，打开日度、两两配对、60 期的统计页。选择 Brent 与任一宏观因子可返回对应解读。
+
+- 两页共用 `src/pipeline/templates/corr_stats.js`，图表在 `correlation.js`。矩阵、滚动、散点及稳定性共 14 个视图，使用 10 个指标。选定区间按变化终点筛选，滚动可使用更早的数据。
+- 价格和美元计算收益率，DFF 与 10Y 采用基点变化，价差取绝对差值，OVX 取指数点变化，RV20 取百分点变化。汽油周价沿用至更新，汽油价差按 WTI 有效日取值。统一差分使用原单位变化。水平值需注意共同趋势。
+- 日度以组合中首个适用的 Brent、WTI、OVX、美元或 10Y 原生日历为基准，跨缺失基准日或间隔超过 5 天时剔除。周度使用已结束周的最后共同观测，跨缺失周或间隔超过 11 天时剔除。十项共同样本统一按 Brent 日历。每个基准日或周计一次，未结束周单列排除。
+- 日度滚动 20、60、120、252 期，周度 13、26、52、104 周。区间估计至少 20 日或 13 周。滚动需满窗，跨度不得超过窗口数的 2 倍天数或 10 倍天数（周度）。序列恒定或非零变化不足 3 次时不估计。Spearman 用并列中秩，斜率、截距、R² 始终使用原始变换值的带截距 OLS。极端对照仅用于包含 Brent 的组合。
+- 关键指标下的统计特征与基本面解读随选定组合、区间、频率、方法和窗口更新。强度分档采用 0.30 / 0.60，比较相邻等长非重叠窗口，强度变化阈值为 0.10。两种方法或排除 Brent 大幅涨跌前后的系数差达到 0.15 时提示敏感性。上述阈值均为描述性规则，不用于显著性检验或方向评分。
+- 运行 `node tools/verify_corr_data.js` 核对统计口径，`node tools/verify_corr.js` 和 `node tools/verify_macro.js` 验证浏览器交互。统计结果不回写风险评分。
 
 ---
 
@@ -312,10 +320,7 @@ pdfplumber
    （711,087 = 427,320 + 283,767 千桶，逐周精确成立）。此前这个数被单独抓一份 `PET.WCRSTUS1.W` 再错标成
    「全美商业」；现在不再重复抓取，改为 `build_axes` 里换算成百万桶**之后**相加（前端 `fetchEIA` 同口径），
    并顺带用这个恒等做数据自校验。
-2. 库欣预警阈值按真实分布重校准：库欣周变动 2004 年至今 1172 周，中位 0.72、p90 1.92、p95 2.50、p99 3.68 百万桶。
-   旧值「≥4 mid / ≥8 high」是按 427 量级定的，换成真库欣后 **≥8 全历史 0 次命中**（死分支）；
-   现改为 **≥2 mid（约 2.7% 的周）/ ≥4 high（约 0.8%）**。
-3. 图卡补「读法」一行：库欣看交割地挤仓压力（22–30），全美商业看整体供需（425–430），两者不可互换解读。
+2. 图卡补「读法」一行：库欣看交割地挤仓压力（22–30），全美商业看整体供需（425–430），两者不可互换解读。
 
 **防线**：`tools/check_eia_series.js` 只校「id 表四处一致」，校不出「id 对了但值不是那个东西」，
 所以新增 `tools/verify_stocks.js` 把**量级**也做成断言（库欣 15–45 / 全美商业 380–480 / gross == total+spr），
@@ -1109,105 +1114,6 @@ API 失败/返回空时回落上次快照，流水线不中断。
 
 ---
 
-## 首屏改版：新增「Crude Oil News」卡，风险贡献并入整体风险概览（2026-10-15）
-
-原首屏 `.risk` 三卡中的「各维度风险贡献（当前）」（独占一卡、`#riskbar` 画布 158px）已取消：
-
-- **缩小合并**：该图以 `.riskmini` 容器（104px）并入左侧「整体风险概览」卡（仪表盘下方、虚线分隔），
-  画幅变窄后同步收紧字体（x/y 轴 9–10px）与圆角；`.risk` 首列由 240px 放宽到 272px，以放下五个维度标签。
-- **空出的卡位**改为 **Crude Oil News**：渲染 `data/dataset/news.json` 的 `crudeNews`，
-  **只输出「标题 + 超链接」**（`target="_blank"` + `rel="noopener noreferrer"`），**按日期倒序（最新在前）**。
-  高度与同排卡片对齐：`.newscard` 为 flex 列、`.newslist` 取 `flex:1;min-height:0;overflow-y:auto`，
-  **填满整张卡的剩余高度后再内部滚动**（不是写死 `max-height`，避免半截留白）。
-- **首屏三卡等高（2026-10-15）**：`整体风险概览` / `Crude Oil News` / `异常预警（实时规则）` 并排（`.risk` 三列网格），
-  高度以「整体风险概览」卡的**自然高度**为准——`.gaugewrap{align-self:start}` 取其真实所需高度，
-  `syncRiskHeights()` 把该高度钉到另两卡，二者内容超出时内部滚动；窄屏（单列）自动放开各自自然高度。
-- 交互不变：`#riskbar` 点击任一维度仍跳转到对应 tab。
-
-### 存储选型：用 JSON，不用 xlsx
-
-新建 `data/dataset/news.json`（`crudeNewsMeta` + `crudeNews[]`），没走 Excel，理由：
-
-1. `data/dataset/*.json` 是本项目的**唯一事实源**，经 `src/dataio.py` 的 `GROUPS`
-   注册（`"news.json": ["crudeNews","crudeNewsMeta"]`）后**自动注入**看板，零额外管线；
-   xlsx 则还要再写一个解析/导出环节。
-2. 本域是**机器产出**：需要「按 URL 去重 → 区间过滤 → 按日期排序 → 合并写回」，
-   这些操作在 Python 里对 list[dict] 是几行，在 Excel 里要自己造查询逻辑。
-3. 字段是平的（`title` / `url` / `date` / `source`），用不到 Excel 的表格能力；
-   且新闻标题常含逗号、引号、emoji，写 CSV/xlsx 反而是转义负担。
-
-`crudeNewsMeta.baseDate = 2026-10-14`（用户指定的时间基线）：文件为空时，
-增量抓取的起点回落到它，而不是从 1970 抓。
-
-### Fetch 按钮：`/api/news` 增量抓取
-
-卡片右上角 `↻ Fetch` → `fetchNews()` → `GET /api/news` → `src/fetch/news/argus.py:run()`。
-
-**抓取规则（2026-10-15 改：整页完整 feed，不再按 last_date 增量）**：
-
-| 项 | 取值 |
-|---|---|
-| 新闻源 | Argus「filtered 完整 feed」第一页：`latest-market-news?filter_language=en-gb&filter_commodity=crude:crude+oil,condensate&page=1`（最近 ~27 条），**不是** `/en/commodities/crude` 的 5 条精选 widget |
-| 抓取范围 | **整页**解析（不再用 `last_date` 做下界过滤——否则只会保留当日条、漏掉同日其余快讯）；`until` 仅挡未来日期 |
-| 去重 | 按 `url` 全量去重，已存在的不重复写入 |
-| 落盘 | 合并后**按 date 倒序**写回，并更新 `crudeNewsMeta.lastFetched` |
-| 收敛 | 页内都是最近窗口，news.json 自然收敛到「最近 ~27 条」，不会无限膨胀 |
-| 前端 | 成功后 `STATE.crudeNews = res.items` 并重渲染；状态行显示「新增 N 条 · 区间 A → B」或「已是最新」 |
-
-⚠️ **「fetch 永远只有 5 条」的根因**：早期默认源是 `/en/commodities/crude` 的「Latest crude oil news」**5 条精选 widget**，无论怎么增量都超不过 5 条、且会系统性漏掉同日其余快讯。现已把默认源改为 filtered 完整 feed，fetch 解析整页（实测 27 条），不再有此上限。
-
-CLI 同款：`python -m src.fetch.news.argus [--until 2026-10-15] [--from-file page.html] [--dry-run]`。
-
-⚠️ **使用前提**
-
-1. **必须经 `python run.py serve` 打开本页**才有 `/api/news`；直接双击静态 HTML 会 404
-   （与首屏「拉取实时」按钮同一限制），此时状态行会提示「请用 python run.py serve 打开本页」。
-2. **Argus 有 AWS WAF 挑战**：非浏览器请求（curl / urllib）对任何 Argus 页一律返回
-   **HTTP 202 + `window.gokuProps` 挑战页**（`Server: CloudFront`、`x-cache: Error from cloudfront`）。
-   —— 这一点已通过**无头浏览器通道（路径 B）**解决，见下。若浏览器通道也失效（指纹被识破），
-   仍会如实返回 `{"ok":false,"blocked":true,"reason":"waf"}`，前端显示橙色 warn，**不假装成功**。
-
-解析器 `parse_html()` 已按页面结构写好，可用 `--from-file` 拿真实 HTML 离线验证。
-⚠️ **归属窗口是坑**：同一页里 N 条新闻是连续 HTML 块，若在「锚点 ±600 字符」固定窗口里取
-标题/日期，会**跨块误取下一条**（实测两条新闻 title 全变成第二条）。实现上把取值窗口严格
-限定为 `[上一条锚点结束, 下一条锚点开始)`：日期先取锚点前的最后一个 `DD/MM/YY`、没有再取
-锚点后的第一个；标题优先取 Argus 的稳定 QA 钩子（`qa-combinedfeed-item-title` 用于 commodities 页，
-`qa-item-title` 用于 filtered 列表页——两种版式都认，不受 CSS hash 类名影响）；取不到再剥标签截
-`(Argus)` dateline，再不行用 URL slug 兜底；同一 URL 页内多次出现（图片链接 + 文本链接）时保留
-**有真实锚文本**的那次。日期在 filtered 列表页是「City, 14 October (Argus)」月名写法（用 `_MONTHS`
-映射成数字），commodities 页是 `DD/MM/YY` 徽标。
-
-### 路径 B 已实现：无头浏览器自动抓取（2026-10-15）
-
-Fetch 按钮现在能**真正抓到 Argus 新闻**——不再只是「人工填 JSON」的占位。
-
-- **渲染通道**：`tools/fetch_argus_news.cjs`（Node）用**已安装的** `playwright-core`
-  （`/Users/sto1/.workbuddy/binaries/node/workspace/node_modules/playwright-core`）+ Chromium
-  `chromium-1217`（`~/Library/Caches/ms-playwright/`，Playwright 默认缓存目录）无头渲染
-  `LIST_URL`（默认 = filtered 完整 feed，可用环境变量 `ARGUS_LIST_URL` 覆盖），等 `>=5` 个新闻锚点
-  出现后回传渲染后的 HTML（JSON）。**复用既有资产，没再装 Python playwright、也没再下浏览器**。
-  可执行文件自动探测顺序：环境变量 `ARGUS_CHROME_BIN` → `chromium-1217` → 系统 Google Chrome。
-- **Python 侧**：`argus.py` 的 `run()` 优先走 `fetch_html_browser()`（subprocess 调 node，超时 90s）；
-  浏览器返回的 HTML 若仍带 `gokuProps`→判 WAF 回落；浏览器通道不可用（无 node / playwright /
-  chromium）→ 自动回落 urllib 直连并据结果判 WAF。解析与整页合并仍在 Python，已充分单测。
-- **serve 改多线程**：`src/serve.py` 的 `HTTPServer` 换成 `ThreadingHTTPServer`（并设
-  `Handler.timeout=120`），否则浏览器渲染那几秒会卡住整页。
-- **实测**：`python run.py serve` 起服务后 `curl /api/news` 返回
-  `{"ok":true,"blocked":false,"parsed":27,"added":22,"total":27}`（27 条来自 filtered 完整 feed 实时渲染，
-  与本地已存 5 条 URL 去重 → 新增 22）；无头 Chromium 能过 AWS WAF，不再返回挑战页。
-
-⚠️ 手动兜底仍可用：直接改 `data/dataset/news.json` 后跑 `python run.py html`
-（`run.py extract` 不会覆盖它，同 iea / opec 手工域）。CLI 同款：
-`python -m src.fetch.news.argus [--until 2026-10-15] [--from-file page.html] [--dry-run]`。
-
-- 默认入口 = **filtered 完整 feed**（`…/latest-market-news?filter_commodity=crude…`）；早期曾用
-  `/en/commodities/crude` 的 5 条精选 widget，会系统性漏条——已弃用。两版页面结构不同
-  （commodities 用 `qa-combinedfeed-item-*`，filtered 用 `qa-item-title` + 月名 dateline），解析器
-  两种都认。`ARGUS_LIST_URL` 可覆盖默认源。
-- 回归测试：
-  - `node tools/verify_news.js`（**35/35**，渲染 + 倒序 + Fetch 按钮 + 四种返回路径 + 样式）
-  - `.venv/bin/python tools/verify_argus_parse.py`（**21/21**，解析归属 + 区间合并 + 去重）
-
 ## 供给侧三张图换源：STEO base tables xlsx → EIA STEO 官方 API（2026-10-16）
 
 **需求**：「全球原油产量 / Non-OPEC DoC 原油产量 / OPEC 原油产量」三张月度图，此前依赖
@@ -1288,8 +1194,7 @@ EIA 既有周度 WPSR 的官方 API，那么 STEO 是否也有？有则直接换
 ## 已知约束
 
 - **默认 API Key 会随渲染注入 HTML**，仅适合本地/内网看板，公开部署前请用环境变量覆盖 `EIA_KEY` / `FRED_KEY`。
-- **`src/serve.py` 已改为 `ThreadingHTTPServer`**（2026-10-15，配合 `/api/news` 的无头浏览器渲染）。若有浏览器保持 keep-alive 不释放，仍可能阻塞后续请求（页面一直转圈、curl 返回 000/超时）。调试时先关掉残留的 headless Chrome 与旧服务进程。
-- **`/api/news`（Crude Oil News 的 Fetch 按钮）走无头浏览器通道**：服务端经 `tools/fetch_argus_news.cjs`（playwright-core + 已装的 `chromium-1217`）渲染 Argus 页，能过 AWS WAF 拿到真实新闻。若浏览器指纹日后被识破、返回仍是 `gokuProps` 挑战页，按钮会如实显示「Argus 返回 AWS WAF 挑战页」而非假装有新数据——此时需更新浏览器指纹或退回人工维护 `news.json`。该通道依赖 `playwright-core` 与 `chromium-1217` 两个既有资产，未写入 `requirements.txt`（避免给纯数据刷新强加浏览器依赖）。
+- **`src/serve.py` 已改为 `ThreadingHTTPServer`**。若有浏览器保持 keep-alive 不释放，仍可能阻塞后续请求（页面一直转圈、curl 返回 000/超时）。调试时先关掉残留的 headless Chrome 与旧服务进程。
 - OPEC 年度产量（FRED 国别序列）只覆盖 7 个成员国，属**部分合计**，不能与 MOMR 表 5-7 的 12 国合计混用。
 - **Brent 12M 期限结构依赖 yfinance + pandas**（全项目唯一用到 yfinance 的模块），二者已写入 `requirements.txt` 的「刷新期依赖」段：缺失时该图空白并在卡内给出提示，但不会中断流水线。
   自 2026-10-07 起 `run.py` 的 `dataset` / `html` / `build` 都会经 `_dataset_python()` 优先挑项目内 `.venv`（带这两个包），所以**直接敲 `python run.py build` 也能拿到数据**，不必再手动指定解释器。

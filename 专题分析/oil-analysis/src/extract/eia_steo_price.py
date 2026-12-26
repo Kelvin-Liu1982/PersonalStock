@@ -44,10 +44,10 @@ SERIES = [
     ("West Texas Intermediate Spot Average", "wti"),
     ("Brent Spot Average", "brent"),
 ]
-# 季度列 + 年度列的顺序：表头为 2025 Q1..Q4 / 2026 Q1..Q4 / 2027 Q1..Q4 / 2025 / 2026 / 2027
-QUARTER_KEYS = ["%dQ%d" % (y, q) for y in (2025, 2026, 2027) for q in (1, 2, 3, 4)]
-YEAR_KEYS = ["2025", "2026", "2027"]
-NEED = len(QUARTER_KEYS) + len(YEAR_KEYS)  # 15
+def columns(year):
+    years = [str(n) for n in range(year-1,year+2)]
+    return [f"{y}Q{q}" for y in years for q in range(1,5)], years
+
 
 # steo_jan26.pdf → 2026-01
 FILE_VINTAGE = re.compile(r"^steo_([a-z]{3})(\d{2})\.pdf$", re.IGNORECASE)
@@ -56,36 +56,28 @@ MONTHS = {"jan": "01", "feb": "02", "mar": "03", "apr": "04", "may": "05", "jun"
 NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 
-def _extract_series(doc, title):
-    """在 PDF 里找 `title` 所在行，取其后的 NEED 个数值。
-
-    返回 {quarter_key: v, "Y2025": v, ...}；找不到返回 None。
-    注意：行名后紧跟的数值就是该行数据（表内无跨行折行），但为了防止把
-    单位说明里的数字卷进来，只取该行及其后若干行里**前 NEED 个纯数值 token**。
-    """
-    for pno in range(doc.page_count):
-        lines = [ln.strip() for ln in doc[pno].get_text().split("\n")]
-        hit = [i for i, ln in enumerate(lines) if title in ln]
-        if not hit:
+def _extract_series(doc,title,year):
+    """Require a matching Table 2 header and complete row. Never borrow next-row prices."""
+    quarters, years = columns(year)
+    for page in doc:
+        text = page.get_text()
+        if title not in text or not re.search(r"Table\s+2\b",text,re.I):
             continue
-        i = hit[0]
-        nums = []
-        for ln in lines[i:i + 60]:
-            # 跳过行名自身与省略号（表 2 里行名后跟一串 "."）
-            for tok in NUM_RE.findall(ln.replace(",", "")):
-                nums.append(float(tok))
-                if len(nums) >= NEED:
-                    break
-            if len(nums) >= NEED:
+        header,tail = text.split(title,1)
+        labels=re.findall(r"\b20\d{2}\b",header)
+        if not any(labels[i:i+3]==years for i in range(len(labels))):
+            continue
+        values=[]
+        for line in tail.splitlines():
+            if re.search("[A-Za-z]",line):
                 break
-        if len(nums) < NEED:
-            continue
-        out = {}
-        for j, qk in enumerate(QUARTER_KEYS):
-            out[qk] = nums[j]
-        for j, yk in enumerate(YEAR_KEYS):
-            out["Y" + yk] = nums[len(QUARTER_KEYS) + j]
-        return out
+            if re.search(r"[-–—]",line):
+                return None
+            values.extend(float(t) for t in NUM_RE.findall(line.replace(",","")))
+            if len(values)>=15:
+                break
+        if len(values)==15 and all(x>0 for x in values):
+            return dict(zip(quarters+["Y"+y for y in years],values))
     return None
 
 
@@ -103,17 +95,23 @@ def extract_all(quiet=False):
         doc = fitz.open(f)
         rec = {}
         for title, tag in SERIES:
-            rec[tag] = _extract_series(doc, title)
+            rec[tag] = _extract_series(doc,title,int(vint[:4]))
         doc.close()
         if rec["brent"] is None or rec["wti"] is None:
-            print("[steo_price] %s：未取到 Brent/WTI 价格行，跳过" % os.path.basename(f))
-            continue
+            raise ValueError("STEO Table 2 年度栏需人工核对 "+vint)
         vintages.append(vint)
         brent[vint] = rec["brent"]
         wti[vint] = rec["wti"]
     if not vintages:
         return None
-    order = sorted(vintages)
+    if os.path.exists(OUT_JSON):
+        with open(OUT_JSON,encoding="utf8") as fh:
+            old=json.load(fh)
+        brent={**old["brent"],**brent}
+        wti={**old["wti"],**wti}
+    order = sorted(brent)
+    if set(wti)!=set(brent):
+        raise ValueError("STEO 期次不一致")
     return {
         "vintages": order,
         "brent": {k: brent[k] for k in order},
@@ -124,7 +122,7 @@ def extract_all(quiet=False):
             "extractedFrom": "%d 期 STEO PDF（%s ~ %s）" % (len(order), order[0], order[-1]),
             "frequency": "月度发布（比 IMF WEO 的季度更细）",
             "latest": order[-1],
-            "quarterKeys": QUARTER_KEYS,
+            "quarterKeys": columns(int(order[-1][:4]))[0],
             "口径": ("EIA = Brent 现货（单一品种）；IMF WEO = Brent+Dubai+WTI 三品种简单平均。"
                      "两者差 1~14 美元，横向对照时不可直接混线，只能比修订路径。"),
             "note": ("⚠️ 2025Q1–2026Q2 在多数期次里已是历史值（各期 PDF 的 Historical 边界不同），"
@@ -150,12 +148,7 @@ def main():
         return
     v = data["vintages"]
     print("[steo_price] 期次 %d 个：%s ~ %s" % (len(v), v[0], v[-1]))
-    print("[steo_price] Brent 年度预测逐期（2026 / 2027）：")
-    for k in v:
-        print("   %s  %6.2f  %6.2f" % (k, data["brent"][k]["Y2026"], data["brent"][k]["Y2027"]))
-    b = data["brent"][v[-1]]
-    print("[steo_price] 最新期 %s 季度 Brent：%s" % (
-        v[-1], " / ".join("%s %.2f" % (q, b[q]) for q in QUARTER_KEYS[-4:])))
+    print("[steo_price] 最近一期年度栏", {k:x for k,x in data["brent"][v[-1]].items() if k.startswith("Y")})
     print("[steo_price] 已写出 %s" % OUT_JSON)
 
 

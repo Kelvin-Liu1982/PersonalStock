@@ -181,7 +181,7 @@ def _fallback_closes(yf, pd, syms):
     return out
 
 
-def _resolve(target, by_month):
+def _resolve_month(target, by_month):
     """取目标到期月的收盘价表；缺失时在 ±1 个月内就近替代。
 
     跨月替代会引入约 1 个月的期限误差，故只在目标月合约无数据时兜底，
@@ -196,8 +196,12 @@ def _resolve(target, by_month):
             ty, tm = ty + 1, 1
         got = by_month.get((ty, tm))
         if got:
-            return got
+            return ty, tm
     return None
+
+
+def _resolve(target, by_month):
+    return by_month.get(_resolve_month(target, by_month))
 
 
 def _warn(status):
@@ -253,11 +257,18 @@ def fetch_with_status(start=None):
                 by_month[(y, m)] = deferred[sym]
 
         out = {}
+        records = {}
         for date_str, fpx in front_close.items():
-            dpx = _resolve(_target_forward_month(date_str), by_month)
+            month = _resolve_month(_target_forward_month(date_str), by_month)
+            dpx = by_month.get(month)
             if not dpx or date_str not in dpx:
                 continue
             out[date_str] = round(fpx - dpx[date_str], 3)
+            target = _symbol(*_target_forward_month(date_str))
+            actual = _symbol(*month)
+            records[date_str] = dict(front=fpx, far=dpx[date_str], target=target,
+                                     contract=actual, substitute=actual != target)
+        status["records"] = records
 
         if out:
             last_k = list(out)[-1]

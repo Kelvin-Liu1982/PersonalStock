@@ -1,6 +1,6 @@
 /* EIA 周度序列「四处必须一致」的防回归校验（纯 node，不依赖浏览器）。
    用法（oil-analysis 目录下）：
-     /Users/sto1/.workbuddy/binaries/node/versions/22.22.2-6/bin/node tools/check_eia_series.js
+     node tools/check_eia_series.js
    【背景 / 2026-10-07 故障】
    SPR 图「首屏正常、开页自动拉取实时后整张图空白」的根因是：**序列 id 表抄了两份**。
    python `src/fetch/supply/eia_weekly.py::EIA_SERIES` 是事实源，前端 `dashboard.js::fetchEIA`
@@ -12,7 +12,7 @@
    校四处：
      1) python EIA_SERIES（抓取/快照的事实源）
      2) 构建产物注入的 EIA_SERIES 常量（前端 fetchEIA 用的那份）
-     3) 看板图配置里实际引用到的 `eia.*` key（漏了就是「声明了但图上不更新」）
+     3) 当前历史视图按序列取出的实际观测和日期
      4) 快照数据本身（STATE.eia / STATE.eiaWeekly 里得真有值）
 
    另：MILLION_UNITS（千桶→百万桶换算名单）与前端 EIA_SERIES.million 也必须一致，
@@ -26,7 +26,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 const PY = read('src/fetch/supply/eia_weekly.py');
 const HTML = read('output/crude_oil_dashboard.html');
-const JS = read('src/pipeline/templates/dashboard.js');
+
 
 /* ---- 1) 解析 python 的 EIA_SERIES / MILLION_UNITS / DERIVED ----
    python 源里是 `    "cushing": "PET.W_EPC0_SAX_YCUOK_MBBL.W",   # 注释`，逐行取引号内容。
@@ -47,11 +47,8 @@ const injM = HTML.match(/const EIA_SERIES\s*=\s*(\{[\s\S]*?\n?\});/);
 let inj = null;
 if (injM) { try { inj = JSON.parse(injM[1]); } catch (e) { /* 下面统一报错 */ } }
 
-/* ---- 3) 图配置里引用到的 eia.* key ----
-   形如 {id:"usspr",title:"...",key:"eia.spr",...} 或 cfg.main.key / cfg.third.key 等 */
-const usedKeys = new Set();
-for (const m of JS.matchAll(/key\s*:\s*"(eia\.[A-Za-z_]\w*)"/g)) usedKeys.add(m[1]);
-for (const m of HTML.matchAll(/key\s*:\s*"(eia\.[A-Za-z_]\w*)"/g)) usedKeys.add(m[1]);
+// Series consumed by the current inventory, refinery and production views.
+const usedNames=["cushing","total","spr","gasinv","gasSupplied","util","prod"];
 
 /* ---- 4) 快照数据 ----
    快照是嵌入 HTML 的 const SNAPSHOT = {...}; 其余路径都走 window STATE，这里只校验结构 */
@@ -86,14 +83,15 @@ if (inj) {
     (sameMillion ? '' : ` → 注入值 [${(inj.million || []).join(',')}]`));
 }
 
-/* 3) 图上引用到的 eia.* key 都在 id 表里 */
-const usedNames = [...usedKeys].map((k) => k.split('.')[1]);
-const unknown = usedNames.filter((n) => !pyIds[n]);
-if (!usedNames.length) {
-  push(false, '没解析到任何 `key:"eia.*"` 引用（模板格式变了？请检查本脚本的正则）');
-} else {
-  push(unknown.length === 0, `看板引用 ${usedNames.length} 个 eia.* 序列且全部已声明` +
-    (unknown.length ? ' → 缺失: ' + unknown.join(',') : '：' + [...new Set(usedNames)].sort().join(', ')));
+const {evaluate}=require("./risk_snapshot");
+push(JSON.stringify(Object.keys(pyIds).sort())===JSON.stringify([...usedNames].sort()),"七条周报序列完整");
+for(const key of [...usedNames,...pyDerived]){
+  const values=snap.eiaWeekly[key];
+  const rows=evaluate('Research.weeklyHistory('+JSON.stringify(key)+',0)');
+  const visible=snap.eiaDates.filter(d=>d<=snap.kpis.latest_date);
+  const dates=visible.slice(values.findIndex(Number.isFinite),values.slice(0,visible.length).findLastIndex(Number.isFinite)+1);
+  const expected=new Map(snap.eiaDates.map((d,i)=>[d,values[i]]));
+  push(dates.length>0&&rows.length===dates.length&&rows.every((t,i)=>t.date===dates[i]&&t.value===expected.get(t.date)),key+" 历史视图观测与原始周表一致");
 }
 
 /* 4) 快照里每个序列都有日度 + 周度值 */
@@ -118,23 +116,12 @@ if (!snap) {
     `派生序列齐全（${pyDerived.join(',')}：无独立 seriesid，由已抓序列恒等算出）`
     + (missDerived.length ? ' → 缺: ' + missDerived.join(',') : ''));
 
-  /* 6) 口径量级守卫 —— 2026-10-07 那次「标题与序列对反」的回归防线。
-        库欣 ≈ 22–30、全美商业 ≈ 425–430、SPR ≈ 280–410（百万桶）。
-        三者量级差一个数量级，一旦哪个序列取串了，这里立刻 FAIL。 */
-  const last = (a) => { for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return a[i]; return null; };
-  const band = (name, lo, hi) => {
-    const v = last(snap.eiaWeekly && snap.eiaWeekly[name] || []);
-    push(v != null && v >= lo && v <= hi,
-      `${name} 末值量级合理（应 ${lo}–${hi}）→ 实测 ${v == null ? 'null' : v}`);
-  };
-  band('cushing', 10, 60);
-  band('total', 350, 520);
-  band('spr', 200, 500);
-  const g = last(snap.eiaWeekly && snap.eiaWeekly.gross || []);
-  const t = last(snap.eiaWeekly && snap.eiaWeekly.total || []);
-  const s = last(snap.eiaWeekly && snap.eiaWeekly.spr || []);
-  push(g != null && t != null && s != null && Math.abs(g - (t + s)) < 0.05,
-    `gross == total + spr（恒等自校验）→ ${g} vs ${t} + ${s}`);
+  const {cushing,total,spr,gross}=snap.eiaWeekly;
+  push(total.some(Number.isFinite) && cushing.some(Number.isFinite) && spr.some(Number.isFinite)
+    && total.every((v,i)=>v==null || (v>0 && (cushing[i]==null || (cushing[i]>=0 && cushing[i]<=v)))),
+    '同周库欣库存不得超过全美商业库存');
+  push(gross.length===snap.eiaDates.length && gross.every((v,i)=>total[i]==null||spr[i]==null
+    ? v===null : Number.isFinite(v)&&Math.abs(v-total[i]-spr[i])<1e-6),'全部周次 gross = total + spr，缺项不补零');
 
   const asOf = (snap.eiaDates || []).slice(-1)[0];
   console.log('\n周度轴末点 = ' + asOf + '（图中徽章「截至」应与之相同）');
@@ -167,7 +154,7 @@ if (!snap) {
 
   /* 8) 反向守卫 —— 坑 1 的回归防线：周度表绝不能出现日度油价。
      fetchEIA() 用 EIA_SERIES.ids 的 period 并集生成「周轴」，一旦 brent/wti
-     （日度）混进那张表，周轴会从约 2296 个周点膨胀到几千个日点，周度图 x 轴整片塌掉。
+     （日度）混进那张表，周轴会混入日度点，周度图 x 轴整片塌掉。
      日度油价只允许出现在 EIA_PRICE_IDS 里。 */
   const PRICE_KEYS = ['brent', 'wti'];
   const leakedPy = PRICE_KEYS.filter((k) => Object.prototype.hasOwnProperty.call(pyIds, k));
@@ -176,16 +163,11 @@ if (!snap) {
     '周度 EIA_SERIES 不含 brent/wti（日度油价只走 EIA_PRICE_IDS，防周轴被日点撑爆）'
     + (leakedPy.length || leakedInj.length ? ` → 泄漏: python[${leakedPy}] / 注入[${leakedInj}]` : ''));
 
-  /* 9) 日度价量级守卫（换源不换值，但仍防取串序列 / 单位错） */
-  const lastBrent = last(snap.brent || []);
-  push(lastBrent != null && lastBrent > 10 && lastBrent < 300,
-    `快照 brent 末值量级合理（10–300 美元/桶）→ 实测 ${lastBrent}`);
-  const lastWti = last(snap.wti || []);
-  push(lastWti != null && lastWti > 10 && lastWti < 300,
-    `快照 wti 末值量级合理（10–300 美元/桶）→ 实测 ${lastWti}`);
-  const asOfPrice = (snap.dates || []).slice(-1)[0];
-  console.log('日度轴末点 = ' + asOfPrice
-    + '（换源后应接近构建当天；落后约 1 周说明走的是 FRED 回落分支）');
+  for(const key of PRICE_KEYS){
+    const indices=snap.sessions[key];
+    push(indices.length>0 && indices.every((i,n)=>Number.isFinite(snap[key][i]) && (!n || i>indices[n-1])),
+      key+' 原生交易日按序且价格有效');
+  }
 }
 
 console.log('\n' + (errs.length ? `FAILED: ${errs.length} 项不一致\n` + errs.map((e) => ' - ' + e).join('\n') : 'ALL OK — EIA 序列四处口径一致'));

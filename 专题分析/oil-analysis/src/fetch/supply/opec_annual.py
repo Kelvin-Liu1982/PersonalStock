@@ -37,6 +37,8 @@ def fetch(start=START):
         else:
             print(f"  [supply]  opec {name}({series_id}): empty")
 
+    if len(members)!=len(FRED_SERIES):
+        return [], []
     years = sorted({day[:4] for series in members.values() for day in series})
     out_years, out_values = [], []
     for year in years:
@@ -47,7 +49,7 @@ def fetch(start=START):
             if values:
                 total += values[0]
                 count += 1
-        if count > 0:
+        if count == len(FRED_SERIES):
             out_years.append(year)
             out_values.append(total / 1e6)
 

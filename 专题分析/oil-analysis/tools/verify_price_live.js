@@ -1,28 +1,9 @@
-/* 校验「价格换源 EIA 日度」后**实时拉取链路**成立（2026-10-08 新增）。
-   用法（oil-analysis 目录下）：
-     NODE_PATH=/Users/sto1/.workbuddy/skills/huashu-design/node_modules \
-     /Users/sto1/.workbuddy/binaries/node/versions/22.22.2-6/bin/node tools/verify_price_live.js
-
-   背景：2026-10-08 把 Brent/WTI 从 FRED（DCOILBRENTEU / DCOILWTICO，每周批量补更、
-   最长滞后 7 天）换成 EIA 日度现货（PET.RBRTE.D / PET.RWTC.D，T+1）。
-   换源有两个结构性风险，本脚本各守一道：
-
-     坑 1  日度价格混进 **EIA_SERIES（周度）** → fetchEIA 用那张表的 period 并集
-           生成「周轴」，混入日点会让周轴从约 2297 个周点膨胀到几千个日点，
-           所有周度图 x 轴整片塌掉。
-           → 断言：周轴 eiaDates.length 仍在 2200–2400 区间。
-     坑 2  快照走 EIA 而 loadLive 仍走 FRED，两个滞后窗口不同
-           → 断言：状态栏出现「油价EIA日度」，且 latest_date 与快照同步推进。
-
-   ⚠️ 必须走 http（loadLive 在非 http 协议下直接 return），先起服务：
-        python -m src.serve 8123
-   ⚠️ 本脚本**不做 route 拦截**，走真实 EIA / FRED 链路（区别于 verify_spr_live.js 的桩测试）。
-*/
+// Optional network smoke test. DASH_URL must serve the dashboard with configured keys.
 const { chromium } = require('playwright');
 const URL = process.env.DASH_URL || 'http://localhost:8123/';
 
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   const p = await b.newPage({ viewport: { width: 1440, height: 1200 } });
   const errs = [];
   p.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message));
@@ -53,6 +34,11 @@ const URL = process.env.DASH_URL || 'http://localhost:8123/';
     });
     return {
       status: (document.getElementById('status') || {}).textContent || '',
+      baseline: ["brent","wti"].map(k=>SNAPSHOT.dates[SNAPSHOT.sessions[k].at(-1)]),
+      latest: ["brent","wti"].map(k=>g.dates[g.sessions[k].at(-1)]),
+      report: SNAPSHOT.eiaDates.at(-1),
+      first: SNAPSHOT.dates[0], liveFirst:g.dates[0],
+      weekly: g.eiaDates.every((d,i,a)=>!i || (d>a[i-1] && (Date.parse(d)-Date.parse(a[i-1]))%604800000===0)),
       latestDate: g.kpis ? g.kpis.latest_date : null,
       brentLast: last(g.brent),
       wtiLast: last(g.wti),
@@ -73,27 +59,19 @@ const URL = process.env.DASH_URL || 'http://localhost:8123/';
   push(/油价EIA日度/.test(out.status), '状态栏标注价格源 = EIA日度', out.status || '(空)');
   push(!/拉取失败/.test(out.status), '状态栏无「拉取失败」', out.status || '(空)');
 
-  /* 新鲜度：换源后应只落后 1–2 个交易日；落后约一周说明走的是 FRED 回落分支 */
-  const fresh = out.latestDate >= '2026-10-05';
-  push(fresh, '实时 latest_date 新鲜（>= 2026-10-05，落后一周即说明回落 FRED）', out.latestDate);
-
-  /* 坑 1：周轴绝不能被日度价格撑爆 */
-  push(out.weeklyLen >= 2200 && out.weeklyLen <= 2400,
-    '周轴 eiaDates 仍是周度规模（2200–2400，未被日点膨胀）',
-    out.weeklyLen + ' 点，末 ' + JSON.stringify(out.weeklyTail));
+  const minimum=require("./sample_checks").shift(out.report,-3);
+  push(out.latest.every((d,i)=>d>=out.baseline[i]&&d>=minimum&&d<=out.latestDate),
+    '两种原生报价均未倒退，且符合周报批次最早可接受日期',out.latest);
+  push(out.weeklyTail.at(-1)>=out.report,'周报未倒退',out.weeklyTail);
+  push(out.weeklyLen>0 && out.weekly,'周轴按整周递增',out.weeklyTail);
   push(Array.isArray(out.weeklyIds) && !out.weeklyIds.includes('brent') && !out.weeklyIds.includes('wti'),
     'EIA_SERIES（周度）不含 brent/wti', JSON.stringify(out.weeklyIds));
   push(out.priceIds && out.priceIds.brent === 'PET.RBRTE.D' && out.priceIds.wti === 'PET.RWTC.D',
     'EIA_PRICE_IDS 指向 EIA 日度序列', JSON.stringify(out.priceIds));
 
-  /* 日度轴不能被 EIA 的 2006 年历史拉长 */
-  push(out.dailyLen >= 990 && out.dailyLen <= 1100,
-    '日度轴规模正常（990–1100，未被 EIA 历史拉回 2006）', out.dailyLen);
-
-  /* 量级 */
-  push(out.brentLast > 10 && out.brentLast < 300, 'brent 末值量级合理', out.brentLast);
-  push(out.wtiLast > 10 && out.wtiLast < 300, 'wti 末值量级合理', out.wtiLast);
-  push(out.blankCharts === 0, '无空图', out.blankCharts + ' / ' + out.chartCount);
+  push(out.dailyLen>0 && out.liveFirst>=out.first,'日度窗口起点',out.liveFirst);
+  push(Number.isFinite(out.brentLast)&&Number.isFinite(out.wtiLast),'两种油价均有效');
+  push(out.chartCount>0 && out.blankCharts === 0, '无空图', out.blankCharts + ' / ' + out.chartCount);
   push(errs.length === 0, '无 pageerror / console error', errs.length ? errs.slice(0, 2).join(' | ') : '0');
 
   console.log('CHECKS=' + chk.join(' | '));

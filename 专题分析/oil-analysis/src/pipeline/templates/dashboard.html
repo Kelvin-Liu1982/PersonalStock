@@ -12,56 +12,52 @@
 <body>
 <div class="wrap">
 <header class="top">
-  <h1>🛢️ 原油五维度分析</h1>
-  <div class="controls">
-    <button onclick="loadLive()">拉取实时</button>
+  <h1><svg aria-hidden="true" viewBox="0 0 32 36"><path fill="#43d4bb" d="M16 1C11 9 3 16 3 22a13 13 0 0 0 26 0C29 16 21 9 16 1Z"/><path d="M8 25l6-6 4 4 7-8" stroke="#102c46" stroke-width="3" fill="none"/></svg>原油市场分析 <small>五维度分析</small></h1>
+  <div class="controls"><span id="asof"></span>
+    <button onclick="loadLive()" title="仅预览价格、宏观和周报，不写入周批次">临时预览行情</button>
     <button class="ghost" onclick="resetSnapshot()">恢复快照</button>
-    <span class="hint" id="asof"></span>
-    <span class="hint" id="status"></span>
   </div>
 </header>
-
-
-<div class="kpis" id="kpis"></div>
-
-<div class="risk">
-  <div class="card gaugewrap">
-    <h3>整体风险概览</h3>
-    <div style="position:relative"><canvas id="gauge" height="150"></canvas><div class="gaugeval" id="gaugeval">--</div></div>
-    <div class="gaugelbl" id="gaugelbl"></div>
-    <!-- 原「各维度风险贡献（当前）」整卡已于 2026-10-15 缩小合并进本卡 -->
-    <div class="riskmini">
-      <div class="riskmini-t">各维度风险贡献（当前）</div>
-      <div class="box" style="height:104px"><canvas id="riskbar"></canvas></div>
-    </div>
-  </div>
-  <div class="card newscard">
-    <div class="card-hd">
-      <h3>Crude Oil News</h3>
-      <button type="button" class="newsbtn" id="newsfetch" onclick="fetchNews(this)">↻ Fetch</button>
-    </div>
-    <div id="newsstatus" class="newsstatus"></div>
-    <div id="news" class="newslist"></div>
-  </div>
-  <div class="card alertscard">
-    <h3>异常预警（实时规则）</h3>
-    <div id="alerts"></div>
-  </div>
-</div>
-
+<div id="status" role="status"></div>
+<!-- oil-operations --><!-- oil-operations -->
+<div class="deskNav">
 <div class="tabs" id="tabs">
-  <button data-d="supply" class="on" onclick="switchTab('supply',this)">供给侧</button>
+  <button data-d="overview" class="on" onclick="switchTab('overview',this)">市场总览</button>
+  <button data-d="supply" onclick="switchTab('supply',this)">供给侧</button>
   <button data-d="demand" onclick="switchTab('demand',this)">需求侧</button>
   <button data-d="geo" onclick="switchTab('geo',this)">地缘政治</button>
   <button data-d="macro" onclick="switchTab('macro',this)">宏观金融</button>
   <button data-d="other" onclick="switchTab('other',this)">其他突发</button>
   <button data-d="corr" onclick="switchTab('corr',this)">关联性</button>
   <button data-d="outlook" onclick="switchTab('outlook',this)">未来展望</button>
-</div>
 
+</div>
+<div class="periods" id="periods" aria-label="分析区间"></div>
+</div>
+<div class="dateline"><span id="scope"></span><span id="calendar"></span></div>
+<details class="oilNotes" id="analysisNotes"></details>
+<details id="judgments"><summary>历史研判与变化对比</summary><div></div></details>
 <div id="panels">
-  <!-- dimension panels built by JS -->
-  <div class="panel on" id="p_supply"></div>
+<div class="panel on" id="p_overview">
+  <div class="kpis" id="kpis"></div>
+  <div id="homeStatus"></div>
+  <section class="card" id="brief"></section>
+  <section class="card study geoStudy homePlot" id="home_market"></section>
+  <section class="card study" id="homeDrivers">
+    <div id="drivers"><div id="riskItems"></div></div>
+    <details class="signalRules" id="riskRevisions"></details>
+    <details class="signalRules">
+      <summary>评分方法与数据覆盖</summary>
+      <p>综合风险衡量未来 20 个交易日的波动压力。供给占 25%，需求、地缘政治和宏观金融各占 20%，其他突发占 15%。独立方向判断单独展示。</p>
+      <p>按 Brent 观测日锁定已发布评分，修订结果单独展示。带 * 的可用日为估算值。覆盖不足的日期留空。</p>
+    </details>
+  </section>
+  <section class="card study geoStudy homePlot" id="home_riskTrend"></section>
+  <section class="card study" id="homePhysical"></section>
+  <section class="card study" id="balance"></section>
+  <section class="card study" id="ranks"></section>
+</div>
+  <div class="panel" id="p_supply"></div>
   <div class="panel" id="p_demand"></div>
   <div class="panel" id="p_geo"></div>
   <div class="panel" id="p_macro"></div>
@@ -71,6 +67,7 @@
 </div>
 </div>
 
+<script type="application/json" id="oilArchive">{}</script>
 <script>__JS__</script>
 </body>
 </html>

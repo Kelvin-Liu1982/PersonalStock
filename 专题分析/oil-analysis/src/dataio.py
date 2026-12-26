@@ -11,15 +11,15 @@
 注意：GROUPS 的键顺序决定了合并后 dict 的键顺序，也就决定了注入 HTML 的
 SNAPSHOT 字段顺序。调整顺序会改变产物字节，修改前请确认是否必要。
 """
-import json, os
+import json, os, re, tempfile
 
 from src.paths import DATASET_DIR as DATA_DIR
 
 # 顶级 key -> 域文件名（每个 key 仅归属一个文件）
 GROUPS = {
-    "meta.json":    ["meta"],
-    "prices.json":  ["dates", "brent", "wti", "dxy", "dff", "dgs10", "gas", "gasSupplied",
-                     "ovx", "crack", "spread_bw", "brentCot", "brentTerm", "brentTermMeta",
+    "meta.json":    ["meta","nativeDaily","weeklyBatch","releases","riskPublished","quality"],
+    "prices.json":  ["dates", "sessions", "brent", "wti", "dxy", "dff", "dgs10", "gas", "gasSupplied",
+                     "ovx", "crack", "spread_bw", "brentCot", "brentCotMeta", "geoObservations", "brentTerm", "brentTermMeta",
                      "ret", "vol20", "dxy_chg5",
                      "composite", "corr"],
     "eia.json":     ["eiaWeekly", "eiaDates", "eia"],
@@ -47,9 +47,10 @@ GROUPS = {
                      # 2026-10-11 起供「Non-OPEC DoC 原油产量」图）
                      "steoDocMembers", "steoDoCTotal", "steoDoCMeta"],
     "stocks.json":  ["usSpr", "usSprMonths", "usSprMeta",
-                     "oecdCrude", "oecdMonths", "oecdProducts", "oecdTotal", "oecdMeta"],
-    "rig.json":     ["rigWorld", "rigMonths", "rigMonthlyMeta"],
-    "macro.json":   ["pmiMonths", "pmiUS", "pmiChina", "pmiEuro", "pmiMeta",
+                     "oecdCrude", "oecdMonths", "oecdProducts", "oecdTotal", "oecdMeta",
+                     "oecdDays", "oecdReportedChanges"],  # 表 9-1 环比按月手工补录
+    "rig.json":     ["rigWorld", "rigMonths", "rigMonthlyMeta", "rigDetail"],
+    "macro.json":   ["macroNative", "pmiMonths", "pmiUS", "pmiChina", "pmiEuro", "pmiMeta",
                      "gdpYears", "gdpValues", "gdpActual", "gdpMeta",
                      # IMF《WEO》期次面板（与 GDP 快照同源于 pmi_gdp.py 的 WOE_VINTAGES 矩阵）
                      "imfWoeMonths", "imfWoe2026Growth", "imfWoe2027Growth", "imfWoeMeta",
@@ -57,7 +58,7 @@ GROUPS = {
     "china.json":   ["cnProcMonths", "cnProc", "cnProcMeta",
                      "cnImportMonths", "cnImport", "cnImportMeta"],
     # IEA 预测体系（OMR 月度滚动修正 +《Oil 20XX》中期展望），2026-09 新增「未来展望」看板
-    "iea_forecast.json": ["ieaOmrMonths", "ieaOmr2026Demand", "ieaOmr2027Demand",
+    "iea_forecast.json": ["forecastPublished", "ieaOmrMonths", "ieaOmr2026Demand", "ieaOmr2027Demand",
                          "ieaOmrWarOnset", "ieaOutlookYears", "ieaOutlook2023",
                          "ieaOutlook2024", "ieaOutlook2025", "ieaOutlookMeta"],
     # OPEC 预测体系（MOMR 月度滚动修正 + WOO 2026 长期展望），与 IEA 侧并列
@@ -82,19 +83,24 @@ GROUPS = {
     # （imfOilEditions = 按钮顺序 + imfOilByEdition[辑年] = 该辑视图数据），
     # 前端右上角年份按钮在 2025 / 2026 辑之间切换，各辑独立成图（解决跨辑重复目标年）。
     "imf_forecast.json": ["imfOilEditions", "imfOilByEdition"],
-    # igeo / igeoBreak 自 2026-09-27 起随 dims 一起落库：地缘维度已在 ETL 期由
-    # score/geo.py 计算（此前只在渲染期算，save_data 会因未知 key 抛错）。
-    "risk.json":    ["dims", "igeo", "igeoBreak", "alerts", "events", "kpis"],
-    # 原油快讯（2026-10-15 新增，取代原「各维度风险贡献（当前）」卡位）。
-    # ⚠️ **纯手工维护域**：Argus 站点有反爬（curl 一律 HTTP 202 + 0 字节），
-    #    `src/fetch/` 抓不到，也没有 extract 脚本；数据由 Argus 原油页
-    #    （/en/commodities/crude）人工摘录后写在这里，改完跑 `run.py html` 即可。
-    #    仅存 title / url / date / source 四项，前端只渲染「标题 + 超链接」。
-    "news.json":    ["crudeNews", "crudeNewsMeta"],
+    "risk.json":    ["dims", "risk", "riskRevisions", "geoParts", "events", "kpis"],
 }
 
 # 反向映射：key -> 文件名
 KEY_TO_FILE = {k: fn for fn, keys in GROUPS.items() for k in keys}
+
+
+def forecast_file(key):
+    if re.fullmatch(r"imfWoe\d{4}Growth",key):
+        return "macro.json"
+    for pattern, domain in (
+        (r"ieaOmr\d{4}Demand|ieaOutlook\d{4}", "iea"),
+        (r"opecMomr\d{4}Demand|opecWoo\d{4}", "opec"),
+        (r"eiaSteo\d{4}Demand|eiaSteoBrent(?:Actual)?\d{4}", "eia"),
+    ):
+        if re.fullmatch(pattern, key):
+            return domain + "_forecast.json"
+    return None
 
 
 def load_data():
@@ -122,11 +128,13 @@ def save_data(data):
     属于该域但两边都没有的键依然不写。已退役的源要清键，需显式删文件或改 GROUPS。
     """
     os.makedirs(DATA_DIR, exist_ok=True)
-    unknown = [k for k in data if k not in KEY_TO_FILE]
+    unknown = [k for k in data if k not in KEY_TO_FILE and not forecast_file(k)]
     if unknown:
         raise KeyError("未归入任何域文件的 key: " + ", ".join(unknown))
     written = 0
     for fn, keys in GROUPS.items():
+        if fn.endswith("_forecast.json") or fn=="macro.json":
+            keys = keys + [k for k in data if k not in keys and forecast_file(k) == fn]
         fresh = {k: data[k] for k in keys if k in data}
         if not fresh:  # 该域本次无任何新数据，整域不动
             continue
@@ -139,18 +147,21 @@ def save_data(data):
             except (ValueError, OSError):
                 old = {}
             # 磁盘上属于该域、且未被本次数据覆盖的键原样保留（手工维护内容）
-            for k in keys:
-                if k in old and k not in fresh:
+            for k in old:
+                if (k in keys or forecast_file(k) == fn) and k not in fresh:
                     merged[k] = old[k]
-        _write_json(path, merged)
+        if not os.path.exists(path) or merged != old:
+            _write_json(path, merged)
         written += 1
     return written
 
 
 def _write_json(path, obj):
     """写 JSON（显式 with 关闭句柄；不加 encoding 会跟随系统 locale，产物不可复现）。"""
-    with open(path, "w", encoding="utf-8") as handle:
-        json.dump(obj, handle, ensure_ascii=False, indent=2)
+    payload=json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)
+    with tempfile.NamedTemporaryFile("w",dir=os.path.dirname(path),encoding="utf8",delete=False) as handle:
+        handle.write(payload)
+    os.replace(handle.name,path)
 
 
 def split_existing(path):

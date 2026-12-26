@@ -8,7 +8,7 @@
   * 月度报告（含 "WW Monthly" 表）：国家级明细按 (年,月) 求和得到 Worldwide 合计（最权威，与 WW Summary 核对一致）。
   * 长历史文件（含 "Worldwide_Rigcount" 表）：按年份分块，取 "Total World" 列。
 - 合并：月度报告（更新、更准）覆盖长历史的重叠月份。
-输出：data/processed/rig_world.json -> {months, world, unit, source, retrieved, latest_month}
+输出：data/processed/rig_world.json -> {months, world, detail, unit, source, retrieved, latest_month}
 """
 import datetime
 import os, re, json, sys, io
@@ -18,6 +18,7 @@ from src.common.months import ABBR as MONTHS
 from collections import defaultdict
 
 from src.paths import DATA_PROCESSED, DATA_RAW_RIG
+from src.fetch.supply.rig_detail import local_detail
 
 # 官网静态文件的 UUID 每月变化，下载到的 Excel 落在 data/raw/rig_count 作为缓存，
 # live 发现失败时会回退解析该目录下已存在的文件。
@@ -180,7 +181,7 @@ def main():
     # playwright 全被挡）。此时 discover_xlsx 直接抛 HTTPError，若不接住，本步骤会崩在
     # 发现阶段、根本走不到下面的「解析本地已下载 xlsx」兜底 —— 序列默默停在旧月份。
     try:
-        found = discover_xlsx()
+        found = [] if os.environ.get("OIL_LOCAL_ONLY") else discover_xlsx()
     except Exception as exc:
         print(f"  官网链接发现失败（{type(exc).__name__}: {exc}）→ 改用本地已下载文件")
         found = []
@@ -269,6 +270,7 @@ def main():
     out = {
         "months": months,
         "world": world,
+        "detail": local_detail(months, world, CACHE),
         "unit": "rig count (台)",
         "scope": "Worldwide = 美国 + 加拿大 + 国际（Baker Hughes 全球旋转钻井平台数）",
         "source": "Baker Hughes Worldwide Rig Count (rigcount.bakerhughes.com)",

@@ -24,7 +24,7 @@ FRED 的 ``DCOILBRENTEU`` / ``DCOILWTICO`` 是 EIA 这两条序列的**转载** 
 vol20 / ret / 跳变事件 / z-score 压力分 / composite 都会重算，属预期变化（不是 bug）。
 """
 from src import config
-from src.common.http import fetch_fred_csv, fetch_fred_group, fetch_json_curl
+from src.common.http import fetch_fred_group, fetch_json_curl
 
 # Brent / WTI 现货：**日度**，直连 EIA（与 FRED 那两条同值，仅更新更快，见模块 docstring）
 EIA_PRICE_SERIES = {
@@ -153,35 +153,9 @@ def fetch(start=None):
 
 
 def fetch_brent_monthly(start=None):
-    """Brent **月度均价**（美元/桶），返回 ``{YYYY-MM: v}``。
-
-    与 :func:`fetch` 是两套东西，别混用：
-
-    - :func:`fetch` 走 ``config.START_DATE``（2024-01），产物进日度日期轴，供派生序列用；
-    - 本函数回溯到 ``config.BRENT_MONTHLY_START``（2015-01），产物**只给「OPEC 有效剩余产能」
-      那张长周期图叠加的右轴价格线**（x 轴 2015-01 → 2027-12），故单独返回、不并入日期轴。
-
-    2026-10-08：底层从 FRED 换成 **EIA 日度** ``PET.RBRTE.D``，与日度价同源
-    （避免「同一事实抄两处」）；EIA 拿不到时回落 FRED。
-    聚合口径仍是日度价的**自然月算术平均**（两边都没有现成的月频序列：
-    FRED 的 ``frequency=monthly`` 参数实测返回 400 Invalid value）。
-    """
-    start = start or config.BRENT_MONTHLY_START
-    # 回溯到 2015（约 2900 个交易日）→ 需要接近上限的 length，别用日度那个 1500
-    daily = _fetch_eia_daily({"brent": EIA_PRICE_SERIES["brent"]}, start,
-                             length=EIA_HISTORY_LENGTH).get("brent") or {}
-    if not daily:
-        print(f"  [prices]  ⚠ EIA 日度价为空，brentMonthly 回落 FRED")
-        daily = fetch_fred_csv(FRED_PRICE_FALLBACK["brent"], start)
-
-    buckets = {}
-    for day, value in daily.items():
-        if value is None:
-            continue
-        buckets.setdefault(day[:7], []).append(value)
-    out = {}
-    for month, values in buckets.items():
-        out[month] = round(sum(values) / len(values), 2)
-    print(f"  [prices]  brentMonthly: {len(out)} 个月 "
-          f"{min(out) if out else '-'} → {max(out) if out else '-'}")
-    return out
+    """Closed months use EIA's published monthly series, never a second daily download."""
+    start=(start or config.BRENT_MONTHLY_START)[:7]
+    url=f"https://api.eia.gov/v2/seriesid/PET.RBRTE.M?api_key={config.EIA_KEY}"
+    payload=fetch_json_curl(url,timeout=40) or {}
+    return {p['period']:float(p['value']) for p in payload.get('response',{}).get('data',[])
+            if p.get('value') is not None and p.get('period','')>=start and p.get('series','RBRTE')=='RBRTE'}

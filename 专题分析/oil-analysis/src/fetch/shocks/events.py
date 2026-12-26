@@ -29,7 +29,7 @@ def realized_vol(ret, window=None):
 
 
 def derive(dates, brent, ret):
-    """派生跳变事件与突发预警（压力分由 src/score/dims.py 与 src/score/geo.py 计算）。"""
+    """派生跳变事件（压力分由 src/score/dims.py 与 src/score/geo.py 计算）。"""
     events = [
         {
             "date": dates[i],
@@ -40,17 +40,4 @@ def derive(dates, brent, ret):
         if ret[i] is not None and abs(ret[i]) > config.JUMP_THRESHOLD
     ]
     events.sort(key=lambda x: x["date"], reverse=True)
-
-    alerts = []
-    for i in range(1, len(brent)):
-        change = ret[i]
-        if change is not None and abs(change) >= config.ALERT_RET_THRESHOLD:
-            alerts.append({
-                "date": dates[i],
-                "dim": "其他突发",
-                "level": "high" if abs(change) >= config.ALERT_RET_HIGH else "mid",
-                "msg": f"Brent 单日变动 {change:+.1f}%（{'大涨' if change > 0 else '大跌'}）",
-            })
-
-    print(f"  [shocks]  跳变事件 {len(events)} 条，预警 {len(alerts)} 条")
-    return {"events": events, "alerts": alerts}
+    return {"events": events}

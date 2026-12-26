@@ -2,7 +2,7 @@
 """把 data/dataset/*.json 渲染成单文件仪表盘 output/crude_oil_dashboard.html。
 
 数据层：data/dataset/ 按域分文件（src/dataio.py 负责合并/拆分）。
-地缘恐慌指数 I_geo 在渲染期计算（src/score/geo.py），结果只注入 SNAPSHOT、不落库。
+构建时按原始观测日计算综合风险。
 Chart.js 走本地 vendor（assets/vendor/ 复制而来），避免依赖 CDN。
 
 运行：在仓库根目录执行 `python -m src.pipeline.build_html`
@@ -20,6 +20,7 @@ Chart.js 走本地 vendor（assets/vendor/ 复制而来），避免依赖 CDN。
 import json
 import os
 import shutil
+from pathlib import Path
 import subprocess
 
 from src import config, dataio
@@ -27,8 +28,7 @@ from src.paths import (CHART_VENDOR, CHART_VENDOR_SRC, DASHBOARD_CSS_TPL,
                        DASHBOARD_HTML, DASHBOARD_HTML_TPL, DASHBOARD_JS_TPL,
                        ECHARTS_VENDOR, ECHARTS_VENDOR_SRC, OUTPUT_DIR,
                        VENDOR_DIR)
-from src.score import dims as score_dims
-from src.score import geo as geo_score
+from src.score import engine
 
 # 本地内置 Chart.js（避免依赖 jsdelivr CDN，国内浏览器常因墙无法加载）
 CHART_CDN = ("https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js",
@@ -90,31 +90,18 @@ def _score_const():
     因此这里统一从 config / score 模块取值，而不是在 JS 里再写一份字面量。
     """
     return {
-        "scoreWindow": score_dims.SCORE_WINDOW,
-        "scoreMinPeriods": score_dims.SCORE_MIN_PERIODS,
-        "sensSupply": score_dims.SENSITIVITY["supply"],
-        "sensDemand": score_dims.SENSITIVITY["demand"],
-        "sensMacro": score_dims.SENSITIVITY["macro"],
-        "perJumpScore": score_dims.PER_JUMP_SCORE,
-        "jumpWindow": score_dims.JUMP_WINDOW,
-        "geoMaxScore": geo_score.MAX_SCORE,
-        "ovxHigh": geo_score.OVX_HIGH,
-        "ovxMid": geo_score.OVX_MID,
-        "spreadHigh": geo_score.SPREAD_HIGH,
-        "spareLow": geo_score.SPARE_LOW,
+        "scoreWindow": 252, "scoreMinPeriods": 60, "jumpWindow": 20,
+        "ovxHigh": 45, "ovxMid": 35, "spreadHigh": 7, "spareLow": 2,
         "jumpThreshold": config.JUMP_THRESHOLD,
         "alertRet": config.ALERT_RET_THRESHOLD,
         "alertRetHigh": config.ALERT_RET_HIGH,
         "alertVol": config.ALERT_VOL_THRESHOLD,
         "alertDxy": config.ALERT_DXY_THRESHOLD,
-        "cushingAlert": config.CUSHING_ALERT_THRESHOLD,
-        "cushingHigh": config.CUSHING_HIGH_THRESHOLD,
         "volWindow": config.VOL_WINDOW,
         "volMinPeriods": config.VOL_MIN_PERIODS,
         "annualizePeriods": config.ANNUALIZE_PERIODS,
         "dxyChgWindow": config.DXY_CHG_WINDOW,
         "galPerBbl": config.GAL_PER_BBL,
-        "maxAlerts": config.MAX_ALERTS,
     }
 
 
@@ -163,17 +150,16 @@ def _eia_price_const():
     }
 
 
-def build():
+def build(data=None, *, analysis=None):
     """渲染出单文件仪表盘的 HTML 字符串（只读数据 + 拼字符串，不写盘）。
 
-    所有副作用（vendor 准备、I_geo 回填）都收在本函数内，不再放在模块顶层——
+    所有副作用（vendor 准备、评分回填）都收在本函数内，不再放在模块顶层——
     这样 ``import build_html`` 不会触发任何文件写入或网络下载。
     """
-    data = dataio.load_data()
-    # 地缘与情绪恐慌指数 I_geo（0–4）：构建期预计算并注入 SNAPSHOT。
-    # dataset 里通常已由 build_dataset 落库过同一口径，这里是幂等兜底
-    # （旧 dataset / 手工编辑过的 risk.json 也能被修正到 I_geo 口径）。
-    geo_score.apply(data)
+    if data is None:
+        data = dataio.load_data()
+    from src.pipeline.build_dataset import derive_market
+    derive_market(data)
 
     _ensure_chart_vendor()
     _ensure_echarts_vendor()
@@ -182,8 +168,33 @@ def build():
     # __DATA__ / __CONST__ / __START_DATE__ 等占位符），再逐个替换这些占位符。
     html = _read_asset(DASHBOARD_HTML_TPL)
     html = html.replace("__CSS__", _read_asset(DASHBOARD_CSS_TPL))
-    html = html.replace("__JS__", _read_asset(DASHBOARD_JS_TPL))
-    html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    script = _read_asset(DASHBOARD_JS_TPL)
+    script = script.replace("/* __JUDGMENTS__ */", _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "judgments.js")))
+    script = script.replace("/* __RISK_ENGINE__ */", engine.script())
+    research = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "research.js"))
+    production = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "production.js"))
+    supply_signals = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "supply_signals.js"))
+    research = research.replace("/* __PRODUCTION__ */", production + "\n" + supply_signals)
+    capacity = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "capacity.js"))
+    signals = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "capacity_signals.js"))
+    research = research.replace("/* __CAPACITY__ */", capacity.replace("/* __CAPACITY_SIGNALS__ */", signals))
+    demand = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "demand.js"))
+    demand_signals = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "demand_signals.js"))
+    research = research.replace("/* __DEMAND__ */", demand_signals + "\n" + demand)
+    geo = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "geo.js"))
+    geo_signals = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "geo_signals.js"))
+    research = research.replace("/* __GEO__ */", geo.replace("/* __GEO_SIGNALS__ */", geo_signals))
+    macro = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "macro.js"))
+    macro_signals = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "macro_signals.js"))
+    research = research.replace("/* __MACRO__ */", macro.replace("/* __MACRO_SIGNALS__ */", macro_signals))
+    other = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "other.js"))
+    other_signals = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), "other_signals.js"))
+    research = research.replace("/* __OTHER__ */", other.replace("/* __OTHER_SIGNALS__ */", other_signals))
+    for asset in ("corr_stats", "correlation", "forecast_data", "forecast_signals", "forecast", "overview_data", "overview", "risk_details", "overview_signals", "analysis"):
+        content = _read_asset(os.path.join(os.path.dirname(DASHBOARD_JS_TPL), asset + ".js"))
+        research = research.replace("/* __" + asset.upper() + "__ */", content)
+    html = html.replace("__JS__", script.replace("/* __RESEARCH__ */", research))
+
     html = html.replace("__CONST__", json.dumps(_score_const(), ensure_ascii=False))
     # EIA 序列 id 表（唯一事实源 = src/fetch/supply/eia_weekly.py），前端 fetchEIA 直接读
     html = html.replace("__EIA_SERIES__", json.dumps(_eia_series_const(), ensure_ascii=False))
@@ -192,20 +203,39 @@ def build():
     html = html.replace("__EIA_PRICE_IDS__", json.dumps(_eia_price_const(), ensure_ascii=False))
     # 相关系数矩阵不再需要占位符：computeDerived 用 corrMatrix 实时重算，
     # 此前恒用快照矩阵，导致「拉取实时」后矩阵还是旧数据的。
-    # API Key 注入到 dashboard.js 的 API_KEYS 常量（界面上不再显示输入框）。
-    # ⚠️ 这意味着产物里带明文 Key，仅限本地/内网使用；公开部署前必须改走服务端代理。
-    html = (html.replace("__FRED_KEY__", config.FRED_KEY)
-                .replace("__EIA_KEY__", config.EIA_KEY)
+    # 正式页面仅传递本地代理标识。
+
+    if analysis is not None:
+        code="const SNAPSHOT = "+html.split("const SNAPSHOT = ",1)[1].split("/* ---------- init ---------- */",1)[0]
+        code=code.replace("__START_DATE__",config.START_DATE)
+        report_path=Path(OUTPUT_DIR)/"oil_analysis.json"
+        try:
+            previous=json.loads(report_path.read_text(encoding="utf8"))
+        except (FileNotFoundError,ValueError):
+            previous={}
+        result=subprocess.run(["node",str(Path(__file__).with_name("analyze.cjs"))],
+            input=json.dumps(dict(code=code,data=data,previous=previous),allow_nan=False),text=True,
+            stdout=subprocess.PIPE,check=True,timeout=90)
+        analysis.update(json.loads(result.stdout))
+    html = (html.replace("__FRED_KEY__", "local")
+                .replace("__EIA_KEY__", "local")
                 .replace("__START_DATE__", config.START_DATE))
-    return html
+    return html.replace("__DATA__",json.dumps(data,ensure_ascii=False,allow_nan=False).replace("<","\\u003c"),1)
 
 
 def main():
-    html = build()
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(DASHBOARD_HTML, "w") as handle:
-        handle.write(html)
-    print("dashboard written, bytes:", len(html), "->", DASHBOARD_HTML)
+    from src.pipeline import governance
+    data = dataio.load_data()
+    stamp = governance.now()
+    try:
+        analysis={}
+        html = build(data,analysis=analysis)
+        governance.publish(data, "html", {"reused":analysis["reused"]}, stamp, html,analysis["report"])
+        print("分析复用",analysis["reused"])
+        print("dashboard written, bytes:", Path(DASHBOARD_HTML).stat().st_size, "->", DASHBOARD_HTML)
+    except Exception as exc:
+        governance.failure("html",{},exc)
+        raise
 
 
 if __name__ == "__main__":

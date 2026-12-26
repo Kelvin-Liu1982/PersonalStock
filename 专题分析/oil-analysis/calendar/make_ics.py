@@ -46,10 +46,15 @@ IEA OMR：官方 NB 明示「released at 10H00 Paris local time」，即**巴黎
 换设备、换时区都不会错位；美东/巴黎夏令时由 zoneinfo 自动判定。
 """
 import argparse
+import json
+from pathlib import Path
 import datetime
 import os
 from zoneinfo import ZoneInfo
 
+ROOT=Path(__file__).resolve().parents[1]
+OVERRIDES=json.loads((ROOT/'config/release_calendar.json').read_text())
+POLICY=json.loads((ROOT/'config/schedule.json').read_text())
 NY = ZoneInfo("America/New_York")
 PARIS = ZoneInfo("Europe/Paris")
 UTC = datetime.timezone.utc
@@ -166,7 +171,8 @@ def vevent(uid, dtstart, dtend, summary, desc, url, alarms):
 
 def opec_events(from_date):
     out = []
-    for date_str, label in RELEASES_MOMR_2026:
+    for period,date_str in sorted(OVERRIDES['opecMomrMonths'].items()):
+        label=str(int(period[-2:]))+"月号"
         if date_str < from_date:
             continue
         y, m, d = (int(x) for x in date_str.split("-"))
@@ -174,7 +180,7 @@ def opec_events(from_date):
         end = start + datetime.timedelta(hours=1)
         desc = ("OPEC《月度石油市场报告》(MOMR) {} 发布日。维也纳时间上午出刊"
                 "（约 11:00–12:00 CET/CEST），对应北京时间 18:00。"
-                "来源：MOMR Dec 2025 公布的 2026 年发布日程。 {}".format(label, MOMR_URL))
+                "来源：项目机构发布日历。 {}".format(label, MOMR_URL))
         out.append((start, vevent(
             "momr-{}@{}".format(date_str, UID_DOMAIN), start, end,
             "【OPEC 月报】MOMR {} 发布（北京时间 18:00）".format(label),
@@ -185,14 +191,17 @@ def opec_events(from_date):
 
 def eia_events(from_date):
     out = []
-    y, m, d = (int(x) for x in EIA_WEEKLY_START.split("-"))
-    cur = datetime.date(y, m, d)
-    end = datetime.date(*(int(x) for x in EIA_WEEKLY_END.split("-")))
+    first=datetime.date.fromisoformat(from_date)
+    cur=first-datetime.timedelta(days=(first.weekday()-2)%7)
+    end=datetime.date(first.year,12,31)
     while cur <= end:
         iso = cur.isoformat()
-        date_str, hm, note = iso, "10:30", ""
-        if iso in EIA_HOLIDAY_SHIFT_2026:
-            date_str, hm, note = EIA_HOLIDAY_SHIFT_2026[iso]
+        date_str, hm, note = iso, POLICY['weekly']['time'], ""
+        if iso in OVERRIDES["wpsr"]:
+            date_str,hm=OVERRIDES["wpsr"][iso].split("T")
+            note="按项目日历调整"
+        elif cur.year not in OVERRIDES['verifiedYears']:
+            note="预计检查窗口，需核实官方日程"
         if date_str >= from_date:
             start = et_to_utc(date_str, hm)
             bj = beijing_str(start)
@@ -204,7 +213,7 @@ def eia_events(from_date):
             out.append((start, vevent(
                 "wpsr-{}@{}".format(date_str, UID_DOMAIN), start,
                 start + datetime.timedelta(minutes=30),
-                "【EIA 周报】WPSR 发布（北京时间 {}）".format(bj),
+                "【EIA 周报】WPSR {}（北京时间 {}）".format("预计" if note.startswith("预计") else "发布",bj),
                 desc, EIA_URL,
                 [("-PT60M", "1 小时后 EIA 周报发布"), ("-PT15M", "15 分钟后 EIA 周报发布")])))
         cur += datetime.timedelta(days=7)
@@ -213,7 +222,9 @@ def eia_events(from_date):
 
 def iea_events(from_date):
     out = []
-    for date_str, label, fn in RELEASES_OMR_2026:
+    for period,date_str in sorted(OVERRIDES['ieaOmrMonths'].items()):
+        label=str(int(period[-2:]))+"月号"
+        fn=next((f for date,_,f in RELEASES_OMR_2026 if date==date_str),"")
         if date_str < from_date:
             continue
         start = paris_to_utc(date_str)          # 巴黎当地 10H00 → UTC
@@ -225,7 +236,7 @@ def iea_events(from_date):
         desc = ("IEA《石油市场报告》(OMR) {} 发布日。官方 NB 明示本报告于各发布日"
                 "**巴黎当地时间 10:00** 上线，对应北京时间 {}。"
                 "看板【未来展望·IEA 全球石油需求增速预测（逐月 OMR 修正）】"
-                "即逐期取用。来源：OMR 2026-01-21 号第 2 页 Publishing Schedule – 2026。"
+                "即逐期取用。来源：项目机构发布日历。"
                 " {}{}".format(label, bj, fnote, OMR_URL))
         out.append((start, vevent(
             "omr-{}@{}".format(date_str, UID_DOMAIN), start, end,
@@ -257,7 +268,7 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(here, "finance_calendar.ics"))
-    ap.add_argument("--from", dest="from_date", default="2026-10-06",
+    ap.add_argument("--from", dest="from_date", default=datetime.date.today().isoformat(),
                     help="只导出该日期及之后的期次（默认=今天起，避免历史事件撞上 "
                          "iOS 日历同步窗口）。要全年就给 2026-01-01")
     ap.add_argument("--only", choices=["all", "opec", "eia", "iea"], default="all")

@@ -9,9 +9,7 @@
 """
 import datetime
 
-from src import config
 from src.common.http import fetch_json_curl
-from src.common.series import align
 
 ENDPOINTS = [
     "https://query2.finance.yahoo.com/v8/finance/chart/%5EOVX?interval=1d&range=3y",
@@ -47,29 +45,3 @@ def fetch(tries=3):
                 return out
         print(f"  [geo]     OVX 第 {attempt + 1} 轮抓取失败，重试")
     return {}
-
-
-def derive(dates, ovx_raw, vol20):
-    """派生对齐后的 OVX 与地缘预警（压力分由 src/score/dims.py 与 src/score/geo.py 计算）。
-
-    参数
-        dates:   统一日度日期轴
-        ovx_raw: fetch() 的原始 ``{date: value}``
-        vol20:   Brent 20 日年化波动率（%）
-    """
-    ovx = align(ovx_raw, dates)
-    print(f"  [geo]     ovx: {len(ovx_raw)} raw pts, "
-          f"{sum(1 for v in ovx if v is not None)} aligned")
-
-    alerts = []
-    for i in range(1, len(dates)):
-        if vol20[i] is not None and vol20[i] >= config.ALERT_VOL_THRESHOLD:
-            alerts.append({
-                "date": dates[i],
-                "dim": "地缘政治",
-                "level": "high",
-                "msg": f"20日年化波动率升至 {vol20[i]:.0f}%（地缘/供给冲击信号）",
-            })
-
-    print(f"  [geo]     波动率触发预警 {len(alerts)} 条")
-    return {"ovx": ovx, "alerts": alerts}

@@ -2,10 +2,12 @@
 # -*- coding: utf-8 -*-
 """项目统一入口。
 
+    python run.py check     查看当前到期任务，不采集
+    python run.py update    更新到期来源，验证后统一发布
     python run.py extract   解析 data/raw（PDF / Excel）与内置手工数据 -> data/processed/
     python run.py dataset   抓取线上五维数据 + 合并离线产物      -> data/dataset/
     python run.py html      渲染 data/dataset/                  -> output/*.html
-    python run.py build     = dataset + html
+    python run.py build     = dataset + html（--retry-week 强制重采本周批次）
     python run.py all       = extract + dataset + html
     python run.py serve [端口]   本地预览（默认 8000，带 FRED/EIA 代理）
 
@@ -57,8 +59,14 @@ EXTRACTORS = [
 ]
 
 COMMANDS = {
+    "check": "只读检查到期任务和维护提醒",
+    "update": "按期更新，可指定 --weekly 或 --monthly",
+    "retry": "补查异常来源",
+    "status": "查看运行报告",
+    "tick": "执行一次调度检查",
+    "template": "只生成 macOS 调度模板，不安装",
     "extract": "解析离线原始数据 -> data/processed/",
-    "dataset": "抓取线上数据并合并 -> data/dataset/",
+    "dataset": "采集并同步数据、分析、看板和目录",
     "html": "渲染单文件仪表盘 -> output/",
     "build": "dataset + html",
     "all": "extract + dataset + html",
@@ -161,32 +169,6 @@ def cmd_extract():
     return 1 if failed else 0
 
 
-def cmd_dataset():
-    py = _dataset_python()
-    print(f"dataset 使用解释器: {py} (python {_version(py)})")
-    return run("src.pipeline.build_dataset", python=py)
-
-
-def cmd_html():
-    py = _dataset_python()
-    print(f"html 使用解释器: {py} (python {_version(py)})")
-    return run("src.pipeline.build_html", python=py)
-
-
-def cmd_build():
-    # 两步都走同一个解释器：只让 dataset 换 3.13、html 仍用 3.14，
-    # 会出现「数据来自 3.13、渲染结果来自 3.14」的浮点漂移，产出不再是字节可复现的
-    py = _dataset_python()
-    print(f"build 使用解释器: {py} (python {_version(py)})")
-    return run("src.pipeline.build_dataset", python=py) or run("src.pipeline.build_html", python=py)
-
-
-def cmd_all():
-    # extract 中个别脚本可能因缺 pdfplumber/openpyxl 失败，不阻断后续步骤
-    cmd_extract()
-    return cmd_build()
-
-
 def cmd_serve(port=None):
     return run("src.serve", *([port] if port else []))
 
@@ -209,16 +191,14 @@ def main():
 
     _check_python()
     cmd, rest = args[0], args[1:]
-    if cmd == "extract":
-        return cmd_extract()
-    if cmd == "dataset":
-        return cmd_dataset()
-    if cmd == "html":
-        return cmd_html()
-    if cmd == "build":
-        return cmd_build()
-    if cmd == "all":
-        return cmd_all()
+    if cmd in COMMANDS and cmd!="serve":
+        if rest and (len(rest)>1 or rest[0] not in {
+            'update':('--weekly','--monthly'),'build':('--retry-week',),'dataset':('--retry-week',)
+        }.get(cmd,())):
+            print("无效的任务参数")
+            return 2
+        from src.pipeline.operations import execute
+        return execute(cmd,rest,_dataset_python())
     if cmd == "serve":
         return cmd_serve(rest[0] if rest else None)
 

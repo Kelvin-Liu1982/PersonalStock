@@ -34,7 +34,7 @@ SERIES_ID = "COPS_OPEC_R05"
 _CACHE_PATH = os.path.join(DATA_PROCESSED, "opec_spare.json")
 
 
-def fetch(start=None, display_from=None, tries=5):
+def fetch(start=None, display_from=None, tries=5, allow_cache=True):
     """抓取 STEO 月度序列。
 
     返回 ``(months, values)``；失败时返回两个空列表。
@@ -78,7 +78,7 @@ def fetch(start=None, display_from=None, tries=5):
         print(f"  [supply]  opecSpare: {len(months)} pts, "
               f"{months[0]} - {months[-1]}, last={values[-1]}")
     else:
-        cm, cv = _read_cache()
+        cm, cv = _read_cache() if allow_cache else ([], [])
         if cm:
             months, values = cm, cv
             print(f"  [supply]  ⚠ opecSpare 抓取失败，回退上次成功缓存：{len(cm)} pts, "

@@ -20,7 +20,7 @@ import datetime, json, os
 
 from src import config
 from src.common.deps import require_openpyxl
-from src.common.http import fetch_json_urlopen
+from src.common.http import fetch_json_curl, fetch_json_urlopen
 from src.paths import DATA_PROCESSED, DATA_RAW
 
 SID = "PET.WPULEUS3.W"
@@ -36,9 +36,15 @@ CN_PROC_XLSX = os.path.join(DATA_RAW, "cn_crude_import and processing.xlsx")
 
 
 def fetch_eia(sid=SID):
-    """抓取 EIA 周度序列，返回 ``{period: value}``；失败返回 {}（不抛错）。"""
-    url = f"https://api.eia.gov/v2/seriesid/{sid}?api_key={config.EIA_KEY}"
-    payload = fetch_json_urlopen(url, timeout=30)
+    """抓取 EIA 周度序列，返回 ``{period: value}``；失败返回 {}（不抛错）。
+
+    ⚠️ 2026-12-17：改走 curl + ``length=600`` 限流。urlopen 直连该序列会返回
+    500KB+ 全量响应并频繁 ``IncompleteRead``（实测连续 3 次失败 → usUtil 被写空），
+    curl 通道 + 限流后稳定（600 点、最新 2026-12-11）。站位仍需覆盖 2024-01 起，
+    600 周 ≈ 11.5 年，充足。
+    """
+    url = f"https://api.eia.gov/v2/seriesid/{sid}?api_key={config.EIA_KEY}&length=600"
+    payload = fetch_json_curl(url, tries=2, pause=2, timeout=40, curl_retry=2)
     if not payload or "error" in payload:
         print(f"  [demand]  {sid} 抓取失败: {payload.get('error') if payload else 'empty'}")
         return {}

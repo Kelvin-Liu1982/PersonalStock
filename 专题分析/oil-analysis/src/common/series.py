@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 """序列运算公共层：对齐、收益率、滚动波动率、z-score、相关系数。
 
-看板的“五维度压力分”全部由这里的算子派生而来，集中放置可保证
-供给侧 / 需求侧 / 地缘 / 宏观 / 突发 五个维度用的是同一套口径。
 """
 import math
 import statistics
@@ -47,40 +45,6 @@ def zscore(values):
     return [None if v is None else (v - mean) / stdev for v in values], mean, stdev
 
 
-def rolling_zscore(values, window=252, min_periods=60):
-    """按位置滚动 z-score 标准化。
-
-    第 i 个值的 z-score 相对其前 ``window`` 个有效样本（含自身）计算，
-    使归一化基线 = 最近 window 个观测，与看板展示窗口（RANGE=252 交易日）对齐。
-    这样综合压力分不再受 START_DATE 回溯长度影响——无论抓取多少历史，
-    评分永远只看“屏幕上那 1 年”的同口径区间。
-
-    有效样本不足 min_periods 时返回 None（压力分回落中性 50）。
-    """
-    out = []
-    for i in range(len(values)):
-        lo = max(0, i - window + 1)
-        win = [v for v in values[lo:i + 1] if v is not None]
-        if len(win) < min_periods:
-            out.append(None)
-            continue
-        mean = statistics.mean(win)
-        stdev = statistics.pstdev(win)
-        v = values[i]
-        if v is None:
-            out.append(None)
-        elif stdev == 0:
-            out.append(0.0)
-        else:
-            out.append((v - mean) / stdev)
-    return out
-
-
-def stress(z_values, sensitivity):
-    """把 z-score 映射成 0–100 的压力分（50 为中性）。"""
-    return [clip(50 + sensitivity * (z if z is not None else 0)) for z in z_values]
-
-
 def pearson(a, b):
     """皮尔逊相关系数，有效配对少于 5 组时返回 None。"""
     pairs = [(x, y) for x, y in zip(a, b) if x is not None and y is not None]
@@ -93,10 +57,6 @@ def pearson(a, b):
     da = math.sqrt(sum((x - ma) ** 2 for x in xa))
     db = math.sqrt(sum((y - mb) ** 2 for y in ya))
     return num / (da * db) if da and db else None
-
-
-def clip(x, lo=0, hi=100):
-    return max(lo, min(hi, x))
 
 
 def last_value(arr):

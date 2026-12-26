@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/Applications/ChatGPT.app/Contents/Resources:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+	</dict>
+	<key>Label</key>
+	<string>local.oil.analysis</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/sto1/WorkBuddy/业绩追踪看板/专题分析/oil-analysis/.venv/bin/python</string>
+		<string>/Users/sto1/WorkBuddy/业绩追踪看板/专题分析/oil-analysis/run.py</string>
+		<string>tick</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>900</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/sto1/WorkBuddy/业绩追踪看板/专题分析/oil-analysis</string>
+</dict>
+</plist>

@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-24T00:39:19+00:00",
+  "stage": "html",
+  "status": "ok",
+  "version": "e0ba4026f12fc9af1e94ba787d318f42fc7f72491ff419ae9de6b4458f556fc8",
+  "input": "e0ba4026f12fc9af1e94ba787d318f42fc7f72491ff419ae9de6b4458f556fc8",
+  "previous": "e0ba4026f12fc9af1e94ba787d318f42fc7f72491ff419ae9de6b4458f556fc8",
+  "periods": {},
+  "changed": [],
+  "sources": {
+    "reused": []
+  },
+  "batch": {
+    "period": "2026-12-18",
+    "collectedAt": "2026-12-24T08:38:23+08:00",
+    "retry": [],
+    "daily": {
+      "brent": "advanced",
+      "wti": "advanced",
+      "dxy": "advanced",
+      "dff": "advanced",
+      "dgs10": "advanced",
+      "ovx": "advanced",
+      "brentTerm": "advanced"
+    },
+    "missing": [],
+    "published": null,
+    "complete": true
+  },
+  "scoreHistory": "576d3b5977135542e49299b87b690a13c795adfb7f07b2c3d3ef4c6c5b666a4e",
+  "judgment": "59a3eb1a772f8924f4b67b1aa3286ee31f6f6a1d4429a65927f2dd628bd4ef3a",
+  "editions": 2
+}

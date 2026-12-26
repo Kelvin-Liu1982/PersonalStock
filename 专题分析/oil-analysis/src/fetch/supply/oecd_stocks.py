@@ -148,10 +148,25 @@ def parse_table9_columns(pdf, L):
             res["crude"][-1] = int(nm.group(1).replace(",", ""))
     return res
 
-def main():
-    files = sorted(glob.glob(os.path.join(DATA_RAW_OPEC, "*.pdf")),
-                   key=lambda f: pub_month(f) or (0, 0))  # 按发布月排序：后发布的月报修订值覆盖先前
-    by_month = {}   # (y,m) -> {"crude":, "total":, "days":}
+def main(pdf_path=None):
+    """更新 OECD 商业库存。
+
+    Args:
+        pdf_path: 单份 MOMR PDF 路径（CLI ``--pdf``）。指定时只解析该文件，
+                  解析完可从任意位置删除，无需放进 data/raw/opec_momr/。
+                  未指定时仍扫描 data/raw/opec_momr/*.pdf（兼容旧用法）。
+    """
+    if pdf_path:
+        if not os.path.isfile(pdf_path):
+            raise SystemExit("指定的 PDF 不存在：" + pdf_path)
+        files = [pdf_path]
+        print(f"使用指定 PDF：{pdf_path}")
+    else:
+        files = sorted(glob.glob(os.path.join(DATA_RAW_OPEC, "*.pdf")),
+                       key=lambda f: pub_month(f) or (0, 0))  # 按发布月排序：后发布的月报修订值覆盖先前
+    if not files:
+        raise SystemExit("未找到任何 MOMR PDF（可用 --pdf 指定单份）")
+    by_month = {}   # (y,m) -> {"crude":, "products":, "total":, "days":}
     for f in files:
         pm = pub_month(f)
         if not pm:
@@ -175,26 +190,71 @@ def main():
                 # 库存量级取整；days 保留 1 位小数
                 rec[key] = round(v, 1) if key == "days" else int(round(v))
         print(f"{os.path.basename(f):30s} L={month_key(*L)} crude={parsed['crude']} products={parsed.get('products')} total={parsed['total']} days={parsed['days']}")
-    keys = sorted(by_month.keys())
+    op = os.path.join(DATA_PROCESSED, "oecd_stocks.json")
+
+    # ⚠️ 2026-12-10：与现有快照**合并**而非整体覆盖。
+    #    MOMR 每期只给最近 3 个月（L-2, L-1, L），而 data/raw/opec_momr 目录里的历史 PDF
+    #    可能已清理（此前曾从 git 历史移除）。若目录只剩最新一份，直接覆盖会把更早的
+    #    历史月全部丢掉（实测 2026-12 只剩 November 一份 → 仅输出 3 个月，覆盖掉 37 个月）。
+    #    故：新解析值**优先覆盖同期**（体现最新修订），旧快照里新解析未覆盖到的更早月份**原样保留**。
+    merged = {}
+    if os.path.exists(op):
+        try:
+            with open(op, encoding="utf-8") as f:
+                prev = json.load(f)
+            for i, mk in enumerate(prev.get("months", [])):
+                rec = {}
+                for k in ("crude", "products", "total", "days"):
+                    arr = prev.get(k) or []
+                    if i < len(arr):
+                        rec[k] = arr[i]
+                merged[mk] = rec
+        except Exception as exc:
+            print("  ⚠ 读取旧快照失败，按全新处理：", exc)
+    # 新解析结果覆盖同期，并逐月标注「新增 / 修订 / 不变」。
+    # ⚠️ MOMR 每期给 3 个月（L-2/L-1/L），通常仅 L 是新月份，前两个月与旧快照相同；
+    #    但对 OECD 库存这类会回溯修订的序列，前两个月也可能有微调，需如实统计。
+    added, revised, unchanged = [], [], []
+    for k, rec in by_month.items():
+        mk = month_key(*k)
+        new_rec = {kk: rec.get(kk) for kk in ("crude", "products", "total", "days")}
+        if mk not in merged:
+            added.append(mk)
+        elif merged[mk] != new_rec:
+            revised.append(mk)
+        else:
+            unchanged.append(mk)
+        merged[mk] = new_rec
+    print("合并结果：新增 %d 月 %s | 修订 %d 月 %s | 不变 %d 月 %s"
+          % (len(added), sorted(added), len(revised), sorted(revised),
+             len(unchanged), sorted(unchanged)))
+
+    keys = sorted(merged.keys())
     out = {
-        "months": [month_key(*k) for k in keys],
-        "crude": [by_month[k].get("crude") for k in keys],
-        "products": [by_month[k].get("products") for k in keys],
-        "total": [by_month[k].get("total") for k in keys],
-        "days": [by_month[k].get("days") for k in keys],
+        "months": keys,
+        "crude": [merged[k].get("crude") for k in keys],
+        "products": [merged[k].get("products") for k in keys],
+        "total": [merged[k].get("total") for k in keys],
+        "days": [merged[k].get("days") for k in keys],
         "source": "OPEC MOMR Ch.9 Table 9-1 (IEA-compiled OECD commercial crude/product/total stocks) — 按列位解析干净版正式表；products 行为成品油/石化产品等非原油商业库存（不含原油），total = crude + products",
         "retrieved": datetime.date.today().isoformat(),
     }
     os.makedirs(DATA_PROCESSED, exist_ok=True)
-    op = os.path.join(DATA_PROCESSED, "oecd_stocks.json")
     with open(op, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     print("\nWrote", op)
-    print("months:", out["months"])
-    print("crude :", out["crude"])
-    print("products:", out["products"])
-    print("total :", out["total"])
-    print("days  :", out["days"])
+    print("共 %d 月，范围 %s ~ %s" % (len(keys), keys[0], keys[-1]))
+    print("末 3 月  crude/products/total/days：")
+    for mk in keys[-3:]:
+        i = keys.index(mk)
+        print("  %s : %s / %s / %s / %s"
+              % (mk, out["crude"][i], out["products"][i],
+                 out["total"][i], out["days"][i]))
+
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    p = argparse.ArgumentParser(description="更新 OECD 商业库存（MOMR Table 9-1 → oecd_stocks.json）")
+    p.add_argument("--pdf", help="单份 MOMR PDF 路径（用完即可删除，无需放进 data/raw/opec_momr/）")
+    a = p.parse_args()
+    main(pdf_path=a.pdf)

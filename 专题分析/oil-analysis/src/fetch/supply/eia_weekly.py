@@ -10,126 +10,8 @@
     eiaWeekly  原生周度网格（不做填充），图表周轴使用，避免出现假的每日台阶
 """
 from src import config
-from src.common.http import fetch_json_curl, fetch_json_urlopen, fetch_text_curl
+from src.common.http import fetch_json_curl, fetch_json_urlopen
 from src.common.series import align
-import re
-
-# ⚠️ 2026-11-27：`api.eia.gov/v2/seriesid` 端点会**滞后官网 WPSR 一期**（实测 API 的
-#    prod/gasSupplied/total/cushing/gasinv 只到 11-13，而官网 WPSR 已发 11-20 期、
-#    11-25 发布）。官网提供当期 CSV（ir.eia.gov/wpsr/table{1,4}.csv），故用 CSV 补
-#    「比 API 更晚的那一期」，历史仍由 API 提供（CSV 只有最近两期+去年同期）。
-_WPSR_TABLES = {
-    "table1": "https://ir.eia.gov/wpsr/table1.csv",   # U.S. Petroleum Balance Sheet
-    "table4": "https://ir.eia.gov/wpsr/table4.csv",   # Stocks of Crude Oil by PAD / 汽油库存
-}
-# key → (表, 分组关键词|None, 行标签关键词, 单位换算系数到 API 口径)
-#   table1 库存单位=百万桶 → ×1000 得千桶；产/供为千桶/日 → ×1。
-_WPSR_MAP = {
-    "total":       ("table1", None,                  "commercial (excluding spr)", 1000.0),
-    "spr":         ("table1", None,                  "strategic petroleum reserve", 1000.0),
-    "prod":        ("table1", "crude oil supply",    "domestic production", 1.0),
-    "gasSupplied": ("table1", "products supplied",   "finished motor gasoline", 1.0),
-    "cushing":     ("table4", None,                  "cushing", 1000.0),
-    "gasinv":      ("table4", None,                  "total motor gasoline", 1000.0),
-}
-
-
-def _num(s):
-    """CSV 数值（含千分位逗号）→ float；占位符返回 None。"""
-    if s is None:
-        return None
-    t = str(s).strip().replace(",", "")
-    if not t or t in ("--", "NA", "N/A", "W"):
-        return None
-    try:
-        return float(t)
-    except ValueError:
-        return None
-
-
-def _mdy_to_iso(s):
-    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{2,4})$", (s or "").strip())
-    if not m:
-        return None
-    mo, dy, yr = int(m.group(1)), int(m.group(2)), int(m.group(3))
-    if yr < 100:
-        yr += 2000
-    return f"{yr:04d}-{mo:02d}-{dy:02d}"
-
-
-def _parse_wpsr(text):
-    """解析 WPSR CSV → (header_dates: [(col_idx, iso)], rows)。
-
-    ⚠️ CSV 有两种行结构：单级行（r[0]=标签, r[1]=最新值）与两级行
-    （r[0]=分组, r[1]=子项标签, r[2]=最新值）。故取「值列」时要按行加 0/1 偏移，
-    与表头日期列对齐（表头形如 STUB_1, 11/20/26, 11/13/26, …）。
-    """
-    import csv, io
-    rows = list(csv.reader(io.StringIO(text)))
-    if not rows:
-        return [], []
-    header = rows[0]
-    hdates = []
-    for i, cell in enumerate(header):
-        iso = _mdy_to_iso(cell)
-        if iso:
-            hdates.append((i, iso))
-    return hdates, rows[1:]
-
-
-def _match_row(r, grp, lab):
-    c0 = (r[0] if r else "").strip().lower()
-    c1 = (r[1] if len(r) > 1 else "").strip().lower()
-    if grp:
-        return grp in c0 and lab in c1
-    # 单级行：r[0] 命中标签，且 r[1] 是数值（不是子标签文字）
-    return lab in c0 and _num(c1) is not None
-
-
-def _wpsr_points():
-    """返回 {key: {iso_date: value(API 单位)}}，只用比 API 更新的那几期（调用方再判断）。"""
-    cache, out = {}, {}
-    for key, (tbl, grp, lab, mult) in _WPSR_MAP.items():
-        if tbl not in cache:
-            txt = fetch_text_curl(_WPSR_TABLES[tbl], timeout=40, tries=2)
-            cache[tbl] = _parse_wpsr(txt)
-        hdates, rows = cache[tbl]
-        if not hdates:
-            continue
-        for r in rows:
-            if not _match_row(r, grp, lab):
-                continue
-            two_level = (grp is not None) or (_num(r[1] if len(r) > 1 else None) is None)
-            offset = 1 if two_level else 0
-            pts = {}
-            for col, iso in hdates:
-                j = col + offset
-                v = _num(r[j]) if j < len(r) else None
-                if v is not None:
-                    pts[iso] = v * mult
-            if pts:
-                out[key] = pts
-            break   # 每个 key 只取第一条命中行
-    return out
-
-
-def _supplement_with_wpsr(raw):
-    """用 WPSR 官网 CSV 补齐 API 滞后的最新期（只补比 API max 更新的日期）。"""
-    wpsr = _wpsr_points()
-    if not wpsr:
-        return
-    added = []
-    for key, pts in wpsr.items():
-        series = raw.get(key)
-        if series is None:
-            continue
-        api_max = max(series) if series else None
-        for iso, v in pts.items():
-            if api_max is None or iso > api_max:
-                series[iso] = v
-                added.append(f"{key}@{iso}")
-    if added:
-        print(f"  [supply]  EIA API 滞后，已用 WPSR 官网 CSV 补最新期：{', '.join(sorted(set(added)))}")
 
 # ⚠️ 2026-10-07 口径订正（此前「库欣 / 全美商业」两张图序列用反了）：
 #    库欣（Cushing, OK）≈ 22–30 百万桶，全美商业原油 ≈ 425–430 百万桶，两者差一个数量级。
@@ -154,7 +36,7 @@ EIA_SERIES = {
 # 这些序列原始单位为千桶，需换算成百万桶
 MILLION_UNITS = ("cushing", "total", "prod", "gasinv", "gasSupplied", "spr")
 
-# EIA API 每序列请求次数（取并集以弥合副本不同步；util 无 CSV 兜底、主要靠这个）。
+# 仅在响应为空时重试。
 _API_TRIES = 2
 
 # 派生序列：没有自己的 seriesid，由已有序列算出。
@@ -164,37 +46,32 @@ _API_TRIES = 2
 # 正是 2026-10-07「首屏正常、开页拉取后图没了」那类静默失效的根源。
 DERIVED = ("gross",)
 
-# 库欣（Cushing, OK）库存周变动触发供给侧预警的阈值（百万桶）。
-# 单一来源在 src/config.py（那里的注释记录了实测分布与旧阈值失效的原因），
-# 这里保留同名别名仅为本模块可读性；页面实时重算（computeDerived）经 CONST
-# 注入的是同一组数值，勿在此改字面量。
-CUSHING_ALERT_THRESHOLD = config.CUSHING_ALERT_THRESHOLD
-CUSHING_HIGH_THRESHOLD = config.CUSHING_HIGH_THRESHOLD
 
 
 def fetch():
     """抓取全部周度序列，返回 ``{key: {period: float}}``。单个序列失败不影响其它。
 
-    ⚠️ 2026-11-27：EIA API 的 seriesid 端点有两类不稳定 ——
-    (1) **副本不同步**：同一序列两次请求可能返回不同末日（实测 util 一次到 10-30、
-        一次到 11-20），故每序列取 ``_API_TRIES`` 次并**合并并集**，弥合副本差异；
-    (2) **滞后官网一期**：prod/gasSupplied/total/cushing/gasinv 常比官网 WPSR 少一周，
-        由 :func:`_supplement_with_wpsr` 用官网 CSV 补（util 无 CSV 兜底，靠上面的重试）。
+    只使用 EIA API。滞后和缺项由周批次统一识别及补查。
     """
     raw = {}
     for key, series_id in EIA_SERIES.items():
-        url = f"https://api.eia.gov/v2/seriesid/{series_id}?api_key={config.EIA_KEY}"
+        # ⚠️ 2026-12-17：加 length 限流防 IncompleteRead（无 length 时全量 5000+ 点
+        #    偶发响应中断 → 序列被写空；当日一次 build 四序列同时空即此因）。
+        #    取 2500 ≈ 48 年，可完整覆盖 EIA 原生历史（约 2307 点，1982 起），
+        #    既不限短周轴（曾试 600 → 轴从 2307 缩到 600、HTML 少 130KB），
+        #    又避开全量 5000+ 的截断风险。
+        url = f"https://api.eia.gov/v2/seriesid/{series_id}?api_key={config.EIA_KEY}&length=2500"
         series = {}
         for _attempt in range(_API_TRIES):
-            payload = fetch_json_curl(url, timeout=40)
+            payload = fetch_json_curl(url, tries=2, pause=2, timeout=40, curl_retry=2)
             for point in payload.get("response", {}).get("data", []):
                 try:
                     series[point["period"]] = float(point["value"])
                 except (KeyError, TypeError, ValueError):
                     pass
+            if series:      # 已拿到数据就不必再试第二次（副本并集仍可再取，但少一次抖动风险）
+                break
         raw[key] = series
-    # API 常滞后官网一期：用 WPSR CSV 补最新（只补比 API max 更新的日期）。
-    _supplement_with_wpsr(raw)
     for key in EIA_SERIES:
         s = raw.get(key) or {}
         lp = max(s) if s else None
@@ -273,32 +150,3 @@ def fetch_gas_supplied(eia, all_dates):
     print(f"  [supply]  gasSupplied（urllib 兜底）: "
           f"{sum(1 for v in gas_supplied if v is not None)} pts")
     return gas_supplied
-
-
-def alerts(dates, cushing):
-    """库欣（Cushing, OK）库存周变动超阈值的供给侧预警。
-
-    ⚠️ 输入 ``cushing`` 必须是**库欣**序列（PET.W_EPC0_SAX_YCUOK_MBBL.W，22–30 Mbbl 量级），
-    不是全美商业库存。2026-10-07 之前这里传的是 WCESTUS1（427 Mbbl），阈值按那个口径定，
-    换回真库欣后 >=8 Mbbl 全历史 0 次命中；阈值已按实测分布重新校准（见 config.py 注释）。
-    """
-    out = []
-    if not cushing:
-        return out
-
-    for i in range(1, len(cushing)):
-        current, previous = cushing[i], cushing[i - 1]
-        if current is None or previous is None:
-            continue
-        change = current - previous
-        if abs(change) >= CUSHING_ALERT_THRESHOLD:
-            out.append({
-                "date": dates[i],
-                "dim": "供给侧",
-                "level": "high" if abs(change) >= CUSHING_HIGH_THRESHOLD else "mid",
-                "msg": f"库欣原油库存周变动 {change:+.1f} 百万桶",
-            })
-
-    print(f"  [supply]  库欣库存触发预警 {len(out)} 条"
-          f"（阈值 mid>={CUSHING_ALERT_THRESHOLD} / high>={CUSHING_HIGH_THRESHOLD} 百万桶）")
-    return out

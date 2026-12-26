@@ -41,42 +41,13 @@ header.top h1{font-size:17px;font-weight:700;letter-spacing:.2px;line-height:1.3
 .gaugewrap{position:relative;text-align:center;align-self:start}
 .gaugeval{position:absolute;top:56%;left:0;right:0;font-size:28px;font-weight:800;letter-spacing:.5px}
 .gaugelbl{font-size:12px;color:var(--sub);margin-top:4px}
-.alert{font-size:12px;padding:7px 10px;border-radius:9px;margin:6px 0;border-left:3px solid}
-.alert.high{background:#fef2f2;border-color:var(--geo)}
-.alert.mid{background:#fffbeb;border-color:var(--warn)}
-.alert .d{color:var(--sub);font-size:11px}
-
-/* ---- 2026-10-15 新增 ----
-   ① .riskmini：原「各维度风险贡献（当前）」整卡缩小后并入「整体风险概览」卡的容器。
-   ② .newslist：Crude Oil News 卡（占原风险贡献卡位），只渲染「标题 + 超链接」。 */
 .riskmini{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);text-align:left}
 .riskmini-t{font-size:11px;color:var(--sub);font-weight:600;margin-bottom:6px;letter-spacing:.2px}
-/* 新闻卡：flex 列 + 列表 flex:1，使列表**填满整张卡的高度**再内部滚动，
-   与同排「异常预警」卡等高（grid 默认 stretch），不会出现半截留白。 */
-.newscard{display:flex;flex-direction:column}
-.newslist{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
-/* 异常预警卡：与新闻卡同款 flex 列，#alerts 填满卡高后内部滚动（高度由 JS 同步到 gauge 卡） */
-.alertscard{display:flex;flex-direction:column}
-#alerts{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
-.newsitem{font-size:12px;line-height:1.45;padding:6px 0;border-bottom:1px solid #f1f5f9}
-.newsitem:last-child{border-bottom:none}
-.newsitem a{color:var(--accent2);text-decoration:none;font-weight:600}
-.newsitem a:hover{color:var(--accent);text-decoration:underline}
-/* 新闻标题：用 .newstitle 包成 block，使 date·source 元信息独立成行显示在标题下方 */
-.newstitle{display:block;color:var(--accent2);text-decoration:none;font-weight:600}
-.newstitle:hover{color:var(--accent);text-decoration:underline}
-/* 每条新闻下方的 日期 · 来源 灰字小注 */
-.newsmeta{font-size:11px;line-height:1.35;color:var(--sub);margin-top:3px;font-weight:400}
-.newsempty{font-size:12px;color:var(--sub);padding:6px 0}
-/* 卡片右上角 Fetch 按钮 + 状态行（复用 IMF 卡的 .card-hd 布局） */
-.newsbtn{border:1px solid var(--line);background:#fff;color:var(--sub);font-size:11px;
+.briefbtn{border:1px solid var(--line);background:#fff;color:var(--sub);font-size:11px;
   font-weight:600;padding:4px 10px;border-radius:8px;cursor:pointer;font-family:inherit;
   transition:border-color .15s,color .15s,background .15s}
-.newsbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent2);background:var(--surface2)}
-.newsbtn:disabled{opacity:.55;cursor:default}
-.newsstatus{font-size:11px;color:var(--sub);min-height:14px;margin-bottom:6px;line-height:1.35}
-.newsstatus.ok{color:#16a34a}
-.newsstatus.warn{color:#d97706}
+.briefbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent2);background:var(--surface2)}
+.briefbtn:disabled{opacity:.55;cursor:default}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tabs button{padding:9px 16px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:13px;cursor:pointer;color:var(--sub);font-weight:600;transition:border-color .15s,color .15s,box-shadow .15s}
 .tabs button:hover{border-color:var(--accent);color:var(--accent2)}
@@ -102,12 +73,18 @@ header.top h1{font-size:17px;font-weight:700;letter-spacing:.2px;line-height:1.3
 .dimkpi{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .dimkpi div{font-size:12px;color:var(--sub)}
 .dimkpi b{display:block;font-size:14px;color:var(--ink);font-weight:700;margin-top:2px}
+/* 供给侧关键指标：末两期方向标记（只示涨跌、不示数值）。红涨绿跌沿用 A 股惯例。 */
+.dimkpi b .dir{display:inline-block;margin-left:4px;font-size:10px;line-height:1;vertical-align:2px;font-weight:700}
+.dimkpi b .dir.up{color:var(--pos)}
+.dimkpi b .dir.down{color:var(--neg)}
+.dimkpi b .dir.flat{color:var(--tick)}
 /* 卡片标题右侧「最新值 · 数据截止日」徽章 + 维度 KPI 芯片的截止日小字（review 第 6 条）。
    :empty 必须写：未匹配到序列的卡片会渲染一个空 span，不隐藏就是个空气泡边框。 */
 .card h3 .cstat{margin-left:auto;flex:none;font-size:11.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap;
   color:var(--supply);background:#eff5ff;border:1px solid #dbe6fb;border-radius:8px;padding:2px 8px}
 .card h3 .cstat:empty{display:none}
-#p_demand .card h3 .cstat{color:var(--demand);background:#eaf7ee;border-color:#cfeedb}
+#p_demand .card h3{flex-wrap:wrap}
+#p_demand .card h3 .cstat{white-space:normal;max-width:100%;color:var(--demand);background:#eaf7ee;border-color:#cfeedb}
 /* 其他突发：卡片标题右上角的 All / 1y 区间切换按钮组（All=全量 2024-01 起，1y=近252交易日） */
 .card h3.h-tgl{justify-content:space-between}
 .card h3.h-tgl .cstat{margin-left:0}
@@ -172,3 +149,599 @@ a.ref{color:var(--accent);text-decoration:none}
 .dz-in::-moz-range-track{height:14px;background:transparent;border:none}
 .dz-in::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #16a34a;box-shadow:0 1px 2px rgba(0,0,0,.18);cursor:ew-resize}
 .dz-lab{position:absolute;left:0;right:0;top:21px;display:flex;justify-content:space-between;font-size:10px;color:#64748b;font-variant-numeric:tabular-nums}
+
+/* Desktop research workspace */
+:root{--bg:#f1f4f8;--ink:#132d47;--sub:#586c80;--accent2:#153453;--line:#dbe3ec;--radius:11px}
+body{min-width:1000px}
+.wrap{max-width:1600px;padding:0 2.3% 32px}
+header.top{margin:0 -2.42%;padding:15px 2.42%;background:#112e49;border:0;border-radius:0;color:white}
+.top h1{display:flex;align-items:center;gap:10px;font-size:19px!important}
+.top svg{width:27px;height:30px}
+.top small{font-size:13px;font-weight:500;color:#c7d8e8;border-left:1px solid #47627a;padding-left:13px;margin-left:5px}
+#asof{color:#d7e5f2;margin-right:12px;font-size:13px}
+.controls button,.controls button.ghost{background:#234460;color:#fff;border:1px solid #47627a}
+.controls button:first-of-type{background:#54dec5;border-color:#54dec5;color:#103349}
+#status:not(:empty){padding:6px 0;font-size:12px;color:var(--accent)}
+.deskNav,.dateline,.l,.quote,.moves,.key{display:flex;align-items:center;justify-content:space-between}
+.deskNav{position:sticky;top:0;background:#fff;z-index:20;padding:0 1.2%;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
+.tabs{margin:0;gap:clamp(9px,1.55vw,28px);flex-wrap:nowrap}
+.tabs button,.tabs button.on{font-family:inherit;font-size:14px;background:none;color:var(--sub);border:0;border-bottom:3px solid transparent;border-radius:0;padding:15px 3px 12px;box-shadow:none}
+.tabs button.on,.tabs button:hover{color:var(--accent);border-color:var(--accent)}
+.periods{background:var(--surface2);padding:3px;border-radius:7px}
+.periods button{font-family:inherit;font-size:12px;font-weight:600;background:none;border:0;cursor:pointer;border-radius:5px;padding:5px clamp(8px,.85vw,15px);color:var(--sub)}
+.periods button:not([aria-pressed=true]):hover{background:#dee7ee}
+.periods [aria-pressed=true]{background:#173a58;color:white}
+.dateline{font-size:12px;color:var(--sub);padding:11px 2px}
+.kpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kpi{padding:12px clamp(10px,1vw,17px)}
+.kpi:before{display:none}
+.kpi .l{font-size:13px;color:#28415d;letter-spacing:0;text-transform:none}
+.card small,.kpi small,.insight small{color:var(--sub);font-size:12px;font-weight:400}
+.quote{height:46px;gap:8px}
+.quote strong{font-size:clamp(24px,2vw,32px);letter-spacing:-.6px;line-height:1}
+.quote svg{width:39%;height:28px}
+.quote em{font-size:13px;font-style:normal;font-weight:650;background:#f6f7fa;padding:3px 7px;border-radius:6px}
+.moves{font-size:12px;color:var(--sub);gap:5px;white-space:nowrap}
+.moves span{margin-left:auto}
+.moves b{font-weight:600}
+.overviewGrid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.card,.grid2>*{min-width:0}
+.card h3{font-size:15px}
+#p_overview .card{margin:0;padding:17px 20px}
+.card-hd{margin-bottom:12px}
+.key{font-weight:600;font-size:13px;color:var(--ink)}
+.key i{width:20px;height:3px;border-radius:2px;background:#225dcc;margin:0 7px 0 18px}
+.key i+i{background:#00877e}
+.plot{height:280px;position:relative}
+.trend{height:194px;position:relative}
+.scaleLabels{color:var(--sub);font-size:12px;text-align:center;margin-top:12px}
+.insight{padding:11px 0;border-top:1px solid var(--line)}
+.insight:last-child{padding-bottom:0}
+.insight small{color:#087768;background:#e8f6f3;padding:3px 6px;border-radius:4px;margin-right:10px;font-weight:600}
+.insight b{font-size:15px}
+.insight p{color:#455c71;margin-top:6px;font-size:13px;line-height:1.65}
+.meter{display:grid;grid-template-columns:1fr 39px;align-items:center;gap:7px}
+.meter i{background:linear-gradient(to right,var(--t) var(--w),#e9eff5 var(--w));height:6px;border-radius:3px}
+.briefbtn,.dimkpi .as,.src{font-size:12px}
+.src{background:#f7f9fb;border:0;border-radius:5px;margin-top:10px}
+.src summary{cursor:pointer}
+.src details[open] summary{margin-bottom:7px}
+.dimkpi{gap:12px;justify-content:space-between;margin:0}
+.dimkpi>div{flex:1 0 auto}
+.dimkpi b{font-size:15px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1250px){
+ .kpi .l,.moves,.kpi small{font-size:11px}
+ .kpi{padding:10px 7px}
+ .moves{gap:2px;letter-spacing:-.12px}
+ #p_overview .card{padding:14px}
+ .plot{height:302px}
+ .tabs button,.tabs button.on{font-size:13px}
+ .overviewGrid{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+}
+
+@media(max-width:1100px){.moves{font-size:10.5px}.kpis{gap:7px}}
+
+/* Research panels */
+.study{margin-bottom:14px}
+.study.toolbar,.study .card-hd,.rlegend,.choices,.percentile>div,.metricBox>div,.fitStats{display:flex;align-items:center}
+.study.toolbar,.study .card-hd,.percentile>div,.metricBox>div{justify-content:space-between}
+.study.toolbar h3,.study .card-hd h3{margin:0}
+.study small,.rnote,.rlegend,#moreBrief{font-size:12px;color:var(--sub);font-weight:400}
+.choices{padding:3px;gap:2px;background:#f1f5f9;border-radius:8px}
+.choices button,.matrix button{cursor:pointer;color:var(--ink);border:0;font:inherit;font-size:12px;font-weight:600;border-radius:5px;background:transparent;padding:6px 11px}
+.choices button:hover{background:#dce6f0}
+.choices button[aria-pressed=true]{background:#173a58;color:white}
+.rplot{position:relative;height:245px;min-width:0}
+.rplot.short{height:188px}
+.rnote{line-height:1.65;margin-top:10px}
+.rlegend{gap:16px;flex-wrap:wrap;padding:5px 0 10px}
+.rlegend span:before{content:"";display:inline-block;width:15px;height:4px;background:var(--tone);border-radius:2px;margin:0 6px 3px 0}
+.seasonLayout,.comparison,.comparisonPlots,.rankGrid{display:grid;gap:20px;align-items:center}
+.seasonLayout{grid-template-columns:minmax(0,1fr) 25%}
+.metricBox{background:#f4f8fc;padding:17px;border-radius:9px}
+.metricBox strong{display:block;margin:7px 0 10px;font-size:26px}
+.metricBox>div{font-size:13px;padding:9px 0;border-top:1px solid var(--line);color:var(--sub)}
+.metricBox b{color:var(--ink);font-size:14px}
+#p_overview #ranks{margin-bottom:14px}
+.rankGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px}
+.percentile{padding:10px 12px;border:1px solid #e3ebf3;border-radius:7px;font-size:13px}
+.percentile>div{gap:15px}
+.percentile i{flex:1;background:#e0eaf4;height:6px;border-radius:8px;position:relative}
+.percentile i span{position:absolute;width:11px;height:11px;border-radius:50%;background:#087e74;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px white}
+.percentile strong{color:#08766c;line-height:2.3}
+.percentile small{font-size:11px}
+#moreBrief{margin-top:5px}
+#moreBrief summary{cursor:pointer;color:var(--accent);font-weight:600}
+#moreBrief p{margin-top:8px}
+#moreBrief textarea{width:100%;height:120px}
+#brief details[open]{padding-bottom:5px}
+.overviewGrid>section:first-child{display:flex;flex-direction:column}
+.overviewGrid .plot{flex:1;min-height:270px}
+.matrix,.forecastTable{width:100%;font-size:13px;border-spacing:3px;table-layout:fixed}
+.matrix th{font-size:12px;line-height:1.35;font-weight:500;padding:6px 0}
+.matrix button{width:100%;padding:9px 0;line-height:1.4}
+.matrix button:disabled{cursor:default;opacity:.55}
+.matrix button:not(:disabled):hover,.matrix button[aria-pressed=true]{outline:2px solid #102f48;outline-offset:0}
+.fitStats{gap:10px;color:var(--sub);font-size:13px;margin:6px 0 14px}
+.fitStats b{font-size:17px;color:var(--ink);margin-right:15px}
+.comparison{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+.comparisonPlots{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:13px}
+.comparisonPlots>.rlegend{grid-column:1/-1;justify-content:center}
+.forecastTable{border-collapse:collapse;table-layout:auto}
+.forecastTable th,.forecastTable td{white-space:nowrap;text-align:right;border-bottom:1px solid #e5ecf3;padding:11px 6px}
+.forecastTable thead,.forecastTable .total{color:var(--sub);background:#f5f8fc;font-size:12px}
+.forecastTable th:first-child{text-align:left}
+.forecastTable .total td{font-weight:700;color:var(--ink)}
+@media(max-width:1250px){
+ .rankGrid{gap:10px}
+ .percentile{padding:8px;font-size:12px}
+ .comparison{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+ .forecastTable th,.forecastTable td{font-size:12px;padding:9px 3px}
+ .matrix th,.matrix button{font-size:11px}
+ .study .card-hd small{font-size:11px}
+ .choices button{padding:5px 8px}
+ .metricBox{padding:11px}
+}
+/* Keep the previous canvas height out of the grid's intrinsic row measurement. */
+.overviewGrid .plot canvas{position:absolute;inset:0}
+
+/* Independent weekly physical-market signals */
+.seasonLayout{grid-template-columns:minmax(0,1fr) clamp(332px,30%,442px);align-items:stretch}
+.seasonLayout>div:first-child{display:flex;flex-direction:column;min-width:0}
+.seasonLayout .rplot{flex:1;min-height:290px}
+.seasonLayout canvas{position:absolute;inset:0}
+.metricBox header,.metricBox dl>div,.signalList button{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.metricBox dl{display:grid;grid-template-columns:1fr 1fr;gap:0 15px;border-top:1px solid var(--line);padding:6px 0}
+.metricBox dl>div{padding:4px 0;font-size:12px;color:var(--sub)}
+.metricBox dd{font-weight:650;color:var(--ink);font-size:13px}
+.metricBox .excess{color:#155578;border-block:1px solid #cedee9;padding:8px 0;font-weight:650}
+.metricBox .excess b{font-size:16px;color:#155578}
+.metricBox p,.signalRules p,.balanceContext{font-size:13px;color:#415974;line-height:1.7;margin-top:9px}
+.signalRules summary{cursor:pointer;color:var(--accent);font-size:12px;margin-top:6px}
+.direction{display:inline-block;font-size:12px;font-weight:650;line-height:1.5;border-radius:5px;padding:3px 9px;white-space:nowrap}
+.direction.bull{background:#fcecea;color:#ac3325}
+.direction.bear{background:#e1f5eb;color:#106a43}
+.direction.mixed{background:#fff2da;color:#85520b}
+#p_overview #balance{margin-bottom:14px}
+.balanceText{color:#324c65;font-size:14px}
+.signalList{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:13px}
+.signalList button{flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:11px 13px;cursor:pointer;font:inherit;font-size:13px}
+.signalList button:nth-child(-n+3){background:#f4f8fc}
+.signalList button:hover{border-color:var(--accent);background:#f3fbf9}
+.signalList button>span:first-child{color:#13697a;font-weight:650}
+.signalList b{font-size:17px;white-space:nowrap}
+@media(max-width:1190px){
+ .signalList{gap:7px}
+ .signalList button{padding:9px;font-size:12px}
+ .signalList b{font-size:15px}
+ .signalList small{font-size:11px}
+ .seasonLayout{gap:12px}
+}
+
+/* Inventory views share the weekly detail card and keep monthly data separate. */
+.weeklyControls,.monthlyKpis,.monthlyKpis>div{display:flex;align-items:center}
+.weeklyControls{justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.weeklyControls>.choices:first-child{padding:0;background:none;gap:18px}
+.weeklyControls>.choices:first-child button{border-radius:0;padding:6px 1px;border-bottom:2px solid transparent;color:var(--sub);font-size:13px}
+.weeklyControls>.choices:first-child button[aria-pressed=true]{background:none;color:var(--accent);border-color:var(--accent)}
+.monthlyKpis{margin-bottom:18px;padding:13px 0;background:#f4f8fc;border-radius:8px}
+.monthlyKpis>div{flex:1;justify-content:center;gap:12px}
+.monthlyKpis>div+div{border-left:1px solid var(--line)}
+.monthlyKpis strong{font-size:21px}
+.monthlyKpis .selected strong,.monthlyKpis .selected small:first-child{color:var(--accent)}
+.oecdCharts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.oecdCharts>div>h3{margin:0}
+.oecdCharts .rlegend{min-height:36px}
+.oecdCharts .rplot{height:228px}
+#oecdStudy .choices button{padding:5px 10px}
+#oecdStudy .rnote+.rnote{margin-top:2px}
+@media(max-width:1120px){
+ .monthlyKpis>div{gap:8px}
+ .oecdCharts{gap:14px}
+ .oecdCharts .rlegend{gap:10px}
+ .deskNav .tabs{gap:10px}
+}
+.countryPick{flex-wrap:wrap}.countryPick button{padding:5px 8px}
+#production .card-hd,.prodSwitch,.prodTools{flex-wrap:wrap}
+.prodSwitch,.prodTools{display:flex;align-items:center;gap:10px}
+.prodTools{justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:12px;color:var(--sub)}
+.prodTools select{font:inherit;border:1px solid var(--line);color:var(--ink);padding:5px 9px;border-radius:6px;background:white}
+.countryPick [data-preset]{color:var(--accent)}
+#production .rplot{min-height:252px}
+#production .metricBox>div{padding:10px 0}
+#production .rlegend{gap:8px 14px}
+
+/* Independent production study */
+#production .seasonLayout{grid-template-columns:minmax(0,1fr) clamp(342px,31%,448px)}
+#production .prodFacts h4{font-size:12px;color:#175977;margin:3px 0 6px}
+.prodFacts .prodExtra{gap:0 10px}
+.prodFacts .trendRows>div,.prodFacts .memberRows>div:nth-child(-n+3),.prodFacts .memberRows>div:nth-child(6){grid-column:1/-1}
+#production .prodFacts .partValues{font-size:12px;padding:8px 0}
+.prodFacts .partValues b{font-size:12px}
+.prodFacts .prodExtra dd{font-size:12px}
+.prodFacts p{border-top:1px solid var(--line);padding-top:8px;margin-top:0}
+.supplySteps{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.supplySteps{background:#f1f6fc;color:#415974;padding:13px 15px;font-size:13px;flex-wrap:wrap;border-radius:8px}
+.supplySteps b,.supplySteps strong{color:#163b5f}
+.supplySteps strong{border-left:1px solid #cedee9;padding-left:15px}
+
+
+.supplyAlert{background:#fff7e7;border-radius:6px;padding:8px 12px;color:#835811;margin:9px 0;font-size:13px;line-height:1.6}
+
+@media(max-width:1180px){
+ .supplySteps{font-size:11px;padding:11px 8px}
+}
+
+/* Monthly supply studies */
+.supplyStudy .card-hd,.supplyStudy .prodSwitch,.geoSelect,.longControls{flex-wrap:wrap}
+.supplyStudy .seasonLayout{grid-template-columns:minmax(0,1fr) clamp(300px,27%,395px);margin-top:8px}
+.supplyStudy .rplot{min-height:265px}
+.supplyStudy .metricBox dl{gap:0 12px}
+.supplyStudy .metricBox dd{font-size:12px}
+.longControls,.geoSelect,.longControls label{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--sub)}
+.longControls label{flex:1}
+.longControls input{flex:1;accent-color:var(--accent)}
+.longControls button{font:inherit;border:1px solid var(--line);background:#f4f8fc;color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer}
+.geoTable{max-height:318px;overflow:auto}
+.geoTable table{width:100%;font-size:12px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.geoTable th,.geoTable td{padding:9px 7px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.geoTable th{position:sticky;top:0;background:#f4f8fc}
+.geoTable th:first-child,.geoTable td:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}
+
+/* Supply horizons and read-only capacity signals */
+#season_supply,#output_world,#output_us,#oecdStudy,#sparecap,#rigActivity{scroll-margin-top:72px}
+.horizonCards,.horizonRows,.horizonValues{display:grid;gap:12px}
+.horizonCards{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dk_supply button{cursor:pointer;text-align:left;color:var(--ink);font:inherit;font-size:13px;font-variant-numeric:tabular-nums}
+#dk_supply .horizonCards button{background:#f5f8fc;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+#dk_supply button:hover,#dk_supply button:focus-visible{background:#eff9f7;border-color:var(--accent)}
+.tileHead,.tileChanges,.tileFoot,.studyReadout header{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.tileHead,.studyReadout header{flex-wrap:wrap;font-weight:600}
+.tileValue{display:block;margin:5px 0}
+.tileValue strong{font-size:25px;margin-right:3px}
+.tileHead .neutral{background:#e4ecf5;color:#45617b}
+.miniTrend,.miniMissing{display:block;color:#225dcc;width:100%;height:39px;margin:7px 0}
+.miniMissing{font-size:12px;color:var(--sub);line-height:39px}
+.tileChanges{font-size:12px;color:var(--sub);flex-wrap:wrap}
+.tileChanges b{color:var(--ink)}
+.tileFoot{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}
+.tileFoot span{color:#13697a}
+.supplyAux{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:12px 0;border-bottom:1px solid var(--line)}
+.supplyAux button{border:0;background:white;display:grid;gap:3px;padding:4px 14px}
+.supplyAux button+button{border-left:1px solid var(--line)}
+.supplyAux button>span:first-child{font-weight:600;color:#415974}
+.auxValue{font-size:12px;color:var(--sub)}
+.auxValue b{color:var(--ink);font-size:17px}
+.auxValue .dir{font-size:10px;vertical-align:2px;margin-left:4px}
+.auxValue .up{color:var(--pos)}
+.auxValue .down{color:var(--neg)}
+.horizonRows,.horizonValues{grid-template-columns:repeat(3,minmax(0,1fr))}
+.horizonRows{margin:14px 0 8px;color:#415974;font-size:13px;line-height:1.6}
+.horizonRows>div+div,.horizonValues span+span{padding-left:14px;border-left:1px solid var(--line)}
+.horizonRows span{color:var(--accent);margin-right:10px;font-weight:650}
+.horizonRows b{color:var(--ink)}
+.horizonRows p{margin:4px 0 0}
+.supplyStudy .seasonLayout{grid-template-columns:minmax(0,1fr) clamp(336px,30%,426px)}
+.supplyStudy .metricBox .studyReadout{display:block;padding-bottom:0}
+.studyReadout header{margin-bottom:7px;color:#155578}
+.studyReadout .fullRows{grid-template-columns:1fr}
+.studyReadout .fullRows dd{text-align:right;overflow-wrap:anywhere;max-width:70%}
+.studyReadout p{margin:6px 0 0;line-height:1.55}
+.studyReadout .horizonValues{font-size:12px;margin:4px 0 10px;gap:3px}
+.horizonValues b{display:block;margin-top:4px}
+.study .studyWarn{background:#fff4df;color:#805116;font-size:12px;padding:7px 10px;border-radius:5px;line-height:1.6;margin:8px 0}
+.supplyStudy .metricBox .studyWarn{margin-bottom:0}
+@media(max-width:1180px){
+ .horizonCards{gap:7px}
+ .horizonCards button{padding:9px;font-size:12px}
+ .horizonCards small{font-size:11px}
+ .horizonRows{font-size:12px}
+}
+
+/* Demand detail cards use the same full-width desktop grid as supply. */
+#dk_demand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#dk_demand button{position:relative;cursor:pointer;font:inherit;font-size:13px;text-align:left;color:var(--sub);background:#f5f8fc;border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+#dk_demand button:hover,#dk_demand button:focus-visible{border-color:var(--accent);background:#eff9f7}
+#dk_demand button>span{font-weight:600;color:#415974}
+#dk_demand b{font-size:18px;margin:6px 0;font-variant-numeric:tabular-nums}
+#dk_demand svg{position:absolute;right:5%;bottom:18%;width:27%}
+.demandStudy .metricBox dl{grid-template-columns:1fr}
+.demandStudy .metricBox dl>div{padding:7px 0}
+.demandStudy .metricBox dd{text-align:right}
+.demandStudy .rplot{min-height:300px}
+.demandStudy .ecbox{position:absolute;inset:0}
+
+/* Independent demand interpretation, separate from the risk score. */
+#demandSummary{margin-top:14px}
+#demandSummary .supplySteps{justify-content:flex-start;gap:12px}
+#demandSummary .supplySteps small{margin-left:auto}
+#demandSummary header,.demandReading header{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#demandSummary .direction,.demandReading .direction{margin:0}
+#demandSummary .horizonRows small{display:block;margin:4px 0}
+.demandReading{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.demandReading header b{color:#155578;font-size:13px}
+.demandReading p{margin-top:6px}
+.demandStudy .metricBox dl>div{padding:5px 0}
+.demandStudy .utilDetail dl{grid-template-columns:1fr 1fr}
+.utilDetail .demandReading{border:0;padding:0}
+
+/* Geopolitical market pricing, desktop studies */
+:is(#dk_geo,#dk_macro,#dk_other,#dk_corr) button{cursor:pointer;text-align:left;font:inherit;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+:is(#dk_geo,#dk_macro,#dk_other,#dk_corr) .supplyAux{grid-template-columns:repeat(3,minmax(0,1fr));border:none}
+.geoMain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.geoMain button{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#f5f8fc}
+:is(#dk_geo,#dk_macro,#dk_other,#dk_corr) button:hover,:is(#dk_geo,#dk_macro,#dk_other,#dk_corr) button:focus-visible{background:#eff9f7;border-color:var(--accent)}
+:is(#dk_geo,#dk_macro,#dk_other,#dk_corr) .tileValue{color:var(--sub);font-size:12px}
+:is(#dk_geo,#dk_macro,#dk_other,#dk_corr) strong{color:var(--ink)}
+:is(#dk_geo,#dk_macro,#dk_other,#dk_corr) .supplyAux strong{font-size:19px}
+:is(#dk_geo,#dk_macro,#dk_other,#dk_corr) .tileChanges{margin-bottom:4px}
+.geoMini{display:block;height:36px;margin:7px 0}
+.geoMini svg{width:100%;height:100%;display:block}
+.geoMini polyline{vector-effect:non-scaling-stroke}
+.geoStudy .metricBox dl{grid-template-columns:1fr}
+.geoStudy .metricBox dl>div{padding:6px 0}
+.geoStudy dd{text-align:right}
+.geoStudy .rplot{min-height:300px}
+.geoStudy .geoTable{position:absolute;inset:0;max-height:none}
+.geoStudy.geoEmpty .rplot{height:auto;min-height:0}
+.geoStudy.geoEmpty .seasonLayout{display:block}
+.geoStudy.geoEmpty .metricBox{display:none}
+
+/* Independent geopolitical observations */
+:is(#geoSummary,#macroSummary,#otherSummary){margin-top:16px;font-size:13px;color:#415974;line-height:1.6}
+.geoHeadline,:is(#geoSummary,#macroSummary,#otherSummary) header,.geoReading header{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.geoHeadline{justify-content:flex-start;font-size:14px;color:var(--ink)}
+.geoHeadline small{margin-left:auto}
+:is(#geoSummary,#macroSummary,#otherSummary) .direction,.geoReading .direction{margin:0}
+.geoWhy{margin-top:4px}
+:is(#geoSummary,#macroSummary,#otherSummary) .horizonRows{border-block:1px solid var(--line);padding:12px 0}
+:is(#geoSummary,#macroSummary,#otherSummary) .horizonRows>div{min-width:0}
+.geoEvidence{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:4px 0}
+.geoEvidence b,.geoReading b{color:#155578}
+.geoReading{margin-top:8px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.geoStudy .metricBox dl>div{padding:5px 0}
+
+/* Brent observation calendar */
+.oilGrid{display:grid;gap:2px;align-items:center;margin:6px 0 18px}
+.oilGrid button{border:0;padding:0;aspect-ratio:1;border-radius:2px;min-width:0;width:100%}
+.oilGrid button:enabled:hover{outline:2px solid #123657;cursor:pointer}
+.oilYears{font-size:13px;padding:6px 0}
+#p_other .rnote i{display:inline-block;width:72px;height:8px;border-radius:2px}
+#dk_corr .supplyAux,#dk_other .supplyAux{grid-template-columns:repeat(4,minmax(0,1fr))}
+#dk_other .supplySteps span{flex:1;min-width:260px}
+.oilStudy .geoTable button{border:none;background:none;font:inherit;cursor:pointer;color:#184676}
+.oilStudy .geoTable button:hover{text-decoration:underline}
+.oilGrid button{max-height:36px}
+.oilGrid small{white-space:nowrap;font-size:11px}
+.oilStudy .metricBox strong{font-variant-numeric:tabular-nums}
+.oilStudy .weeklyControls{flex-wrap:wrap;gap:6px}
+.oilStudy .weeklyControls .choices button{white-space:nowrap}
+.oilYears:has(.oilGrid:only-of-type) .oilGrid button{height:33px;aspect-ratio:auto}
+.oilGrid button:focus-visible{outline:2px solid #123657}
+
+
+#study_other_price .geoTable td,#study_other_price .geoTable th{padding:7px 4px;white-space:nowrap}
+#study_other_price .geoTable td small{font-size:11px}
+
+/* Paired market research, desktop */
+.corrTool,.corrStudy,#dk_corr{font-variant-numeric:tabular-nums}
+.corrTool .card-hd{margin-bottom:10px}
+.corrRoute,.corrQuick button,#corrSwap,.corrInputs select{font:inherit;font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;color:#174761;border:1px solid #cedfea;background:white;padding:7px 10px}
+.corrRoute{color:#006d67;background:#eef8f7;border-color:#bcded9}
+#openCorrelation{margin-top:12px;width:100%;padding:9px}
+.corrQuick,.corrInputs,.corrInputs>div,.corrMore{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.corrQuick{padding:0 0 11px;border-bottom:1px solid var(--line)}
+.corrQuick button{padding:6px 9px;font-weight:500}
+.corrQuick button[aria-pressed=true],.corrRoute:hover,#corrSwap:hover{color:white;background:#087d76;border-color:#087d76}
+.corrInputs{font-size:12px;gap:10px;padding-top:11px;color:var(--sub)}
+.corrInputs select{color:var(--ink);padding:6px;max-width:150px}
+.corrInputs .choices button{padding:6px 9px}
+#corrSwap{padding:4px 8px;font-size:15px}
+.corrStudy .matrix{border-spacing:3px}
+.corrStudy .matrix button{position:relative;font-size:13px;padding:10px 0;border-radius:4px;font-weight:600}
+.corrStudy .matrix sup{position:absolute;top:1px;right:1px;font-size:9px}
+.corrStudy .matrix .sel{background:#e2f2f2;box-shadow:0 0 0 3px #e2f2f2}
+.corrStudy .matrix th.sel{font-weight:700;color:#00766d}
+.corrStudy .matrix :is(td,th):is(:nth-child(4),:nth-child(6),:nth-child(10)){border-left:2px solid #cedce6}
+.corrStudy .matrix tr:is(:nth-child(3),:nth-child(5),:nth-child(9))>*{border-top:2px solid #cedce6}
+.corrStudy .matrix button[aria-pressed=true]{box-shadow:inset 0 0 0 2px white}
+.corrStudy .metricBox dl>div{padding:7px 0}
+.corrStudy .geoTable button{font:inherit;border:0;cursor:pointer;color:#16476a;background:none}
+.corrStudy .weeklyControls{flex-wrap:wrap;gap:6px}
+.corrStudy .rplot{min-height:320px}
+.corrStudy .geoTable th{z-index:1}
+.corrStudy .geoTable td:last-child{white-space:normal;overflow-wrap:anywhere}
+.corrStudy .geoTable td{font-size:12px}
+@media(max-width:1280px){
+ .corrStudy .matrix :is(th,button){font-size:11px}
+ .corrStudy .matrix button{padding:10px 0}
+ .corrStudy .matrix sup{font-size:8px}
+ .corrInputs .choices button,.corrMore .choices button{padding:6px 7px}
+ .corrInputs{gap:6px}
+}
+
+#corrRead{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.corrReadHead{display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--ink)}
+.corrReadHead small,.corrReadGrid span{font-size:12px;color:var(--sub)}
+.corrReadGrid{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;margin:12px 0}
+.corrReadGrid>div{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#f7fafe}
+.corrReadGrid strong{display:block;font-size:16px;color:#16476a;margin:6px 0}
+.corrReadGrid p,.corrContext{font-size:13px;color:#415974;line-height:1.7;margin:0}
+.corrContext{display:flex;gap:16px;padding:11px 14px;border-radius:6px;background:#edf8f6}
+.corrContext b{flex:none;color:#006d67}
+
+/* Desktop forecast studies */
+#dk_forecast button{cursor:pointer;text-align:left;font:inherit;font-size:13px;color:var(--ink)}
+#dk_forecast button:hover,#dk_forecast button:focus-visible{background:#eff9f7;border-color:var(--accent)}
+#dk_forecast .tileValue{color:var(--sub);font-size:12px}
+#dk_forecast strong{color:var(--ink)}
+#dk_forecast .supplyAux strong{font-size:19px}
+#dk_forecast .tileHead small{font-size:11px;color:var(--sub);font-weight:500}
+#dk_forecast .geoMini{font-size:12px;line-height:36px;color:var(--sub)}
+#p_outlook{font-variant-numeric:tabular-nums}
+.fcStatus{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;margin:5px 0 14px;color:var(--sub);font-size:12px}
+.fcStatus b{color:var(--ink)}
+.fcStatus em{font-style:normal;color:#905509;background:#fff4df;border-radius:4px;padding:3px 6px}
+.fcStatus .ok{color:#00675e;background:#e3f6ee}
+.fcStudy .weeklyControls{flex-wrap:wrap;gap:6px}
+.fcStudy .rplot{min-height:310px}
+.fcStudy .geoTable th{position:static}
+.fcStudy .geoTable td{white-space:normal}
+.fcEmpty{display:grid;place-items:center;height:100%;color:var(--sub);background:#f8fafd;border-radius:8px}
+
+#fcSummary{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#fcSummary .corrReadGrid{grid-template-columns:1.15fr 1.15fr 1fr}
+#fcSummary .corrReadGrid p{text-wrap:pretty}
+#fcSummary .fcUp{color:#ac3325}
+#fcSummary .fcDown{color:#106a43}
+.fcLinks{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0;color:#415974;font-size:12px}
+#fcSummary .fcLinks button{font-size:12px;color:#006d67;background:#eef8f7}
+#fcSummary .fcLinks button:hover{background:#087d76;color:white}
+.fcReading{display:grid;gap:5px;padding:10px 0 0;border-top:1px solid #cedee9;color:#16476a;font-size:13px}
+.fcReading small{font-size:12px;color:var(--sub)}
+.fcReading p{margin:0;font-size:12px;line-height:1.65}
+
+/* Desktop market overview */
+#p_overview>.card{margin-bottom:14px}
+#p_overview .kpi{font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+#p_overview .kpi:hover{border-color:var(--accent);background:#f6fcfb}
+#p_overview .kpi>small{font-size:11px;display:block;margin-bottom:5px}
+#p_overview .kpi .l{font-weight:600}
+#p_overview .quote{display:flex;align-items:center;justify-content:space-between}
+#homeStatus{font-size:12px;color:var(--sub);margin:-2px 0 14px}
+#homeStatus summary,#homeStatus details>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px}
+#homeStatus summary{cursor:pointer}
+#homeStatus b{font-weight:600;color:#235375}
+#homeStatus em{font-style:normal;color:#975912}
+#homeStatus details>div{padding:10px 0}
+.homeBrief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.homeBrief .insight{padding:9px 0 4px}
+#brief summary{font-size:12px}
+#drivers .direction{white-space:normal;text-align:right}
+#drivers .meter{min-width:0}
+#p_overview .homePlot .rplot{min-height:320px}
+.homePlot .weeklyControls{gap:8px;flex-wrap:wrap}
+#p_overview #homePhysical:has(+ #balance:not([hidden])){margin-bottom:0;border-bottom:0;border-radius:12px 12px 0 0;padding-bottom:0}
+#p_overview #balance{border-top:0;border-radius:0 0 12px 12px;padding-top:4px}
+#balance[hidden]{display:none}
+#balance .card-hd h3{font-size:13px}
+.homeTiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fiveRanks{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+#ranks .percentile>div:first-child{flex-wrap:wrap;gap:4px}
+
+/* Market overview only. Keep the fixed horizons separate from the price range. */
+#brief .homePerformance{font-size:13px;color:#315473;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.homeHorizons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr);gap:10px;margin:10px 0}
+.homeHorizons>div{background:#f5f8fc;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.homeHorizons b{display:flex;align-items:center;min-height:27px;font-size:15px;margin:5px 0}
+.homeHorizons p,.homeSources p{color:#405a75;font-size:13px;line-height:1.6;margin:0}
+.homeHorizons .direction{font-size:14px}
+.homeGroups,.homeWatch,.homeGroups>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+.homeGroups,.homeWatch{padding-top:10px;gap:8px 22px}
+.homeWatch{gap:6px;margin-top:9px;border-top:1px solid var(--line)}
+.homeGroups b,.homeWatch b{color:#244764;margin-right:4px}
+#brief .homeSourceLink{padding:5px 8px;background:white;color:#245478;border-color:#d7e2ec}
+#brief .homeSourceLink:hover{background:#e7f5f3;color:#006c65}
+#brief .homeGroups>div:first-child b{color:#ac3325}
+#brief .homeGroups>div:nth-child(2) b{color:#106a43}
+.homeSources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin:14px 0}
+.homeSources>div{border-top:1px solid var(--line);padding-top:9px}
+#brief #moreBrief{margin-top:10px}
+.homeConflict{display:flex;gap:16px;padding:11px 14px;border-radius:6px;background:#edf8f6;font-size:13px;color:#415974;line-height:1.7}
+.homeConflict b{flex:none;color:#006d67}
+.homeSourceLink{font:inherit;font-size:12px;font-weight:600;cursor:pointer;border-radius:6px;border:1px solid #d7e2ec}
+
+#homeDrivers{scroll-margin-top:124px;font-variant-numeric:tabular-nums}
+.riskLink{font:inherit;font-weight:600;font-size:12px;border:1px solid #b8d9dc;background:#eff9f7;color:#006e69;border-radius:6px;padding:6px 11px;cursor:pointer;margin-left:auto}
+.riskLink:hover{background:#dff3ef}
+.rvDim{display:grid;grid-template-columns:1.2fr 1.25fr repeat(5,.78fr) 2.1fr;align-items:center;text-align:right;padding:9px 14px;font-size:13px}
+.rvDim>:first-child{text-align:left}
+.rvTitle{background:#f1f5f9;color:var(--sub);font-size:12px;border-radius:5px}
+#riskItems summary{cursor:pointer;border-bottom:1px solid var(--line);list-style:none}
+#riskItems summary:hover,#riskItems details[open] summary{background:#eef8f6}
+#riskItems summary b:before{content:"▸";display:inline-block;color:var(--accent);margin-right:9px}
+#riskItems details[open] summary b:before{transform:rotate(90deg)}
+#riskItems table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+#riskItems :is(td,th){text-align:right;padding:9px 7px;border-bottom:1px solid #e6edf4}
+#riskItems :is(td,th):first-child{text-align:left;padding-left:18px}
+#riskItems th{color:var(--sub);background:#f7f9fc}
+#riskItems .rvWarn{color:#a35f0d}
+
+.oilNotes{background:white;border:1px solid var(--line);border-radius:9px;margin:0 0 14px;font-size:13px;color:var(--ink)}
+.oilNotes summary{padding:10px 16px;font-weight:650;cursor:pointer}
+.oilNotes small{float:right;color:var(--sub);font-size:12px;font-weight:500}
+.oilNotes p{padding:8px 16px;margin:0;background:#fdf7ea;color:#835111}
+.oilNotes>div{display:grid;grid-template-columns:16% 16% 16% 1fr;gap:10px;padding:9px 16px;border-top:1px solid var(--line);line-height:1.6}
+.oilNotes>div span:first-of-type{color:var(--sub);font-variant-numeric:tabular-nums}
+.oilNotes strong{color:var(--accent)}
+
+/* Historical assessments */
+#judgments{margin:0 0 14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;font-size:13px;overflow-wrap:anywhere}
+#judgments summary{cursor:pointer;font-weight:650}
+#judgments>summary{padding:11px 16px;color:var(--accent2)}
+#judgments small,#judgments aside,#judgments footer{font-size:12px;font-weight:400;color:var(--sub)}
+#judgments>summary small{float:right}
+#judgments header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;background:var(--surface2);border-top:1px solid var(--line)}
+#judgments select,#judgments button{font:inherit;color:var(--accent2);padding:5px 8px;background:white;border:1px solid #cdd8e5;border-radius:6px;cursor:pointer}
+#judgments button:disabled{opacity:.55;cursor:default}
+#judgments aside,#judgments footer{padding:10px 16px;line-height:1.8}
+#judgments .jhGrid{display:grid;align-items:center;grid-template-columns:1.25fr 1fr 1fr 1.15fr .55fr;gap:16px;padding:10px 16px;border-top:1px solid var(--line)}
+#judgments .jhGrid::-webkit-details-marker{display:none}
+#judgments .jhHead{background:var(--accent2);color:white;font-size:12px}
+#judgments .jhGrid span:last-child{text-align:center}
+#judgments .jhRow small{display:block;margin-top:3px}
+#judgments .jhRow[open]>summary,#judgments .jhRow>summary:hover{background:#eff7f7}
+#judgments .jhRow[open]>summary span:first-child,#judgments .jhRow summary span:nth-child(4){color:var(--accent)}
+#judgments .jhRow summary .flip,#judgments .jhRow summary .pause{color:#9b530a!important}
+#judgments section{background:var(--surface2);padding:12px 16px;line-height:1.7}
+#judgments .jhPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+#judgments .jhPair>div{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:7px}
+#judgments p{margin:5px 0}
+#judgments section summary{color:var(--accent2);padding-top:8px}
+#judgments li{display:grid;grid-template-columns:200px 140px 130px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+#judgments .jhHighlights{background:#eef8f7;color:#14534e;padding:10px 16px;font-weight:600;line-height:1.8}
+
+#oilOps{background:var(--card);color:var(--ink-soft);border:1px solid var(--line);border-radius:9px;margin:8px 0 12px;font-size:13px}
+#oilOps summary{font-weight:650;padding:10px 16px;cursor:pointer;color:var(--accent2)}
+#oilOps summary span{float:right;color:var(--sub);font-weight:400;font-size:12px}
+#oilOps b,#oilOps a{color:var(--accent)}
+#oilOps div{padding:10px 16px;background:var(--surface2);line-height:1.8}
+#oilOps table{width:100%;border-collapse:collapse}
+#oilOps td,#oilOps th{padding:8px 16px;text-align:left;border-bottom:1px solid var(--line)}
+#oilOps th{background:var(--accent2);color:white}
+
+#riskRevisions summary{color:var(--accent);font-variant-numeric:tabular-nums}
+.revisionRows{max-height:320px;overflow:auto}
+.revisionRows table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.revisionRows th,.revisionRows td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+.revisionRows th{position:sticky;top:0;background:var(--surface2);color:var(--accent2)}
+
+#balance .signalList,#dk_forecast .supplyAux{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dk_other .supplyAux{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dk_geo .supplyAux{display:block}
+#dk_geo .supplyAux button{display:flex;align-items:center;width:100%;justify-content:space-between}
+.directionLink{background:none;font:inherit;text-align:right;border:none;cursor:pointer}
+.directionLink:hover{text-decoration:underline}
+
+.fcShared{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+#rigActivity .weeklyControls,#study_fc_demand .weeklyControls,#study_corr_rolling .weeklyControls{flex-wrap:wrap;gap:8px}
+#dk_corr .geoMain button{align-content:space-between}
+.outputAttribution{border-top:1px solid var(--line);margin-top:14px;padding-top:8px}
+
+/* Shared score context and drill-down navigation */
+.scoreStrip,.riskScope,.riskActions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+.scoreStrip{width:100%;padding:12px 16px;margin:0 0 14px;background:#f3f7fc;border:1px solid var(--line);border-radius:9px;color:#4c637b;text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.scoreStrip b{color:#153454;margin-left:4px;font-size:15px;font-variant-numeric:tabular-nums}
+.scoreStrip small,.riskScope small,#longOutlook summary small{margin-left:auto;color:#607991;font-size:12px;font-weight:400}
+.scoreStrip:hover{background:#eaf3ff;border-color:#9fbde7}
+.scoreStrip strong,.riskLink{color:#225dcc}
+.riskScope{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.riskActions{justify-content:space-between;margin-top:14px}
+.riskLink{font:inherit;font-weight:600;cursor:pointer;border:none;background:none;padding:0;text-align:left}
+.riskLink:hover{text-decoration:underline}
+#riskItems .meter{grid-template-columns:1fr 48px}
+#dk_other .geoMain{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dk_macro .supplyAux{grid-template-columns:1fr}
+#longOutlook>summary{background:white;color:#163654;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:16px;font-size:15px;font-weight:650;margin:16px 0}
+#longOutlook summary small{float:right}

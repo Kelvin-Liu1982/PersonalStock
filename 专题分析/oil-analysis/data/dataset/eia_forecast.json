@@ -9,7 +9,9 @@
     "2026-07",
     "2026-08",
     "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11",
+    "2026-12"
   ],
   "eiaSteoBrent2026": [
     55.87,
@@ -21,7 +23,9 @@
     81.91,
     86.81,
     91.01,
-    96.32
+    96.32,
+    97.44,
+    96.44
   ],
   "eiaSteoBrent2027": [
     54.02,
@@ -33,14 +37,16 @@
     64.76,
     69.39,
     73.74,
-    83.74
+    83.74,
+    85.78,
+    85.0
   ],
   "eiaSteoBrentActual2025": {
     "2025": 69.04
   },
   "eiaSteoPriceMeta": {
     "steoSrc": "数据：取自 EIA《STEO》「Table 2. Energy Prices」Crude Oil (dollars per barrel) 段的 Brent Spot Average / West Texas Intermediate Spot Average 行。",
-    "latest": "2026-10",
+    "latest": "2026-12",
     "frequency": "月度发布（比 IMF WEO 的季度更细）",
     "vintages": [
       "2026-01",
@@ -52,7 +58,9 @@
       "2026-07",
       "2026-08",
       "2026-09",
-      "2026-10"
+      "2026-10",
+      "2026-11",
+      "2026-12"
     ],
     "口径": "EIA = Brent 现货（单一品种）；IMF WEO = Brent+Dubai+WTI 三品种简单平均。两者差 1~14 美元，横向对照时不可直接混线，只能比修订路径。"
   },

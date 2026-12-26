@@ -1,11 +1,16 @@
 # -*- coding: utf-8 -*-
 """宏观金融维度（FRED 日度）。
 
-看板口径：油价以美元计价，美元走强通常压制油价（负相关）；
+看板口径：油价以美元计价，美元与油价的相关方向随市场环境变化；
 联邦基金利率与 10 年期国债收益率刻画利率与政策预期，是宏观金融环境的核心观测。
 """
+from datetime import date
+import math
+import re
+import subprocess
+
 from src import config
-from src.common.http import fetch_fred_group
+from src.common.http import _curl, fetch_fred_csv
 from src.common.series import pct
 
 FRED_SERIES = {
@@ -15,40 +20,68 @@ FRED_SERIES = {
 }
 
 
-def fetch(start=None):
-    """抓取宏观金融三条序列，返回 ``{key: {YYYY-MM-DD: float}}``。"""
+def parse_history(text):
+    """FRED /data/*.txt may return a text table inside an HTML page."""
+    return {d: float(v) for d, v in re.findall(
+        r"(?m)^[ \t]*#?(\d{4}-\d{2}-\d{2})(?:\||[ \t]+)[ \t]*(-?\d+(?:\.\d+)?)[ \t]*\r?$", text)}
+
+
+def fetch_native(start=None, previous=None, end=None):
+    """Keep genuine observations separate from values carried on the daily axis."""
     start = start or config.START_DATE
-    return fetch_fred_group(FRED_SERIES, start, "macro")
+    end = end or date.today().isoformat()
+
+    def clean(values):
+        result = {}
+        for d, v in values.items():
+            if not start <= d <= end or v is None or not math.isfinite(v):
+                continue
+            try:
+                if date.fromisoformat(d).isoformat() == d:
+                    result[d] = v
+            except ValueError:
+                continue
+        return result
+
+    result = {}
+    for key, sid in FRED_SERIES.items():
+        old = (previous or {}).get(key, {})
+        cache = clean(old.get("values", {}))
+        fresh = clean(fetch_fred_csv(sid, start))
+        source = "CSV"
+        if not fresh or (cache and max(fresh) < max(cache)):
+            try:
+                table = clean(parse_history(_curl(f"https://fred.stlouisfed.org/data/{sid}.txt", follow=True)))
+                if table and (not fresh or max(table) >= max(fresh)):
+                    fresh = {**fresh, **table}
+                    source = "history"
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                print(f"  [macro] {sid} history unavailable: {type(exc).__name__}")
+        values = {**cache, **fresh}
+        cached = not fresh or max(fresh) < max(values)
+        result[key] = dict(values=dict(sorted(values.items())), source=old.get("source") if cached else source,
+                           cached=cached, success=old.get("success") if cached else date.today().isoformat())
+        print(f"  [macro] {sid} {'cache' if cached else source} {len(values)} observations through {max(values, default='—')}")
+    return result
+
+
+def fetch(start=None):
+    return {k: row["values"] for k, row in fetch_native(start).items()}
 
 
 def derive(dates, dxy):
-    """派生美元 5 日变动与宏观预警（压力分由 src/score/dims.py 与 src/score/geo.py 计算）。
+    """派生美元 5 日变动（压力分由 src/score/dims.py 与 src/score/geo.py 计算）。
 
     参数
-        dates: 统一日度日期轴
-        dxy:   对齐后的美元指数序列
+        dates: 观测日期轴
+        dxy:   原生广义美元指数序列
 
     返回
-        {"dxy_chg5": [...], "alerts": [...]}
+        {"dxy_chg5": [...]}
     """
     w = config.DXY_CHG_WINDOW
     dxy_chg5 = [
         pct(dxy[i], dxy[i - w]) if (i >= w and dxy[i] and dxy[i - w]) else None
         for i in range(len(dxy))
     ]
-
-    # 预警：美元指数 5 日变动超阈值（走强压制油价 / 走弱支撑油价）
-    alerts = []
-    for i in range(1, len(dates)):
-        change = dxy_chg5[i]
-        if change is not None and abs(change) >= config.ALERT_DXY_THRESHOLD:
-            direction = "走强压制油价" if change > 0 else "走弱支撑油价"
-            alerts.append({
-                "date": dates[i],
-                "dim": "宏观金融",
-                "level": "mid",
-                "msg": f"美元指数 5 日变动 {change:+.1f}%（{direction}）",
-            })
-
-    print(f"  [macro]   dxy_chg5 触发预警 {len(alerts)} 条")
-    return {"dxy_chg5": dxy_chg5, "alerts": alerts}
+    return {"dxy_chg5": dxy_chg5}
