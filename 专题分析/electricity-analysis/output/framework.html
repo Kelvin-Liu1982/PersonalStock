@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国电力行业分析框架 · 总览与六张分图</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f46;--muted:#516779;--line:#d6e1e8;--teal:#076b70;--sea:#eaf6f5;--paper:#f5f8fa;--rule:#87a1b3}
+body{margin:0;font:15px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--paper)}
+main,.bar{width:min(1160px,94%);margin:auto}
+a{color:inherit;text-decoration:none}
+b,.fig,.idx{font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.1vw,43px);letter-spacing:.02em;line-height:1.3;margin:10px 0}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;letter-spacing:.05em;display:flex;align-items:center;gap:10px}
+header .bar{min-height:57px}button,.link{color:var(--teal);font:inherit;font-size:13px;cursor:pointer;background:none;border:0;padding:6px 0}
+.actions{display:flex;gap:24px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:36px 0 34px}
+.hero svg{position:absolute;bottom:0;right:0;width:42%;z-index:-1}
+.hero p{font-size:16px;color:var(--muted);max-width:60%}
+.fig{color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.12em}
+nav{position:sticky;top:0;z-index:5;background:white;box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line)}
+nav a{padding:15px 2px 13px;border-bottom:3px solid transparent;font-size:14px;font-weight:600;color:var(--muted)}
+nav a.current,nav a:hover{border-color:var(--teal);color:var(--teal)}
+nav b{font:12px ui-monospace,monospace;padding-right:6px;color:#668497}
+section{scroll-margin-top:74px;background:white;margin:24px 0;border-radius:14px;border:1px solid var(--line);padding:clamp(18px,2.8vw,36px);box-shadow:0 4px 20px #24496404;--accent:var(--teal);--soft:var(--sea)}
+.top{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;margin-bottom:23px}
+.top h2{font-size:23px;line-height:1.4}
+.top .fig{color:var(--accent)}
+.top p{color:var(--muted);margin-left:auto;font-size:14px}
+.overview{display:grid;grid-template-columns:1.3fr .94fr .94fr;gap:6%;align-items:center}
+.inputs{position:relative;display:grid;gap:10px}
+.node{position:relative;border:1px solid #c5dddf;border-radius:9px;padding:14px 16px;display:block;background:#f3faf9;transition:background .15s}
+.node:hover{background:#e2f3f2}
+.node h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.node h3:after{content:"↗";font-size:15px;margin-left:auto;opacity:.6}
+.node p{font-size:13px;margin-top:4px;color:var(--muted)}
+.idx{font:600 13px ui-monospace,monospace;color:var(--teal)}
+.inputs .node p{padding-left:26px}
+.middle,.end{padding:24px 20px}
+.middle{background:#103d54;color:white;border-color:#103d54}
+.middle:hover{background:#164e65}
+.middle .idx,.middle p{color:#b2e5e4}
+.end{background:#fff9ee;border-color:#e6d6b6}
+.end .idx{color:#95600e}.end:hover{background:#fff3db}
+.pair{margin-top:18px;padding-top:14px;border-top:1px solid #ffffff38;font-size:14px}
+.end .pair{border-color:#e6d6b6}
+.inputs:after,.inputs .node:after,.inputs:before,.middle:after{content:"";position:absolute;background:var(--rule)}
+.inputs:after{width:1.5px;top:calc((100% - 30px)/8);bottom:calc((100% - 30px)/8);left:107.34%}
+.inputs .node:after{height:1.5px;top:50%;left:calc(100% + 1px);width:calc(7.34% + 1px)}
+.inputs:before{left:107.34%;height:1.5px;width:7.34%;top:50%}
+.middle:after{left:100%;height:1.5px;width:22%;top:50%}
+.middle:before,.end:before{content:"";position:absolute;right:100%;top:calc(50% - 4px);border:5px solid transparent;border-left:8px solid var(--rule);border-right:0}
+.hint{font-size:13px;color:var(--muted);margin-top:22px}
+.heads,.chain{display:grid;grid-template-columns:1fr 36px 1.12fr 36px 1.06fr;align-items:stretch}
+.heads{font-size:12px;font-weight:600;letter-spacing:.12em;color:#698094;padding-bottom:8px}
+.heads span:nth-child(2){grid-column:3}.heads span:nth-child(3){grid-column:5}
+.diagram{display:grid;gap:10px}
+.chain>div{display:flex;flex-direction:column;justify-content:center;padding:13px 16px;background:#f3f6f9;border-radius:8px;border:1px solid transparent}
+.chain>div:nth-of-type(2){background:white;border-color:var(--line)}
+.chain>div:last-child{background:var(--soft);color:var(--accent)}
+.chain strong{font-size:15px}
+.chain small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.arrow{align-self:center;display:block;width:24px;margin:auto;position:relative;height:1.5px;background:var(--rule)}
+.arrow:after{content:"";position:absolute;right:-1px;top:-3.5px;border:4px solid transparent;border-right:0;border-left:7px solid var(--rule)}
+.chain:hover>div:nth-of-type(2){border-color:var(--accent)}
+.note{margin-top:20px;padding-top:17px;border-top:1px solid var(--line);display:flex;gap:18px;align-items:baseline}
+.note b{color:var(--accent);white-space:nowrap}.note p{flex:1;font-size:14px}
+.note a{font-size:13px;white-space:nowrap;color:var(--teal)}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
+.node:hover,nav a:hover{text-decoration:none}
+footer{padding:8px 0 36px;color:var(--muted);font-size:13px;display:flex;gap:20px;justify-content:space-between}
+footer a{white-space:nowrap;color:var(--teal)}
+@media(max-width:920px){
+ .top p{margin-left:0;width:100%}.top{gap:6px 12px}
+ nav b{display:none}.hero p{max-width:64%}.hero svg{width:36%}
+ .middle,.end{padding:18px 12px}.node h3{font-size:15px}.node p{font-size:12px}
+ .node{padding:12px}.inputs .node p{padding:0}
+ .heads,.chain{grid-template-columns:1fr 26px 1fr 26px 1fr}
+ .chain>div{padding:10px}.arrow{width:17px}
+}
+@media(max-width:740px){
+ header .bar{min-height:48px}.brand{font-size:13px}.actions{gap:12px}.actions button{display:none}
+ .hero{padding:24px 0 18px}.hero p{max-width:100%;font-size:14px}.hero svg{display:none}
+ nav .bar{gap:0;flex-wrap:wrap;justify-content:flex-start}
+ nav a{width:25%;font-size:12px;text-align:center;padding:8px 0 5px}
+ section{scroll-margin-top:88px;padding:16px 13px;margin:16px 0}.top h2{font-size:19px}.top{margin-bottom:14px}
+ .overview{display:flex;flex-direction:column;gap:28px;align-items:stretch}
+ .inputs{grid-template-columns:1fr 1fr;gap:7px}
+ .inputs:after,.inputs:before,.inputs .node:after,.middle:after{display:none}
+ .node{padding:11px 9px}.node h3{font-size:14px;gap:5px}.node h3:after{display:none}
+ .middle:before,.end:before{content:"↓";top:-29px;left:0;width:100%;text-align:center;border:none;color:#617f93;font-size:18px}
+ .pair{padding-top:8px;margin-top:8px;font-size:13px}
+ .heads{display:none}.diagram{gap:15px}.chain{display:flex;flex-direction:column}
+ .chain>div{padding:10px 12px}.chain strong{font-size:14px}
+ .arrow{transform:rotate(90deg);margin:8px auto;width:12px}
+ .note{flex-wrap:wrap;gap:7px}.note p{flex:0 0 100%}
+ .hint{margin-top:12px}footer{flex-wrap:wrap}
+}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white}nav,header,footer,.hint,.note a,.node h3:after{display:none}
+ main{width:100%}.hero{padding:0 0 20px}.hero h1{font-size:30px}
+ section{margin:0;border:none;padding:12px;box-shadow:none;break-inside:avoid}
+ section+section{break-before:page}.top p{width:auto}.chain>div{padding:16px}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="bar"><div class="brand"><svg width="23" height="25" viewBox="0 0 23 25" aria-hidden="true"><path d="M14 1 3 14h8l-2 10 12-14h-9Z" fill="#087780"/></svg>电力行业研究</div><div class="actions"><button onclick="window.print()">打印 / 保存 PDF</button><a href="index.html" class="link">数据看板 ↗</a></div></div></header>
+<main><div class="hero">
+<div class="fig">行业研究框架　/　六个分析维度</div>
+<h1>中国电力行业分析框架</h1>
+<p>从用电需求出发，看电量如何分配、电价如何形成，以及利润最终能转化为多少现金流。</p>
+<svg viewBox="0 0 490 175" aria-hidden="true">
+<path fill="#e6f1f1" d="M0 175 85 146 127 154 231 114 308 142 435 98 490 113V175Z"/>
+<path fill="#d3e9e8" d="M40 175 182 145 256 161 343 128 378 141 490 122V175Z"/>
+<circle cx="349" cy="72" r="29" fill="#f5dfb7"/>
+<g stroke="#44828a" fill="none" stroke-width="1.45" stroke-linejoin="round">
+<path id="tower" d="M-23 0 -7-76 -5-118 0-139 5-118 7-76 23 0 M-23 0 15-38 -10-61 7-76 -5-117 M23 0 -15-38 10-61 -7-76 5-117 M-6-112 -28-105H28L6-112 M-7-88 -36-81H36L7-88 M-7-76H7 M-15-38H15" transform="translate(245 165)"/>
+<path d="M217 60Q102 158 12 102M209 84Q120 165 5 123M273 60Q392 131 488 54M281 84Q391 150 488 73" opacity=".66"/>
+<g id="turbine"><path d="M111 151 114 77 117 151M114 77 110 63 114 24 118 63Z M114 77 101 87 68 103 98 81Z M114 77 129 81 160 103 128 89Z" fill="#f5f8fa"/><circle cx="114" cy="77" r="4" fill="#44828a"/></g>
+<use href="#turbine" transform="translate(350 49) scale(.64)"/>
+</g></svg></div></main>
+<nav aria-label="框架目录"><div class="bar"></div></nav>
+<main id="atlas">
+<section id="overview">
+<div class="top"><span class="fig">总图</span><h2>从行业供需到企业价值</h2><p>点击任一节点，查看对应的分析路径</p></div>
+<div class="overview">
+<div class="inputs">
+<a class="node" href="#m1"><h3><span class="idx">01</span>供需格局与装机容量</h3><p>需要发多少电？高峰时够不够用？</p></a>
+<a class="node" href="#m2"><h3><span class="idx">02</span>政策与监管环境</h3><p>谁参与交易？按什么规则结算？</p></a>
+<a class="node" href="#m3"><h3><span class="idx">03</span>发电结构与能源转型</h3><p>新增用电由哪些电源满足？</p></a>
+<a class="node" href="#m6"><h3><span class="idx">06</span>电力地理分布</h3><p>电从哪里来？能否送到负荷中心？</p></a>
+</div>
+<a class="node middle" href="#m4"><h3><span class="idx">04</span>电价机制与盈利模式</h3><p>把行业变化换算成电厂收益</p><div class="pair">上网电量 × 实现电价<br>＋ 容量及辅助服务收入<br>－ 燃料、履约及运营成本</div></a>
+<a class="node end" href="#m5"><h3><span class="idx">05</span>财务特征与估值框架</h3><p>将经营结果转化为股东价值判断</p><div class="pair">利润与经营现金流<br>资本开支与偿债压力<br>自由现金流与估值区间</div></a>
+</div>
+<p class="hint">阅读示例　用电量增长 → 风光新增发电量覆盖大部分增量 → 煤电利用小时承压 → 结合煤价和容量收入判断利润变化。</p>
+</section>
+</main>
+<script>
+const chapters=[
+['供需平衡','供需格局与装机容量','全年电量和高峰供电分别有多大压力？',[
+ ['需求增长','工业、服务业、居民用电与气温','测算新增用电量','分产业计算增量，核对发用电统计差额','全口径发电需求','区分全年、单月及年内累计'],
+ ['供给能力','各电源投产、退役及资源条件','估算各电源可发电量','期内平均装机 × 预期利用小时','火电发电空间','从发电需求中扣除水核风光及其他调整项'],
+ ['夏冬负荷','午间、晚间负荷与风光同期出力','核算高峰可用供给','考虑检修、可持续放电和可靠净受电','高峰备用裕度','可用供给扣除负荷后，与运行备用要求比较'],
+ ['燃料需求','火电、气电及其他火电发电量','拆出煤电发电量','煤电发电量 × 单位发电标准煤耗','动力煤需求','按目标热值折算实物煤，单列发电用煤']
+ ],'全年电量充足时，晚高峰依然可能缺电。判断备用裕度要用同一时刻的可用出力，年末总装机无法替代它。',3,'看电源替代'],
+['政策监管','政策与监管环境','交易规则如何改变不同电源的收入和成本？',[
+ ['电力市场改革','统一市场、中长期合同、现货和省间交易','拆分交易结构','按交易品种与交易范围分别统计','市场价格风险','跟踪合同覆盖率、现货敞口和区域价差'],
+ ['电价机制改革','煤电容量电价、新能源机制电价','核对分省执行参数','容量标准与考核、机制电量与差价结算','结算收入变化','分开测算容量补偿和新能源差价结算'],
+ ['碳市场与配额','发电行业配额基准、核定排放、履约周期','计算配额余缺','核定排放减可用于履约的配额','净履约成本','区分配额采购支出与全额排放的碳价值'],
+ ['绿色电力消费','绿电、绿证与可再生能源消纳责任权重','跟踪环境属性交易','区分绿证单独交易和绿电对应绿证','绿色收入与合规需求','核对凭证归属，避免环境价值重复计入']
+ ],'读政策先确认适用地区、机组类型和生效日期。全国政策给出规则，电厂收入取决于当地细则和实际结算。',4,'看电价与盈利'],
+['能源转型','发电结构与能源转型','装机结构变化有多少转化成了实际发电量？',[
+ ['电源投资','煤电、水电、核电、风电、太阳能分项装机','拆分存量与净增','装机净增考虑退役与统计调整','供给结构','比较非化石装机占比与发电量占比'],
+ ['资源与消纳','来水、风速、光照、检修和限发','解释发电效率变化','比较利用小时、容量因子与弃风弃光率','有效发电增量','区分资源变化、投产节奏和消纳约束'],
+ ['电源替代','水核风光新增发电量与总发电增量','计算新增需求覆盖率','分母为正时计算，结合绝对增量阅读','火电增量压力','核对分项差额后，与火电实际变化比较'],
+ ['终端电气化','工业电气化、交通充电和建筑用电','观察电能占终端用能比重','区分年度报告公布提升与相邻年直接差','长期用电需求','回到分产业预测，防止新兴需求重复加总']
+ ],'风光装机占比上升不一定带来同幅度的发电占比增长。先看投产月份，再看资源条件和电网消纳。',1,'回看供需平衡'],
+['电价盈利','电价机制与盈利模式','同样发一度电，为什么不同电源的利润变化不同？',[
+ ['实际结算电价','中长期合同、现货、偏差结算与机制补差','还原分时交易收入','用同一口径的结算收入除以上网电量','度电收入','单列容量和辅助服务收入，核对重复项'],
+ ['煤电与气电','燃料到厂价、热值、供电煤耗与气耗','测算单位燃料成本','用供电口径匹配上网电量，计入净履约成本','度电边际收益','叠加利用小时和容量收入，评估固定成本回收'],
+ ['水电与核电','来水、库容、机组检修和投产时间','测算可售电量','核对厂用电、外送电价与折旧安排','发电利润弹性','比较丰枯水年和不同检修周期'],
+ ['风电与光伏','风光资源、限发、捕获电价与项目造价','估算项目全周期收入成本','将实际实现电价与平准化度电成本比较','项目投资回报','测试利用小时、机制电量比例和融资成本']
+ ],'煤价下降可以改善点火价差，但若售电量同步下降，全年利润仍可能下滑。需要同时观察电量、价差与固定成本。',5,'看财务与估值'],
+['财务估值','财务特征与估值框架','账面利润能转化为多少可分配现金？',[
+ ['分部经营结果','分电源售电量、电价、容量及其他收入','汇总经营利润','扣除燃料、运维、折旧并核对合并范围','利润质量','拆分经常性利润、补贴与一次性收益'],
+ ['现金回收与再投资','经营现金流、应收款和在建项目','跟踪自由现金流','经营现金流减资本开支，区分维持与扩张支出','现金覆盖能力','检验经营现金能否覆盖建设与分红需求'],
+ ['资本结构','有息负债、债务期限与利率水平','测算财务压力','观察利息保障倍数、到期债务与再融资成本','股东回报约束','核对分红政策、偿债安排及资金缺口'],
+ ['情景与估值','基准、需求偏弱、需求偏强三种路径','选择估值方法','现金流折现，结合股息率、PE 或 PB 交叉核对','股权价值区间','企业价值扣净债务等调整项，检查折现率敏感性']
+ ],'扩张期利润增长与自由现金流下降可以同时出现。估值时应明确新增资本开支将带来多少未来现金流。',4,'回看盈利来源'],
+['区域分布','电力地理分布','哪里有富余电力，哪里需要外来电？',[
+ ['资源与电源基地','煤炭产区、水系、风光资源区与沿海核电','绘制电源分布','按省份归集装机、发电量与季节波动','潜在送端','识别有外送能力的区域和主要电源'],
+ ['负荷中心','工业集群、人口、气温与新增用电项目','建立分省电量平衡','本地供给与用电需求按可比边界核对','受端与缺口','区分全年净受电与尖峰时段缺口'],
+ ['跨省跨区通道','特高压线路、交易计划与检修安排','估算可靠输送能力','同时检查送端余量、通道可用性和受端时段','区域互济能力','分辨送端富余、受端偏紧能否同时缓解'],
+ ['区域价差','送受端电价、输电费用与线损','比较落地成本','以受端可替代电源成本为参照','外送经济性','将可送电量及净实现电价带回电厂盈利模型']
+ ],'全国汇总时国内跨省送受电相互抵消。分省测算仍要保留净受电量，并核对关键时段能否兑现。',1,'回看高峰供给']
+];
+const atlas=document.getElementById('atlas'),menu=document.querySelector('nav .bar');
+menu.innerHTML='<a href="#overview" class="current">行业总览</a>';
+const hues=[['#076b70','#eaf6f5'],['#365e97','#eef4fb'],['#236b50','#edf7f1'],['#86551d','#fcf5e9'],['#58518e','#f2f1fb'],['#23647e','#ecf6fa']];
+chapters.forEach(([short,title,question,paths,tip,next,action],i)=>{
+ const num='0'+(i+1),id='m'+(i+1);
+ menu.insertAdjacentHTML('beforeend','<a href="#'+id+'"><b>'+num+'</b>'+short+'</a>');
+ const graph=paths.map(path=>'<div class="chain">'+[0,2,4].map(j=>'<div><strong>'+path[j]+'</strong><small>'+path[j+1]+'</small></div>').join('<span class="arrow" aria-hidden="true"></span>')+'</div>').join('');
+ atlas.insertAdjacentHTML('beforeend','<section id="'+id+'" style="--accent:'+hues[i][0]+';--soft:'+hues[i][1]+'"><div class="top"><span class="fig">分图 '+num+'</span><h2>'+title+'</h2><p>'+question+'</p></div><div class="heads"><span>观察因素</span><span>分析方法</span><span>判断依据</span></div><div class="diagram">'+graph+'</div><div class="note"><b>解读要点</b><p>'+tip+'</p><a href="#m'+next+'">'+action+' →</a></div></section>');
+});
+const sections=[...atlas.querySelectorAll('section')],links=[...menu.children];
+function mark(){
+ const current=window.innerHeight+scrollY>=document.documentElement.scrollHeight-2?6:Math.max(0,sections.filter(s=>s.getBoundingClientRect().top<120).length-1);
+ links.forEach((a,i)=>{a.classList.toggle('current',i===current);if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',mark,{passive:true});window.addEventListener('load',mark);
+</script>
+<footer class="bar"><p>本页展示研究方法与指标关系，包含待建设的分析项。已接入的数据和模型见正式看板。</p><a href="#top">返回顶部 ↑</a></footer>
+</body></html>

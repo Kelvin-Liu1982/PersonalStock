@@ -8,7 +8,8 @@
 *{box-sizing:border-box}
 :root{--ink:#192f41;--muted:#607384;--teal:#106570;--line:#dfe7ed;--red:#c93248;--green:#148259}
 body{margin:0;min-width:1050px;background:#f3f6f9;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-main,nav{max-width:1800px;margin:auto;padding:0 28px}
+main{max-width:1320px;margin:auto;padding:0 22px}
+nav{max-width:1800px;margin:auto;padding:0 28px}
 header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:5}
 nav,.links,.blk-hd,.kps summary,.toolbar,.choices,.chart-hd,.legend,.caption{display:flex;align-items:center;gap:14px}
 nav{height:58px;gap:22px}
@@ -103,10 +104,14 @@ dialog{width:92vw;border:none;border-radius:14px;padding:0;color:var(--ink)}
 dialog::backdrop{background:#152c41a3}
 dialog .plot{height:68vh}
 @media(max-width:1240px){
- main,nav{padding:0 18px}nav{gap:14px}.links{gap:10px}
+ nav{padding:0 18px}nav{gap:14px}.links{gap:10px}
  td,th,.routes td,.wide td{padding:6px 4px;font-size:12px}
  .chart{padding:12px}.legend{gap:4px 9px}.kpi-c{font-size:12px}
  .blk-sub{max-width:38%}.toolbar small{font-size:11px}
+}
+@media(max-width:1050px){
+ main{width:100vw;margin:0;overflow-x:auto}
+ main section{min-width:1006px}
 }
 </style>
 </head>

@@ -42,3 +42,6 @@ reports/materials/
 # ---- 表格处理中间素材（工具生成，可重建，不入库）----
 .sheet-materials/
 
+# ---- carrier- cloud- analysis 前端依赖（214MB，整个目录不入库）----
+专题分析/carrier-\ cloud-\ analysis/web/node_modules/
+

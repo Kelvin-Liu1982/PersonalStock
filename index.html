@@ -1,99 +1,52 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-page-node-id="bp7W73HroaJywGFHnYJnBV">
-<head data-page-node-id="7VFpVPkOjuZe2HmUu2n0OO">
-<meta charset="UTF-8" data-page-node-id="zTBYrCC38Z8woRGUy2VJty">
-<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="SNIoquksJh2PxSWkSSdBGu">
-<title>业绩追踪看板</title>
-<link rel="stylesheet" href="./category.css" data-page-node-id="ekjTnE7GEUkwLRjtHEsUZt">
-<style>
-:root{
-  --bg:#f4f6f8;--card:#fff;--line:#e3e8ee;--ink:#1f2733;--dim:#7a8694;
-  --acc:#c8102e;--acc2:#15616d;--ok:#2e9e6b;--warn:#d98a14;--todo:#9aa6b2;--soft:#f7f9fb;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;min-height:100vh
-}
-
-main{max-width:1180px;margin:0 auto;padding:60px 22px 90px;text-align:center}
-h1{font-size:26px;font-weight:700;margin-bottom:8px;letter-spacing:.5px}
-.lead{color:var(--dim);font-size:14px;margin-bottom:44px}
-
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-@media (max-width:900px){.actions{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.actions{grid-template-columns:1fr}}
-
-/* ===== 专题分析 · 快捷小卡（置顶，独立于标的卡片） ===== */
-.quicklinks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 32px;text-align:left}
-@media (max-width:1100px){.quicklinks{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:700px){.quicklinks{grid-template-columns:1fr}}
-.qcard{
-  --cat:var(--acc2);
-  display:flex;align-items:center;gap:12px;padding:14px 18px;
-  min-width:0;
-  background:var(--card);border:1px solid var(--line);
-  border-left:4px solid var(--cat);border-radius:12px;
-  box-shadow:0 2px 6px rgba(20,30,50,.05);
-  text-decoration:none;color:var(--ink);
-  transition:transform .15s,box-shadow .15s,border-color .15s;
-}
-.qcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,30,50,.1);border-color:var(--cat)}
-.qcard .q-tag{
-  flex:none;font-size:11px;line-height:1;color:#fff;
-  background:var(--cat);padding:5px 9px;border-radius:10px;white-space:nowrap;
-}
-.qcard .q-body{display:flex;flex-direction:column;flex:1;min-width:0}
-.qcard .q-name{font-size:15px;font-weight:700;line-height:1.35}
-.qcard .q-desc{
-  font-size:12px;color:var(--dim);line-height:1.4;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.qcard .q-arrow{flex:none;color:var(--dim);font-size:15px;transition:transform .15s,color .15s}
-.qcard:hover .q-arrow{color:var(--cat);transform:translateX(2px)}
-</style>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投研工作台 · 业绩追踪看板</title>
+<link rel="stylesheet" href="./home.css">
 </head>
-<body data-page-node-id="GeP5iyii6MCUk6B5d5i5RS">
-<main data-page-node-id="GnWrqVd0KciNDFlPq2S3cP">
-  <h1 data-page-node-id="JDgTo3Ok9oOSVbuhKHlpgc">业绩追踪看板</h1>
-  <p class="lead" data-page-node-id="QU07Bts81LMEfCk6mj2qpd">点击下方入口进入对应标的追踪页面</p>
-
-  <section class="quicklinks" aria-label="专题分析">
-    <a class="qcard" href="./专题分析/gold-analysis/output/gold-terminal.html" style="--cat:var(--ind-gold)" title="国际黄金价格深度分析 · TERMINAL">
-      <span class="q-tag">贵金属</span>
-      <span class="q-body">
-        <span class="q-name">国际黄金</span>
-        <span class="q-desc">价格时间轴 · 驱动权重 · 供需结构</span>
-      </span>
-      <span class="q-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="qcard" href="./专题分析/oil-analysis/output/crude_oil_dashboard.html" style="--cat:var(--ind-oil)" title="原油五维度分析">
-      <span class="q-tag">能源</span>
-      <span class="q-body">
-        <span class="q-name">原油五维度</span>
-        <span class="q-desc">Brent 价格 · 期限结构 · 相关性热力图</span>
-      </span>
-      <span class="q-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="qcard" href="./cosco-shipping/output/drewry-weekly.html" style="--cat:var(--ind-shipping)" title="Drewry 周报 · WCI / IACI / CST / RST">
-      <span class="q-tag">航运</span>
-      <span class="q-body">
-        <span class="q-name">航运周报</span>
-        <span class="q-desc">Drewry · Alphaliner · SSE周报</span>
-      </span>
-      <span class="q-arrow" aria-hidden="true">→</span>
-    </a>
-    <a class="qcard" href="./专题分析/carrier-cloud-analysis/运营商云可视化框架.html" style="--cat:var(--ind-telecom)" title="中国三大运营商云业务分析 · 五大维度">
-      <span class="q-tag">云业务</span>
-      <span class="q-body">
-        <span class="q-name">运营商云</span>
-        <span class="q-desc">移动云 · 天翼云 · 联通云 五维对比</span>
-      </span>
-      <span class="q-arrow" aria-hidden="true">→</span>
-    </a>
-  </section>
-
-  <div id="stockGrid" class="actions" data-cards='[
+<body>
+<header><div class="wrap">
+<h1><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#1857c6"/><path stroke="white" stroke-width="4" d="M9 27V17m8 10V12m8 15V7"/><path fill="#8ce2ff" d="M7 13V9l21-6v4z"/></svg>投研工作台</h1>
+<time></time>
+</div></header>
+<main class="wrap">
+<section>
+<h2>专题分析 <small>6 个专题</small></h2>
+<div class="topics">
+<a style="--c:#117c70;--bg:#e4f5ef" href="./专题分析/electricity-analysis/output/index.html">电力行业<span>发电结构 · 供需平衡</span>
+<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><defs>
+<g id="tower"><path d="M-19 78L-6 41 -3 12 0 0 3 12 6 41 19 78M-15 67H15L-6 41H6L-15 67M-6 41L4 24H-4L6 41M-22 33L-5 27H5L22 33ZM-15 17L-3 11H3L15 17ZM-21 33v5m42-5v5M-14 17v4m28-4v4"/></g></defs>
+<circle cx="151" cy="38" r="32" opacity=".12"/><path opacity=".16" d="M0 76Q22 53 64 68T138 58T200 51V84H0Z"/>
+<g class="line"><use href="#tower" transform="translate(133 2)"/><use href="#tower" transform="translate(53 35) scale(.57)"/><path stroke-width=".85" d="M-5 44Q20 60 45 47Q80 53 119 23Q160 46 205 6M-5 54Q20 69 41 57Q83 68 112 40Q158 59 205 30M61 47Q108 55 147 23Q180 32 204 13M65 57Q112 66 154 40Q185 48 205 32"/></g>
+<path opacity=".32" d="M0 81Q32 72 60 77T137 74T200 64V84H0Z"/></svg></a>
+<a style="--c:#465e79;--bg:#e8eef5" href="./专题分析/coal-analysis/output/index.html">煤炭行业<span>产能库存 · 价格政策</span>
+<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><path opacity=".14" d="M0 64L39 38 76 59 123 29 166 49 200 33V84H0Z"/><g class="line"><circle cx="127" cy="16" r="10"/><circle cx="127" cy="16" r="5"/><path d="M109 67L119 16H135L148 68H139L130 27H124L117 68ZM109 53H145M115 41H141M118 28H137M114 53L139 41 119 28M145 53L116 41 136 28M103 67L124 7 33 57M132 8L180 61M133 14L174 62M153 64V45H166V64M155 49H163M155 54H163M21 67L91 32V38L28 71M47 56V68M77 42V65"/></g><path opacity=".38" d="M0 82L32 62 55 68 75 54 93 58 121 76 165 56 181 60 200 49V84H0Z"/><path opacity=".65" d="M0 84L53 72 75 75 126 60 151 71 175 67 200 75V84Z"/></svg></a>
+<a style="--c:#b17511;--bg:#fff3d8" href="./专题分析/gold-analysis/output/gold-terminal.html">国际黄金<span>价格驱动 · 供需结构</span>
+<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><defs><g id="bar" stroke="currentColor" stroke-linejoin="round"><path fill="#ffdf8b" d="M0 12L34 0H74L41 12Z"/><path fill="#f4c45b" d="M0 12H41L46 29H-5Z"/><path fill="#dca337" d="M41 12L74 0 80 16 46 29Z"/><path d="M11 18H29M14 22H26"/></g></defs><path class="line" opacity=".35" d="M0 63L22 50 35 53 56 32 77 42 99 20 122 32 147 19 159 27 200 2"/><ellipse cx="115" cy="74" rx="82" ry="7" opacity=".15"/><use href="#bar" x="48" y="45"/><use href="#bar" x="104" y="45"/><use href="#bar" x="76" y="15"/></svg></a>
+<a style="--c:#23669b;--bg:#e4f2fc" href="./专题分析/oil-analysis/output/crude_oil_dashboard.html">原油五维度<span>布伦特油价 · 期限结构</span>
+<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><defs><g id="pump" class="line" stroke-width="2"><path d="M0 70H115M42 70L64 21 81 70H74L64 38 49 70ZM52 57H76M20 70V44L37 39V70ZM23 45L34 67M37 42L22 67M30 45L39 17M105 40V70"/><path fill="currentColor" d="M14 6L99 28 96 33 13 11ZM97 20Q113 30 106 50L94 41ZM18 39Q23 26 35 34L31 44Z"/></g></defs><circle cx="148" cy="39" r="35" opacity=".12"/><path opacity=".23" d="M0 66Q60 54 98 65T200 53V84H0Z"/><use href="#pump" transform="translate(8 40) scale(.48)" opacity=".55"/><use href="#pump" x="65" y="3"/><path opacity=".55" d="M0 81L125 72 200 74V84H0Z"/></svg></a>
+<a style="--c:#3364bc;--bg:#e6eeff" href="./cosco-shipping/output/drewry-weekly.html">航运周报<span>集装箱运价 · 运力跟踪</span>
+<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><g class="line" opacity=".5"><path d="M18 64V12H26V64M2 34H85L24 13 5 34M48 34V44M154 58V8H161V58M125 29H200L159 10 125 29M184 29V45"/></g><g class="line"><path fill="#fff" d="M47 55V31H43V25H70V31H66V55ZM55 25V15M47 30H67M51 36H62M51 41H62"/><path fill="#acc8f8" d="M71 34H131V55H71ZM131 44H151V55H131ZM71 44H131M91 34V55M111 34V55"/></g><path d="M31 52H135L147 48H182L163 69H44Z"/><path stroke="white" d="M45 59H159M149 54H158"/><path class="line" d="M0 70Q22 67 47 71T99 71T151 71T200 70M31 78H69M89 79H161M173 76H196"/></svg></a>
+<a style="--c:#7155b1;--bg:#f0ebff" href="./专题分析/carrier- cloud- analysis/index.html">运营商云<span>云业务 · 智算对比</span>
+<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><g class="line"><path opacity=".5" d="M0 67H38L54 51H174L192 70H200M15 42H42L60 60H168L190 38H200M42 79H80L100 59 121 79H178"/><circle cx="15" cy="42" r="3"/><circle cx="42" cy="79" r="3"/><circle cx="178" cy="79" r="3"/><path fill="#e2d9fd" d="M73 57A17 17 0 0 1 71 23A25 25 0 0 1 119 21A19 19 0 1 1 134 57Z"/><g id="server"><rect x="79" y="35" width="53" height="12" rx="3" fill="#faf8ff"/><path d="M85 41H101M117 41H120M123 41H126"/></g><use href="#server" y="14"/><use href="#server" y="28"/></g></svg></a>
+</div>
+</section>
+<section>
+<div class="heading"><h2>个股研究 <small id="count" aria-live="polite"></small></h2>
+<div class="tools">
+<label class="search"><svg viewBox="0 0 24 24" class="line"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" placeholder="搜索公司或股票代码" aria-label="搜索公司或股票代码"></label>
+<select hidden id="year" aria-label="财报年度"></select>
+<select id="industry" aria-label="筛选行业"><option value="">全部行业</option></select>
+</div></div>
+<div class="panel">
+<div class="tabs"><button aria-pressed="true">全部个股 <b></b></button><button aria-pressed="false">追踪看板 <b></b></button></div>
+<table><thead></thead><tbody></tbody></table>
+<div id="empty" hidden>没有匹配的个股 <button>清除筛选</button></div>
+</div>
+</section>
+<div hidden data-cards='[
     {
       "name": "中国移动",
       "code": "600941.SH / 00941.HK",
@@ -439,7 +392,6 @@ h1{font-size:26px;font-weight:700;margin-bottom:8px;letter-spacing:.5px}
     }
   ]' data-page-node-id="TGknbjjcA1HDqRxjltqHuj"></div>
 </main>
-
-<script src="./card-module.js" defer></script>
+<script src="./home.js"></script>
 </body>
 </html>

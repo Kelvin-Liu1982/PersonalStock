@@ -1,0 +1,452 @@
+{
+  "year": 2026,
+  "as_of": "2026-12-25",
+  "unit": "万吨",
+  "sources": {
+    "t2": [
+      "煤炭资源网 · 2 月及累计",
+      "https://www.sxcoal.com/news/detail/2038905197812092929"
+    ],
+    "t3": [
+      "煤炭资源网 · 3 月及累计",
+      "https://www.sxcoal.com/news/detail/2049413669083271170"
+    ],
+    "t5": [
+      "煤炭资源网 · 5 月及累计",
+      "https://www.sxcoal.com/news/detail/2071520231006875650"
+    ],
+    "c2": [
+      "中焦协 · 1–2 月合计",
+      "https://www.cctd.com.cn/show-139-254773-1.html"
+    ],
+    "c3": [
+      "中焦协 · 3 月供应及消耗环比",
+      "https://www.cctd.com.cn/show-139-255354-1.html"
+    ],
+    "c5": [
+      "中焦协 · 5 月",
+      "https://www.cctd.com.cn/show-139-256172-1.html"
+    ],
+    "c6": [
+      "中焦协 · 6 月",
+      "https://www.sxcoal.com/news/detail/2087094340679770113"
+    ],
+    "c8": [
+      "中焦协 · 8 月",
+      "https://news.mysteel.com/a/26101310/6FE973A32D660EE0.html"
+    ],
+    "c9": [
+      "中焦协 · 9 月",
+      "https://news.mysteel.com/a/26111613/3925DA23235FA19C.html"
+    ],
+    "c10": [
+      "中焦协 · 10 月及累计",
+      "https://news.mysteel.com/a/26121116/FE09B8522DB80E0E.html"
+    ],
+    "x3": [
+      "海关出口 · 3 月",
+      "https://coal.mysteel.com/a/26042108/9CC2549C11F84E6A.html"
+    ],
+    "x4": [
+      "海关出口 · 4 月",
+      "https://coal.mysteel.com/a/26052108/7BA993B077A2C96D.html"
+    ],
+    "x5": [
+      "海关出口 · 5 月",
+      "https://coal.mysteel.com/a/26062214/ABE44F313233106D.html"
+    ],
+    "x7": [
+      "海关出口 · 7 月及累计",
+      "https://coal.mysteel.com/a/26092111/006B8A1D4CE6ACEF.html"
+    ],
+    "x8": [
+      "海关出口 · 8 月",
+      "https://coal.mysteel.com/a/26092111/5FABFA59808EA975.html"
+    ],
+    "x9": [
+      "海关出口 · 9 月",
+      "https://coal.mysteel.com/a/26102715/1A4493333AEF7EE3.html"
+    ],
+    "x10": [
+      "海关出口 · 10 月",
+      "https://coal.mysteel.com/a/26112310/C2117ED8FDEBFB35.html"
+    ],
+    "t6": [
+      "动力煤 · 6 月总供应",
+      "https://www.sxcoal.com/news/detail/2082735131339206657"
+    ],
+    "t7": [
+      "动力煤 · 7 月总供应",
+      "https://www.sxcoal.com/news/detail/2094321158713458690"
+    ],
+    "td5": [
+      "动力煤 · 5 月国内",
+      "https://www.sxcoal.com/news/detail/2072882105795452930"
+    ],
+    "td6": [
+      "动力煤 · 6 月国内",
+      "https://www.sxcoal.com/news/detail/2082396263089176577"
+    ],
+    "td7": [
+      "动力煤 · 7 月国内",
+      "https://www.sxcoal.com/news/detail/2092866373527224321"
+    ],
+    "ref8": [
+      "一般烟煤 · 8 月总供应",
+      "https://www.sxcoal.com/news/detail/2104453159533617153"
+    ],
+    "rd8": [
+      "一般烟煤 · 8 月国内",
+      "https://www.sxcoal.com/news/detail/2104743223413121025"
+    ],
+    "rd9": [
+      "一般烟煤 · 9 月国内",
+      "https://www.sxcoal.com/news/detail/2114964108259901441"
+    ],
+    "cx2": [
+      "中焦协 · 1–2 月贸易表 6、9",
+      "https://www.cnljxh.org.cn/wl_upload/UploadFile/20260413100446_24574.pdf#page=16"
+    ],
+    "ci11": [
+      "海关 · 11 月炼焦煤进口",
+      "https://coal.mysteel.com/a/26122109/8BC872ED966EA058.html"
+    ],
+    "x11": [
+      "海关 · 11 月炼焦煤出口",
+      "https://coal.mysteel.com/a/26122109/D8598E90434E7B8C.html"
+    ],
+    "ti2": [
+      "非炼焦煤进口 · 1–2 月",
+      "https://www.ncexc.cn/c/2026-03-25/502131.shtml"
+    ],
+    "ti3": [
+      "非炼焦煤进口 · 3 月",
+      "https://www.sxcoal.com/news/detail/2046103115101630466"
+    ],
+    "ti4": [
+      "非炼焦煤进口 · 4 月",
+      "https://www.cctda.org.cn/index.php?a=show&c=index&catid=19&id=5791&m=content"
+    ],
+    "ti5": [
+      "非炼焦煤进口 · 5 月",
+      "https://www.ncexc.cn/c/2026-06-25/502557.shtml"
+    ],
+    "ti6": [
+      "非炼焦煤进口 · 6 月",
+      "https://www.cctd.com.cn/show-114-256262-1.html"
+    ],
+    "ti7": [
+      "非炼焦煤进口 · 7 月",
+      "https://www.ncexc.cn/mobile/c/2026-08-24/502883.shtml"
+    ],
+    "ti8": [
+      "非炼焦煤进口 · 8 月",
+      "https://www.sxcoal.com/news/detail/2101596980668612609"
+    ],
+    "ti9": [
+      "非炼焦煤进口 · 9 月",
+      "https://www.cctd.com.cn/show-114-257570-1.html"
+    ],
+    "ti10": [
+      "非炼焦煤进口 · 10 月",
+      "https://www.cctd.com.cn/show-114-258099-1.html"
+    ],
+    "ti11": [
+      "非炼焦煤进口 · 11 月",
+      "https://news.smm.cn/live/detail/IOWGQ7SE7U5QS5TUYXMAMLMIIFMJV3PPSWSESTQ"
+    ],
+    "ax2": [
+      "煤及褐煤出口 · 1–2 月",
+      "https://www.cctda.org.cn/index.php?a=show&c=index&catid=19&id=5397&m=content"
+    ],
+    "ax3": [
+      "煤及褐煤出口 · 3 月",
+      "https://www.tsgangxie.com/gx/newsdetails.htm?articleId=1517360"
+    ],
+    "ax4": [
+      "煤及褐煤出口 · 4 月",
+      "https://news.mysteel.com/a/26051813/DDCFFDDA207DE21F.html"
+    ],
+    "ax5": [
+      "煤及褐煤出口 · 5 月",
+      "https://news.mysteel.com/a/26061811/66AFF01FCE910DD0.html"
+    ],
+    "ax6": [
+      "煤及褐煤出口 · 6 月",
+      "https://news.mysteel.com/a/26071813/AAF9AFDFDF9116DE.html"
+    ],
+    "ax7": [
+      "煤及褐煤出口 · 7 月",
+      "https://news.mysteel.com/a/26081811/6CF1ABBAE7423046.html"
+    ],
+    "ax8": [
+      "煤及褐煤出口 · 8 月",
+      "https://news.mysteel.com/a/26091810/85F7E9B9F268EF8A.html"
+    ],
+    "ax9": [
+      "煤及褐煤出口 · 9 月",
+      "https://news.mysteel.com/a/26101810/63C33D8417CE7DF1.html"
+    ],
+    "ax10": [
+      "煤及褐煤出口 · 10 月",
+      "https://news.mysteel.com/a/26111811/33DF62CF42B4D798.html"
+    ],
+    "ax11": [
+      "煤及褐煤出口 · 11 月",
+      "https://news.mysteel.com/a/26121810/EA487B9863B4C5DC.html"
+    ],
+    "dom4": [
+      "煤炭资源网 · 4 月国内供应（中国能源网转载）",
+      "https://www.china5e.com/news/news-1204509-1.html"
+    ],
+    "dom10": [
+      "煤炭资源网 · 10 月国内供应摘要",
+      "https://www.sxcoal.com/news/detail/2125847384871309313"
+    ],
+    "ref10": [
+      "煤炭资源网 · 10 月一般烟煤差额",
+      "https://www.sxcoal.com/news/detail/2127323542994915330"
+    ],
+    "ci3": [
+      "海关 · 3 月炼焦煤进口（Mysteel）",
+      "https://coal.m.mysteel.com/a/26042113/AD5B121821DFB421_abc.html"
+    ],
+    "c4": [
+      "中焦协 · 4 月及累计",
+      "https://news.mysteel.com/a/26061210/5162685D7549D239.html"
+    ],
+    "c7": [
+      "中焦协 · 7 月及累计",
+      "https://news.mysteel.com/a/26091410/EFE25529DD67C1D2.html"
+    ],
+    "x6": [
+      "海关 · 6 月炼焦煤出口",
+      "https://coal.mysteel.com/a/26072108/47997EF94FC73C67.html"
+    ]
+  },
+  "thermal": {
+    "monthly": {
+      "2": {
+        "supply": 30661,
+        "use": 32322,
+        "imports": 2287.3,
+        "all_exports": 56
+      },
+      "3": {
+        "supply": 38022,
+        "use": 36648,
+        "imports": 2663.54,
+        "all_exports": 38
+      },
+      "4": {
+        "imports": 2178.28,
+        "all_exports": 37,
+        "domestic": 29696.27
+      },
+      "5": {
+        "supply": 33859,
+        "use": 31260,
+        "domestic": 31646.84,
+        "imports": 2211.99,
+        "all_exports": 39
+      },
+      "6": {
+        "supply": 34139,
+        "domestic": 31079,
+        "imports": 3059.7,
+        "all_exports": 61
+      },
+      "7": {
+        "supply": 30010,
+        "domestic": 27099.23,
+        "imports": 2911.22,
+        "all_exports": 77
+      },
+      "8": {
+        "reference": "一般烟煤国内约 29,300 万吨，总供应 32,198 万吨。",
+        "imports": 2902.13,
+        "all_exports": 64
+      },
+      "9": {
+        "reference": "一般烟煤国内约 31,500 万吨。",
+        "imports": 2990.01,
+        "all_exports": 57
+      },
+      "10": {
+        "imports": 2679.01,
+        "all_exports": 29,
+        "reference": "煤炭资源网摘要列示国内供应约 3.11 亿吨，一般烟煤供应高于需求 1,323 万吨。"
+      },
+      "11": {
+        "imports": 2889.72,
+        "all_exports": 40
+      }
+    },
+    "ytd": {
+      "2": {
+        "supply": 66284,
+        "use": 71416,
+        "imports": 5739.55,
+        "all_exports": 100
+      },
+      "3": {
+        "supply": 104306,
+        "use": 108064
+      },
+      "5": {
+        "supply": 170529,
+        "use": 170599
+      }
+    }
+  },
+  "coking": {
+    "monthly": {
+      "1": {
+        "imports": 1175.71,
+        "export_tonnes": 180600
+      },
+      "2": {
+        "imports": 806.97,
+        "export_tonnes": 133200
+      },
+      "3": {
+        "domestic": 4195,
+        "imports": 1242.36,
+        "export_tonnes": 79316.708,
+        "use": 5252,
+        "mom_percent": {
+          "domestic": 18.64,
+          "use": 11.34
+        }
+      },
+      "4": {
+        "export_tonnes": 6101.638,
+        "domestic": 3876,
+        "use": 4974,
+        "imports": 1130.04
+      },
+      "5": {
+        "domestic": 3815,
+        "imports": 1114.5,
+        "export_tonnes": 121000,
+        "use": 5084
+      },
+      "6": {
+        "domestic": 3449,
+        "imports": 1218.27,
+        "use": 4989,
+        "export_tonnes": 13671.895
+      },
+      "7": {
+        "export_tonnes": 86503.662,
+        "domestic": 3051,
+        "use": 4894,
+        "imports": 1361.59
+      },
+      "8": {
+        "domestic": 3241,
+        "imports": 1307.07,
+        "export_tonnes": 48587.526,
+        "use": 4649
+      },
+      "9": {
+        "domestic": 3473,
+        "imports": 1346.86,
+        "export_tonnes": 2978.625,
+        "use": 4624
+      },
+      "10": {
+        "domestic": 3481,
+        "imports": 1264.11,
+        "export_tonnes": 7079.476,
+        "use": 4690
+      },
+      "11": {
+        "imports": 1137.6492237,
+        "export_tonnes": 0
+      }
+    },
+    "ytd": {
+      "2": {
+        "domestic": 7531,
+        "use": 9864,
+        "imports": 1982.69,
+        "export_tonnes": 313800
+      },
+      "3": {
+        "domestic": 11726,
+        "imports": 3225.05,
+        "use": 15116,
+        "export_tonnes": 393144.628
+      },
+      "4": {
+        "domestic": 15602,
+        "use": 20090,
+        "imports": 4355.09
+      },
+      "5": {
+        "domestic": 19417,
+        "imports": 5469.59,
+        "use": 25174,
+        "export_tonnes": 520246.266
+      },
+      "6": {
+        "domestic": 22866,
+        "imports": 6687.87,
+        "use": 30163
+      },
+      "7": {
+        "export_tonnes": 620421.823,
+        "domestic": 25917,
+        "use": 35057,
+        "imports": 8049.46
+      },
+      "8": {
+        "domestic": 29158,
+        "imports": 9356.53,
+        "use": 39706
+      },
+      "9": {
+        "domestic": 32631,
+        "imports": 10703.39,
+        "use": 44330
+      },
+      "10": {
+        "domestic": 36112,
+        "imports": 11967.51,
+        "use": 49020,
+        "export_tonnes": 679067.45
+      },
+      "11": {
+        "imports": 13105.1576075,
+        "export_tonnes": 679067.45
+      }
+    }
+  },
+  "weekly": {
+    "thermal": {
+      "sample": "沿海八省电厂",
+      "week": "2026-W52",
+      "inventory": 3286.2,
+      "stock_change": -77.2,
+      "avg_burn": 232.4,
+      "days_change": -1.2,
+      "target_days": null,
+      "secured": null,
+      "available": null,
+      "source": "开源证券煤炭行业周报 · 2026-12-24 沿海八省电厂 https://jinguxun.com/article/news/11315064"
+    },
+    "coking": {
+      "sample": "独立焦企",
+      "week": "2026-W52",
+      "inventory": 994,
+      "stock_change": 18.03,
+      "days": 12.5,
+      "avg_burn": null,
+      "target_days": null,
+      "secured": null,
+      "available": null,
+      "source": "04 库存运输进口 · stock.coking"
+    }
+  }
+}

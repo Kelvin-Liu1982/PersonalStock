@@ -22,10 +22,15 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:14px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
-.wrap{max-width:1360px;margin:0 auto;padding:22px 22px 8px}
-header.top{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:12px 18px;margin-bottom:14px;box-shadow:var(--shadow-sm);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-header.top h1{font-size:17px;font-weight:700;letter-spacing:.2px;line-height:1.3;white-space:nowrap}
-.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:0}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 22px 56px}
+header.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4dbe4;padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap;gap:10px;color:#1e2733;font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.6}
+header.top h1{font-size:18px;font-weight:700;letter-spacing:.5px}
+header.top h1 span{color:#9a6a12}
+#asof{font-size:11.5px;color:#5f6b7a}
+#asof:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#17875b;margin-right:5px;vertical-align:1px}
+.operationRow{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.operationRow #oilOps{flex:1 1 620px;min-width:0;margin:0;overflow-x:auto}
+.controls{display:flex;gap:8px;align-items:center;min-height:42px}
 .controls button{padding:6px 12px;border:none;border-radius:7px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:filter .15s,transform .05s}
 .controls button:hover{filter:brightness(1.08)}
 .controls button:active{transform:translateY(1px)}
@@ -146,7 +151,7 @@ a.ref{color:var(--accent);text-decoration:none}
 .tagapi{background:#dcfce7;color:#166534;font-size:10.5px;padding:2px 7px;border-radius:8px;font-weight:700}
 @media(max-width:1180px){.kpis{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:920px){.risk{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}.box{height:250px}}
-@media(max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}.box{height:220px}.heatmap{gap:1px}.wrap{padding:16px 14px 8px}header.top{padding:10px 14px;gap:10px}header.top h1{font-size:16px}.controls{width:100%}.controls .hint:last-child{margin-left:auto;white-space:normal}}
+@media(max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}.box{height:220px}.heatmap{gap:1px}.controls{width:100%}.controls .hint:last-child{margin-left:auto;white-space:normal}}
 @media(max-width:400px){.kpis{grid-template-columns:1fr}}
 .dz{position:relative;height:30px;margin-top:8px}
 .dz-track{position:absolute;left:7px;right:7px;top:8px;height:5px;border-radius:3px;background:#e2e8f0}
@@ -161,15 +166,16 @@ a.ref{color:var(--accent);text-decoration:none}
 
 /* Desktop research workspace */
 :root{--bg:#f1f4f8;--ink:#132d47;--sub:#586c80;--accent2:#153453;--line:#dbe3ec;--radius:11px}
-body{min-width:1000px}
-.wrap{max-width:1600px;padding:0 2.3% 32px}
-header.top{margin:0 -2.42%;padding:15px 2.42%;background:#112e49;border:0;border-radius:0;color:white}
-.top h1{display:flex;align-items:center;gap:10px;font-size:19px!important}
-.top svg{width:27px;height:30px}
-.top small{font-size:13px;font-weight:500;color:#c7d8e8;border-left:1px solid #47627a;padding-left:13px;margin-left:5px}
-#asof{color:#d7e5f2;margin-right:12px;font-size:13px}
-.controls button,.controls button.ghost{background:#234460;color:#fff;border:1px solid #47627a}
-.controls button:first-of-type{background:#54dec5;border-color:#54dec5;color:#103349}
+header.top{position:relative;isolation:isolate}
+header.top:before{content:"";position:absolute;z-index:-1;inset:-24px 0 0;background:white;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax)}
+.controls button.ghost{background:white;border:1px solid var(--line)}
+@media(max-width:1000px){
+  .wrap .deskNav,.wrap .dateline{flex-wrap:wrap;gap:6px}
+  .wrap .tabs,.wrap .periods{overflow-x:auto;max-width:100%;white-space:nowrap}
+  .wrap #oilOps summary span{float:none;display:block;margin-top:4px}
+  #panels,#judgments,.oilNotes{overflow-x:auto}
+  #panels>.panel{min-width:956px}
+}
 #status:not(:empty){padding:6px 0;font-size:12px;color:var(--accent)}
 .deskNav,.dateline,.l,.quote,.moves,.key{display:flex;align-items:center;justify-content:space-between}
 .deskNav{position:sticky;top:0;background:#fff;z-index:20;padding:0 1.2%;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
@@ -759,19 +765,22 @@ header.top{margin:0 -2.42%;padding:15px 2.42%;background:#112e49;border:0;border
 <body>
 <div class="wrap">
 <header class="top">
-  <h1><svg aria-hidden="true" viewBox="0 0 32 36"><path fill="#43d4bb" d="M16 1C11 9 3 16 3 22a13 13 0 0 0 26 0C29 16 21 9 16 1Z"/><path d="M8 25l6-6 4 4 7-8" stroke="#102c46" stroke-width="3" fill="none"/></svg>原油市场分析 <small>五维度分析</small></h1>
-  <div class="controls"><span id="asof"></span>
-    <button onclick="loadLive()" title="仅预览价格、宏观和周报，不写入周批次">临时预览行情</button>
-    <button class="ghost" onclick="resetSnapshot()">恢复快照</button>
-  </div>
+  <h1>原油市场 <span>五维度分析</span></h1>
+  <div id="asof"></div>
 </header>
 <div id="status" role="status"></div>
+<div class="operationRow">
 <!-- oil-operations --><details id="oilOps"><summary>更新与运行状态　<b>已更新</b>
     <span>周报 2026-12-18　·　最近核验 2026-12-24 08:38　·　待核对 8 项</span></summary>
     <div>行情截至 2026-12-22　　建议下次检查 2026-12-25 08:30（北京时间）　　研判第 2 版　　<a href="oil_data_inventory.html">数据目录</a>　<a href="oil_update.json">运行报告</a></div>
     <table><thead><tr><th>来源</th><th>目标期</th><th>最近检查</th><th>最近成功</th><th>状态</th><th>连续异常</th><th>计划补查</th></tr></thead>
     <tbody><tr><td>EIA 周批次</td><td>2026-12-18</td><td>2026-12-24 08:38</td><td>2026-12-24 08:38</td><td>已恢复</td><td>0</td><td>—</td></tr></tbody></table>
     <div>IEA OMR 待核对 2026-12　·　OPEC MOMR 待核对 2026-12　·　STEO 需求 待核对 2026-12　·　钻井平台 待核对 2026-11　·　PMI 待核对 2026-11　·　2027 发布日历待核对，未确认窗口按预计时间检查　·　IEA Oil 年报待核对　·　Brent 月表与接口有差异 2021-08</div></details><!-- oil-operations -->
+  <div class="controls">
+    <button onclick="loadLive()" title="仅预览价格、宏观和周报，不写入周批次">临时预览行情</button>
+    <button class="ghost" onclick="resetSnapshot()">恢复快照</button>
+  </div>
+</div>
 <div class="deskNav">
 <div class="tabs" id="tabs">
   <button data-d="overview" class="on" onclick="switchTab('overview',this)">市场总览</button>

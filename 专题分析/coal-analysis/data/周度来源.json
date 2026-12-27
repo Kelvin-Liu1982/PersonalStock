@@ -1,0 +1,3013 @@
+{
+  "thermal": {
+    "supply": {
+      "2025-W52": {
+        "value": 86.4,
+        "date": "2025-12-26",
+        "url": "https://news.mysteel.com/a/25122617/1DE70F60B3A54C74.html",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 92.9,
+        "date": "2026-04-03",
+        "url": "https://news.mysteel.com/a/26040317/B61A15E74E1F9844.html",
+        "method": "反算"
+      },
+      "2026-W14": {
+        "value": 93.2,
+        "date": "2026-04-03",
+        "url": "https://news.mysteel.com/a/26040317/B61A15E74E1F9844.html",
+        "method": "直接披露"
+      },
+      "2026-W15": {
+        "value": 92.6,
+        "date": "2026-04-10",
+        "url": "https://news.mysteel.com/a/26041017/5ACDD3CCCDF9C5B7.html",
+        "method": "直接披露"
+      },
+      "2026-W18": {
+        "value": 89.6,
+        "date": "2026-05-08",
+        "url": "https://news.mysteel.com/a/26050817/F585DF88A2599861.html",
+        "method": "反算"
+      },
+      "2026-W19": {
+        "value": 91.6,
+        "date": "2026-05-08",
+        "url": "https://news.mysteel.com/a/26050817/F585DF88A2599861.html",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 92.3,
+        "date": "2026-05-29",
+        "url": "https://news.mysteel.com/a/26052917/85121563914C623D.html",
+        "method": "反算"
+      },
+      "2026-W22": {
+        "value": 89.1,
+        "date": "2026-05-29",
+        "url": "https://news.mysteel.com/a/26052917/85121563914C623D.html",
+        "method": "直接披露"
+      },
+      "2026-W23": {
+        "value": 90.5,
+        "date": "2026-06-05",
+        "url": "https://news.mysteel.com/a/26060517/355DF9E4226627E3.html",
+        "method": "直接披露"
+      },
+      "2026-W26": {
+        "value": 87.6,
+        "date": "2026-07-03",
+        "url": "https://news.mysteel.com/a/26070317/3C2A5A199996084E.html",
+        "method": "反算"
+      },
+      "2026-W27": {
+        "value": 87.8,
+        "date": "2026-07-03",
+        "url": "https://news.mysteel.com/a/26070317/3C2A5A199996084E.html",
+        "method": "直接披露"
+      },
+      "2026-W29": {
+        "value": 88.5,
+        "date": "2026-07-24",
+        "url": "https://news.mysteel.com/a/26072417/6F78098E2830BD33.html",
+        "method": "反算"
+      },
+      "2026-W30": {
+        "value": 86.5,
+        "date": "2026-07-24",
+        "url": "https://news.mysteel.com/a/26072417/6F78098E2830BD33.html",
+        "method": "直接披露"
+      },
+      "2026-W31": {
+        "value": 87.7,
+        "date": "2026-07-31",
+        "url": "https://caifuhao.eastmoney.com/news/20260731190156457128810",
+        "method": "直接披露"
+      },
+      "2026-W34": {
+        "value": 87.9,
+        "date": "2026-08-28",
+        "url": "https://coal.mysteel.com/a/26082717/EEA49E7CF6D5C3B2.html",
+        "method": "反算"
+      },
+      "2026-W35": {
+        "value": 84.3,
+        "date": "2026-08-28",
+        "url": "https://coal.mysteel.com/a/26082717/EEA49E7CF6D5C3B2.html",
+        "method": "直接披露"
+      },
+      "2026-W36": {
+        "value": 86.4,
+        "date": "2026-09-04",
+        "url": "https://coal.mysteel.com/a/26090408/902EAC8226145FC9.html",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": 86.2,
+        "date": "2026-09-11",
+        "url": "https://coal.mysteel.com/a/26091109/8DB7058633C4AA0F.html",
+        "method": "直接披露"
+      },
+      "2026-W38": {
+        "value": 86.9,
+        "date": "2026-09-18",
+        "url": "https://coal.mysteel.com/a/26091809/79292E6A5B7692C9.html",
+        "method": "直接披露"
+      },
+      "2026-W39": {
+        "value": 87.4,
+        "date": "2026-09-24",
+        "url": "https://coal.mysteel.com/a/26092418/DCAEF0E8A096DF27.html",
+        "method": "直接披露"
+      },
+      "2026-W41": {
+        "value": 86.9,
+        "date": "2026-10-16",
+        "url": "https://coal.mysteel.com/a/26101608/14BE8D7289ECBED1.html",
+        "method": "反算"
+      },
+      "2026-W42": {
+        "value": 89.8,
+        "date": "2026-10-16",
+        "url": "https://coal.mysteel.com/a/26101608/14BE8D7289ECBED1.html",
+        "method": "直接披露"
+      },
+      "2026-W43": {
+        "value": 89,
+        "date": "2026-10-23",
+        "url": "https://coal.mysteel.com/a/26102218/74A0F3384336D9C0.html",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": 88.5,
+        "date": "2026-10-30",
+        "url": "https://coal.mysteel.com/a/26102921/424B3FFD1DBD62F2.html",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": 89,
+        "date": "2026-11-13",
+        "url": "https://coal.mysteel.com/a/26111218/EC2064FC77A5FAF3.html",
+        "method": "反算"
+      },
+      "2026-W46": {
+        "value": 89.2,
+        "date": "2026-11-13",
+        "url": "https://coal.mysteel.com/a/26111218/EC2064FC77A5FAF3.html",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 87.4,
+        "date": "2026-11-20",
+        "url": "https://coal.mysteel.com/a/26111918/C3E691264A9D8103.html",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 86.9,
+        "date": "2026-11-27",
+        "url": "https://coal.mysteel.com/a/26112618/D43D2EFB917572AB.html",
+        "method": "直接披露"
+      },
+      "2026-W49": {
+        "value": 87.6,
+        "date": "2026-12-04",
+        "url": "https://coal.mysteel.com/a/26120317/2A3053E0B2D5975C.html",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 86.5,
+        "date": "2026-12-18",
+        "url": "https://coal.mysteel.com/a/26121718/2D3569F9795C6B9D.html",
+        "method": "反算"
+      },
+      "2026-W51": {
+        "value": 87.4,
+        "date": "2026-12-18",
+        "url": "https://coal.mysteel.com/a/26121718/2D3569F9795C6B9D.html",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 86.1,
+        "date": "2026-12-25",
+        "url": "https://coal.mysteel.com/a/26122417/57BF5E2B206F1C55.html",
+        "method": "直接披露"
+      }
+    },
+    "demand": {
+      "2025-W52": {
+        "value": 215.7,
+        "date": "2025-12-25",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202512271809295940_1.pdf#page=9",
+        "method": "直接披露"
+      },
+      "2026-W02": {
+        "value": 227.8,
+        "date": "2026-01-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601191818091125_1.pdf?1768818765000.pdf=#page=5",
+        "method": "上周栏"
+      },
+      "2026-W03": {
+        "value": 217.8,
+        "date": "2026-01-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601191818091125_1.pdf?1768811790000.pdf=#page=14",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 231.4,
+        "date": "2026-02-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602021819244105_1.pdf?1770019477000.pdf=#page=31",
+        "method": "上周栏"
+      },
+      "2026-W05": {
+        "value": 229.7,
+        "date": "2026-02-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602021819244105_1.pdf?1770019477000.pdf=#page=8",
+        "method": "直接披露"
+      },
+      "2026-W06": {
+        "value": 212.2,
+        "date": "2026-02-09",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602091819827545_1.pdf?1770624470000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W08": {
+        "value": 119.1,
+        "date": "2026-03-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603021820170886_1.pdf?1772437284000.pdf=#page=1",
+        "method": "上周栏"
+      },
+      "2026-W09": {
+        "value": 157.5,
+        "date": "2026-03-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603021820170886_1.pdf?1772437284000.pdf=#page=9",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 204.6,
+        "date": "2026-03-16",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603161820568113_1.pdf",
+        "method": "上周栏"
+      },
+      "2026-W11": {
+        "value": 188.6,
+        "date": "2026-03-16",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603161820568113_1.pdf#page=23",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 212.4,
+        "date": "2026-03-22",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603221820687817_1.pdf#page=2",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 193.7,
+        "date": "2026-03-29",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603291820839990_1.pdf#page=7",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 187.7,
+        "date": "2026-04-12",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604121821141633_1.pdf",
+        "method": "上周栏"
+      },
+      "2026-W15": {
+        "value": 191.9,
+        "date": "2026-04-12",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604121821141633_1.pdf",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 190.6,
+        "date": "2026-04-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604191821320626_1.pdf?1776612563000.pdf=#page=2",
+        "method": "直接披露"
+      },
+      "2026-W17": {
+        "value": 188.8,
+        "date": "2026-04-26",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604261821592956_1.pdf?1777221169000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 183.4,
+        "date": "2026-05-17",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605171822383329_1.pdf?1779032361000.pdf=#page=14",
+        "method": "上周栏"
+      },
+      "2026-W20": {
+        "value": 196.5,
+        "date": "2026-05-17",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605171822383329_1.pdf?1779032361000.pdf=#page=7",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 195.7,
+        "date": "2026-05-25",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605251822845108_1.pdf?1779697263000.pdf=#page=1",
+        "method": "直接披露"
+      },
+      "2026-W32": {
+        "value": 246.5,
+        "date": "2026-08-06",
+        "url": "https://www.meizk.com/h-nd-15427.html",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 237.6,
+        "date": "2026-08-27",
+        "url": "https://www.fxbaogao.com/detail/5654488",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": 205.8,
+        "date": "2026-11-15",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611151831731754_1.pdf?1794766756000.pdf=#page=12",
+        "method": "上周栏"
+      },
+      "2026-W46": {
+        "value": 201.5,
+        "date": "2026-11-15",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611151831731754_1.pdf?1794766756000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 189.4,
+        "date": "2026-11-23",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611231831941656_1.pdf?1795423050000.pdf=#page=13",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 203.2,
+        "date": "2026-12-03",
+        "url": "https://jinguxun.com/article/news/11197758",
+        "method": "上周栏"
+      },
+      "2026-W49": {
+        "value": 198,
+        "date": "2026-12-03",
+        "url": "https://jinguxun.com/article/news/11197758",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 205.6,
+        "date": "2026-12-10",
+        "url": "https://jinguxun.com/article/news/11235795",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 220,
+        "date": "2026-12-17",
+        "url": "https://jinguxun.com/article/news/11271193",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 232.4,
+        "date": "2026-12-24",
+        "url": "https://jinguxun.com/article/news/11315064",
+        "method": "直接披露"
+      }
+    },
+    "inventory": {
+      "2025-W52": {
+        "value": 3426.8,
+        "date": "2025-12-25",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202512271809295940_1.pdf#page=9",
+        "method": "直接披露"
+      },
+      "2026-W02": {
+        "value": 3407.2,
+        "date": "2026-01-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601191818091125_1.pdf?1768818765000.pdf=#page=5",
+        "method": "上周栏"
+      },
+      "2026-W03": {
+        "value": 3348.9,
+        "date": "2026-01-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601191818091125_1.pdf?1768811790000.pdf=#page=14",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 3306.6,
+        "date": "2026-02-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602021819244105_1.pdf?1770019477000.pdf=#page=31",
+        "method": "上周栏"
+      },
+      "2026-W05": {
+        "value": 3266.2,
+        "date": "2026-02-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602021819244105_1.pdf?1770019477000.pdf=#page=8",
+        "method": "直接披露"
+      },
+      "2026-W06": {
+        "value": 3219,
+        "date": "2026-02-09",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602091819827545_1.pdf?1770624470000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W08": {
+        "value": 3308,
+        "date": "2026-03-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603021820170886_1.pdf?1772437284000.pdf=#page=1",
+        "method": "上周栏"
+      },
+      "2026-W09": {
+        "value": 3402.3,
+        "date": "2026-03-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603021820170886_1.pdf?1772437284000.pdf=#page=9",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 3362,
+        "date": "2026-03-16",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603161820568113_1.pdf",
+        "method": "上周栏"
+      },
+      "2026-W11": {
+        "value": 3397.9,
+        "date": "2026-03-16",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603161820568113_1.pdf#page=23",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 3392.7,
+        "date": "2026-03-22",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603221820687817_1.pdf#page=2",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 3349.3,
+        "date": "2026-03-29",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603291820839990_1.pdf#page=7",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 3337.8,
+        "date": "2026-04-12",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604121821141633_1.pdf",
+        "method": "上周栏"
+      },
+      "2026-W15": {
+        "value": 3291.4,
+        "date": "2026-04-12",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604121821141633_1.pdf",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 3228.8,
+        "date": "2026-04-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604191821320626_1.pdf?1776612563000.pdf=#page=2",
+        "method": "直接披露"
+      },
+      "2026-W17": {
+        "value": 3217.1,
+        "date": "2026-04-26",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604261821592956_1.pdf?1777221169000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W18": {
+        "value": 3228.4,
+        "date": "2026-04-29",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605051821972447_1.pdf?1778004945000.pdf=#page=15",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 3337.5,
+        "date": "2026-05-07",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605111822140700_1.pdf?1778487234000.pdf=#page=6",
+        "method": "直接披露"
+      },
+      "2026-W20": {
+        "value": 3372.1,
+        "date": "2026-05-17",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605171822383329_1.pdf?1779032361000.pdf=#page=7",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 3490.2,
+        "date": "2026-05-25",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605251822845108_1.pdf?1779697263000.pdf=#page=1",
+        "method": "直接披露"
+      },
+      "2026-W23": {
+        "value": 3438.4,
+        "date": "2026-06-04",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202606081823348897_1.pdf?1780906590000.pdf=#page=14",
+        "method": "直接披露"
+      },
+      "2026-W24": {
+        "value": 3528.4,
+        "date": "2026-06-11",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202606151823557627_1.pdf?1781512163000.pdf=#page=22",
+        "method": "直接披露"
+      },
+      "2026-W30": {
+        "value": 3737.5,
+        "date": "2026-07-23",
+        "url": "https://fxbaogao.com/detail/5558993",
+        "method": "直接披露"
+      },
+      "2026-W33": {
+        "value": 3510,
+        "date": "2026-08-13",
+        "url": "https://fxbaogao.com/detail/5606723",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 3488.9,
+        "date": "2026-08-27",
+        "url": "https://www.fxbaogao.com/detail/5654488",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": 3573.9,
+        "date": "2026-10-29",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611021831303199_1.pdf?1793608185000.pdf=#page=13",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": 3611.7,
+        "date": "2026-11-15",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611151831731754_1.pdf?1794766756000.pdf=#page=12",
+        "method": "上周栏"
+      },
+      "2026-W46": {
+        "value": 3605.3,
+        "date": "2026-11-15",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611151831731754_1.pdf?1794766756000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 3543.9,
+        "date": "2026-11-23",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611231831941656_1.pdf?1795423050000.pdf=#page=13",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 3545.3,
+        "date": "2026-11-26",
+        "url": "https://jinguxun.com/article/news/11155651",
+        "method": "直接披露"
+      },
+      "2026-W49": {
+        "value": 3555.3,
+        "date": "2026-12-03",
+        "url": "https://jinguxun.com/article/news/11197758",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 3496.8,
+        "date": "2026-12-10",
+        "url": "https://jinguxun.com/article/news/11235795",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 3363.4,
+        "date": "2026-12-17",
+        "url": "https://jinguxun.com/article/news/11271193",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 3286.2,
+        "date": "2026-12-24",
+        "url": "https://jinguxun.com/article/news/11315064",
+        "method": "直接披露"
+      }
+    },
+    "days": {
+      "2025-W52": {
+        "value": 15.9,
+        "date": "2025-12-25",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202512271809295940_1.pdf#page=9",
+        "method": "直接披露"
+      },
+      "2026-W02": {
+        "value": 15,
+        "date": "2026-01-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601191818091125_1.pdf?1768818765000.pdf=#page=5",
+        "method": "上周栏"
+      },
+      "2026-W03": {
+        "value": 15.4,
+        "date": "2026-01-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601191818091125_1.pdf?1768811790000.pdf=#page=14",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 14.3,
+        "date": "2026-02-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602021819244105_1.pdf?1770019477000.pdf=#page=31",
+        "method": "上周栏"
+      },
+      "2026-W05": {
+        "value": 14.2,
+        "date": "2026-02-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602021819244105_1.pdf?1770019477000.pdf=#page=8",
+        "method": "直接披露"
+      },
+      "2026-W06": {
+        "value": 15.2,
+        "date": "2026-02-09",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602091819827545_1.pdf?1770624470000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W08": {
+        "value": 27.8,
+        "date": "2026-03-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603021820170886_1.pdf?1772437284000.pdf=#page=1",
+        "method": "上周栏"
+      },
+      "2026-W09": {
+        "value": 21.6,
+        "date": "2026-03-02",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603021820170886_1.pdf?1772437284000.pdf=#page=9",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 16.4,
+        "date": "2026-03-16",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603161820568113_1.pdf",
+        "method": "上周栏"
+      },
+      "2026-W11": {
+        "value": 18,
+        "date": "2026-03-16",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603161820568113_1.pdf#page=23",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 16,
+        "date": "2026-03-22",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603221820687817_1.pdf#page=2",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 17.3,
+        "date": "2026-03-29",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603291820839990_1.pdf#page=7",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 17.8,
+        "date": "2026-04-12",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604121821141633_1.pdf",
+        "method": "上周栏"
+      },
+      "2026-W15": {
+        "value": 17.2,
+        "date": "2026-04-12",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604121821141633_1.pdf",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 16.9,
+        "date": "2026-04-19",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604191821320626_1.pdf?1776612563000.pdf=#page=2",
+        "method": "直接披露"
+      },
+      "2026-W17": {
+        "value": 17,
+        "date": "2026-04-26",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604261821592956_1.pdf?1777221169000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 18.2,
+        "date": "2026-05-17",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605171822383329_1.pdf?1779032361000.pdf=#page=14",
+        "method": "上周栏"
+      },
+      "2026-W20": {
+        "value": 17.2,
+        "date": "2026-05-17",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605171822383329_1.pdf?1779032361000.pdf=#page=7",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 17.8,
+        "date": "2026-05-25",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605251822845108_1.pdf?1779697263000.pdf=#page=1",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 14.7,
+        "date": "2026-08-27",
+        "url": "https://www.fxbaogao.com/detail/5654488",
+        "method": "计算"
+      },
+      "2026-W45": {
+        "value": 17.5,
+        "date": "2026-11-15",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611151831731754_1.pdf?1794766756000.pdf=#page=12",
+        "method": "上周栏"
+      },
+      "2026-W46": {
+        "value": 17.9,
+        "date": "2026-11-15",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611151831731754_1.pdf?1794766756000.pdf=#page=3",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 18.7,
+        "date": "2026-11-23",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611231831941656_1.pdf?1795423050000.pdf=#page=13",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 17.4,
+        "date": "2026-11-26",
+        "url": "https://jinguxun.com/article/news/11197758",
+        "method": "计算"
+      },
+      "2026-W49": {
+        "value": 18,
+        "date": "2026-12-03",
+        "url": "https://jinguxun.com/article/news/11197758",
+        "method": "计算"
+      },
+      "2026-W50": {
+        "value": 17,
+        "date": "2026-12-10",
+        "url": "https://jinguxun.com/article/news/11235795",
+        "method": "计算"
+      },
+      "2026-W51": {
+        "value": 15.3,
+        "date": "2026-12-17",
+        "url": "https://jinguxun.com/article/news/11271193",
+        "method": "计算"
+      },
+      "2026-W52": {
+        "value": 14.1,
+        "date": "2026-12-24",
+        "url": "https://jinguxun.com/article/news/11315064",
+        "method": "计算"
+      }
+    },
+    "price": {
+      "2026-W21": {
+        "value": 835,
+        "date": "2026-W22",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202606021823155073_1.pdf?1780406658000.pdf=#page=1",
+        "method": "反算"
+      },
+      "2026-W22": {
+        "value": 854,
+        "date": "2026-W22",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202606021823155073_1.pdf?1780406658000.pdf=#page=1",
+        "method": "直接披露"
+      },
+      "2026-W24": {
+        "value": 863,
+        "date": "2026-W25",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202606231823762989_1.pdf?1782210564000.pdf=#page=1",
+        "method": "反算"
+      },
+      "2026-W25": {
+        "value": 863,
+        "date": "2026-W25",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202606231823762989_1.pdf?1782210564000.pdf=#page=1",
+        "method": "直接披露"
+      },
+      "2026-W26": {
+        "value": 835,
+        "url": "https://fxbaogao.com/detail/5502065",
+        "date": "2026-06-30",
+        "method": "直接披露"
+      },
+      "2026-W27": {
+        "value": 809,
+        "date": "2026-W27",
+        "url": "https://www.fxbaogao.com/detail/5512744",
+        "method": "直接披露"
+      },
+      "2026-W28": {
+        "value": 792,
+        "date": "2026-W29",
+        "url": "https://fxbaogao.com/detail/5545915",
+        "method": "反算"
+      },
+      "2026-W29": {
+        "value": 821,
+        "date": "2026-W29",
+        "url": "https://fxbaogao.com/detail/5545915",
+        "method": "直接披露"
+      },
+      "2026-W32": {
+        "value": 849,
+        "date": "2026-W33",
+        "url": "https://m.hibor.com.cn/wap_detail.aspx?id=642c1894c3d6b363c345e6fe36800c91",
+        "method": "反算"
+      },
+      "2026-W33": {
+        "value": 860,
+        "date": "2026-W33",
+        "url": "https://m.hibor.com.cn/wap_detail.aspx?id=642c1894c3d6b363c345e6fe36800c91",
+        "method": "直接披露"
+      },
+      "2026-W36": {
+        "value": 962,
+        "url": "https://fxbaogao.com/detail/5680440",
+        "date": "2026-W36",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": 982,
+        "date": "2026-W37",
+        "url": "https://www.fxbaogao.com/detail/5698681",
+        "method": "直接披露"
+      },
+      "2026-W42": {
+        "value": 1028,
+        "url": "https://jinguxun.com/article/news/10929621",
+        "date": "2026-10-20",
+        "method": "直接披露"
+      },
+      "2026-W43": {
+        "value": 1040,
+        "date": "2026-W43",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202610281831088088_1.pdf#page=3",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": 1008,
+        "date": "2026-W44",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611031831375515_1.pdf#page=3",
+        "method": "直接披露"
+      },
+      "2026-W46": {
+        "value": 1022,
+        "date": "2026-W47",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611251832035381_1.pdf?1795628225000.pdf=#page=1",
+        "method": "反算"
+      },
+      "2026-W47": {
+        "value": 999,
+        "date": "2026-W47",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202611251832035381_1.pdf?1795628225000.pdf=#page=1",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 1012,
+        "date": "2026-W49",
+        "url": "https://data.eastmoney.com/report/zw_industry.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDqsxUpd2Qfd1U2l3kwvD0CM%3D",
+        "method": "反算"
+      },
+      "2026-W49": {
+        "value": 1014,
+        "date": "2026-W49",
+        "url": "https://data.eastmoney.com/report/zw_industry.jshtml?encodeUrl=NbpBJwkd9ap0n0voDKdfDqsxUpd2Qfd1U2l3kwvD0CM%3D",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 1027,
+        "date": "2026-W50",
+        "url": "https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202612171832821064",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 1069,
+        "date": "2026-W51",
+        "url": "https://www.fxbaogao.com/detail/5977283",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 1109,
+        "date": "2026-12-25",
+        "url": "https://www.mysteel.com/hot/1023745.html",
+        "method": "Mysteel 17:30 秦港平仓报价，待大同证券周报复核"
+      },
+      "2026-W30": {
+        "value": 825,
+        "url": "https://fxbaogao.com/detail/5578082",
+        "date": "2026-08-04",
+        "method": "反算"
+      },
+      "2026-W31": {
+        "value": 825,
+        "url": "https://fxbaogao.com/detail/5578082",
+        "date": "2026-08-04",
+        "method": "直接披露"
+      },
+      "2026-W41": {
+        "value": 1003,
+        "url": "https://jinguxun.com/article/news/10929621",
+        "date": "2026-10-20",
+        "method": "反算"
+      },
+      "2026-W03": {
+        "value": 695,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601221818263292_1.pdf?1769085850000.pdf=#page=4",
+        "date": "2026-W03",
+        "method": "直接披露"
+      },
+      "2026-W02": {
+        "value": 699,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601221818263292_1.pdf?1769085850000.pdf=#page=4",
+        "date": "2026-W03",
+        "method": "反算"
+      },
+      "2026-W05": {
+        "value": 692,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602031819536650_1.pdf?1770111314000.pdf=#page=4",
+        "date": "2026-W05",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 685,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602031819536650_1.pdf?1770111314000.pdf=#page=4",
+        "date": "2026-W05",
+        "method": "反算"
+      },
+      "2026-W08": {
+        "value": 718,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602251820023524_1.pdf?1772026431000.pdf=#page=3",
+        "date": "2026-W08",
+        "method": "直接披露"
+      },
+      "2026-W07": {
+        "value": 695,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602251820023524_1.pdf?1772026431000.pdf=#page=3",
+        "date": "2026-W08",
+        "method": "反算"
+      },
+      "2026-W09": {
+        "value": 745,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603031820218043_1.pdf?1772539237000.pdf=#page=4",
+        "date": "2026-W09",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 760,
+        "url": "https://www.sdyanbao.com/detail/950272",
+        "date": "2026-W13",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 735,
+        "url": "https://www.sdyanbao.com/detail/950272",
+        "date": "2026-W13",
+        "method": "反算"
+      },
+      "2026-W15": {
+        "value": 761,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604141821189034_1.pdf?1776190046000.pdf=#page=4",
+        "date": "2026-W15",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 754,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604141821189034_1.pdf?1776190046000.pdf=#page=4",
+        "date": "2026-W15",
+        "method": "反算"
+      },
+      "2026-W16": {
+        "value": 769,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604211821372001_1.pdf#page=4",
+        "date": "2026-W16",
+        "method": "直接披露"
+      },
+      "2026-W17": {
+        "value": 779,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202604281821681022_1.pdf#page=4",
+        "date": "2026-W17",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 835,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605121822204697_1.pdf?1778590338000.pdf=#page=4",
+        "date": "2026-W19",
+        "method": "直接披露"
+      },
+      "2026-W20": {
+        "value": 835,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605191822434677_1.pdf?1779194516000.pdf=#page=3",
+        "date": "2026-W20",
+        "method": "直接披露"
+      },
+      "2026-W23": {
+        "value": 863,
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202606091823391260_1.pdf?1781022648000.pdf=#page=3",
+        "date": "2026-W23",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 881,
+        "url": "https://fxbaogao.com/detail/5680440",
+        "date": "2026-W36",
+        "method": "反算"
+      }
+    },
+    "port": {
+      "2026-W20": {
+        "value": 2548,
+        "date": "2026-05-14",
+        "url": "https://tgmeng.com/archive/2026-05-14/platform/p-fd91ce47a061?page=2",
+        "method": "直接披露"
+      },
+      "2026-W22": {
+        "value": 2632,
+        "date": "2026-05-28",
+        "url": "https://tgmeng.com/archive/2026-05-28/platform/p-fd91ce47a061?page=2",
+        "method": "直接披露"
+      },
+      "2026-W38": {
+        "value": 2237,
+        "date": "2026-09-17",
+        "url": "https://energy.cngold.org/c/2026-09-17/c10764122.html",
+        "method": "直接披露"
+      },
+      "2026-W41": {
+        "value": 2208,
+        "date": "2026-10-08",
+        "url": "https://www.sxcoal.com/news/detail/2108022068477517826",
+        "method": "直接披露"
+      },
+      "2026-W42": {
+        "value": 2175,
+        "date": "2026-10-15",
+        "url": "https://m.cngold.org/energy/xw10816985.html",
+        "method": "直接披露"
+      },
+      "2026-W43": {
+        "value": 2337,
+        "date": "2026-10-22",
+        "url": "https://www.sxcoal.com/news/detail/2113095500557438978",
+        "method": "直接披露"
+      },
+      "2026-W49": {
+        "value": 2258,
+        "date": "2026-12-03",
+        "url": "https://energy.cngold.org/c/2026-12-03/c10920141.html",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 2090,
+        "date": "2026-12-24",
+        "url": "https://energy.cngold.org/c/2026-12-24/c10965084.html",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 2231,
+        "date": "2026-12-17",
+        "url": "https://masiqi.github.io/stock-monitor/daily/2026-12-18.html",
+        "method": "转载，与次周环比核对"
+      },
+      "2025-W52": {
+        "value": 2789,
+        "date": "2025-12-25",
+        "url": "https://www.cctda.org.cn/uploadfile/file/20251225/1766650957231157.pdf#page=4",
+        "method": "直接披露"
+      },
+      "2026-W02": {
+        "value": 2502,
+        "date": "2026-01-08",
+        "url": "https://www.cctda.org.cn/uploadfile/file/20260108/1767860866814655.pdf#page=4",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 2461,
+        "date": "2026-01-22",
+        "url": "https://www.cctda.org.cn/uploadfile/file/20260122/1769071967851821.pdf#page=4",
+        "method": "直接披露"
+      },
+      "2026-W05": {
+        "value": 2341,
+        "date": "2026-01-29",
+        "url": "https://www.cctda.org.cn/uploadfile/file/20260129/1769675520560818.pdf#page=4",
+        "method": "直接披露"
+      },
+      "2026-W07": {
+        "value": 2202,
+        "date": "2026-02-12",
+        "url": "https://www.cctda.org.cn/uploadfile/file/20260212/1770885707982503.pdf#page=3",
+        "method": "直接披露"
+      },
+      "2026-W29": {
+        "value": 2669,
+        "date": "2026-07-16",
+        "url": "https://www.sxcoal.com/news/detail/2077581487463673858",
+        "method": "直接披露"
+      },
+      "2026-W33": {
+        "value": 2398,
+        "date": "2026-08-13",
+        "url": "https://www.sxcoal.com/news/detail/2087728348633092098",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": 2271,
+        "date": "2026-09-10",
+        "url": "https://www.sxcoal.com/news/detail/2097875208230801410",
+        "method": "直接披露"
+      },
+      "2026-W39": {
+        "value": 2256,
+        "date": "2026-09-24",
+        "url": "https://www.sxcoal.com/news/detail/2102948640433840129",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 2379,
+        "date": "2026-11-19",
+        "url": "https://energy.cngold.org/c/2026-11-19/c10890307.html",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 2392,
+        "date": "2026-11-26",
+        "url": "https://energy.cngold.org/c/2026-11-26/c10905372.html",
+        "method": "直接披露"
+      },
+      "2026-W01": {
+        "value": 2639,
+        "url": "https://www.cctda.org.cn/uploadfile/file/20260108/1767860866814655.pdf#page=4",
+        "date": "2026-01-08",
+        "method": "周环比反算",
+        "next": 2502,
+        "pct": -5.19
+      },
+      "2026-W03": {
+        "value": 2494,
+        "url": "https://www.cctda.org.cn/uploadfile/file/20260122/1769071967851821.pdf#page=4",
+        "date": "2026-01-22",
+        "method": "周环比反算",
+        "next": 2461,
+        "pct": -1.32
+      },
+      "2026-W19": {
+        "value": 2510,
+        "url": "https://tgmeng.com/archive/2026-05-14/platform/p-fd91ce47a061?page=2",
+        "date": "2026-05-14",
+        "method": "周环比反算",
+        "next": 2548,
+        "pct": 1.51
+      },
+      "2026-W21": {
+        "value": 2563,
+        "url": "https://tgmeng.com/archive/2026-05-28/platform/p-fd91ce47a061?page=2",
+        "date": "2026-05-28",
+        "method": "周环比反算",
+        "next": 2632,
+        "pct": 2.69
+      },
+      "2026-W28": {
+        "value": 2635,
+        "url": "https://www.sxcoal.com/news/detail/2077581487463673858",
+        "date": "2026-07-16",
+        "method": "周环比反算",
+        "next": 2669,
+        "pct": 1.29
+      },
+      "2026-W32": {
+        "value": 2508,
+        "url": "https://www.sxcoal.com/news/detail/2087728348633092098",
+        "date": "2026-08-13",
+        "method": "周环比反算",
+        "next": 2398,
+        "pct": -4.39
+      },
+      "2026-W40": {
+        "value": 2186,
+        "url": "https://www.sxcoal.com/news/detail/2108022068477517826",
+        "date": "2026-10-08",
+        "method": "周环比反算",
+        "next": 2208,
+        "pct": 1.01
+      },
+      "2026-W46": {
+        "value": 2407,
+        "url": "https://energy.cngold.org/c/2026-11-19/c10890307.html",
+        "date": "2026-11-19",
+        "method": "周环比反算",
+        "next": 2379,
+        "pct": -1.16
+      },
+      "2026-W50": {
+        "value": 2347,
+        "url": "https://masiqi.github.io/stock-monitor/daily/2026-12-18.html",
+        "date": "2026-12-17",
+        "method": "周环比反算",
+        "next": 2231,
+        "pct": -4.94
+      }
+    }
+  },
+  "coking": {
+    "supply": {
+      "2025-W52": {
+        "value": 74,
+        "date": "2025-12-25",
+        "url": "https://coal.m.mysteel.com/a/25122508/F87B1D0367AA76E4_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W01": {
+        "value": 69,
+        "date": "2026-01-01",
+        "url": "https://coal.m.mysteel.com/a/26010110/652DB142CFE7CB0B_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W02": {
+        "value": 73.4,
+        "date": "2026-01-08",
+        "url": "https://coal.m.mysteel.com/a/26010808/7759DC2EAB3840E9_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W03": {
+        "value": 76.8,
+        "date": "2026-01-22",
+        "url": "https://coal.m.mysteel.com/a/26012208/8F4C916DF6FDCD3A_abc.html",
+        "method": "反算"
+      },
+      "2026-W04": {
+        "value": 77,
+        "date": "2026-01-22",
+        "url": "https://coal.m.mysteel.com/a/26012208/8F4C916DF6FDCD3A_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W05": {
+        "value": 77.1,
+        "date": "2026-02-05",
+        "url": "https://coal.mysteel.com/a/26020508/98999BF7B5227633.html",
+        "method": "反算"
+      },
+      "2026-W06": {
+        "value": 75.5,
+        "date": "2026-02-05",
+        "url": "https://coal.mysteel.com/a/26020508/98999BF7B5227633.html",
+        "method": "直接披露"
+      },
+      "2026-W07": {
+        "value": 74.3,
+        "date": "2026-02-12",
+        "url": "https://coal.m.mysteel.com/a/26021208/3197F58A1CB15648_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W08": {
+        "value": 45.9,
+        "date": "2026-02-26",
+        "url": "https://coal.m.mysteel.com/a/26022608/7F274A9A48F930E3_abc.html",
+        "method": "反算"
+      },
+      "2026-W09": {
+        "value": 64.9,
+        "date": "2026-02-26",
+        "url": "https://coal.m.mysteel.com/a/26022608/7F274A9A48F930E3_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 74.8,
+        "date": "2026-03-05",
+        "url": "https://coal.mysteel.com/a/26030508/7D716EE58E940892.html",
+        "method": "直接披露"
+      },
+      "2026-W11": {
+        "value": 77.7,
+        "date": "2026-03-12",
+        "url": "https://coal.m.mysteel.com/a/26031209/58CBE004FB92E3FB_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 79.8,
+        "date": "2026-03-19",
+        "url": "https://coal.mysteel.com/a/26031909/0E2A11D53BBCA8DC.html",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 78.6,
+        "date": "2026-03-26",
+        "url": "https://coal.mysteel.com/a/26032608/765114F069EA6F21.html",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 80.3,
+        "date": "2026-04-02",
+        "url": "https://coal.m.mysteel.com/a/26040211/FE65C1CA6786CD52_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W15": {
+        "value": 80,
+        "date": "2026-04-09",
+        "url": "https://coal.m.mysteel.com/a/26040909/38E7BA5EA1DDE7E8_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 78.9,
+        "date": "2026-04-23",
+        "url": "https://coal.mysteel.com/a/26042315/05E7E312BBBC5B71.html",
+        "method": "反算"
+      },
+      "2026-W17": {
+        "value": 80.4,
+        "date": "2026-04-23",
+        "url": "https://coal.mysteel.com/a/26042315/05E7E312BBBC5B71.html",
+        "method": "直接披露"
+      },
+      "2026-W18": {
+        "value": 79.5,
+        "date": "2026-04-30",
+        "url": "https://coal.mysteel.com/a/26043009/DEF0460D6DFE8DD7.html",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 79.2,
+        "date": "2026-05-07",
+        "url": "https://coal.mysteel.com/a/26050709/3ADDE5EE1F92B3C9.html",
+        "method": "直接披露"
+      },
+      "2026-W20": {
+        "value": 81.3,
+        "date": "2026-05-14",
+        "url": "https://coal.m.mysteel.com/a/26051409/8FE27221161BA251_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 82.3,
+        "date": "2026-05-21",
+        "url": "https://coal.mysteel.com/a/26052109/AD23F9706024743C.html",
+        "method": "直接披露"
+      },
+      "2026-W22": {
+        "value": 72.5,
+        "date": "2026-05-28",
+        "url": "https://coal.mysteel.com/a/26052809/BEBC0B24710DDD11.html",
+        "method": "直接披露"
+      },
+      "2026-W23": {
+        "value": 69.2,
+        "date": "2026-06-04",
+        "url": "https://coal.mysteel.com/a/26060409/FF8CED9D91330ADF.html",
+        "method": "直接披露"
+      },
+      "2026-W24": {
+        "value": 67.4,
+        "date": "2026-06-11",
+        "url": "https://coal.mysteel.com/a/26061109/69E4417CFDF0F848.html",
+        "method": "直接披露"
+      },
+      "2026-W25": {
+        "value": 68.5,
+        "date": "2026-06-18",
+        "url": "https://gc.mysteel.com/a/26061818/D43B43AC4BF90E92.html",
+        "method": "直接披露"
+      },
+      "2026-W26": {
+        "value": 67.1,
+        "date": "2026-06-25",
+        "url": "https://coal.mysteel.com/a/26062509/C55E6EDFBE6FA4E8.html",
+        "method": "直接披露"
+      },
+      "2026-W27": {
+        "value": 65.2,
+        "date": "2026-07-02",
+        "url": "https://coal.mysteel.com/a/26070209/41FA82945CFABEA2.html",
+        "method": "直接披露"
+      },
+      "2026-W28": {
+        "value": 62.5,
+        "date": "2026-07-09",
+        "url": "https://coal.mysteel.com/a/26070909/1491756E1BA16A53.html",
+        "method": "直接披露"
+      },
+      "2026-W29": {
+        "value": 63.1,
+        "date": "2026-07-16",
+        "url": "https://coal.m.mysteel.com/a/26071609/BC333751592F0EF9_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W30": {
+        "value": 64.8,
+        "date": "2026-07-23",
+        "url": "https://coal.mysteel.com/a/26072309/459281C62D5134E4.html",
+        "method": "直接披露"
+      },
+      "2026-W31": {
+        "value": 64,
+        "date": "2026-07-31",
+        "url": "https://news.mysteel.com/a/26073107/EC6F9793A55E642D.html",
+        "method": "直接披露"
+      },
+      "2026-W32": {
+        "value": 63.6,
+        "date": "2026-08-06",
+        "url": "https://coal.mysteel.com/a/26080609/E0CD97A0CA5A9BD4.html",
+        "method": "直接披露"
+      },
+      "2026-W33": {
+        "value": 63.1,
+        "date": "2026-08-13",
+        "url": "https://coal.mysteel.com/a/26081309/6AC1C9C45DCA050B.html",
+        "method": "直接披露"
+      },
+      "2026-W34": {
+        "value": 63.2,
+        "date": "2026-08-20",
+        "url": "https://coal.mysteel.com/a/26082009/5CEE406C3F14B8E2.html",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 63.3,
+        "date": "2026-08-27",
+        "url": "https://coal.mysteel.com/a/26082709/1A83BA23FE81E5DD.html",
+        "method": "直接披露"
+      },
+      "2026-W36": {
+        "value": 62.8,
+        "date": "2026-09-03",
+        "url": "https://coal.mysteel.com/a/26090309/3EAAAAA625D8A777.html",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": 66.2,
+        "date": "2026-09-10",
+        "url": "https://coal.mysteel.com/a/26091009/7A77FA105C95EA51.html",
+        "method": "直接披露"
+      },
+      "2026-W38": {
+        "value": 66.2,
+        "date": "2026-09-17",
+        "url": "https://coal.m.mysteel.com/a/26091709/30A4689DD0750564_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W39": {
+        "value": 65.9,
+        "date": "2026-09-24",
+        "url": "https://coal.mysteel.com/a/26092409/9FCC7BF29C45D8C9.html",
+        "method": "直接披露"
+      },
+      "2026-W40": {
+        "value": 64.9,
+        "date": "2026-10-01",
+        "url": "https://coal.mysteel.com/a/26100109/1191705FF241AF1C.html",
+        "method": "直接披露"
+      },
+      "2026-W41": {
+        "value": 63.2,
+        "date": "2026-10-08",
+        "url": "https://coal.mysteel.com/a/26100809/D915E9320B410823.html",
+        "method": "直接披露"
+      },
+      "2026-W42": {
+        "value": 67.7,
+        "date": "2026-10-15",
+        "url": "https://coal.mysteel.com/a/26101509/50BD6A9531BA3DB2.html",
+        "method": "直接披露"
+      },
+      "2026-W43": {
+        "value": 68.1,
+        "date": "2026-10-22",
+        "url": "https://coal.mysteel.com/a/26102209/728E28B697965F65.html",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": 67.8,
+        "date": "2026-10-29",
+        "url": "https://coal.mysteel.com/a/26102909/F3A51AC4C33A9013.html",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": 66.1,
+        "date": "2026-11-05",
+        "url": "https://coal.mysteel.com/a/26110509/E44938C6E6478870.html",
+        "method": "直接披露"
+      },
+      "2026-W46": {
+        "value": 66.1,
+        "date": "2026-11-12",
+        "url": "https://coal.mysteel.com/a/26111209/2B4D1E3A46E5C0E2.html",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 66.2,
+        "date": "2026-11-19",
+        "url": "https://coal.mysteel.com/a/26111909/FFB31951A5A21269.html",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 64.4,
+        "date": "2026-11-26",
+        "url": "https://coal.mysteel.com/a/26112609/E07E8BE65272ED7E.html",
+        "method": "直接披露"
+      },
+      "2026-W49": {
+        "value": 66.3,
+        "date": "2026-12-03",
+        "url": "https://coal.mysteel.com/a/26120309/93F043AA1A7103D2.html",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 67.5,
+        "date": "2026-12-10",
+        "url": "https://coal.mysteel.com/a/26121009/1FF68BB3A47C599F.html",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 67.6,
+        "date": "2026-12-17",
+        "url": "https://coal.mysteel.com/a/26121709/3A34252C65C84CB9.html",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 66.9,
+        "date": "2026-12-24",
+        "url": "https://coal.mysteel.com/a/26122411/77D10CDF2F927445.html",
+        "method": "直接披露"
+      }
+    },
+    "demand": {
+      "2025-W52": {
+        "value": 226.58,
+        "date": "2025-12-26",
+        "url": "https://tks.mysteel.com/a/25122608/29F011099FDD06D2.html",
+        "method": "直接披露"
+      },
+      "2026-W01": {
+        "value": 227.43,
+        "date": "2026-01-09",
+        "url": "https://m.mysteel.com/a/26010908/FE166FC67436F34D_abc.html",
+        "method": "反算"
+      },
+      "2026-W02": {
+        "value": 229.5,
+        "date": "2026-01-09",
+        "url": "https://m.mysteel.com/a/26010908/FE166FC67436F34D_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W03": {
+        "value": 228.01,
+        "date": "2026-01-16",
+        "url": "https://finance.eastmoney.com/a/202601163621688757.html",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 228.1,
+        "date": "2026-01-23",
+        "url": "https://news.mysteel.com/a/26012317/029A94774599FED3.html",
+        "method": "直接披露"
+      },
+      "2026-W05": {
+        "value": 227.98,
+        "date": "2026-01-30",
+        "url": "https://news.mysteel.com/a/26013017/A66FB827D79C5475.html",
+        "method": "直接披露"
+      },
+      "2026-W06": {
+        "value": 228.58,
+        "date": "2026-02-06",
+        "url": "https://caifuhao.eastmoney.com/news/20260206152450819141160",
+        "method": "直接披露"
+      },
+      "2026-W07": {
+        "value": 230.49,
+        "date": "2026-02-13",
+        "url": "https://jiaotan.mysteel.com/a/26021317/57A25E6FC23821DD.html",
+        "method": "直接披露"
+      },
+      "2026-W08": {
+        "value": 230.49,
+        "date": "2026-02-27",
+        "url": "https://tks.mysteel.com/a/26022708/97F9ED344F3D0859.html",
+        "method": "反算"
+      },
+      "2026-W09": {
+        "value": 233.28,
+        "date": "2026-02-27",
+        "url": "https://tks.mysteel.com/a/26022708/97F9ED344F3D0859.html",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 227.59,
+        "date": "2026-03-06",
+        "url": "https://finance.eastmoney.com/a/202603063664269231.html",
+        "method": "直接披露"
+      },
+      "2026-W11": {
+        "value": 221.2,
+        "date": "2026-03-13",
+        "url": "https://news.mysteel.com/a/26031317/F9013FA895B28692.html",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 228.15,
+        "date": "2026-03-20",
+        "url": "https://m.mysteel.com/a/26032016/9B66A5879154F845_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 231.09,
+        "date": "2026-03-27",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26032716/46830B706E7373A5_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 237.39,
+        "date": "2026-04-03",
+        "url": "https://news.mysteel.com/a/26040317/DE622D9CBA94B1A9.html",
+        "method": "直接披露"
+      },
+      "2026-W15": {
+        "value": 239.38,
+        "date": "2026-04-10",
+        "url": "https://finance.eastmoney.com/a/202604103700871089.html",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 239.5,
+        "date": "2026-04-17",
+        "url": "https://news.mysteel.com/a/26041717/A99EB12BE9082073.html",
+        "method": "直接披露"
+      },
+      "2026-W17": {
+        "value": 239.32,
+        "date": "2026-04-24",
+        "url": "https://finance.sina.com.cn/wm/2026-04-24/doc-inhvsuvi0869298.shtml",
+        "method": "直接披露"
+      },
+      "2026-W18": {
+        "value": 238.9,
+        "date": "2026-05-01",
+        "url": "https://news.mysteel.com/a/26050116/426C2DD69309D57A.html",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 238.91,
+        "date": "2026-05-08",
+        "url": "https://finance.eastmoney.com/a/202605083731295082.html",
+        "method": "直接披露"
+      },
+      "2026-W20": {
+        "value": 239.33,
+        "date": "2026-05-15",
+        "url": "https://tgmeng.com/archive/2026-05-15/platform/mysteel?page=2",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 240.81,
+        "date": "2026-05-22",
+        "url": "https://ll.mysteel.com/a/26052208/472C7E23DFFB9E00.html",
+        "method": "直接披露"
+      },
+      "2026-W22": {
+        "value": 241,
+        "date": "2026-06-05",
+        "url": "https://tks.mysteel.com/a/26060508/1CBF574791FE7A51.html",
+        "method": "反算"
+      },
+      "2026-W23": {
+        "value": 240.72,
+        "date": "2026-06-05",
+        "url": "https://tks.mysteel.com/a/26060508/1CBF574791FE7A51.html",
+        "method": "直接披露"
+      },
+      "2026-W24": {
+        "value": 240.86,
+        "date": "2026-06-12",
+        "url": "https://news.mysteel.com/a/26061217/B126FEB2F931C4A5.html",
+        "method": "直接披露"
+      },
+      "2026-W25": {
+        "value": 242.24,
+        "date": "2026-06-26",
+        "url": "https://finance.eastmoney.com/a/202606263784525030.html",
+        "method": "反算"
+      },
+      "2026-W26": {
+        "value": 242.95,
+        "date": "2026-06-26",
+        "url": "https://finance.eastmoney.com/a/202606263784525030.html",
+        "method": "直接披露"
+      },
+      "2026-W27": {
+        "value": 243.25,
+        "date": "2026-07-03",
+        "url": "https://m.mysteel.com/a/26070317/2EDB912E03100E13_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W28": {
+        "value": 241.27,
+        "date": "2026-07-10",
+        "url": "https://wap.eastmoney.com/a/202607103801514667.html",
+        "method": "直接披露"
+      },
+      "2026-W29": {
+        "value": 239.21,
+        "date": "2026-07-17",
+        "url": "https://news.mysteel.com/a/26071717/666AED78DE2112E7.html",
+        "method": "直接披露"
+      },
+      "2026-W30": {
+        "value": 237.7,
+        "date": "2026-07-24",
+        "url": "https://news.mysteel.com/a/26072417/6F78098E2830BD33.html",
+        "method": "直接披露"
+      },
+      "2026-W31": {
+        "value": 235.55,
+        "date": "2026-07-31",
+        "url": "https://caifuhao.eastmoney.com/news/20260731190156457128810",
+        "method": "直接披露"
+      },
+      "2026-W32": {
+        "value": 238.03,
+        "date": "2026-08-07",
+        "url": "https://news.mysteel.com/a/26080717/625BA3300E807567.html",
+        "method": "直接披露"
+      },
+      "2026-W33": {
+        "value": 238.2,
+        "date": "2026-08-14",
+        "url": "https://news.mysteel.com/a/26081417/E37AB9DF44A9D752.html",
+        "method": "直接披露"
+      },
+      "2026-W34": {
+        "value": 237.68,
+        "date": "2026-08-21",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vnpjvga3va",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 236.6,
+        "date": "2026-08-28",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vpobzg51vs",
+        "method": "直接披露"
+      },
+      "2026-W36": {
+        "value": 236.82,
+        "date": "2026-09-04",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vsnbvgi1dp",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": 236.29,
+        "date": "2026-09-11",
+        "url": "https://ll.mysteel.com/a/26091108/8A3604D67B877FCA.html",
+        "method": "直接披露"
+      },
+      "2026-W38": {
+        "value": 237.63,
+        "date": "2026-09-18",
+        "url": "https://ll.mysteel.com/a/26091808/75341694445DA19A.html",
+        "method": "直接披露"
+      },
+      "2026-W39": {
+        "value": 235.66,
+        "date": "2026-09-24",
+        "url": "https://tks.mysteel.com/datas/a/26092417/89D20D860BA48BA2.html",
+        "method": "直接披露"
+      },
+      "2026-W40": {
+        "value": 233.79,
+        "date": "2026-10-09",
+        "url": "https://news.mysteel.com/a/26100917/F2A82CDCDB7E3644.html",
+        "method": "反算"
+      },
+      "2026-W41": {
+        "value": 233.84,
+        "date": "2026-10-09",
+        "url": "https://news.mysteel.com/a/26100917/F2A82CDCDB7E3644.html",
+        "method": "直接披露"
+      },
+      "2026-W42": {
+        "value": 233.66,
+        "date": "2026-10-23",
+        "url": "https://m.mysteel.com/a/26102317/71E8006CCE3FD51B_abc.html",
+        "method": "反算"
+      },
+      "2026-W43": {
+        "value": 232.3,
+        "date": "2026-10-23",
+        "url": "https://m.mysteel.com/a/26102317/71E8006CCE3FD51B_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": 231.87,
+        "date": "2026-10-30",
+        "url": "https://www.cnfin.com/kx/detail/20261030/4488611_1.html",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": 230.69,
+        "date": "2026-11-06",
+        "url": "https://www.cnfin.com/kx/detail/20261106/4491862_1.html",
+        "method": "直接披露"
+      },
+      "2026-W46": {
+        "value": 230.32,
+        "date": "2026-11-13",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=575%2C5574&id=gs4diojsgn4du",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 229.57,
+        "date": "2026-11-20",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs4dknbuha4dc",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 227.21,
+        "date": "2026-11-27",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs4dkoj2g15dn",
+        "method": "直接披露"
+      },
+      "2026-W49": {
+        "value": 225.18,
+        "date": "2026-12-04",
+        "url": "https://ll.mysteel.com/a/26120408/25C580A6D186CF7F.html",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 226.8,
+        "date": "2026-12-11",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs4dnot1gw4vc",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 224.49,
+        "date": "2026-12-18",
+        "url": "https://tks.mysteel.com/a/26121808/F1723178942EC651.html",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 223.14,
+        "date": "2026-12-25",
+        "url": "https://news.mysteel.com/a/26122517/D4AC9FDA7B845423.html",
+        "method": "直接披露"
+      }
+    },
+    "inventory": {
+      "2025-W52": {
+        "value": 1039.72,
+        "date": "2025-12-26",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs2vsn2tg12dp",
+        "method": "直接披露"
+      },
+      "2026-W01": {
+        "value": 1052.5,
+        "date": "2026-01-02",
+        "url": "https://jiaotan.mysteel.com/a/26010209/EAF103C235C2159B.html",
+        "method": "直接披露"
+      },
+      "2026-W02": {
+        "value": 1071.68,
+        "date": "2026-01-16",
+        "url": "https://coal.m.mysteel.com/a/26011608/12611A4590DAC277_abc.html",
+        "method": "反算"
+      },
+      "2026-W03": {
+        "value": 1132.85,
+        "date": "2026-01-16",
+        "url": "https://coal.m.mysteel.com/a/26011608/12611A4590DAC277_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 1177.71,
+        "date": "2026-01-23",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26012308/222984ABC463E16D_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W05": {
+        "value": 1234.79,
+        "date": "2026-02-06",
+        "url": "https://coal.m.mysteel.com/a/26020608/945A328BCEB2C057_abc.html",
+        "method": "反算"
+      },
+      "2026-W06": {
+        "value": 1302.39,
+        "date": "2026-02-06",
+        "url": "https://coal.m.mysteel.com/a/26020608/945A328BCEB2C057_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W07": {
+        "value": 1329.99,
+        "date": "2026-02-13",
+        "url": "https://jiaotan.mysteel.com/a/26021308/3D1690A66EC873B3.html",
+        "method": "直接披露"
+      },
+      "2026-W08": {
+        "value": 1079.09,
+        "date": "2026-02-27",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3deotxg55dg",
+        "method": "反算"
+      },
+      "2026-W09": {
+        "value": 998.86,
+        "date": "2026-02-27",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3deotxg55dg",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 949.45,
+        "date": "2026-03-06",
+        "url": "https://jiaotan.mysteel.com/a/26030615/21BE681CEE910F80.html",
+        "method": "直接披露"
+      },
+      "2026-W11": {
+        "value": 969.43,
+        "date": "2026-03-13",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26031308/9E88E44C3B0C87BB_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 1005.03,
+        "date": "2026-03-20",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3diobwga5vp",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 1047.54,
+        "date": "2026-03-27",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26032716/46830B706E7373A5_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 1050.35,
+        "date": "2026-04-03",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26040308/8653BB3A96EBE91A_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W15": {
+        "value": 1001.07,
+        "date": "2026-04-10",
+        "url": "https://finance.eastmoney.com/a/202604103700871089.html",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 1011.8,
+        "date": "2026-04-17",
+        "url": "https://jiaotan.mysteel.com/a/26041708/D40658C0723246CE.html",
+        "method": "直接披露"
+      },
+      "2026-W17": {
+        "value": 1040.79,
+        "date": "2026-04-24",
+        "url": "https://coal.mysteel.com/a/26042408/35D61B83B81721E3.html",
+        "method": "直接披露"
+      },
+      "2026-W18": {
+        "value": 1093.98,
+        "date": "2026-05-01",
+        "url": "https://jiaotan.mysteel.com/a/26050108/51780A1692800DBE.html",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 1034.08,
+        "date": "2026-05-08",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3dsnbug12ve",
+        "method": "直接披露"
+      },
+      "2026-W20": {
+        "value": 1064.71,
+        "date": "2026-05-15",
+        "url": "https://coal.m.mysteel.com/a/26051508/100909F393AD1E33_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 1076.26,
+        "date": "2026-05-22",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3duntwg12va",
+        "method": "直接披露"
+      },
+      "2026-W22": {
+        "value": 1110.16,
+        "date": "2026-05-29",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3dupbsha5dp",
+        "method": "直接披露"
+      },
+      "2026-W23": {
+        "value": 1156.99,
+        "date": "2026-06-05",
+        "url": "https://coal.m.mysteel.com/a/26060508/70ADD6B513DE6AD2_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W24": {
+        "value": 1100.13,
+        "date": "2026-06-12",
+        "url": "https://coal.mysteel.com/a/26061208/F4778CAC306CDD6B.html",
+        "method": "直接披露"
+      },
+      "2026-W25": {
+        "value": 1069.08,
+        "date": "2026-06-19",
+        "url": "https://jiaotan.mysteel.com/a/26061906/4BE4DD11D5922E4C.html",
+        "method": "直接披露"
+      },
+      "2026-W26": {
+        "value": 1047.32,
+        "date": "2026-06-26",
+        "url": "https://jiaotan.mysteel.com/a/26062608/30D6A745B964718F.html",
+        "method": "直接披露"
+      },
+      "2026-W27": {
+        "value": 1014.53,
+        "date": "2026-07-03",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3veoj1gw1vn",
+        "method": "直接披露"
+      },
+      "2026-W28": {
+        "value": 983.88,
+        "date": "2026-07-10",
+        "url": "https://coal.m.mysteel.com/a/26071008/7E6F9D0658B62413_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W29": {
+        "value": 944.48,
+        "date": "2026-07-17",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3vgo2vgw1da",
+        "method": "直接披露"
+      },
+      "2026-W30": {
+        "value": 917.58,
+        "date": "2026-07-24",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3viotvgi3vi",
+        "method": "直接披露"
+      },
+      "2026-W31": {
+        "value": 908.49,
+        "date": "2026-07-31",
+        "url": "https://coal.mysteel.com/a/26073108/2CD831B25B544A81.html",
+        "method": "直接披露"
+      },
+      "2026-W32": {
+        "value": 908.29,
+        "date": "2026-08-07",
+        "url": "https://coal.m.mysteel.com/a/26080708/379C7F14B2972C06_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W33": {
+        "value": 922.45,
+        "date": "2026-08-14",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3vnnt1ga5va",
+        "method": "直接披露"
+      },
+      "2026-W34": {
+        "value": 921.13,
+        "date": "2026-08-21",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3vnpbuhe1vk",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 935,
+        "date": "2026-08-28",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3vpn21ha1ds",
+        "method": "直接披露"
+      },
+      "2026-W36": {
+        "value": 963.29,
+        "date": "2026-09-04",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vsnbvgi1dp",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": 968.03,
+        "date": "2026-09-11",
+        "url": "https://coal.mysteel.com/a/26091108/079B13A1BB2E4E40.html",
+        "method": "直接披露"
+      },
+      "2026-W38": {
+        "value": 990.71,
+        "date": "2026-09-18",
+        "url": "https://coal.mysteel.com/a/26091808/2BB754AAF6D87DE7.html",
+        "method": "直接披露"
+      },
+      "2026-W39": {
+        "value": 1007.56,
+        "date": "2026-09-25",
+        "url": "https://coal.mysteel.com/a/26092508/B43F7F5FC24EA944.html",
+        "method": "直接披露"
+      },
+      "2026-W40": {
+        "value": 1016.23,
+        "date": "2026-10-02",
+        "url": "https://coal.mysteel.com/a/26100207/7BC0C7D254824F1B.html",
+        "method": "直接披露"
+      },
+      "2026-W41": {
+        "value": 923.79,
+        "date": "2026-10-09",
+        "url": "https://coal.mysteel.com/a/26100907/DDD7FFA82244D1DE.html",
+        "method": "直接披露"
+      },
+      "2026-W42": {
+        "value": 931.23,
+        "date": "2026-10-16",
+        "url": "https://jiaotan.mysteel.com/a/26101608/5F2FF8576CFFADC5.html",
+        "method": "直接披露"
+      },
+      "2026-W43": {
+        "value": 947.71,
+        "date": "2026-10-23",
+        "url": "https://jiaotan.mysteel.com/a/26102307/DA68571C2559F66D.html",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": 942.17,
+        "date": "2026-10-30",
+        "url": "https://jiaotan.mysteel.com/a/26103008/17EA5AA5219EDA72.html",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": 916.85,
+        "date": "2026-11-06",
+        "url": "https://jiaotan.mysteel.com/a/26110608/B7099EF7FF01263B.html",
+        "method": "直接披露"
+      },
+      "2026-W46": {
+        "value": 903.67,
+        "date": "2026-11-13",
+        "url": "https://jiaotan.mysteel.com/a/26111308/4379A782A10C0E0C.html",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 898.61,
+        "date": "2026-11-20",
+        "url": "https://jiaotan.mysteel.com/a/26112008/F2767B1E8D2E5FE3.html",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 903.63,
+        "date": "2026-11-27",
+        "url": "https://jiaotan.mysteel.com/a/26112707/3B1F3DCC50635A12.html",
+        "method": "直接披露"
+      },
+      "2026-W49": {
+        "value": 931.47,
+        "date": "2026-12-04",
+        "url": "https://coal.mysteel.com/a/26120408/96EE8CEAD6282C8F.html",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 955.57,
+        "date": "2026-12-11",
+        "url": "https://jiaotan.mysteel.com/a/26121108/1EB51E129F9E43C1.html",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 975.97,
+        "date": "2026-12-18",
+        "url": "https://jiaotan.mysteel.com/a/26121808/D6B0515F75ED614A.html",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 994,
+        "date": "2026-12-25",
+        "url": "https://energy.cngold.org/c/2026-12-27/c10968734.html",
+        "method": "直接披露"
+      }
+    },
+    "mills": {
+      "2025-W52": {
+        "value": 37.23,
+        "date": "2025-12-26",
+        "url": "https://tks.mysteel.com/a/25122608/29F011099FDD06D2.html",
+        "method": "直接披露"
+      },
+      "2026-W01": {
+        "value": 38.1,
+        "date": "2026-01-09",
+        "url": "https://m.mysteel.com/a/26010908/FE166FC67436F34D_abc.html",
+        "method": "反算"
+      },
+      "2026-W02": {
+        "value": 37.66,
+        "date": "2026-01-09",
+        "url": "https://m.mysteel.com/a/26010908/FE166FC67436F34D_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W03": {
+        "value": 39.83,
+        "date": "2026-01-16",
+        "url": "https://finance.eastmoney.com/a/202601163621688757.html",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 40.69,
+        "date": "2026-01-23",
+        "url": "https://news.mysteel.com/a/26012317/029A94774599FED3.html",
+        "method": "直接披露"
+      },
+      "2026-W05": {
+        "value": 39.39,
+        "date": "2026-01-30",
+        "url": "https://news.mysteel.com/a/26013017/A66FB827D79C5475.html",
+        "method": "直接披露"
+      },
+      "2026-W06": {
+        "value": 39.39,
+        "date": "2026-02-06",
+        "url": "https://caifuhao.eastmoney.com/news/20260206152450819141160",
+        "method": "直接披露"
+      },
+      "2026-W07": {
+        "value": 38.53,
+        "date": "2026-02-13",
+        "url": "https://jiaotan.mysteel.com/a/26021317/57A25E6FC23821DD.html",
+        "method": "直接披露"
+      },
+      "2026-W08": {
+        "value": 38.53,
+        "date": "2026-02-27",
+        "url": "https://tks.mysteel.com/a/26022708/97F9ED344F3D0859.html",
+        "method": "反算"
+      },
+      "2026-W09": {
+        "value": 39.83,
+        "date": "2026-02-27",
+        "url": "https://tks.mysteel.com/a/26022708/97F9ED344F3D0859.html",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 38.1,
+        "date": "2026-03-06",
+        "url": "https://finance.eastmoney.com/a/202603063664269231.html",
+        "method": "直接披露"
+      },
+      "2026-W11": {
+        "value": 41.13,
+        "date": "2026-03-13",
+        "url": "https://news.mysteel.com/a/26031317/F9013FA895B28692.html",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 42.42,
+        "date": "2026-03-20",
+        "url": "https://m.mysteel.com/a/26032016/9B66A5879154F845_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 43.29,
+        "date": "2026-03-27",
+        "url": "https://news.mysteel.com/a/26032717/A6F64D3141A12655.html",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 48.05,
+        "date": "2026-04-03",
+        "url": "https://news.mysteel.com/a/26040317/DE622D9CBA94B1A9.html",
+        "method": "直接披露"
+      },
+      "2026-W15": {
+        "value": 48.05,
+        "date": "2026-04-10",
+        "url": "https://finance.eastmoney.com/a/202604103700871089.html",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 47.62,
+        "date": "2026-04-24",
+        "url": "https://finance.sina.com.cn/wm/2026-04-24/doc-inhvsuvi0869298.shtml",
+        "method": "反算"
+      },
+      "2026-W17": {
+        "value": 49.78,
+        "date": "2026-04-24",
+        "url": "https://finance.sina.com.cn/wm/2026-04-24/doc-inhvsuvi0869298.shtml",
+        "method": "直接披露"
+      },
+      "2026-W18": {
+        "value": 51.08,
+        "date": "2026-05-08",
+        "url": "https://finance.eastmoney.com/a/202605083731295082.html",
+        "method": "反算"
+      },
+      "2026-W19": {
+        "value": 60.17,
+        "date": "2026-05-08",
+        "url": "https://finance.eastmoney.com/a/202605083731295082.html",
+        "method": "直接披露"
+      },
+      "2026-W20": {
+        "value": 64.07,
+        "date": "2026-05-15",
+        "url": "https://tgmeng.com/archive/2026-05-15/platform/mysteel?page=2",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 63.2,
+        "date": "2026-05-22",
+        "url": "https://ll.mysteel.com/a/26052208/472C7E23DFFB9E00.html",
+        "method": "直接披露"
+      },
+      "2026-W22": {
+        "value": 62.34,
+        "date": "2026-05-29",
+        "url": "https://factory.mysteel.com/a/26052908/E5C108C4707A6735.html",
+        "method": "直接披露"
+      },
+      "2026-W23": {
+        "value": 59.31,
+        "date": "2026-06-05",
+        "url": "https://tks.mysteel.com/a/26060508/1CBF574791FE7A51.html",
+        "method": "直接披露"
+      },
+      "2026-W24": {
+        "value": 55.84,
+        "date": "2026-06-12",
+        "url": "https://news.mysteel.com/a/26061217/B126FEB2F931C4A5.html",
+        "method": "直接披露"
+      },
+      "2026-W25": {
+        "value": 55.84,
+        "date": "2026-06-26",
+        "url": "https://finance.eastmoney.com/a/202606263784525030.html",
+        "method": "反算"
+      },
+      "2026-W26": {
+        "value": 51.08,
+        "date": "2026-06-26",
+        "url": "https://finance.eastmoney.com/a/202606263784525030.html",
+        "method": "直接披露"
+      },
+      "2026-W27": {
+        "value": 42.86,
+        "date": "2026-07-03",
+        "url": "https://m.mysteel.com/a/26070317/2EDB912E03100E13_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W28": {
+        "value": 40.26,
+        "date": "2026-07-10",
+        "url": "https://wap.eastmoney.com/a/202607103801514667.html",
+        "method": "直接披露"
+      },
+      "2026-W29": {
+        "value": 37.23,
+        "date": "2026-07-17",
+        "url": "https://news.mysteel.com/a/26071717/666AED78DE2112E7.html",
+        "method": "直接披露"
+      },
+      "2026-W30": {
+        "value": 34.63,
+        "date": "2026-07-24",
+        "url": "https://news.mysteel.com/a/26072417/6F78098E2830BD33.html",
+        "method": "直接披露"
+      },
+      "2026-W31": {
+        "value": 33.77,
+        "date": "2026-07-31",
+        "url": "https://caifuhao.eastmoney.com/news/20260731190156457128810",
+        "method": "直接披露"
+      },
+      "2026-W32": {
+        "value": 32.03,
+        "date": "2026-08-07",
+        "url": "https://news.mysteel.com/a/26080717/625BA3300E807567.html",
+        "method": "直接披露"
+      },
+      "2026-W33": {
+        "value": 33.77,
+        "date": "2026-08-14",
+        "url": "https://news.mysteel.com/a/26081417/E37AB9DF44A9D752.html",
+        "method": "直接披露"
+      },
+      "2026-W34": {
+        "value": 32.47,
+        "date": "2026-08-21",
+        "url": "https://news.mysteel.com/a/26082117/0292715FD9674B5E.html",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 32.47,
+        "date": "2026-09-04",
+        "url": "https://news.mysteel.com/a/26090417/971381F5B766C14B.html",
+        "method": "反算"
+      },
+      "2026-W36": {
+        "value": 30.3,
+        "date": "2026-09-04",
+        "url": "https://news.mysteel.com/a/26090417/971381F5B766C14B.html",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": 7.79,
+        "date": "2026-09-11",
+        "url": "https://ll.mysteel.com/a/26091108/8A3604D67B877FCA.html",
+        "method": "直接披露"
+      },
+      "2026-W38": {
+        "value": 7.79,
+        "date": "2026-09-18",
+        "url": "https://ll.mysteel.com/a/26091808/75341694445DA19A.html",
+        "method": "直接披露"
+      },
+      "2026-W39": {
+        "value": 6.93,
+        "date": "2026-09-24",
+        "url": "https://tks.mysteel.com/datas/a/26092417/89D20D860BA48BA2.html",
+        "method": "直接披露"
+      },
+      "2026-W40": {
+        "value": 6.93,
+        "date": "2026-10-09",
+        "url": "https://news.mysteel.com/a/26100917/F2A82CDCDB7E3644.html",
+        "method": "反算"
+      },
+      "2026-W41": {
+        "value": 6.93,
+        "date": "2026-10-09",
+        "url": "https://news.mysteel.com/a/26100917/F2A82CDCDB7E3644.html",
+        "method": "直接披露"
+      },
+      "2026-W42": {
+        "value": 8.23,
+        "date": "2026-10-23",
+        "url": "https://m.mysteel.com/a/26102317/71E8006CCE3FD51B_abc.html",
+        "method": "反算"
+      },
+      "2026-W43": {
+        "value": 11.26,
+        "date": "2026-10-23",
+        "url": "https://m.mysteel.com/a/26102317/71E8006CCE3FD51B_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": 11.26,
+        "date": "2026-10-30",
+        "url": "https://www.cnfin.com/kx/detail/20261030/4488611_1.html",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": 11.26,
+        "date": "2026-11-06",
+        "url": "https://www.cnfin.com/kx/detail/20261106/4491862_1.html",
+        "method": "直接披露"
+      },
+      "2026-W46": {
+        "value": 11.26,
+        "date": "2026-11-13",
+        "url": "https://www.cnfin.com/kx/detail/20261113/4495211_1.html",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 10.82,
+        "date": "2026-11-20",
+        "url": "https://news.mysteel.com/a/26112017/AC2C6352D74ADC59.html",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 9.52,
+        "date": "2026-11-27",
+        "url": "https://www.cnfin.com/kx/detail/20261127/4500997_1.html",
+        "method": "直接披露"
+      },
+      "2026-W49": {
+        "value": 9.52,
+        "date": "2026-12-04",
+        "url": "https://ll.mysteel.com/a/26120408/25C580A6D186CF7F.html",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 9.96,
+        "date": "2026-12-11",
+        "url": "https://qhweb.eastmoney.com/news/202612113953037697.html",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 9.52,
+        "date": "2026-12-18",
+        "url": "https://tks.mysteel.com/a/26121808/F1723178942EC651.html",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 7.36,
+        "date": "2026-12-25",
+        "url": "https://news.mysteel.com/a/26122517/D4AC9FDA7B845423.html",
+        "method": "直接披露"
+      }
+    },
+    "profit": {
+      "2026-W28": {
+        "value": 49,
+        "date": "2026-07-09",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3vgnbtgn3ve",
+        "method": "直接披露",
+        "crosscheck": "https://www.citicsf.com/e-futures/content/000501/824047"
+      },
+      "2026-W29": {
+        "value": 53,
+        "date": "2026-07-16",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs3vgojxg51vi",
+        "method": "直接披露"
+      },
+      "2026-W30": {
+        "value": 18,
+        "date": "2026-07-24",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vio2ugn4vu",
+        "method": "直接披露"
+      },
+      "2026-W31": {
+        "value": -25,
+        "date": "2026-07-31",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vkntzgs5vc",
+        "method": "直接披露"
+      },
+      "2026-W32": {
+        "value": -41,
+        "date": "2026-08-07",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vko21gn5ds",
+        "method": "直接披露"
+      },
+      "2026-W33": {
+        "value": -110,
+        "date": "2026-08-14",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vnn2yha4vk",
+        "method": "直接披露"
+      },
+      "2026-W34": {
+        "value": -149,
+        "date": "2026-08-21",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vnpjvga3va",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": -127,
+        "date": "2026-08-28",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vpobzg51vs",
+        "method": "直接披露"
+      },
+      "2026-W36": {
+        "value": -86,
+        "date": "2026-09-04",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vsnbvgi1dp",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": -17,
+        "date": "2026-09-11",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vsoj1gn3vs",
+        "method": "直接披露"
+      },
+      "2026-W38": {
+        "value": 55,
+        "date": "2026-09-18",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=575%2C5574&id=gs3vunjvgs3vi",
+        "method": "直接披露"
+      },
+      "2026-W41": {
+        "value": 1,
+        "date": "2026-10-08",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5417&id=gs4danjyge2du",
+        "method": "直接披露"
+      },
+      "2026-W42": {
+        "value": -52,
+        "date": "2026-10-15",
+        "url": "https://jiaotan.mysteel.com/a/26101521/141A8829EA968FE3.html",
+        "method": "直接披露"
+      },
+      "2026-W43": {
+        "value": -45,
+        "date": "2026-10-22",
+        "url": "https://jiaotan.mysteel.com/a/26102218/272277B235D2091A.html",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": -27,
+        "date": "2026-10-29",
+        "url": "https://jiaotan.mysteel.com/a/26102919/3A0D837DDB8CBC22.html",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": -9,
+        "date": "2026-11-05",
+        "url": "https://jiaotan.mysteel.com/a/26110518/EA55F4924B34988C.html",
+        "method": "直接披露"
+      },
+      "2026-W46": {
+        "value": -20,
+        "date": "2026-11-12",
+        "url": "https://jiaotan.mysteel.com/a/26111219/5C4DD4EC96E1E304.html",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": -46,
+        "date": "2026-11-20",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs4dknbuha4dc",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": -44,
+        "date": "2026-11-26",
+        "url": "https://jiaotan.mysteel.com/a/26112618/B37266BDC97E37A0.html",
+        "method": "直接披露"
+      },
+      "2026-W49": {
+        "value": -37,
+        "date": "2026-12-03",
+        "url": "https://jiaotan.mysteel.com/a/26120319/8F2B3635BD3C74C7.html",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": -37,
+        "date": "2026-12-10",
+        "url": "https://jiaotan.mysteel.com/a/26121019/399485692F63D7F1.html",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": -38,
+        "date": "2026-12-17",
+        "url": "https://jiaotan.mysteel.com/a/26121718/39310CC8C6935466.html",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": -4,
+        "date": "2026-12-24",
+        "url": "https://qhweb.eastmoney.com/news/202612243963630375.html",
+        "method": "直接披露"
+      },
+      "2025-W52": {
+        "value": -18,
+        "date": "2025-12-25",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/25122518/6A719D71FA15C449_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W02": {
+        "value": -45,
+        "date": "2026-01-08",
+        "url": "https://finance.eastmoney.com/a/202601083613106247.html",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": -66,
+        "date": "2026-01-22",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26012221/48EE1A623809CD59_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W05": {
+        "value": -55,
+        "date": "2026-01-29",
+        "url": "https://jiaotan.mysteel.com/a/26012921/3F3B413F516983CA.html",
+        "method": "直接披露"
+      },
+      "2026-W06": {
+        "value": -10,
+        "date": "2026-02-05",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26020517/E10BACBF78D38458_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W07": {
+        "value": -8,
+        "date": "2026-02-13",
+        "url": "https://jiaotan.mysteel.com/a/26021317/57A25E6FC23821DD.html",
+        "method": "直接披露"
+      },
+      "2026-W09": {
+        "value": -7,
+        "date": "2026-02-27",
+        "url": "https://jiaotan.mysteel.com/a/26022717/5DF383FE8E3EC432.html",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 17,
+        "date": "2026-03-06",
+        "url": "https://jiaotan.mysteel.com/a/26030615/21BE681CEE910F80.html",
+        "method": "直接披露"
+      },
+      "2026-W11": {
+        "value": -3,
+        "date": "2026-03-13",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26031315/00CA1682AC4C2F98_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W12": {
+        "value": 38,
+        "date": "2026-03-19",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26031917/EFA6CDD65CC5A239_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W13": {
+        "value": 21,
+        "date": "2026-03-27",
+        "url": "https://finance.sina.com.cn/wm/2026-03-27/doc-inhskrvx9637416.shtml",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 48,
+        "date": "2026-04-02",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26040219/C256562F6A679043_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 38,
+        "date": "2026-04-16",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26041618/2AB4E37D341785A4_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W17": {
+        "value": 61,
+        "date": "2026-04-23",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26042318/94B1E1AEA29B8EA2_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W18": {
+        "value": 54,
+        "date": "2026-04-30",
+        "url": "https://coal.m.mysteel.com/jiaotan/a/26043018/A9F98B04BB6D5F23_abc.html",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 58,
+        "date": "2026-05-08",
+        "url": "https://flash.jin10.com/detail/20260508083350338800",
+        "method": "直接披露"
+      },
+      "2026-W21": {
+        "value": 72,
+        "date": "2026-05-22",
+        "url": "https://caifuhao.eastmoney.com/news/20260522152449741374720?from=guba&gubaurl=aHR0cHM6Ly9ndWJhLmVhc3Rtb25leS5jb20vbGlzdCxxaCxmLmh0bWw%2FanVtcGg1PTE%3D&name=5pyf6LSn5ZCn",
+        "method": "直接披露"
+      },
+      "2026-W22": {
+        "value": 66,
+        "date": "2026-05-29",
+        "url": "https://flash.jin10.com/detail/20260529073629170800",
+        "method": "直接披露"
+      },
+      "2026-W24": {
+        "value": 21,
+        "date": "2026-06-12",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3vcnbsge1vs",
+        "method": "直接披露"
+      },
+      "2026-W26": {
+        "value": 31,
+        "date": "2026-06-26",
+        "url": "https://www.cnljxh.org.cn/info/show.php?classid=5573&id=gs3venbtge2vu",
+        "method": "直接披露"
+      },
+      "2026-W27": {
+        "value": 47,
+        "date": "2026-07-02",
+        "url": "https://jiaotan.mysteel.com/a/26070219/235ABAE828ABA1A6.html",
+        "method": "直接披露"
+      },
+      "2026-W39": {
+        "value": 78,
+        "date": "2026-09-24",
+        "url": "https://finance.sina.com.cn/wm/2026-09-27/doc-inithqpy3276703.shtml",
+        "method": "直接披露"
+      },
+      "2026-W40": {
+        "value": 68,
+        "date": "2026-09-30",
+        "url": "https://www.mysteel.com/oilchem/a/26102219/96B169AEC8B55CAD.html",
+        "method": "直接披露"
+      }
+    },
+    "price": {
+      "2025-W52": {
+        "value": 1700,
+        "date": "2025-12-26",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202512291810690943_1.pdf?1767040811000.pdf=#page=8",
+        "method": "直接披露"
+      },
+      "2026-W01": {
+        "value": 1650,
+        "date": "2026-01-09",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601121816952167_1.pdf?1768249985000.pdf=#page=8",
+        "method": "反算"
+      },
+      "2026-W02": {
+        "value": 1650,
+        "date": "2026-01-09",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202601121816952167_1.pdf?1768249985000.pdf=#page=8",
+        "method": "直接披露"
+      },
+      "2026-W03": {
+        "value": 1750,
+        "date": "2026-01-15",
+        "url": "https://www.itiger.com/hans/news/2604160690",
+        "method": "直接披露"
+      },
+      "2026-W04": {
+        "value": 1780,
+        "date": "2026-01-30",
+        "url": "https://www.fxbaogao.com/detail/5250343",
+        "method": "反算"
+      },
+      "2026-W05": {
+        "value": 1780,
+        "date": "2026-01-30",
+        "url": "https://www.fxbaogao.com/detail/5250343",
+        "method": "直接披露"
+      },
+      "2026-W07": {
+        "value": 1700,
+        "date": "2026-02-14",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202602191819961572_1.pdf?1771494705000.pdf=#page=2",
+        "method": "直接披露"
+      },
+      "2026-W09": {
+        "value": 1700,
+        "date": "2026-02-28",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202603011820162750_1.pdf#page=2",
+        "method": "直接披露"
+      },
+      "2026-W10": {
+        "value": 1610,
+        "date": "2026-03-13",
+        "url": "https://www.fxbaogao.com/detail/5300397",
+        "method": "反算"
+      },
+      "2026-W11": {
+        "value": 1590,
+        "date": "2026-03-13",
+        "url": "https://www.fxbaogao.com/detail/5300397",
+        "method": "直接披露"
+      },
+      "2026-W14": {
+        "value": 1650,
+        "date": "2026-04-10",
+        "url": "https://www.fxbaogao.com/detail/5346960",
+        "method": "反算"
+      },
+      "2026-W15": {
+        "value": 1650,
+        "date": "2026-04-10",
+        "url": "https://www.fxbaogao.com/detail/5346960",
+        "method": "直接披露"
+      },
+      "2026-W16": {
+        "value": 1670,
+        "date": "2026-04-24",
+        "url": "https://www.fxbaogao.com/detail/5380023",
+        "method": "反算"
+      },
+      "2026-W17": {
+        "value": 1670,
+        "date": "2026-04-24",
+        "url": "https://www.fxbaogao.com/detail/5380023",
+        "method": "直接披露"
+      },
+      "2026-W18": {
+        "value": 1700,
+        "date": "2026-04-30",
+        "url": "https://www.fxbaogao.com/detail/5402630",
+        "method": "直接披露"
+      },
+      "2026-W19": {
+        "value": 1730,
+        "date": "2026-05-09",
+        "url": "https://pdf.dfcfw.com/pdf/H3_AP202605101822127325_1.pdf?1778444183000.pdf=#page=2",
+        "method": "直接披露"
+      },
+      "2026-W25": {
+        "value": 2160,
+        "date": "2026-06-26",
+        "url": "https://m.10jqka.com.cn/sr/20260628/58714617.shtml",
+        "method": "反算"
+      },
+      "2026-W26": {
+        "value": 2160,
+        "date": "2026-06-26",
+        "url": "https://m.10jqka.com.cn/sr/20260628/58714617.shtml",
+        "method": "直接披露"
+      },
+      "2026-W27": {
+        "value": 2130,
+        "date": "2026-07-03",
+        "url": "https://news.10jqka.com.cn/field/sr/20260705/58802341.shtml",
+        "method": "直接披露"
+      },
+      "2026-W28": {
+        "value": 2130,
+        "date": "2026-07-10",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/837256908386/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W31": {
+        "value": 2130,
+        "date": "2026-08-07",
+        "url": "https://www.fxbaogao.com/detail/5589514",
+        "method": "反算"
+      },
+      "2026-W32": {
+        "value": 2130,
+        "date": "2026-08-07",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/840120553780/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W33": {
+        "value": 2250,
+        "date": "2026-08-14",
+        "url": "https://m.hibor.com.cn/wap_detail.aspx?id=254a4ddec327d4037a944a64a49430e7",
+        "method": "直接披露"
+      },
+      "2026-W34": {
+        "value": 2500,
+        "date": "2026-08-21",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/841220784282/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W35": {
+        "value": 2650,
+        "date": "2026-08-28",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/841571229741/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W36": {
+        "value": 2730,
+        "date": "2026-09-04",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/industry/rptid/842106275168/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W37": {
+        "value": 2800,
+        "date": "2026-09-11",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/842693279722/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W38": {
+        "value": 2700,
+        "date": "2026-09-18",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/843255916895/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W39": {
+        "value": 2700,
+        "date": "2026-09-30",
+        "url": "https://www3.nxny.com/report/view_6494950.html",
+        "method": "反算"
+      },
+      "2026-W40": {
+        "value": 2540,
+        "date": "2026-09-30",
+        "url": "https://www3.nxny.com/report/view_6494950.html",
+        "method": "直接披露"
+      },
+      "2026-W41": {
+        "value": 2440,
+        "date": "2026-10-10",
+        "url": "https://m.hibor.com.cn/wap_detail.aspx?id=85182240bebe7b48e6d81633256beb83",
+        "method": "直接披露"
+      },
+      "2026-W42": {
+        "value": 2440,
+        "date": "2026-10-16",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/845657659076/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W43": {
+        "value": 2560,
+        "date": "2026-10-23",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846274920166/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W44": {
+        "value": 2470,
+        "date": "2026-10-30",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/846940487641/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W45": {
+        "value": 2420,
+        "date": "2026-11-06",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/847529720277/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W46": {
+        "value": 2400,
+        "date": "2026-11-13",
+        "url": "https://notice.10jqka.com.cn/api/original/a2f3b34d87cc3ab1.pdf#page=1",
+        "method": "直接披露"
+      },
+      "2026-W47": {
+        "value": 2360,
+        "date": "2026-11-20",
+        "url": "https://www.nxny.com/report/view_6538611.html",
+        "method": "直接披露"
+      },
+      "2026-W48": {
+        "value": 2360,
+        "date": "2026-12-04",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849901409391/index.phtml",
+        "method": "反算"
+      },
+      "2026-W49": {
+        "value": 2360,
+        "date": "2026-12-04",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849901409391/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W50": {
+        "value": 2360,
+        "date": "2026-12-11",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/850499520128/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W51": {
+        "value": 2430,
+        "date": "2026-12-18",
+        "url": "https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/851097660226/index.phtml",
+        "method": "直接披露"
+      },
+      "2026-W52": {
+        "value": 2400,
+        "date": "2026-12-25",
+        "url": "https://www.jiuyangongshe.com/a/4d29f4241970467580f03e398b79b874",
+        "method": "直接披露"
+      }
+    }
+  }
+}

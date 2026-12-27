@@ -1,0 +1,487 @@
+{
+  "total": 80,
+  "passed": 80,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "BS勾稽_0728.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=866625, L+E=866625, diff=0M"
+    },
+    {
+      "name": "权益拆分_0728.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Total=456552, Attr+NCI=456552, diff=0M"
+    },
+    {
+      "name": "BS勾稽_0728.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=870644, L+E=870644, diff=0M"
+    },
+    {
+      "name": "权益拆分_0728.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Total=468260, Attr+NCI=468260, diff=0M"
+    },
+    {
+      "name": "BS勾稽_0728.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=884719, L+E=884719, diff=0M"
+    },
+    {
+      "name": "权益拆分_0728.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Total=479403, Attr+NCI=479403, diff=0M"
+    },
+    {
+      "name": "BS勾稽_0941.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=2108127, L+E=2108127, diff=0M"
+    },
+    {
+      "name": "权益拆分_0941.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Total=1396539, Attr+NCI=1396539, diff=0M"
+    },
+    {
+      "name": "BS勾稽_0941.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=2128182, L+E=2128182, diff=0M"
+    },
+    {
+      "name": "权益拆分_0941.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Total=1432851, Attr+NCI=1432851, diff=0M"
+    },
+    {
+      "name": "BS勾稽_0941.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=2156804, L+E=2156804, diff=0M"
+    },
+    {
+      "name": "权益拆分_0941.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Total=1461253, Attr+NCI=1461253, diff=0M"
+    },
+    {
+      "name": "BS勾稽_0762.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=671237, L+E=671237, diff=0M"
+    },
+    {
+      "name": "BS勾稽_0762.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=669618, L+E=669618, diff=0M"
+    },
+    {
+      "name": "权益拆分_0762.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Total=370867, Attr+NCI=370867, diff=0M"
+    },
+    {
+      "name": "BS勾稽_0762.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "A=676089, L+E=676089, diff=0M"
+    },
+    {
+      "name": "权益拆分_0762.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Total=375797, Attr+NCI=375797, diff=0M"
+    },
+    {
+      "name": "9M-H1营收对账_0728.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "隐含Q3=121089M vs 公告Q3=121089M (差0M)"
+    },
+    {
+      "name": "9M-H1归母净利对账_0728.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "隐含Q3=6619M vs 公告Q3=6620M (差1M)"
+    },
+    {
+      "name": "9M-H1营收对账_0941.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "隐含Q3=242295M vs 公告Q3=242300M (差5M)"
+    },
+    {
+      "name": "9M-H1归母净利对账_0941.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "隐含Q3=27264M vs 公告Q3=27300M (差36M)"
+    },
+    {
+      "name": "9M-H1营收对账_0762.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "隐含Q3=93286M vs 公告Q3=93283M (差3M)"
+    },
+    {
+      "name": "9M-H1归母净利对账_0762.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "隐含Q3=3812M vs 公告Q3=3810M (差2M)"
+    },
+    {
+      "name": "移动AR账龄勾稽_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "账龄合计=75741M vs 财报AR净额=75741M (差0M)"
+    },
+    {
+      "name": "移动AR账龄勾稽_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "账龄合计=99762M vs 财报AR净额=99762M (差0M)"
+    },
+    {
+      "name": "移动AR账龄勾稽_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "账龄合计=122239M vs 财报AR净额=122239M (差0M)"
+    },
+    {
+      "name": "份额加总_public_iaas_2024",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "合计=100.0%"
+    },
+    {
+      "name": "份额加总_public_iaas_2025",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "合计=100.0%"
+    },
+    {
+      "name": "份额加总_gov_public_2024",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "合计=100.0%"
+    },
+    {
+      "name": "份额加总_dedicated_2024H2",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "合计=100.0%"
+    },
+    {
+      "name": "份额加总_public_iaas_paas_est_2024_EST",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "合计=100.0%"
+    },
+    {
+      "name": "智算拆分_mobile_2025H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "自有33.3+合作28.0=61.3 vs 总61.3"
+    },
+    {
+      "name": "智算拆分_telecom_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "自有46.0+合作45.0=91.0 vs 总91.0"
+    },
+    {
+      "name": "智算拆分_telecom_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "自有70.8+合作48.0=118.8 vs 总118.8"
+    },
+    {
+      "name": "FCF定义一致性_0728.HK_2024FY",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=51549M vs 披露FCF=22176M (差29373M) [电信2024口径定义不同]"
+    },
+    {
+      "name": "FCF定义一致性_0728.HK_2025FY",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=44669M vs 披露FCF=44700M (差-31M)"
+    },
+    {
+      "name": "FCF定义一致性_0728.HK_2026H1",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=28975M vs 披露FCF=28900M (差75M)"
+    },
+    {
+      "name": "FCF定义一致性_0941.HK_2024FY",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=151741M vs 披露FCF=151700M (差41M)"
+    },
+    {
+      "name": "FCF定义一致性_0941.HK_2025FY",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=82019M vs 披露FCF=82000M (差19M)"
+    },
+    {
+      "name": "FCF定义一致性_0941.HK_2026H1",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=53854M vs 披露FCF=53900M (差-46M)"
+    },
+    {
+      "name": "FCF定义一致性_0762.HK_2024FY",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=28030M vs 披露FCF=28030M (差0M)"
+    },
+    {
+      "name": "FCF定义一致性_0762.HK_2025FY",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=36025M vs 披露FCF=36000M (差25M)"
+    },
+    {
+      "name": "FCF定义一致性_0762.HK_2026H1",
+      "status": "PASS",
+      "severity": "WARN",
+      "detail": "OCF-CapEx=8860M vs 披露FCF=8860M (差0M)"
+    },
+    {
+      "name": "外部对标利润率_ali_FY2024",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "计算Margin=5.8% vs 录入=5.8%"
+    },
+    {
+      "name": "外部对标利润率_ali_FY2025",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "计算Margin=8.9% vs 录入=8.9%"
+    },
+    {
+      "name": "外部对标利润率_ali_FY2026",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "计算Margin=9.0% vs 录入=9.0%"
+    },
+    {
+      "name": "华为云内外口径_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "对外33325M <= 含跨分部总额68801M (内部占比51.6%)"
+    },
+    {
+      "name": "华为云内外口径_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "对外32161M <= 含跨分部总额72075M (内部占比55.4%)"
+    },
+    {
+      "name": "AR坏账勾稽_0728.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Gross=53587 - Allow=10720 vs Net=42867 (diff=0M)"
+    },
+    {
+      "name": "AR坏账勾稽_0728.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Gross=67878 - Allow=14732 vs Net=53146 (diff=0M)"
+    },
+    {
+      "name": "AR坏账勾稽_0728.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Gross=92591 - Allow=20797 vs Net=71794 (diff=0M)"
+    },
+    {
+      "name": "AR坏账勾稽_0762.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Gross=77547 - Allow=23817 vs Net=53730 (diff=0M)"
+    },
+    {
+      "name": "AR坏账勾稽_0762.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Gross=93979 - Allow=27985 vs Net=65994 (diff=0M)"
+    },
+    {
+      "name": "AR坏账勾稽_0762.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Gross=115131 - Allow=34716 vs Net=80415 (diff=0M)"
+    },
+    {
+      "name": "AR坏账勾稽_0762.HK_2023FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Gross=57349 - Allow=18657 vs Net=38692 (diff=0M)"
+    },
+    {
+      "name": "OpEx明细加总_0728.HK_25H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "明细合计=242920M vs 财报总成本=242920M"
+    },
+    {
+      "name": "OpEx明细加总_0728.HK_26H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "明细合计=237492M vs 财报总成本=237492M"
+    },
+    {
+      "name": "利润桥闭合_0728.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Δ营业利润=-7031M vs 桥项之和=-7031M"
+    },
+    {
+      "name": "OpEx明细加总_0941.HK_25H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "明细合计=453224M vs 财报总成本=453224M"
+    },
+    {
+      "name": "OpEx明细加总_0941.HK_26H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "明细合计=459779M vs 财报总成本=459779M"
+    },
+    {
+      "name": "利润桥闭合_0941.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Δ营业利润=-12324M vs 桥项之和=-12324M"
+    },
+    {
+      "name": "OpEx明细加总_0762.HK_25H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "明细合计=186280M vs 财报总成本=186280M"
+    },
+    {
+      "name": "OpEx明细加总_0762.HK_26H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "明细合计=193960M vs 财报总成本=193960M"
+    },
+    {
+      "name": "利润桥闭合_0762.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Δ营业利润=-6518M vs 桥项之和=-6518M"
+    },
+    {
+      "name": "AIDC_EBITDA率_gds",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "计算=47.3% vs 录入=47.3%"
+    },
+    {
+      "name": "AIDC字段完整_gds",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Rev=11432M, D&A=3292M (28.8%), CapEx=4611M (40.3%)"
+    },
+    {
+      "name": "AIDC_EBITDA率_vnet",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "计算=29.9% vs 录入=29.9%"
+    },
+    {
+      "name": "AIDC字段完整_vnet",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Rev=9950M, D&A=2130M (21.4%), CapEx=8240M (82.8%)"
+    },
+    {
+      "name": "AIDC字段完整_range",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "Rev=5674M, D&A=1323M (23.3%), CapEx=12150M (214.1%)"
+    },
+    {
+      "name": "H1同比AR完整_0728.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "25H1=45557M → 26H1=71794M (+57.6%)"
+    },
+    {
+      "name": "H1同比AR完整_0941.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "25H1=84300M → 26H1=122239M (+45.0%)"
+    },
+    {
+      "name": "H1同比AR完整_0762.HK",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "25H1=72636M → 26H1=80415M (+10.7%)"
+    },
+    {
+      "name": "IFRS16租赁非负_0728.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "租赁偿付=15428M, 真实FCF=36121M"
+    },
+    {
+      "name": "IFRS16租赁非负_0728.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "租赁偿付=16792M, 真实FCF=27877M"
+    },
+    {
+      "name": "IFRS16租赁非负_0728.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "租赁偿付=3915M, 真实FCF=25060M"
+    },
+    {
+      "name": "IFRS16租赁非负_0941.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "租赁偿付=29037M, 真实FCF=122704M"
+    },
+    {
+      "name": "IFRS16租赁非负_0941.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "租赁偿付=33798M, 真实FCF=48221M"
+    },
+    {
+      "name": "IFRS16租赁非负_0762.HK_2024FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "租赁偿付=12887M, 真实FCF=15143M"
+    },
+    {
+      "name": "IFRS16租赁非负_0762.HK_2025FY",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "租赁偿付=13384M, 真实FCF=22641M"
+    },
+    {
+      "name": "IFRS16租赁非负_0762.HK_2026H1",
+      "status": "PASS",
+      "severity": "ERROR",
+      "detail": "租赁偿付=6163M, 真实FCF=2697M"
+    }
+  ]
+}

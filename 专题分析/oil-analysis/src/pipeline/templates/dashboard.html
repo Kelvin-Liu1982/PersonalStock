@@ -12,14 +12,17 @@
 <body>
 <div class="wrap">
 <header class="top">
-  <h1><svg aria-hidden="true" viewBox="0 0 32 36"><path fill="#43d4bb" d="M16 1C11 9 3 16 3 22a13 13 0 0 0 26 0C29 16 21 9 16 1Z"/><path d="M8 25l6-6 4 4 7-8" stroke="#102c46" stroke-width="3" fill="none"/></svg>原油市场分析 <small>五维度分析</small></h1>
-  <div class="controls"><span id="asof"></span>
+  <h1>原油市场 <span>五维度分析</span></h1>
+  <div id="asof"></div>
+</header>
+<div id="status" role="status"></div>
+<div class="operationRow">
+<!-- oil-operations --><!-- oil-operations -->
+  <div class="controls">
     <button onclick="loadLive()" title="仅预览价格、宏观和周报，不写入周批次">临时预览行情</button>
     <button class="ghost" onclick="resetSnapshot()">恢复快照</button>
   </div>
-</header>
-<div id="status" role="status"></div>
-<!-- oil-operations --><!-- oil-operations -->
+</div>
 <div class="deskNav">
 <div class="tabs" id="tabs">
   <button data-d="overview" class="on" onclick="switchTab('overview',this)">市场总览</button>

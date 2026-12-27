@@ -8,7 +8,8 @@
 *{box-sizing:border-box}
 :root{--ink:#192f41;--muted:#607384;--teal:#106570;--line:#dfe7ed;--red:#cc3046;--green:#148259;--blue:#326bbb}
 body{margin:0;min-width:1050px;background:#f3f6f9;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-main,nav{max-width:1800px;margin:auto;padding:0 28px}
+main{max-width:1320px;margin:auto;padding:0 22px}
+nav{max-width:1800px;margin:auto;padding:0 28px}
 header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:5}
 nav,.row,.head,.choices,.legend,summary,.delta{display:flex;align-items:center}
 nav{height:58px;gap:22px}
@@ -73,7 +74,7 @@ footer{padding-bottom:26px}
 dialog{width:92vw;border:none;border-radius:14px;padding:0}
 dialog::backdrop{background:#152c41a3}
 dialog .plot{height:70vh}
-@media(max-width:1200px){td,th{padding:5px 3px;font-size:12px}td span{min-width:53px;font-size:11px}article{padding:12px}.delta{font-size:12px}main,nav{padding:0 18px}}
+@media(max-width:1200px){td,th{padding:5px 3px;font-size:12px}td span{min-width:53px;font-size:11px}article{padding:12px}.delta{font-size:12px}nav{padding:0 18px}}
 
 .plot{overflow:hidden}
 .trend .legend{padding:4px 0}
@@ -278,6 +279,10 @@ main [hidden]{display:none!important}
 #macro .events th:nth-child(3),#macro .events td:nth-child(3){width:19%}
 #macro .events th:last-child,#macro .events td:last-child{width:26%}
 #cashFold a,#returnFold a,#buyFold a{color:var(--teal)}
+@media(max-width:1050px){
+ main{width:100vw;margin:0;overflow-x:auto}
+ main section{min-width:1006px}
+}
 </style>
 </head>
 <body>
