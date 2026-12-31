@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国电力行业 · 按电源类型结构化分析框架</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- TOPIC_UI_START -->
+<style>
+.intro {margin-bottom:18px}
+.intro p {margin:0 0 9px;color:var(--txt-dim);font-size:14px}
+.intro p:last-child {margin-bottom:0}
+.legend {display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.legend span {display:inline-flex;align-items:center;gap:6px;color:var(--txt-faint)}
+.legend i {width:9px;height:9px;border-radius:2px;display:inline-block}
+.legend .u {background:var(--cyan)}
+.legend .i {background:var(--amber)}
+.sec-h {margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-h .tag {border-radius:4px}
+.matrix-wrap {overflow-x:auto;margin-bottom:24px;border:1px solid var(--line);border-radius:var(--ui-radius)}
+table.cmp {width:100%;border-collapse:collapse;font-size:13px;min-width:840px}
+table.cmp th,table.cmp td {border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+table.cmp thead th {background:var(--ui-tint);color:var(--ui-accent);font-weight:600}
+table.cmp tbody th {background:var(--panel-2);color:var(--txt);font-weight:500;white-space:nowrap}
+table.cmp td {color:var(--txt-dim)}
+.m-note {color:var(--txt-faint);margin:8px 2px 0}
+.src-list {display:flex;flex-direction:column;gap:14px}
+.src-card {background:var(--panel);border-radius:8px;padding:10px 0}
+.src-h {display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:11px}
+.src-h .nm {font-size:17px;font-weight:600;color:var(--ui-ink)}
+.src-h .cap {color:var(--txt-dim)}
+.src-h .track {color:var(--cyan)}
+.dims {display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.dim {border:1px solid var(--line);border-radius:var(--ui-radius);padding:12px;background:white;display:flex;flex-direction:column}
+.dim .dt {margin-bottom:6px}
+.dim .lens {font-size:13px;margin-bottom:6px}
+.dim .lens .k {display:inline-block;font-weight:600;margin-right:4px}
+.dim .lens .u {color:var(--cyan)}
+.dim .lens .i {color:var(--amber)}
+.dim .kpi {list-style:none;margin:0 0 6px;padding:0;color:var(--txt-dim)}
+.dim .kpi li {padding:1px 0;border-bottom:1px dashed var(--line)}
+.dim .cmp {color:var(--txt-faint);border-top:1px solid var(--line);padding-top:5px;margin-top:auto}
+@media (max-width:1100px) {
+  .dims {grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:680px) {
+  .dims {grid-template-columns:1fr}
+}
+.by_source :is(.legend,.m-note,.src-h .cap,.src-h .track,.dim .dt,.dim .kpi,.dim .cmp) {font:12px/1.7 var(--ui-font)}
+.by_source .dim .dt {font-weight:600;color:var(--ui-ink)}
+@media (max-width:620px) {
+  .by_source .topbar h1 .ac {display:block;margin:4px 0 0}
+}
+
+/* 专题分析公共层。使用 data-topic 开启，行业仅需指定主题色和组件映射。 */
+[data-topic] {
+  --ui-font:"DengXian","Microsoft YaHei UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --ui-numbers:"Bahnschrift","Aptos","Helvetica Neue",Arial,sans-serif;
+  --ui-ink:#1c292e;
+  --ui-text:#405156;
+  --ui-muted:#647278;
+  --ui-rule:#e2e8e9;
+  --ui-paper:#fff;
+  --ui-subtle:#f6f8f8;
+  --ui-accent:#285b79;
+  --ui-tint:#eef5f8;
+  --ui-width:1320px;
+  --ui-pad:22px;
+  --ui-radius:5px;
+  --ui-title:28px;
+  --ui-section:19px;
+  --ui-small:12px;
+  --ui-gap:24px;
+  margin:0;
+  background:var(--ui-paper);
+  color:var(--ui-ink);
+  font:14px/1.7 var(--ui-font);
+  font-variant-numeric:tabular-nums;
+}
+[data-topic] :is(button,select,input,textarea) {font-family:inherit;font-variant-numeric:tabular-nums}
+[data-topic] :focus-visible {outline:2px solid var(--ui-accent);outline-offset:-2px}
+[data-topic] .ui-shell {box-sizing:border-box;width:100%;max-width:var(--ui-width);margin-inline:auto;padding-inline:var(--ui-pad)}
+[data-topic] .ui-bar {
+  display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;
+  min-height:48px;padding-block:9px;border-bottom:1px solid var(--ui-rule);
+  font:13px/1.6 var(--ui-font);color:var(--ui-muted);
+}
+.ui-bar .ui-path,.ui-bar .ui-tools {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ui-bar .ui-tools {gap:20px}
+.ui-bar .ui-path i {font-style:normal;color:#acb8b8}
+.ui-bar .ui-path b {color:var(--ui-ink)}
+.ui-bar .ui-path svg {color:var(--ui-accent)}
+.ui-bar :is(a,button) {color:var(--ui-accent);text-decoration:none;font:inherit;padding:0}
+.ui-bar :is(a,button):hover {text-decoration:underline;text-underline-offset:4px}
+[data-topic] .ui-heading {
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;
+  padding:20px 0 16px;margin:0;border:0;
+}
+[data-topic] .ui-title {font-size:var(--ui-title);line-height:1.4;letter-spacing:.02em;font-weight:650;color:var(--ui-ink)}
+[data-topic] .ui-meta {font-size:var(--ui-small);color:var(--ui-muted)}
+[data-topic] .ui-strip {
+  display:grid;grid-template-columns:repeat(var(--ui-cols,6),minmax(0,1fr));gap:1px;
+  background:var(--ui-rule);border:solid var(--ui-rule);border-width:1px 0;
+  border-radius:0;margin:0;
+}
+.ui-strip > * {min-width:0;background:var(--ui-paper);padding:12px 16px}
+.ui-strip > a:hover {background:var(--ui-tint)}
+[data-topic] .ui-note {background:var(--ui-tint);border:0;border-left:3px solid var(--ui-accent);padding:14px 18px;color:var(--ui-ink);border-radius:0}
+[data-topic] .ui-chapter {font-size:var(--ui-section);font-weight:650;color:var(--ui-ink);line-height:1.5}
+[data-topic] .ui-tabs {display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.ui-tabs > :is(button,a) {white-space:nowrap;flex-shrink:0}
+@media(max-width:1100px){[data-topic] .ui-strip {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  [data-topic] {--ui-pad:14px;--ui-title:23px;--ui-section:17px;--ui-gap:18px}
+  [data-topic] .ui-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ui-strip > * {padding:10px}
+  [data-topic] .ui-bar {gap:5px;font-size:12px}
+  [data-topic] .ui-heading {padding:14px 0}
+  [data-topic] .ui-note {padding:12px}
+}
+
+/* 电力专题。沿用图表、涨跌、预警与来源各自的语义色。 */
+[data-topic="electricity"] {
+  --ui-accent:#167668;
+  --ui-tint:#edf6f2;
+  --txt:var(--ui-ink);--ink:var(--ui-ink);
+  --txt-dim:var(--ui-text);--txt-faint:var(--ui-muted);--muted:var(--ui-muted);
+  --panel-2:var(--ui-subtle);--line:var(--ui-rule);--line-2:#d3dedc;
+  --cyan:var(--ui-accent);--teal:var(--ui-accent);--sea:var(--ui-tint);
+}
+
+* {box-sizing:border-box}
+.wrap {
+  --bg:#fff;--panel:#fff;--amber:#9a6a12;--up:#c23b2e;--down:#17875b;
+  padding-bottom:56px;
+}
+.mono {font-family:"IBM Plex Mono",ui-monospace,monospace}
+.topbar h1 {margin:0}
+.topbar h1 .ac {font-size:.65em;font-weight:500;color:var(--ui-accent);margin-left:5px;display:inline-block}
+.topbar .st b,.foot b {color:var(--ui-text);font-weight:500}
+.live {display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--down);margin-right:5px;vertical-align:1px}
+.foot {
+  margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;
+  color:var(--txt-faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.home00 h2,.dim-head h3,.gen h4,.by_source .sec-h,.framework .top h2 {
+  font-size:var(--ui-section);font-weight:650;color:var(--ui-ink);line-height:1.5;
+}
+.home00 h2:before {content:counter(chapter,decimal-leading-zero);margin-right:10px}
+.home00 h2:before,.dim-head .id,.by_source .sec-h .tag {
+  color:var(--ui-accent);background:none;font:600 16px/1.4 var(--ui-numbers);padding:0;
+}
+@media print {
+  .wrap > .ui-bar {display:none}
+}
+</style>
+<!-- TOPIC_UI_END -->
+</head>
+<body data-topic="electricity" class="by_source">
+<div class="wrap ui-shell">
+  <div class="ui-bar"><!-- TOPIC_PART:breadcrumb --><div class="ui-path"><svg width="18" height="21" viewBox="0 0 23 25" aria-hidden="true"><path d="M14 1 3 14h8l-2 10 12-14h-9Z" fill="currentColor"/></svg><a href="../../../index.html">投研工作台</a><i>/</i>专题分析<i>/</i><b>电力行业</b></div><!-- /TOPIC_PART:breadcrumb --><div class="ui-tools"><a href="index.html">数据看板 ↗</a><a href="framework.html">研究框架 ↗</a></div></div>
+  <div class="topbar ui-heading">
+    <h1 class="ui-title">中国电力行业 <span class="ac">按电源类型结构化分析框架</span></h1>
+    <!-- TOPIC_PART:meta --><div class="st ui-meta" id="meta-line"><span class="live"></span>数据加载中…</div><!-- /TOPIC_PART:meta -->
+  </div>
+
+  <div class="intro ui-note">
+    <p>以电源类型（火电 / 水电 / 风电 / 光伏 / 核电 / 新型储能）为行，沿<b style="color:var(--txt)">产业结构与装机规模 · 政策与监管环境 · 市场与电价机制 · 技术路线与成本 · 碳排放与环境影响</b>五个维度展开。每个单元格同时标注行业认知（理解）与投资跟踪看点（投资），适配「个人建立行业认知」与「投资场景落地」两类需求。</p>
+    <div class="legend">
+      <span><i class="u"></i>理解 · 行业认知与机制</span>
+      <span><i class="i"></i>投资 · 关键跟踪指标与边际变量</span>
+      <span style="color:var(--txt-faint)">数据口径：2025 年末官方统计（国家能源局 / 中电联 / 国家统计局），LCOE 为区间示意</span>
+    </div>
+  </div>
+
+  <div class="sec-h"><span class="tag">MATRIX</span>横向对比速览 · 六类电源五维一览</div>
+  <div class="matrix-wrap">
+    <table class="cmp" id="cmp"></table>
+  </div>
+  <div class="m-note" id="cmp-note"></div>
+
+  <div class="sec-h"><span class="tag">LAYER</span>分层框架 · 逐电源类型五维拆解</div>
+  <div class="src-list" id="src-list"></div>
+
+  <!-- TOPIC_PART:footer --><div class="foot">
+    <span>© 电力行业投资研究终端　<span class="mono" id="foot-src">数据源加载中</span></span>
+    <span><b>方法论</b> 高频跟踪 + 季度验证 + 情景假设　|　<b>配色</b> 涨红跌绿</span>
+  </div><!-- /TOPIC_PART:footer -->
+</div>
+
+<script>
+/*BY_SOURCE_DATA_START*/
+window.BY_SOURCE_DATA = {"meta":{"updated":"2026-09","freq":"年度统计 + 政策事件驱动","sources":"国家能源局 · 中电联 · 国家统计局 · 发改委 · 全国碳市场","lcoe_note":"度电成本(LCOE)为区间示意，非精确值；电价机制视各电源入市进度而异"},"overview":{"headers":["电源","2025装机","发电量占比","度电成本 LCOE(区间)","电价机制","碳强度"],"rows":[["火电(煤电为主)","15.4亿kW","~59%(煤电51.1%)","0.30-0.45元(煤价敏感)","电量+容量两部制","高"],["水电(含抽蓄)","4.5亿kW","14.0%","0.10-0.20元(最低)","优先+标杆/部分入市","极低"],["风电","6.4亿kW","10.8%","0.15-0.30元","全面入市+机制电价","极低"],["光伏(太阳能)","12.0亿kW","11.3%","0.15-0.35元","全面入市+机制电价","极低"],["核电","6248万kW","4.6%","0.20-0.30元","标杆/部分入市","极低"],["新型储能","1.36亿kW","—(调节)","度电循环成本下行","容量补偿+现货套利","零"]]},"sources":[{"key":"thermal","nm":"火电（以煤电为主）","cap":"15.4亿kW · 占比39.6%","track":"利用小时 · 煤价 · 容量电价 · 现货峰谷价差 · 碳价","dims":[{"d":"产业结构与装机规模","u":"仍是最大单一电源，但装机占比逐年下行；发电量仍占~59%、煤电51.1%，正从主体电源转向压舱石+系统调节。","i":"看存量价值重估：利用小时下浮但容量电价托底，煤价低位+长协锁利修复ROE。","kpi":["装机15.4亿kW(39.6%)","利用小时1895h(-73h)","煤电发电量占比51.1%"],"cmp":"风光合计装机首超火电；角色由主体转调节"},{"d":"政策与监管环境","u":"双碳约束下严控新增，推进三改联动与淘汰落后；容量电价(1501号)确立调节价值。","i":"政策转向保调节容量，新增核准节奏与容量电价标准决定盈利底线。","kpi":["煤电容量电价(两部制)","三改联动进度","新增核准/淘汰节奏"],"cmp":"由控量转向保容量+促灵活性"},{"d":"市场与电价机制","u":"电量电价随煤价与现货波动，容量电价提供固定收益，现货峰谷套利增厚。","i":"收入=电量+容量，利用小时下浮不再致命；盯现货价差与容量电费回收。","kpi":["现货均价","容量电费(元/kW·年)","度电煤耗"],"cmp":"单一电量→电量+容量，收益更平滑"},{"d":"技术路线与成本","u":"超超临界供电煤耗~270-285g/kWh；CCUS示范；边际成本由煤价决定。","i":"低煤价+低利率双击修复ROE；CCUS成本决定远期转型可行性。","kpi":["供电煤耗g/kWh","单位造价元/kW","CCUS成本"],"cmp":"度电成本煤价主导，造价趋稳"},{"d":"碳排放与环境影响","u":"碳强度最高(~0.8-0.9tCO2/MWh)，全纳入全国碳市场，配额有偿比例提升。","i":"碳价上行(97元/吨)抬升度电成本、挤压基荷；盯配额缺口与碳成本占比。","kpi":["碳价97元/吨","配额成交2.35亿吨","碳成本/度电"],"cmp":"绿电替代+碳成本双重挤压"}]},{"key":"hydro","nm":"水电（含抽水蓄能）","cap":"4.5亿kW · 抽蓄6594万kW","track":"来水丰枯 · 利用小时 · 梯级调度 · 抽蓄装机 · 电价对标","dims":[{"d":"产业结构与装机规模","u":"第二大清洁电源，发电量占比~14%；来水波动大，丰枯年发电量差异显著。","i":"看来水与消纳：优先发电+低变动成本，利用小时与电价稳，防御属性强。","kpi":["装机4.5亿kW","发电量14,635亿kWh(+2.8%)","利用小时来水敏感"],"cmp":"基荷稳定但受气候约束，弱周期"},{"d":"政策与监管环境","u":"流域开发趋近天花板，政策侧重存量增效与抽蓄；生态红线约束新增。","i":"增量看抽蓄(调节稀缺)，存量看电价改革与梯级联合调度增效。","kpi":["抽蓄6594万kW","生态红线约束","电价对标"],"cmp":"常规水电饱和，抽蓄成新增长点"},{"d":"市场与电价机制","u":"优先上网、标杆/消纳优先级高；市场化推进中四成水电已入市。","i":"电价受消纳与市场电量比例影响；盯外送电价与绿电溢价。","kpi":["优先发电","四成水电入市","外送电价"],"cmp":"电价稳定性高于风光，低于核电"},{"d":"技术路线与成本","u":"度电成本最低(0.10-0.20元)，单位造价高但寿命长(50年+)，LCOE优势显著。","i":"高ROIC+稳定分红，资本开支高峰后自由现金流丰厚。","kpi":["LCOE 0.10-0.20元","寿命50年+","单位造价高"],"cmp":"LCOE全电源最低，回报期长"},{"d":"碳排放与环境影响","u":"碳强度极低，全生命周期近零排放；生态效益突出但有移民/生态影响。","i":"绿电环境价值(绿证)变现+碳资产近零负担，ESG溢价明确。","kpi":["碳强度极低","绿证变现","生态约束"],"cmp":"碳成本近零，环境正外部性可变现"}]},{"key":"wind","nm":"风电（陆上+海上）","cap":"6.4亿kW · 陆上5.9/海上4739万kW","track":"新增招标 · 利用小时 · 弃风率 · 海风造价 · 机制电价","dims":[{"d":"产业结构与装机规模","u":"第三大电源，2025装机6.4亿kW(+22.9%)；陆上为主、海上提速，资源区差异大。","i":"装机高增但增速边际决定设备链景气；盯海风招标与利用小时。","kpi":["装机6.4亿kW(+22.9%)","发电量11,274亿kWh","海风4739万kW"],"cmp":"陆上红海、海上蓝海，资源向三北+沿海"},{"d":"政策与监管环境","u":"全面入市(136号机制电价)，保障性收购转市场化；海域/用地政策趋严。","i":"机制电价决定收益下限，海风用海审批与地方补贴是边际变量。","kpi":["机制电价(136号)","用海/用地审批","地方补贴"],"cmp":"由保量保价→全面入市+场外差价"},{"d":"市场与电价机制","u":"电价随现货波动，折价幅度与发电占比相关；绿电交易溢价可期。","i":"盯现货折价率与机制电价结算，utilization与电价双击定项目IRR。","kpi":["现货折价率","机制电价结算","绿电溢价"],"cmp":"电价波动大于水电，机制电价托底"},{"d":"技术路线与成本","u":"陆上LCOE 0.15-0.25元，海上0.30-0.45元；风机大型化降本明确。","i":"造价下行+利用小时定回报；海风造价与施工为核心变量。","kpi":["陆上LCOE 0.15-0.25","海上0.30-0.45","风机大型化"],"cmp":"降本靠大型化+规模化，海风溢价高"},{"d":"碳排放与环境影响","u":"碳强度极低，全生命周期清洁；叶片回收与生态(鸟类/噪声)为短板。","i":"碳资产近零负担，绿证+CCER协同；盯退役回收政策。","kpi":["碳强度极低","绿证/CCER","叶片回收"],"cmp":"环境正外部性强，回收端待完善"}]},{"key":"solar","nm":"光伏（太阳能发电）","cap":"12.0亿kW · 占比31.5%","track":"新增装机 · 组件价格 · 利用小时 · 弃光率 · 分布式政策","dims":[{"d":"产业结构与装机规模","u":"装机第一(12.0亿kW,+35.4%)，发电量11,724亿kWh(+39.8%)；增速最快但波动大。","i":"制造端产能过剩、组件价格低位；电站端看新增与消纳，警惕内卷外溢。","kpi":["装机12.0亿kW(31.5%)","发电量+39.8%","产能出清节奏"],"cmp":"制造内卷 vs 装机高增，上下游分化"},{"d":"政策与监管环境","u":"全面入市+机制电价；分布式回归就近消纳，户用新增下降。","i":"机制电价托底但不确定性上升；分布式入市与隔墙售电是边际。","kpi":["机制电价(136号)","分布式就近消纳","户用新增下降"],"cmp":"由保量→全面入市，收益不确定性升"},{"d":"市场与电价机制","u":"现货价格普遍承压(供需宽松+占比高)，午间深谷；绿电交易高增。","i":"盯午间低价与机制电价结算，储能配套改善消纳与电价。","kpi":["现货午间深谷","绿电3285亿kWh(+38%)","配套储能"],"cmp":"电价波动最大，午间折价显著"},{"d":"技术路线与成本","u":"LCOE 0.15-0.35元，组件价格历史低位；效率(BC/HJT)迭代快。","i":"制造业看产能出清与N型迭代；电站端看IRR与消纳约束。","kpi":["组件价格低位","LCOE 0.15-0.35","N型/BC迭代"],"cmp":"降本靠制造，电站端受消纳约束"},{"d":"碳排放与环境影响","u":"碳强度极低；制造端能耗与回收(硅料/组件)为环境短板。","i":"绿证变现+出口碳壁垒(CBAM)应对；回收体系待完善。","kpi":["碳强度极低","绿证/CBAM","组件回收"],"cmp":"使用端零碳，制造端待降耗"}]},{"key":"nuclear","nm":"核电","cap":"6248万kW · 在运在建世界第一","track":"审批节奏 · 利用小时 · 电价 · 换料周期 · 新堆型","dims":[{"d":"产业结构与装机规模","u":"装机0.62亿kW，发电量4814亿kWh(+7.7%)；基荷稳定、利用小时最高。","i":"审批提速(年6-10台)打开成长；利用小时与造价是核心。","kpi":["装机6248万kW","发电量+7.7%","利用小时最高"],"cmp":"成长来自审批放量，基荷属性强"},{"d":"政策与监管环境","u":"强监管、规划刚性；国家顶层审批，安全审查严格；十四五提速。","i":"审批节奏与机组类型(华龙/国和)定订单；政策友好度上行。","kpi":["年度审批6-10台","安全审查","规划刚性"],"cmp":"政策最确定，审批是唯一阀门"},{"d":"市场与电价机制","u":"标杆电价为主，部分电量入市；利用小时高、电价稳定。","i":"电价波动最小，现金流可预测；盯市场化电量比例提升。","kpi":["标杆电价","部分入市","电价稳定"],"cmp":"电价确定性全电源最高"},{"d":"技术路线与成本","u":"LCOE 0.20-0.30元，单位造价高(1.5-2万/kW)，建设周期长。","i":"高ROIC但重资产高杠杆；造价与工期决定IRR。","kpi":["LCOE 0.20-0.30","造价1.5-2万/kW","工期长"],"cmp":"度电成本居中，回报确定性高"},{"d":"碳排放与环境影响","u":"碳强度极低，全生命周期近零排放；核废料与选址为社会议题。","i":"碳资产零负担，绿证稀缺溢价；盯乏燃料处理与公众接受度。","kpi":["碳强度极低","绿证溢价","乏燃料处理"],"cmp":"清洁基荷，环境正外部性强"}]},{"key":"storage","nm":"新型储能（调节性资源）","cap":"1.36亿kW · 突破","track":"装机 · 利用率 · 容量补偿 · 现货价差 · 政策细则","dims":[{"d":"产业结构与装机规模","u":"非发电电源，系统调节刚需；2025装机突破1.36亿kW，十四五拉动投资超2000亿。","i":"装机高增=调节稀缺溢价；看利用率与商业模式成熟度。","kpi":["装机1.36亿kW","拉动投资>2000亿","利用率"],"cmp":"从示范→规模，调节价值变现初期"},{"d":"政策与监管环境","u":"政策强力支持(新型电力系统)，容量补偿+现货+辅助服务多机制。","i":"容量补偿标准与辅助服务规则是收益核心，细则频繁变动。","kpi":["容量补偿机制","辅助服务规则","政策高频"],"cmp":"收益对规则敏感，政策驱动"},{"d":"市场与电价机制","u":"收益=电能量套利+辅助服务+容量补偿；现货峰谷价差是关键。","i":"盯现货价差扩大与容量补偿落地，独立储能IRR对规则高度敏感。","kpi":["现货峰谷价差","容量补偿","辅助服务"],"cmp":"收益多元但规则依赖强"},{"d":"技术路线与成本","u":"锂电为主，度电循环成本下行；钠电/液流等长时储能示范。","i":"系统成本下行改善IRR；盯长时储能与海外订单。","kpi":["锂电为主","循环成本下行","长时储能"],"cmp":"降本靠电池，长时是新方向"},{"d":"碳排放与环境影响","u":"自身零碳排，是新能源消纳与降碳的关键使能者。","i":"碳资产中性，受益绿电扩容；环境正外部性间接变现。","kpi":["零碳排","消纳使能","间接变现"],"cmp":"零碳，赋能风光降碳"}]}]}
+/*BY_SOURCE_DATA_END*/
+</script>
+<script>
+(function(){
+  var D = window.BY_SOURCE_DATA || {};
+  var meta = D.meta || {}, OV = D.overview || {}, SRC = D.sources || [];
+
+  var mEl = document.getElementById("meta-line");
+  if(mEl) mEl.innerHTML = '<span class="live"></span><b>更新</b> ' + (meta.updated||"—") + ' · ' + (meta.freq||"");
+  var fEl = document.getElementById("foot-src");
+  if(fEl) fEl.textContent = '数据源 ' + (meta.sources||"");
+
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  // 横向对比矩阵
+  var cmpEl = document.getElementById("cmp");
+  if(cmpEl && OV.headers){
+    var thead = "<thead><tr>" + OV.headers.map(function(h,i){
+      return "<th" + (i===0?" style=\"position:sticky;left:0;z-index:2\"":"") + ">" + esc(h) + "</th>";
+    }).join("") + "</tr></thead>";
+    var tbody = "<tbody>" + OV.rows.map(function(r){
+      return "<tr><th>" + esc(r[0]) + "</th>" + r.slice(1).map(function(c){
+        return "<td>" + esc(c) + "</td>";
+      }).join("") + "</tr>";
+    }).join("") + "</tbody>";
+    cmpEl.innerHTML = thead + tbody;
+  }
+  var cnEl = document.getElementById("cmp-note");
+  if(cnEl) cnEl.textContent = (meta.lcoe_note||"");
+
+  // 分层卡片
+  var listEl = document.getElementById("src-list");
+  if(listEl){
+    listEl.innerHTML = SRC.map(function(s){
+      var dims = (s.dims || []).map(function(dm){
+        var kpi = (dm.kpi || []).map(function(k){ return "<li>" + esc(k) + "</li>"; }).join("");
+        return '<div class="dim">'
+          + '<div class="dt">' + esc(dm.d) + '</div>'
+          + '<div class="lens"><span class="k u">理解</span>' + esc(dm.u) + '</div>'
+          + '<div class="lens"><span class="k i">投资</span>' + esc(dm.i) + '</div>'
+          + '<ul class="kpi">' + kpi + '</ul>'
+          + '<div class="cmp">↔ ' + esc(dm.cmp) + '</div>'
+          + '</div>';
+      }).join("");
+      return '<div class="src-card">'
+        + '<div class="src-h"><span class="nm">' + esc(s.nm) + '</span>'
+        + '<span class="cap">' + esc(s.cap) + '</span>'
+        + '<span class="track">跟踪:' + esc(s.track) + '</span></div>'
+        + '<div class="dims">' + dims + '</div>'
+        + '</div>';
+    }).join("");
+  }
+})();
+</script>
+</body>
+</html>

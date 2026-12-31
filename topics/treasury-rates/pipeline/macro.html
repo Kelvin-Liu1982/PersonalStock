@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国债收益率与中国经济｜2010年以来</title>
+{{styles}}
+</head><body data-topic="rates"><main class="ui-shell">
+{{bar}}
+<div class="ui-heading"><h1 class="ui-title">国债利率研究 <span>国债传导</span></h1><small class="ui-meta">中国宏观研究　 /　 2010.01 — ENDDOT　 /　 NMONTH 个月</small></div>
+<nav aria-label="国债利率研究"><div class="reports ui-tabs">{{links}}</div><div class="chapters ui-tabs"><a href="#part-01">分市场结果</a><a href="#part-02">逐期估计</a><a href="#part-03">预测检验</a><a href="#part-04">历史数据</a><a href="#part-05">研究方法</a></div></nav>
+{{comparison}}<header><div class="ui-note"><p class="question">10年期国债收益率下行后，哪些指标先变？</p>先核对资金价格，再看贷款、需求与物价。以下均为历史条件关联，未识别外生利率冲击。</div></header>
+<section id="part-01"><h2 class="ui-chapter"><span>01</span>同样下行10个基点，分市场看结果</h2>
+<p>下表是含当月累计变化，以利率变动前一个月为起点。GDP单独按季度计算。</p>
+<article id="summary"></article>
+<p>SUMMARY</p>
+
+
+
+<p><b>如何使用</b>　先看2年期及Shibor是否同步下降，再看LPR、贷款和社融能否跟上。若PPI下行且信用没有改善，应优先核查需求走弱的解释。若信用、PMI和订单共同改善，才有更多依据判断实体需求回升。</p></section>
+<section id="part-02"><h2 class="ui-chapter"><span>02</span>逐期估计与不确定性</h2><select id="metric" aria-label="研究指标"></select><select id="model" aria-label="估计模型"></select><p id="label"></p><article id="chart"></article><small>深色线为估计，浅色带为逐期95%置信区间。橙点为基准模型经多重检验校正后仍通过5%门槛的期数。横轴从收益率变动当期开始。悬停圆点查看数值。</small><article id="grid"></article>
+<details><summary>如何比较不同模型</summary>基准、另一利率口径和增加动量均从前一期算起。纯后续从当期算起，控制当期指标水平。控制短端加入当期2年期收益率变化，考察给定短端后的长端信息。增加动量加入滞后一期的指标变化和PPI同比变化。剔除疫情要求从基期到结果期不与2020—2022年重合。2019年底前要求结果期不晚于2019年，2020年起按变动期划分。少于35期或矩阵不满秩的估计不展示。</details></section>
+<section id="part-03"><h2 class="ui-chapter"><span>03</span>利率信息能否改善预测？</h2><p>从2018年起逐月扩展训练样本，比较加入当月10年期利率变化前后的预测误差。正值表示均方根误差下降。统计关联较强也可能只增加少量预测信息。</p><article id="test"></article><small>每次训练只使用结果已到t−2月的数据，至少72个样本、30次检验。预测目标含当月变动，使用事后整理的数据，未重建历史发布版本。基准对照保留滞后利率变化。空白表示样本不足。</small></section>
+<section id="part-04"><h2 class="ui-chapter"><span>04</span>历史数据与下载</h2><select id="series" aria-label="历史序列"></select><article id="history"></article><button onclick="save(D,'中国宏观月度')">月度数据 CSV</button><button onclick="save(R,'各期回归')">模型结果 CSV</button><button onclick="save(T,'预测检验')">预测检验 CSV</button><article id="data"></article></section>
+<section id="part-05"><h2 class="ui-chapter"><span>05</span>数据来源、估计方法与边界</h2>
+<p><a href="https://data.eastmoney.com/cjsj/zmgzsyl.html">东方财富中美国债</a>、<a href="https://data.eastmoney.com/shibor/shibor.aspx">Shibor</a>、<a href="https://data.eastmoney.com/cjsj/globalRateLPR.html">LPR</a>、<a href="https://data.eastmoney.com/cjsj/">宏观数据中心</a>和<a href="https://data.mofcom.gov.cn/gnmy/shrzgm.shtml">商务部社融增量</a>。无月末标记的国债和Shibor取各自有报价日算术平均，月末取最后有效报价。中债指中国国债。利率为%，利差和利率变化为BP，1 BP等于0.01个百分点。</p>
+<p>工业增加值、社零、投资、M1、M2、CPI、PPI为同比%，财政收入和实际GDP为年内累计同比%，名义GDP累计为亿元。PMI为指数。房价为70城二手住宅环比指数等权平均减100，始于2011年，不按交易量加权。LPR从2019年8月起。贷款、社融为当月流量，同比多增为本月减去年同月，以千亿元计。社融原始数据覆盖2015年1月至SFEND，口径有变动。事后实际利率代理为10年国债减当期CPI，期限不匹配，仅作描述。</p>
+<p>工业、社零、投资统一排除1—2月，保留日历空档。投资采用平台当月同比，自2013年3月起，剔除绝对值超过30%的异常值，另存原值。投资额存在统计口径调整，不能替代官方可比口径累计增速。GDP为累计增速，跨年重置会影响估计。M1仅供描述。未覆盖连续信用利差、企业实际贷款利率、净息差及政府存量付息成本，不能直接估计这些渠道。</p>
+<p>逐期局部投影采用普通最小二乘。因变量为Y(t+h)−Y(t−1)，核心解释变量为−Δ10年期收益率/0.1个百分点。控制上期收益率变化、上期因变量水平、上期2年期收益率、PMI、CPI、M2同比、同期美债10年期变化、常数和线性趋势，重复变量仅保留一次。GDP按季度汇总，利率取所选月度序列的季度平均，核心变量为季均利率环比下行10 BP。2010年前数据仅用于初始化。</p>
+<p>按各期完整观测估计。采用Newey–West标准误，Bartlett权重，带宽为h+1与4个月（季度取2季）的较大值，缺测期得分置零。区间采用正态近似。对18项指标共330个基准检验使用Benjamini–Hochberg校正，稳健性对照未校正。各期结果相关，单点显著不能精确定位峰值。没有外生工具变量，预期、政策、供需可同时影响债券和经济。</p></section></main>
+<script>
+const [D,R,T]=DATASET;
+{{tables}}{{helpers}}
+const fmt=x=>x==null?'':x.toFixed(3);
+function plot(id,a,conf){
+let lo=Math.min(...a.map(x=>x.l),...(conf?[0]:[])),hi=Math.max(...a.map(x=>x.u),...(conf?[0]:[])),X=x=>75+812*(x.i-a[0].i)/(a.at(-1).i-a[0].i||1),Y=y=>225-195*(y-lo)/(hi-lo||1),pts=(a,k)=>a.map(x=>X(x)+','+Y(x[k])).join(' '),s='<svg viewBox="0 0 935 265" font-size="13" fill="#456">';
+for(let i=0;i<=4;i++){let y=lo+(hi-lo)*i/4;s+='<path stroke="#dae6e9" d="M75 '+Y(y)+'h812"/><text x="65" text-anchor="end" y="'+(Y(y)+4)+'">'+y.toFixed(2)+'</text>'}
+if(conf)s+='<polygon fill="#d5efeb" points="'+pts(a,'l')+' '+pts([...a].reverse(),'u')+'"/><path stroke="#637780" stroke-dasharray="5 4" d="M75 '+Y(0)+'h812"/>';
+s+='<polyline fill="none" stroke="#00776f" stroke-width="2.5" points="'+pts(a,'v')+'"/>';
+a.forEach((x,j)=>{s+='<circle cx="'+X(x)+'" cy="'+Y(x.v)+'" r="'+(conf?4:2.4)+'" fill="'+(x.sig?'#db711f':'#00776f')+'"><title>'+x.t+' · '+fmt(x.v)+'</title></circle>';if(j%Math.ceil(a.length/12)==0||conf&&j==a.length-1)s+='<text x="'+X(x)+'" text-anchor="middle" y="249">'+x.t+'</text>'});$(id).innerHTML=s+'</svg>'}
+let names=uniq(R.map(x=>x.指标)),unit=n=>names.slice(0,6).includes(n)?'BP':n.includes('千亿')?'千亿元':n.includes('PMI')?'指数点':'个百分点',base=R.filter(x=>x.模型=='基准');
+table('summary',['指标','单位','当月','1个月','3个月','6个月','9个月','12个月','16个月'],names.slice(0,-1).map(n=>[n,unit(n),...[0,1,3,6,9,12,16].map(h=>{let x=base.find(x=>x.指标==n&&x.期数==h);return x.BH调整p<.05?'<b>'+fmt(x.估计)+'</b>':fmt(x.估计)})]));
+$('summary').insertAdjacentHTML('afterend','<small>绿色粗体表示通过5%多重检验校正。左右滚动可看全部列。</small>');
+opts('metric',names);const requested=new URLSearchParams(location.search).get('metric');$('metric').value=names.includes(requested)?requested:'Shibor3M';
+function update(reset){let n=$('metric').value,a=R.filter(x=>x.指标==n);if(reset)opts('model',uniq(a.map(x=>x.模型)));a=a.filter(x=>x.模型==$('model').value);$('label').textContent=n+'　/　'+unit(n)+'　/　横轴为'+(n.includes('GDP')?'季度':'月份');plot('chart',a.map(x=>({i:x.期数,t:x.期数,v:x.估计,l:x.下界,u:x.上界,sig:x.BH调整p!=null&&x.BH调整p<.05})),true);table('grid',['期数','估计','下界','上界','p值','调整p值','样本数','起止期'],a.map(x=>[x.期数,...[x.估计,x.下界,x.上界,x.p,x.BH调整p].map(fmt),x.样本量,x.首期+' 至 '+x.末期]))}
+$('metric').onchange=()=>update(true);$('model').onchange=()=>update(false);update(true);
+let hs=[1,3,6,9,12,16];table('test',['指标',...hs.map(h=>h+'个月')],uniq(T.map(x=>x.指标)).map(n=>[n,...hs.map(h=>{let x=T.find(x=>x.指标==n&&x.期数==h);return x?x['误差降幅%'].toFixed(1)+'%':''})]));
+opts('series',Object.keys(D[0]).slice(1));$('series').value=rateKey;($('series').onchange=()=>{let k=$('series').value;plot('history',D.map((x,i)=>({i,t:x.月份,v:x[k],l:x[k],u:x[k]})).filter(x=>x.v!=null),false);table('data',['月份',k],D.slice().reverse().map(x=>[x.月份,fmt(x[k])]))})();
+
+</script>
+<script type="module">
+{{chapters}}</script>
+<script>{{timing}}</script></body></html>

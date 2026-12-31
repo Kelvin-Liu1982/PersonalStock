@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原油市场分析框架 · 总图与六张分图</title><style>/* 专题分析公共层。使用 data-topic 开启，行业仅需指定主题色和组件映射。 */
+[data-topic] {
+  --ui-font:"DengXian","Microsoft YaHei UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --ui-numbers:"Bahnschrift","Aptos","Helvetica Neue",Arial,sans-serif;
+  --ui-ink:#1c292e;
+  --ui-text:#405156;
+  --ui-muted:#647278;
+  --ui-rule:#e2e8e9;
+  --ui-paper:#fff;
+  --ui-subtle:#f6f8f8;
+  --ui-accent:#285b79;
+  --ui-tint:#eef5f8;
+  --ui-width:1320px;
+  --ui-pad:22px;
+  --ui-radius:5px;
+  --ui-title:28px;
+  --ui-section:19px;
+  --ui-small:12px;
+  --ui-gap:24px;
+  margin:0;
+  background:var(--ui-paper);
+  color:var(--ui-ink);
+  font:14px/1.7 var(--ui-font);
+  font-variant-numeric:tabular-nums;
+}
+[data-topic] :is(button,select,input,textarea) {font-family:inherit;font-variant-numeric:tabular-nums}
+[data-topic] :focus-visible {outline:2px solid var(--ui-accent);outline-offset:-2px}
+[data-topic] .ui-shell {box-sizing:border-box;width:100%;max-width:var(--ui-width);margin-inline:auto;padding-inline:var(--ui-pad)}
+[data-topic] .ui-bar {
+  display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;
+  min-height:48px;padding-block:9px;border-bottom:1px solid var(--ui-rule);
+  font:13px/1.6 var(--ui-font);color:var(--ui-muted);
+}
+.ui-bar .ui-path,.ui-bar .ui-tools {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.ui-bar .ui-tools {gap:20px}
+.ui-bar .ui-path i {font-style:normal;color:#acb8b8}
+.ui-bar .ui-path b {color:var(--ui-ink)}
+.ui-bar .ui-path svg {color:var(--ui-accent)}
+.ui-bar :is(a,button) {color:var(--ui-accent);text-decoration:none;font:inherit;padding:0}
+.ui-bar :is(a,button):hover {text-decoration:underline;text-underline-offset:4px}
+[data-topic] .ui-heading {
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;
+  padding:20px 0 16px;margin:0;border:0;
+}
+[data-topic] .ui-title {font-size:var(--ui-title);line-height:1.4;letter-spacing:.02em;font-weight:650;color:var(--ui-ink)}
+[data-topic] .ui-meta {font-size:var(--ui-small);color:var(--ui-muted)}
+[data-topic] .ui-strip {
+  display:grid;grid-template-columns:repeat(var(--ui-cols,6),minmax(0,1fr));gap:1px;
+  background:var(--ui-rule);border:solid var(--ui-rule);border-width:1px 0;
+  border-radius:0;margin:0;
+}
+.ui-strip > * {min-width:0;background:var(--ui-paper);padding:12px 16px}
+.ui-strip > a:hover {background:var(--ui-tint)}
+[data-topic] .ui-note {background:var(--ui-tint);border:0;border-left:3px solid var(--ui-accent);padding:14px 18px;color:var(--ui-ink);border-radius:0}
+[data-topic] .ui-chapter {font-size:var(--ui-section);font-weight:650;color:var(--ui-ink);line-height:1.5}
+[data-topic] .ui-tabs {display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.ui-tabs > :is(button,a) {white-space:nowrap;flex-shrink:0}
+@media(max-width:1100px){[data-topic] .ui-strip {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  [data-topic] {--ui-pad:14px;--ui-title:23px;--ui-section:17px;--ui-gap:18px}
+  [data-topic] .ui-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ui-strip > * {padding:10px}
+  [data-topic] .ui-bar {gap:5px;font-size:12px}
+  [data-topic] .ui-heading {padding:14px 0}
+  [data-topic] .ui-note {padding:12px}
+}
+
+/* 原油专题共用色板。涨跌、各维度和风险等级保留各自的语义色。 */
+[data-topic="oil"] {
+  --ui-accent:#215675;--ui-tint:#edf4f8;
+  --ink:var(--ui-ink);--line:var(--ui-rule);
+}
+*{box-sizing:border-box}
+
+/* 原油研究框架 · 总图、传导链和打印版 */
+.framework{--teal:var(--ui-accent);--muted:var(--ui-muted);--rule:#99a4b4;--sea:#eaf6f5}
+main,.bar{margin:auto}
+a{color:inherit;text-decoration:none}
+b,.fig,.idx{font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{margin:10px 0}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+button{color:var(--teal);font:inherit;font-size:13px;cursor:pointer;background:none;border:0;padding:6px 0}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:25px 0}
+.hero svg{position:absolute;bottom:7px;right:0;width:42%;max-width:405px;z-index:-1}
+.hero p{font-size:14px;color:var(--muted);max-width:60%}
+.fig{color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.12em}
+nav{position:sticky;top:0;z-index:5;background:white;box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line)}
+nav a{padding:15px 2px 13px;border-bottom:3px solid transparent;font-size:14px;font-weight:600;color:var(--muted)}
+nav a.current,nav a:hover{border-color:var(--teal);color:var(--teal)}
+nav b{font:12px ui-monospace,monospace;padding-right:6px;color:#668497}
+section{scroll-margin-top:74px;background:white;margin:24px 0;border-bottom:1px solid var(--line);padding:0 0 25px;--accent:var(--teal);--soft:var(--sea)}
+.top{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap;margin-bottom:16px}
+.top h2{font-size:var(--ui-section);line-height:1.4}
+.top .fig{color:var(--accent)}
+.top p{color:var(--muted);margin-left:auto;font-size:14px}
+.idx{font:600 13px ui-monospace,monospace;color:var(--teal)}
+.heads,.chain{display:grid;grid-template-columns:1fr 36px 1.12fr 36px 1.06fr;align-items:stretch}
+.heads{font-size:12px;font-weight:600;letter-spacing:.12em;color:#698094;padding-bottom:8px}
+.heads span:nth-child(2){grid-column:3}.heads span:nth-child(3){grid-column:5}
+.diagram{display:grid;gap:10px}
+.chain>div{display:flex;flex-direction:column;justify-content:center;padding:13px 16px;background:#f3f6f9;border-radius:8px;border:1px solid transparent}
+.chain>div:nth-of-type(2){background:white;border-color:var(--line)}
+.chain>div:last-child{background:var(--soft);color:var(--accent)}
+.chain strong{font-size:15px}
+.chain small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.arrow{align-self:center;display:block;width:24px;margin:auto;position:relative;height:1.5px;background:var(--rule)}
+.arrow:after{content:"";position:absolute;right:-1px;top:-3.5px;border:4px solid transparent;border-right:0;border-left:7px solid var(--rule)}
+.chain:hover>div:nth-of-type(2){border-color:var(--accent)}
+.note{margin-top:20px;padding-top:17px;border-top:1px solid var(--line);display:flex;gap:18px;align-items:baseline}
+.note b{color:var(--accent);white-space:nowrap}.note p{flex:1;font-size:14px}
+.note a{font-size:13px;white-space:nowrap;color:var(--teal)}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
+.node:hover,nav a:hover{text-decoration:none}
+footer{padding:8px 0 36px;color:var(--muted);font-size:13px;display:flex;gap:20px;justify-content:space-between}
+footer a{white-space:nowrap;color:var(--teal)}
+@media(max-width:920px){
+ .top p{margin-left:0;width:100%}.top{gap:6px 12px}
+ nav b{display:none}.hero p{max-width:64%}.hero svg{width:36%}
+ .heads,.chain{grid-template-columns:1fr 26px 1fr 26px 1fr}
+ .chain>div{padding:10px}.arrow{width:17px}
+}
+@media(max-width:740px){
+ .hero p{max-width:100%}.hero svg{display:none}
+ nav .bar{gap:0;flex-wrap:wrap;justify-content:flex-start}
+ nav a{width:25%;font-size:12px;text-align:center;padding:8px 0 5px}
+ section{scroll-margin-top:88px;margin:16px 0}
+ .heads{display:none}.diagram{gap:15px}.chain{display:flex;flex-direction:column}
+ .chain>div{padding:10px 12px}.chain strong{font-size:14px}
+ .arrow{transform:rotate(90deg);margin:8px auto;width:12px}
+ .note{flex-wrap:wrap;gap:7px}.note p{flex:0 0 100%}
+ footer{flex-wrap:wrap}
+}
+@page{size:A4 landscape;margin:12mm}
+.overview{display:grid;grid-template-columns:1fr .93fr 1fr;gap:6%;align-items:center}
+.stack{display:grid;gap:9px;position:relative}
+.node{position:relative;display:block;padding:12px 16px;background:#f6f8fa;border:1px solid #dfe5ea;border-radius:5px}
+.node h3{display:flex;align-items:center;gap:9px;font-size:16px}.node h3:after{content:'↗';margin-left:auto;font-weight:400;color:var(--muted)}
+.node p{font-size:13px;color:var(--muted);margin-top:3px}
+.node:hover{border-color:var(--teal);background:#eff7fc}.out .node{background:#f3faf8;border-color:#cfe6df}.out .node:hover{border-color:#167668}
+.out .idx{color:#126e63}.middle{background:var(--ui-tint);border-color:var(--teal);padding:22px 18px}.middle h3{color:#174a69;font-size:18px}
+.pair{margin-top:14px;padding-top:12px;border-top:1px solid #c0d8e6;font-size:13px}
+.stack:before,.stack:after,.stack .node:before,.middle:before,.middle:after{content:'';position:absolute;background:var(--rule)}
+.stack:before{width:1px;top:calc(12.5% - 3px);bottom:calc(12.5% - 3px);right:-10%}
+.stack .node:before,.stack:after{height:1px;top:50%;left:100%;width:calc(10% + 2px)}
+.stack:after{left:110%}.out:before{left:-10%}.out .node:after{content:"";position:absolute;right:100%;top:calc(50% - 4px);border:5px solid transparent;border-left:8px solid var(--rule);border-right:0}@media(max-width:740px){.out .node:after{display:none}}.out .node:before{left:auto;right:100%}.out:after{left:-20%}
+.middle:before,.middle:after{z-index:1;background:none;top:calc(50% - 4px);right:100%;border:5px solid transparent;border-left:8px solid var(--rule);border-right:0}
+.middle:after{left:calc(110.75% - 8px);right:auto}
+.cases{margin-top:21px}.cases button{border:1px solid var(--line);padding:5px 12px;margin:0 5px 6px 0;border-radius:5px}
+.cases button[aria-pressed=true]{background:var(--teal);color:white}.cases p{margin-top:5px;color:#244c60}
+.note p{color:var(--ui-text)}.chain>div{border-radius:5px}.note a{font-weight:600}
+@media(max-width:950px){.node{padding:10px}.node h3{font-size:14px}.middle .idx{display:none}.node p{font-size:12px}.hero svg{width:32%}}
+@media(max-width:740px){.overview{display:flex;flex-direction:column;align-items:stretch;gap:27px}.stack{grid-template-columns:1fr 1fr;gap:7px}.stack:before,.stack:after,.stack .node:before,.node h3:after{display:none}.middle:before,.middle:after{content:'↓';border:none;left:49%;right:auto;top:-26px;color:var(--teal)}.middle:after{top:100%}.middle .idx{display:inline}.ui-bar .ui-tools{gap:12px}.ui-tools button{display:none}.node h3{gap:4px}.node{padding:10px 8px}.hero{padding:17px 0}.hero p{max-width:100%}.top h2{font-size:17px}.cases button{padding:4px 7px}.pair{margin-top:6px;padding-top:6px}}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ section{break-inside:avoid}
+ section+section{break-before:page}
+ [data-topic] .ui-shell{padding:0}header,nav,footer,.cases button,.node h3:after{display:none!important}.hero{padding:0 0 16px}.hero svg{max-height:105px}section{border:0;margin:0;padding:8px 0}.chain>div{padding:12px}.note a{display:none}.cases{margin-top:12px}.top{margin-bottom:13px}.top p{width:auto}.node{padding:10px}.node h3{font-size:15px}}
+
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px;font-size:13px}
+.quick a,.note a{color:var(--teal)}.quick b{color:var(--muted)}
+.note{flex-wrap:wrap}.note p{min-width:240px}
+.out .node{background:#f8f7f2;border-color:#e6e2d4}.out .idx{color:#8c6024}
+.node:target,.chain:target>div{border-color:var(--accent)}
+.chain{scroll-margin-top:90px}
+@media(max-width:740px){.ui-tools{font-size:12px}.quick{gap:5px 12px}.note p{min-width:0}.node h3{font-size:13px}}
+@media print{.quick{display:none}.cases p{margin:0}}
+</style></head>
+<body id="top" data-topic="oil" class="framework"><header><div class="ui-bar ui-shell"><div class="ui-path"><svg width="18" height="21" viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M12 1C9 6 2 13 2 17a10 10 0 0 0 20 0C22 13 15 6 12 1Z"/><path stroke="white" fill="none" stroke-width="2" stroke-linecap="round" d="M6 17q0 5 5 6"/></svg><a href="../../../index.html">投研工作台</a><i>/</i>专题分析<i>/</i><b>原油</b></div><div class="ui-tools"><a href="crude_oil_dashboard.html">市场看板 ↗</a><a href="oil_data_inventory.html">数据目录 ↗</a><button onclick="window.print()">打印 / 保存 PDF</button></div></div></header>
+<div class="ui-shell"><div class="hero"><div class="fig">原油市场研究　/　总图与六张分图</div><h1 class="ui-title">原油市场分析框架</h1><p>从供应和消费判断原油余缺，用库存与布伦特期限结构验证，再跟踪油价如何影响企业利润和现金流。</p><svg viewBox="0 0 470 172" role="img" aria-label="海上钻井平台与运油船"><circle cx="344" cy="57" r="37" fill="#f6e3bf"/><path fill="#e4f1f6" d="M0 137Q65 119 167 137T345 133T470 132V172H0Z"/><g stroke="#356784" stroke-width="2" fill="none" stroke-linejoin="round"><path d="M59 144h184M96 145l7-45h16l6 45M181 145l7-45h16l6 45M101 111l21 24m-24 0 21-24m68 0 21 24m-24 0 21-24M84 100H222V90H84ZM129 90l20-77h12l19 77M137 61l36 0-30-23h23l-20 23 31 24h-46l34-24M113 90V68H91v22M197 89V49l49 22-49-13m43 13v15M87 67h30"/><path fill="#c6dde8" d="M255 113h191l-19 23H276Z"/><path d="M276 113V88h29v25m-31-25h33m-18-1V75m-8 21h17M317 113v-8h92v8m-66 0v-8m35 0v-8M40 153q32-7 78 0t78 0 78 0 78 0 78 0" /></g></svg></div></div>
+<nav aria-label="框架目录"><div class="bar ui-shell"><a href="#overview" class="current">研究总览</a><a href="#m1"><b>01</b>供给</a><a href="#m2"><b>02</b>需求</a><a href="#m3"><b>03</b>地缘突发</a><a href="#m4"><b>04</b>宏观金融</a><a href="#m5"><b>05</b>库存定价</a><a href="#m6"><b>06</b>情景与公司</a></div></nav>
+<main class="ui-shell" id="atlas"><section id="overview"><div class="top"><span class="fig">总图</span><h2>从供需变化到油价与企业盈利</h2><p>点击节点查看分图　·　箭头表示研究顺序</p></div><div class="overview"><div class="stack"><a class="node" href="#m1"><h3><span class="idx">01</span>供给与产能</h3><p>实际产量和出口能否满足交付？</p></a><a class="node" href="#m2"><h3><span class="idx">02</span>需求与炼化</h3><p>终端消耗增加，还是炼厂在补库？</p></a><a class="node" href="#m3"><h3><span class="idx">03</span>地缘与突发事件</h3><p>供应损失有多少，能否及时替代？</p></a><a class="node" href="#m4"><h3><span class="idx">04</span>宏观与金融</h3><p>美元、利率和持仓如何影响定价？</p></a></div><a class="node middle" href="#m5"><h3><span class="idx">05</span>库存与布伦特油价</h3><p>实物供需与市场定价相互验证</p><div class="pair">数量　供需余缺与商业库存<br>时间　近月减约12个月远月价格<br>地区　Brent 与 WTI 价差</div><div class="pair">若库存下降、近月升水扩大，再核实短缺的地区、规模与持续时间。</div></a><div class="stack out"><a class="node" href="#m6A"><h3><span class="idx">06A</span>市场情景</h3><p>哪些证据会改变原来的判断？</p></a><a class="node" href="#m6B"><h3><span class="idx">06B</span>上游油气</h3><p>实现油价与权益销量怎样影响收入？</p></a><a class="node" href="#m6C"><h3><span class="idx">06C</span>综合油企</h3><p>炼化与销售能抵消多少上游波动？</p></a><a class="node" href="#m6D"><h3><span class="idx">06D</span>航运用油</h3><p>燃油成本能否向客户转移？</p></a></div></div><div class="cases"><b>情景推演　</b><button aria-pressed="true">供应收缩</button><button aria-pressed="false">需求走弱</button><button aria-pressed="false">航道受阻</button><button aria-pressed="false">金融扰动</button><p aria-live="polite">先看实际出口是否减少，再核对商业库存和近月升水。若替代货源补足缺口，缩短预计影响期。</p></div></section><section id="m1" style="--accent:#265790;--soft:#eef4fb"><div class="top"><span class="fig">分图 01</span><h2>从产量承诺到实际到货</h2><p>减产能否转化为买家可获得的原油减少？</p></div><div class="heads"><span>供给变量</span><span>核算方法</span><span>判断依据</span></div><div class="diagram"><div class="chain" id="m1A"><div><strong>产量政策</strong><small>OPEC+目标、配额调整与补偿性减产</small></div><span class="arrow" aria-hidden="true"></span><div><strong>按同一基准比较实际产量</strong><small>区分名义目标、实际减量和执行时间</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断有效减产</strong><small>本就低于配额的成员下调目标，实物供给可能不变</small></div></div><div class="chain" id="m1B"><div><strong>短期缓冲</strong><small>有效剩余产能、战略储备与商业库存</small></div><span class="arrow" aria-hidden="true"></span><div><strong>按可交付时间核对替代来源</strong><small>考虑油种、装运能力与运输距离</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断缺口持续性</strong><small>名义闲置产能未必能在所需地区及时交货</small></div></div><div class="chain" id="m1C"><div><strong>非OPEC供应</strong><small>美国原油产量、钻机数与全球钻井活动</small></div><span class="arrow" aria-hidden="true"></span><div><strong>从投资追踪到投产</strong><small>核对新井效率、老井递减和项目进度</small></div><span class="arrow" aria-hidden="true"></span><div><strong>区分当前与远期供给</strong><small>钻机增加反映后续产能，不能直接加到本月产量</small></div></div><div class="chain" id="m1D"><div><strong>出口与流向</strong><small>生产国炼厂加工、自用、出口与库存</small></div><span class="arrow" aria-hidden="true"></span><div><strong>核对出口装船和进口到港</strong><small>识别本国消耗增加、库存调节或运输延迟</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断市场可得量</strong><small>产量稳定时，出口下滑也可能推高近月价格</small></div></div></div><div class="note"><b>解读要点</b><p>只合并定义一致的供应项目。若全球总量已经覆盖成员国产量，不再叠加OPEC分项。月度实绩与预测分别记录。</p><a href="crude_oil_dashboard.html#supply">供给侧 →</a></div></section>
+<section id="m2" style="--accent:#236b50;--soft:#edf7f1"><div class="top"><span class="fig">分图 02</span><h2>从终端消费倒推炼厂采购</h2><p>进口增加是补库、加工增加，还是终端需求增长？</p></div><div class="heads"><span>需求环节</span><span>交叉核对</span><span>判断依据</span></div><div class="diagram"><div class="chain" id="m2A"><div><strong>交通与工业活动</strong><small>汽油、柴油、航煤表观消费与制造业景气</small></div><span class="arrow" aria-hidden="true"></span><div><strong>比较四周均值和历年同期</strong><small>区分出行旺季、节假日、工业景气与基数变化</small></div><span class="arrow" aria-hidden="true"></span><div><strong>识别需求强度</strong><small>单周产品供应量波动需结合成品油库存核实</small></div></div><div class="chain" id="m2B"><div><strong>炼厂采购</strong><small>原油加工量、开工率、检修与成品油价差</small></div><span class="arrow" aria-hidden="true"></span><div><strong>比较原油投入和产品出货</strong><small>先统一桶、加仑和计价周期，再分析利润变化</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断采购动力</strong><small>零售汽油折桶价减WTI仅作价差代理，含税费与流通成本</small></div></div><div class="chain" id="m2C"><div><strong>中国进口与加工</strong><small>原油进口、国内产量与炼厂加工量</small></div><span class="arrow" aria-hidden="true"></span><div><strong>调整月度天数，比较日均值</strong><small>补充出口、库存和统计差异后再做平衡</small></div><span class="arrow" aria-hidden="true"></span><div><strong>识别补库与消耗</strong><small>进口上升、加工偏弱时，优先排查补库和到港错位</small></div></div><div class="chain" id="m2D"><div><strong>全球需求预期</strong><small>IEA、OPEC与EIA各期预测</small></div><span class="arrow" aria-hidden="true"></span><div><strong>同一机构、同一目标年比较修订</strong><small>区分绝对需求、同比增量与预测上修</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断预期变化</strong><small>机构定义不同，先列出口径差异再解释分歧</small></div></div></div><div class="note"><b>解读要点</b><p>美国周度数据提供高频线索，中国月度进口与加工用于区域对照。两个区域的不同指标不能直接相减来推算全球供需差额。</p><a href="crude_oil_dashboard.html#demand">需求侧 →</a></div></section>
+<section id="m3" style="--accent:#994837;--soft:#fdf3ed"><div class="top"><span class="fig">分图 03</span><h2>把风险事件换算为受影响的供应量</h2><p>事件改变了产量、到货时间，还是市场情绪？</p></div><div class="heads"><span>冲击类型</span><span>传导路径</span><span>后续验证</span></div><div class="diagram"><div class="chain" id="m3A"><div><strong>冲突与制裁</strong><small>受影响产区、出口限制、制裁生效日</small></div><span class="arrow" aria-hidden="true"></span><div><strong>从暴露量扣除替代供应</strong><small>区分永久损失、暂时停产和贸易改道</small></div><span class="arrow" aria-hidden="true"></span><div><strong>核实净中断</strong><small>买家变化但总装船量稳定时，重点看地区价差</small></div></div><div class="chain" id="m3B"><div><strong>航道与物流</strong><small>关键海峡、绕行里程、保险和运费</small></div><span class="arrow" aria-hidden="true"></span><div><strong>拆分运力占用和原油损失</strong><small>比较装船、在途和到港时间</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断交付延迟</strong><small>在途增加可使消费地短期偏紧，全球产量未必下降</small></div></div><div class="chain" id="m3C"><div><strong>天气与设备故障</strong><small>海上平台、港口与炼厂停运</small></div><span class="arrow" aria-hidden="true"></span><div><strong>先定位受损环节</strong><small>上游停产减少供给，炼厂停工减少原油采购</small></div><span class="arrow" aria-hidden="true"></span><div><strong>检查方向是否相反</strong><small>炼厂停工可使当地原油累库、汽油供应趋紧</small></div></div><div class="chain" id="m3D"><div><strong>事件后的市场反应</strong><small>风险指数、Brent跳变、波动率</small></div><span class="arrow" aria-hidden="true"></span><div><strong>按事件前后相同窗口比较</strong><small>对照近远月价差、库存和恢复进度</small></div><span class="arrow" aria-hidden="true"></span><div><strong>识别风险溢价消退</strong><small>若运输恢复、近月溢价回落，则下调持续短缺假设</small></div></div></div><div class="note"><b>解读要点</b><p>事件强度、受影响的桶数和持续天数要分开记录。运费、保险费和原油价格可能反映同一事件，避免重复计入风险。</p><a href="crude_oil_dashboard.html#geo">地缘政治 →</a><a href="crude_oil_dashboard.html#other">其他突发 →</a></div></section>
+<section id="m4" style="--accent:#755120;--soft:#fcf5e9"><div class="top"><span class="fig">分图 04</span><h2>区分实物紧张与金融市场重定价</h2><p>美元、利率和资金变化能解释多少油价波动？</p></div><div class="heads"><span>宏观变量</span><span>分析方法</span><span>验证信号</span></div><div class="diagram"><div class="chain" id="m4A"><div><strong>美元与汇率</strong><small>美元指数、人民币兑美元汇率</small></div><span class="arrow" aria-hidden="true"></span><div><strong>区分美元标价和本币成本</strong><small>人民币每桶基准价＝美元每桶价格 × 每美元人民币数</small></div><span class="arrow" aria-hidden="true"></span><div><strong>核算进口成本</strong><small>美元油价回落可能被本币贬值抵消，另计运费和升贴水</small></div></div><div class="chain" id="m4B"><div><strong>利率与增长</strong><small>美国长短端利率、期限利差、PMI</small></div><span class="arrow" aria-hidden="true"></span><div><strong>先区分紧缩、增长改善和避险</strong><small>对照美元方向、全球需求预期及实际库存</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断利率变化的含义</strong><small>增长走强时，利率与油价可能同时上升</small></div></div><div class="chain" id="m4C"><div><strong>风险偏好与持仓</strong><small>波动率、投机净持仓与市场情绪</small></div><span class="arrow" aria-hidden="true"></span><div><strong>比较持仓变化与价格变化</strong><small>使用公开发布日对齐周度持仓，检查拥挤交易</small></div><span class="arrow" aria-hidden="true"></span><div><strong>识别短期放大作用</strong><small>价格急涨但实物指标未跟随，保留仓位调整的解释</small></div></div><div class="chain" id="m4D"><div><strong>关联性检验</strong><small>Brent回报与候选驱动变化</small></div><span class="arrow" aria-hidden="true"></span><div><strong>对比同步、领先与滚动相关</strong><small>按共同样本比较，检查极端月份与不同窗口</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断信息是否稳定</strong><small>只在个别阶段成立的关系，不用于长期机械外推</small></div></div></div><div class="note"><b>解读要点</b><p>先用同频变化量，再看分阶段结果。若使用中国10年期国债解释国际油价，应先控制美元、海外利率与全球供需。</p><a href="crude_oil_dashboard.html#macro">宏观金融 →</a><a href="crude_oil_dashboard.html#corr">关联性 →</a></div></section>
+<section id="m5" style="--accent:#215675;--soft:#edf4f8"><div class="top"><span class="fig">分图 05</span><h2>用库存与期限结构交叉验证油价</h2><p>实物市场与期货价格是否指向同一方向？</p></div><div class="heads"><span>观察对象</span><span>计算与对照</span><span>判断依据</span></div><div class="diagram"><div class="chain" id="m5A"><div><strong>供需平衡</strong><small>同一地区、同一油品、同一时间窗</small></div><span class="arrow" aria-hidden="true"></span><div><strong>供应减消耗，对照库存变化</strong><small>日均流量差乘区间天数，转换为库存量变化</small></div><span class="arrow" aria-hidden="true"></span><div><strong>判断缺口大小</strong><small>若日均短缺50万桶持续30天，理论去库1500万桶</small></div></div><div class="chain" id="m5B"><div><strong>库存位置</strong><small>美国商业原油、库欣、OECD商业库存</small></div><span class="arrow" aria-hidden="true"></span><div><strong>比较同季历史区间、近期变化与绝对水平</strong><small>战略储备另列，库欣库存不能再加到全美总量上</small></div><span class="arrow" aria-hidden="true"></span><div><strong>核查区域代表性</strong><small>美国去库而OECD累库，先解释区域差异和采样时点</small></div></div><div class="chain" id="m5C"><div><strong>Brent期限结构</strong><small>近月连续合约与约12个月远月合约</small></div><span class="arrow" aria-hidden="true"></span><div><strong>近月价格 − 远月价格</strong><small>正值表示近月升水，负值表示远月升水</small></div><span class="arrow" aria-hidden="true"></span><div><strong>识别即时紧张</strong><small>持续去库叠加近月升水扩大，更支持近期供应紧张</small></div></div><div class="chain" id="m5D"><div><strong>基准油价与地区差</strong><small>Brent、WTI及同口径价差</small></div><span class="arrow" aria-hidden="true"></span><div><strong>区分价格方向与相对价格</strong><small>核对现货、期货、换月日及区域物流</small></div><span class="arrow" aria-hidden="true"></span><div><strong>定位冲击来源</strong><small>Brent相对WTI走强时，核对海运风险与美国库存</small></div></div></div><div class="note"><b>解读要点</b><p>期限价差会受库存持有成本、便利收益与换月影响。风险评分用于拆解压力来源，不能直接转换为油价涨幅或目标价。</p><a href="crude_oil_dashboard.html#overview">市场总览 →</a><a href="crude_oil_dashboard.html#geo">期限结构 →</a></div></section>
+<section id="m6" style="--accent:#58518e;--soft:#f2f1fb"><div class="top"><span class="fig">分图 06</span><h2>从油价情景落到企业现金流</h2><p>油价每桶变动10美元，利润在哪个环节发生变化？</p></div><div class="heads"><span>研究对象</span><span>敏感性分析</span><span>财报核验</span></div><div class="diagram"><div class="chain" id="m6A"><div><strong>市场情景</strong><small>供应收缩、需求走弱、库存回补</small></div><span class="arrow" aria-hidden="true"></span><div><strong>固定预测期限，分别设定价格和销量</strong><small>对照机构预测版本，列出触发与撤销条件</small></div><span class="arrow" aria-hidden="true"></span><div><strong>按期复核</strong><small>比较同一目标期的预测变化与实际偏差，保留分歧</small></div></div><div class="chain" id="m6B"><div><strong>上游生产｜中国海油</strong><small>原油实现价、权益销量、桶油成本</small></div><span class="arrow" aria-hidden="true"></span><div><strong>估算油价带来的收入差额</strong><small>实现价每桶升10美元、销量100万桶，收入多1000万美元</small></div><span class="arrow" aria-hidden="true"></span><div><strong>从收入走到现金流</strong><small>再扣税费、成本和资本开支，核查汇率、套保与分红</small></div></div><div class="chain" id="m6C"><div><strong>综合油企｜中国石油</strong><small>勘探生产、炼化、销售和天然气</small></div><span class="arrow" aria-hidden="true"></span><div><strong>分开上游增收与炼厂原料涨价</strong><small>观察产品提价节奏、库存损益和内部交易抵销</small></div><span class="arrow" aria-hidden="true"></span><div><strong>核对分部利润</strong><small>油价上涨不保证合并利润同比例增加</small></div></div><div class="chain" id="m6D"><div><strong>航运用油｜中远海控</strong><small>船用燃料价格、耗油量与燃油附加费</small></div><span class="arrow" aria-hidden="true"></span><div><strong>增量成本约为单价变化乘消耗量</strong><small>核实客户分担比例、调价时滞和航线变化</small></div><span class="arrow" aria-hidden="true"></span><div><strong>核查单位运输成本</strong><small>燃油成本与运价可能同向变化，分别测算净影响</small></div></div></div><div class="note"><b>解读要点</b><p>图中数字仅为单位换算示例。把情景应用到公司前，需补齐报告期销量、实际售价、成本和税费数据，不能直接代入Brent现货涨跌幅。</p><a href="crude_oil_dashboard.html#outlook">未来展望 →</a></div><div class="quick"><b>公司研究</b><a href="../../../companies/cnooc-analysis/output/index.html">中国海油 ↗</a><a href="../../../company.html?code=601857.SH">中国石油 ↗</a><a href="../../../companies/cosco-shipping/output/cosco-dashboard.html">中远海控 ↗</a></div></section>
+</main><footer class="bar ui-shell"><p>本页展示研究方法。实际数据、各指标截止日期及更新状态，以市场看板和数据目录为准。</p><a href="#top">返回顶部 ↑</a></footer>
+<script>
+const cases=["先看实际出口是否减少，再核对商业库存和近月升水。若替代货源补足缺口，缩短预计影响期。", "成品油出货放缓 → 产品库存上升 → 炼厂降低加工量。若原油仍在去库，优先排查进口下降或供应中断。", "装船稳定、到港延后 → 航程与运费上升 → 消费地暂时去库。复航后检查到货是否回补，避免把延迟当成永久损失。", "美元和持仓快速变化、油价跳升 → 对照库存与期限结构。若近月溢价没有扩大，暂不认定实物短缺。"],buttons=document.querySelectorAll('.cases button');
+buttons.forEach((btn,i)=>btn.onclick=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));document.querySelector('.cases p').textContent=cases[i]});
+const atlas=document.getElementById('atlas'),menu=document.querySelector('nav .bar');
+const sections=[...atlas.querySelectorAll('section')],links=[...menu.children];
+function mark(){
+ const current=window.innerHeight+scrollY>=document.documentElement.scrollHeight-2?6:Math.max(0,sections.filter(s=>s.getBoundingClientRect().top<120).length-1);
+ links.forEach((a,i)=>{a.classList.toggle('current',i===current);if(i===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',mark,{passive:true});window.addEventListener('load',mark);
+</script><!--research-nav--><script defer src="../../../registry/catalog.js"></script><script defer src="../../../common/research-nav.js" data-page="topics/oil-analysis/output/framework.html"></script><!--/research-nav-->
+</body></html>

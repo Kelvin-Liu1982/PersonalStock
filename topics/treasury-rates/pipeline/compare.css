@@ -1,0 +1,3 @@
+[data-basis=avg] .endOnly,[data-basis=end] .avgOnly{display:none}
+.rate-panel{padding:16px 0;color:#245961;font-size:14px}
+.rate-panel summary{cursor:pointer;font-weight:600;margin-top:10px}

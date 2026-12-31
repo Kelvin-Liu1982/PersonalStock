@@ -1,0 +1,6 @@
+/* 国债与红利研究。显著性、热图与置信区间沿用原图的色义。 */
+[data-topic="rates"] {
+  --ui-accent:#675984;
+  --ui-tint:#f3f1f8;
+}
+* {box-sizing:border-box}

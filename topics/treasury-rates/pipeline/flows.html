@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>债券供需与10年期国债收益率</title>
+{{styles}}</head><body data-topic="rates"><main class="ui-shell">
+{{bar}}
+<div class="ui-heading"><h1 class="ui-title">国债利率研究 <span>债券供需与传导时滞</span></h1><small>中国10年期国债　/　截至 DATE</small></div>
+<nav><div class="reports ui-tabs">{{links}}</div><div class="chapters ui-tabs"><a href="#scores">增量检验</a><a href="#lags">时滞</a><a href="#ledger">月度供需</a><a href="#method">方法</a></div></nav>
+<div class="tools"><label>样本 <select id="period"><option>净发行短样本</option><option>托管长样本</option></select></label><label>利率 <select id="basis"><option>月均</option><option>月末</option></select></label><label>曲线 <select id="curve"><option>含2年期</option><option>不含2年期</option></select></label><label>训练上限 <select id="win"><option value="120">120个月</option><option value="60">60个月</option></select></label></div>
+<div class="ui-note" id="summary"></div><div class="ui-strip row" id="cards"></div>
+<section id="scores"><h2 class="ui-chapter"><span>01</span>细分后，哪些变量提供额外信息？</h2>
+<p id="scope"></p><article id="delta"></article>
+<small>每行均在政策与信用利差基准上重新训练。增量及区间用百分点，RMSE 用 BP。去最佳月列剔除平方误差改善最大的一个评估月，不重训。短样本的滞后组另设同起点基准，不能跨组直接相减。</small>
+<details open><summary>换用其他利率口径与训练窗口</summary><article id="sensitivity"></article></details>
+<details><summary>逐月查看拟合与残差</summary><label>方案 <select id="case"></select></label><article id="errors"></article></details>
+</section>
+<section id="lags"><h2 class="ui-chapter"><span>02</span>供需变化后，第几个月的收益率变动最明显？</h2>
+<p>每行单独估计。供给或持仓月增量多 1,000 亿元时，对应第 h 个月的10年期收益率单月变化，单位 BP。橙色为上行，青色为下行。★ 表示同组多重检验校正后 p 小于 0.05。</p>
+<article id="heat"></article><label>逐期区间 <select id="metric"></select></label><article id="interval"></article><small>可点选热图行。时滞回归用全样本，切换训练上限仅影响上方滚动检验。单个峰值可能源自同时定价或共同冲击。</small>
+</section>
+<section id="ledger"><h2 class="ui-chapter"><span>03</span>每月发行、偿还与机构配置</h2>
+<label>月报 <select id="month"></select></label><small>　单位为亿元，负值表示净偿还或减持。此处展示原始月报，不随模型切换。</small>
+<article id="issuance"></article><article id="holding"></article><small>机构首列为中债登记的全部券种持仓变化，分列只列五类，未覆盖全部投资者。托管增量与发行减本金偿还可能有登记时间和口径差异。空白用横线表示。</small>
+</section>
+<section id="method"><h2 class="ui-chapter"><span>04</span>口径与复核</h2>
+<p>来源为中央结算公司<a href="https://www.chinabond.com.cn/zzsj/zzsj_tjsj/tjsj_tjyb/">统计月报</a>和<a href="https://yield.chinabond.com.cn/cbweb-mn/indices/single_index_query">中债指数</a>。短样本自2021年4月起，供给用当月发行减本金兑付，需求用银行间五类机构托管面额变化。2021年3月首次提供分券种持有者结构，次月起能计算增持。长样本自2017年1月起，用托管面额变化近似净供给，国债含电子式储蓄国债。非法人产品自2017年10月起单独估计，不计入长样本滚动模型。</p>
+<p>久期加权按国债、地方债各自的净供给乘上月末对应总指数平均市值法久期再除以10，近似为10年久期等值，未使用单券发行久期。超长期特别国债包含在国债中。非法人产品包含多类资管产品，无法单独识别公募基金和银行理财。托管增量同时反映发行、到期、转托管等因素。</p>
+<p>基准沿用<a href="drivers.html#extension">政策与利差模型</a>，含资金、增长信用、物价、海外利率、逆回购和AAA利差，可切换2年期。原粗供需使用社融政府债融资及其他存款性公司对政府债权增量。长、短样本最少训练60、36个月，滚动岭回归惩罚为10。解释度为1减残差平方和与历史训练均值误差平方和之比。增量区间按6个月循环分块配对重抽2,000次，未校正方案筛选。</p>
+<p>时滞回归控制结果月基准变量、上月10年期收益率变动和日历月份，按可用月份估计。Newey–West 带宽取4与 h+1 的较大值，95%区间用正态近似。每个样本、口径、曲线设定内对全部指标和月份做 BH 校正。采用事后公布数据，不能解释为实时预测或因果效应。</p>
+<button id="save0">月度供需 CSV</button> <button id="save1">时滞 CSV</button> <button id="save2">增量 CSV</button> <button id="save3">逐月回测 CSV</button> <a href="rates.sqlite">统一数据库</a>
+</section></main>
+<script>
+const [data,lag,tests,historyRows,bonds,banks]=FLOWDATA;
+{{tables}}{{helpers}}
+const opts=(id,a)=>el(id).replaceChildren(...a.map(k=>new Option(k,k)));
+function ledger(){
+ const r=data.find(x=>x.月份===val('month'));
+ table('issuance',['券种','发行','偿还本金','净发行','托管增量','上月久期（年）'],bonds.map(k=>[k,...['发行','偿还','净发行','','上月久期'].map(s=>fmt(r[k+s]))]));
+ table('holding',['机构','全部券种增持',...bonds],banks.map(k=>[k,sign(r[k]),...bonds.map(b=>sign(r[k+'持有'+b]))]));
+}
+const match=x=>x.口径===val('basis')&&x.模型===val('curve')&&x.样本组===val('period');
+function errors(){table('errors',['月份','实际 BP','拟合 BP','基准残差','方案残差'],historyRows.filter(x=>match(x)&&x.窗口===+val('win')&&x.方案===val('case')).reverse().map(x=>[x.月份,...[x.变动,x.拟合,x.基准残差,x.残差].map(sign)]))}
+function detail(){
+ const n=val('metric');
+ table('interval',['滞后月','样本','系数 BP','95%下界','95%上界','校正p'],lag.filter(x=>match(x)&&x.指标===n).map(x=>[x.时滞,x.期数,sign(x.系数),sign(x.下界),sign(x.上界),fmt(x.校正p,4)]));
+ el('heat').querySelectorAll('tbody tr').forEach(tr=>tr.classList.toggle('picked',tr.cells[0].textContent===n))
+}
+function render(){
+ const short=val('period')==='净发行短样本',cases=tests.filter(x=>match(x)&&x.窗口===+val('win')),focus=short?'各机构国债增持':'细分供需当月',r=cases.find(x=>x.方案===focus),all=tests.filter(x=>x.样本组===val('period')&&x.方案===focus);
+ el('summary').textContent=focus+'　·　'+r.首月+' 至 '+r.末月+'，共 '+r.期数+' 个月。8种设定中有 '+all.filter(x=>x.增量>0).length+' 种改善。去掉改善最大的 '+r.最佳月+' 后，增量为 '+sign(r.去最佳月增量)+' 个百分点。'+(r.下界<=0&&r.上界>=0?'当前增量的95%区间跨零。':'');
+ el('cards').innerHTML=[['基准解释度',fmt(r.基准)+'%'],[focus,fmt(r.解释度)+'%'],['变化 · 百分点',sign(r.增量)],['误差缩小月份',r.改善月数+' / '+r.期数]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ el('scope').textContent=short?'净发行覆盖五类债券。分机构需求采用各机构在中债的全部券种增持，另列仅使用国债增持的结果。':'长样本用五类托管增量近似净供给，机构侧采用银行、保险、证券和境外四类的全部券种增持。';
+ table('delta',['方案','评估月数','解释度','增量','增量95%区间','去最佳月','RMSE'],cases.map(x=>[x.方案,x.期数,fmt(x.解释度)+'%',x.方案.includes('基准')?'—':'<span class="'+(x.增量>0?'up':'down')+'">'+sign(x.增量)+'</span>',fmt(x.下界)+' 至 '+fmt(x.上界),sign(x.去最佳月增量),fmt(x.RMSE)]));
+ table('sensitivity',['口径','短端控制','窗口','基准',focus,'增量','增量95%区间'],all.map(x=>[x.口径,x.模型,x.窗口,fmt(x.基准)+'%',fmt(x.解释度)+'%',sign(x.增量),fmt(x.下界)+' 至 '+fmt(x.上界)]));
+ opts('case',cases.map(x=>x.方案));el('case').value=focus;errors();
+ const a=lag.filter(match),names=[...new Set(a.map(x=>x.指标))],prev=val('metric');
+ opts('metric',names);if(names.includes(prev))el('metric').value=prev;
+ table('heat',['指标 · 月增量','当月','1个月','2个月','3个月','4个月','5个月','6个月'],names.map(k=>[k,...a.filter(x=>x.指标===k).map(x=>sign(x.系数)+(x.校正p<.05?' ★':''))]));
+ el('heat').querySelectorAll('tbody tr').forEach((tr,i)=>{tr.onclick=()=>{el('metric').value=names[i];detail()};a.filter(x=>x.指标===names[i]).forEach((x,j)=>tr.cells[j+1].style.background='rgba('+(x.系数>0?'201,116,37':'0,138,120')+','+Math.min(.46,.48*Math.abs(x.系数)/3)+')')});detail()
+}
+if(new URLSearchParams(location.search).get('basis')==='end')el('basis').value='月末';
+opts('month',data.map(x=>x.月份).reverse());el('month').onchange=ledger;
+for(let id of ['period','basis','curve','win'])el(id).onchange=render;
+el('metric').onchange=detail;el('case').onchange=errors;ledger();render();
+[data,lag,tests,historyRows].forEach((rows,index)=>{
+  const button=el('save'+index);
+  button.onclick=()=>save(rows,button.textContent);
+});
+</script></body></html>

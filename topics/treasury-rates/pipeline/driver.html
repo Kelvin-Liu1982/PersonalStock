@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>利率驱动归因 · 国债利率研究</title>
+{{styles}}</head><body data-topic="rates"><main class="ui-shell">
+{{bar}}
+<div class="ui-heading"><h1 class="ui-title">国债利率研究 <span>利率驱动归因</span></h1><small>中国10年期国债　/　截至 DATE</small></div>
+<nav><div class="reports ui-tabs">{{links}}</div><div class="chapters ui-tabs"><a href="#extension">增量检验</a><a href="#modules">三项指标</a><a href="#original">原模型</a><a href="#compare">敏感性</a><a href="#history">历史</a><a href="#method">方法</a></div></nav>
+<div class="controls"><label>观察月 <select id="month"></select></label><label>利率 <select id="basis"><option>月均</option><option>月末</option></select></label><label>曲线因素 <select id="model"><option>不含2年期</option><option>含2年期</option></select></label><label>训练上限 <select id="windowSize"><option value="120">120个月</option><option value="60">60个月</option></select></label><button id="recent">回到最新月</button></div>
+EXTHTML
+<div id="tiles" class="row ui-strip"></div><div aria-live="polite" class="ui-note" id="message"></div>
+<div class="split" id="breakdown"><section><h2 class="ui-chapter"><span>01</span>收益率变动分解 · BP</h2><div id="bars"></div><small>青色向左表示下拉，棕色向右表示上推。各项含历史均值与残差，加总等于实际变化，显示值有舍入误差。</small>
+</section><section><h2 class="ui-chapter"><span>02</span>逐项核对</h2><article id="factors"></article><small>输入为月变化，贷款用当月同比多增额。系数表示历史一个标准差对应的BP数。分项贡献＝标准化输入 × 系数。</small></section></div>
+<section id="compare"><h2 class="ui-chapter"><span>03</span>同一个月，换口径后结论是否稳定？</h2><article id="variants"></article><p id="check" class="tag"></p>
+<small>短端与长端同时受到政策和预期影响。加入2年期可以解释曲线联动，但较高的解释度并不能证明短端是长端变化的原因。对照项均按BP展示。</small>
+</section>
+<section id="history"><h2 class="ui-chapter"><span>04</span>实际变化与拟合变化</h2><div id="performance"></div>
+<article id="trail"></article><small>紫线为实际月变化，青线为模型拟合值。图中显示截至所选月份最近36期，点选任一月份可回看分解。</small>
+<article id="records"></article><button id="csv">导出全部月度归因</button><button id="raw">导出因子明细</button><a href="rates.sqlite">下载统一数据库</a></section>
+<section id="method"><h2 class="ui-chapter"><span>05</span>归因方法与边界</h2>
+<p>以10年期收益率月变化为被解释变量，正值表示上行。每个月只用之前最多60或120个月估计岭回归，至少需要60个完整样本。训练样本内先减均值、除以样本标准差，最小化残差平方和加10倍系数平方和，截距不惩罚。未使用当期结果训练，输入包含事后发布的当月数据，不能作为事前预测。</p>
+<p>资金面采用1周和3个月Shibor。增长与信用采用制造业PMI、M2同比的月变化及新增贷款同比多增。物价采用CPI、PPI同比的月变化，海外采用美债10年期利率变化。可选加入中国2年期。月均与月末切换作用于中美国债及Shibor，宏观数据按统计月对齐。因子可能相关，贡献会随窗口与变量选择重新分配。</p>
+<p>最大分组按绝对贡献选取，不含历史均值和残差。若残差绝对值达到或超过最大分组，提示未解释部分较大。30年减10年利差只作旁证，未用于回归。原模型未纳入政府债净融资、机构配置及预期通胀，不能把残差等同于期限溢价。Shibor反映银行报价，逆回购利率在扩展模型中单列。</p>
+<p>历史比较以此前训练期平均变动为参照，滚动解释度＝1−残差平方和 ÷ 相对历史均值的偏差平方和。负数说明该模型在这些月份弱于均值基准。各期参数独立估计，未使用原始发布时点的数据版本。</p>
+</section>
+<section id="sources"><h2 class="ui-chapter">数据覆盖与来源</h2><p>采用各必需序列均已覆盖的完整月份。月度信贷、物价、指数与行业估值按各自披露进度列示。<a href="https://data.eastmoney.com/cjsj/zmgzsyl.html">国债</a> · <a href="https://data.eastmoney.com/shibor/shibor.aspx">Shibor</a> · <a href="https://data.eastmoney.com/cjsj/">宏观</a> · <a href="https://data.bis.org/topics/CBPOL">BIS</a>。BIS中国一年期参考序列在2019年8月切换为1年期LPR，仅供观察。</p><article id="coverage"></article><p>WARNINGS</p></section></main>
+<script>
+const [rows,parts,obs,coverage]=PAYLOAD;
+{{tables}}{{helpers}}
+const months=[...new Set(rows.map(x=>x.月份))].sort().reverse(),args=new URLSearchParams(location.search);
+el('month').innerHTML=months.map(m=>'<option>'+m+'</option>').join('');
+if(months.includes(args.get('month')))el('month').value=args.get('month');
+if(args.get('basis')==='end')el('basis').value='月末';
+function choose(m){el('month').value=m;render();scrollTo(0,0)}
+EXTJS
+function render(){
+ const m=val('month'),b=val('basis'),mod=val('model'),win=+val('windowSize'),filter=r=>r.口径===b&&r.模型===mod&&r.窗口===win;
+ const seq=rows.filter(filter);if(!seq.some(x=>x.月份===m)){el('month').value=seq.at(-1).月份;return render()}const r=seq.find(x=>x.月份===m),vs=rows.filter(x=>x.月份===m),past=seq.filter(x=>x.月份<=m),f=parts.filter(x=>x.月份===m&&filter(x));
+ document.querySelectorAll('.reports a').forEach(a=>{if(!a.href.includes('framework'))a.search=b==='月末'?'?basis=end':'?basis=avg'});
+ extension(m,b,filter);
+ el('tiles').innerHTML=[['10年期 · '+m,fmt(r.收益率,3)+'%'],['实际变动',sign(r.变动)+' BP'],['模型拟合',sign(r.拟合)+' BP'],['未解释部分',sign(r.残差)+' BP']].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('');
+ let keys=['资金面','增长与信用','物价','海外利率'];if(mod==='含2年期')keys.push('短端联动');
+ const top=r.主要项,warning=r.提示!==top,dir=r[top]*r.变动<0?'，方向与实际变化相反':'';
+ el('message').textContent=(warning?'未解释部分较大，暂不判断主因。':'')+'按绝对值，'+top+'是最大的模型分组（'+sign(r[top])+' BP）'+dir+'。参数来自 '+r.训练开始+' 至 '+r.训练结束+'，共 '+r.样本+' 个月。';
+ let bars=['历史均值',...keys,'残差'],max=Math.max(...bars.map(k=>Math.abs(r[k])),.001);
+ el('bars').innerHTML=bars.map(k=>{let w=50*Math.abs(r[k])/max;return '<div class="impact"><span>'+k+'</span><div class="axis"><i style="width:'+w+'%;left:'+(r[k]<0?50-w:50)+'%;background:'+(r[k]<0?'#087973':'#ab5c26')+'"></i></div><strong>'+sign(r[k])+'</strong></div>'}).join('');
+ table('factors',['变量','输入','标准化值','系数','贡献 BP'],f.map(x=>[x.变量+' · '+({'制造业PMI':'点','M2同比':'百分点','贷款同比多增':'千亿元','PPI同比':'百分点','CPI同比':'百分点'}[x.变量]||'BP'),sign(x.输入),sign((x.输入-x.均值)/x.标准差),sign(x.系数),sign(x.贡献)]));
+ table('variants',['口径','模型','上限','实际','资金面','增长信用','物价','海外','短端','残差','判断'],vs.map(x=>[(filter(x)?'● ':'')+x.口径,x.模型,x.窗口,...[x.变动,x.资金面,x.增长与信用,x.物价,x.海外利率,x.模型==='含2年期'?x.短端联动:null,x.残差].map(sign),x.提示]));
+ const i=obs.findIndex(x=>x.月份===m),o=obs[i],prev=obs[i-1],suffix=b==='月均'?'':'月末',y=b==='月均'?'中债10年':'月末10年',spread=x=>(x['中债30年'+suffix]-x[y])*100;
+ el('check').textContent='同期对照　30年减10年利差 '+fmt(spread(o))+' BP，环比 '+sign(spread(o)-spread(prev))+' BP。'+vs.filter(x=>x.提示===top).length+' / ' +vs.length+ ' 种设定把'+top+'列为最大分组且其绝对贡献超过残差。';
+ const score=1-past.reduce((s,x)=>s+x.残差**2,0)/past.reduce((s,x)=>s+(x.变动-x.历史均值)**2,0);
+ el('performance').textContent=past[0].月份+' — '+m+'　共 '+past.length+' 期　/　滚动解释度 '+fmt(100*score,1)+'%　/　平均绝对残差 '+fmt(past.reduce((s,x)=>s+Math.abs(x.残差),0)/past.length)+' BP';
+ let a=past.slice(-36),M=Math.max(1,...a.flatMap(x=>[Math.abs(x.变动),Math.abs(x.拟合)])),X=i=>58+925*i/Math.max(1,a.length-1),Y=v=>117-93*v/M,s='<svg viewBox="0 0 1010 255" fill="#55626f" font-size="12">';
+ for(let v of [M,0,-M])s+='<path stroke="#e0e4ee" d="M55 '+Y(v)+'H990"/><text x="6" y="'+(Y(v)+4)+'">'+fmt(v,1)+'</text>';
+ for(let k of ['变动','拟合'])s+='<polyline fill="none" stroke="'+(k==='变动'?'#675984':'#00736a')+'" stroke-width="2.5" points="'+a.map((x,i)=>X(i)+','+Y(x[k])).join(' ')+'"/>';
+ a.forEach((x,i)=>{s+='<circle r="3" cx="'+X(i)+'" cy="'+Y(x.变动)+'" fill="#675984"/><rect data-month="'+x.月份+'" x="'+(X(i)-12)+'" y="4" width="24" height="218" fill="transparent" cursor="pointer"><title>'+x.月份+'　实际 '+sign(x.变动)+' / 拟合 '+sign(x.拟合)+'</title></rect>';if(i%4===0)s+='<text text-anchor="middle" x="'+X(i)+'" y="240">'+x.月份+'</text>'});
+ el('trail').innerHTML=s+'</svg>';el('trail').querySelectorAll('rect').forEach(t=>t.onclick=()=>choose(t.dataset.month));
+ table('records',['观察月','10年期 %','实际 BP','拟合 BP','残差 BP','提示'],[...seq].reverse().map(x=>['<button>'+x.月份+'</button>',fmt(x.收益率,3),sign(x.变动),sign(x.拟合),sign(x.残差),x.提示]));el('records').querySelectorAll('button').forEach(t=>t.onclick=()=>choose(t.textContent));
+}
+
+el('csv').onclick=()=>save(rows,'利率归因');el('raw').onclick=()=>save(parts,'归因明细');el('recent').onclick=()=>choose(months[0]);
+table('coverage',['序列','最后有效月'],Object.entries(coverage));document.querySelectorAll('select').forEach(t=>t.onchange=render);render()
+</script></body></html>

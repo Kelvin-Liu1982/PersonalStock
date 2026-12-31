@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>红利行业与中国十年期国债</title>
+{{styles}}
+</head><body data-topic="rates"><main class="ui-shell">
+{{bar}}
+<div class="ui-heading"><h1 class="ui-title">国债利率研究 <span>行业红利</span></h1><small class="ui-meta">中国资产定价研究　 /　 06 行业　 ·　 30 家 A 股公司　 ·　 截至 ENDCN</small></div>
+<nav aria-label="国债利率研究"><div class="reports ui-tabs">{{links}}</div><div class="chapters ui-tabs"><a href="#part-01">行业敏感度</a><a href="#part-02">逐月热图</a><a href="#part-03">估值与利差</a><a href="#part-04">样本与限制</a></div></nav>
+{{comparison}}<header><div class="ui-note"><p class="question">国债收益率下行，哪些红利行业的估值变化最大？</p>SUMMARY</div></header>
+<section id="part-01"><h2 class="ui-chapter"><span>01</span>当月敏感度与样本变化</h2>
+<p>统一按10年期国债收益率下行10个基点（如2.0%降至1.9%）比较。主样本为2018年7月至ENDCN，共NMAIN个月。表内为市净率（PB）对数变化乘100，近似百分比变化。按当月系数绝对值排序。</p><article id="summary"></article>
+<small>区间为主样本单项95%置信区间。长样本采用另一来源的月内抽样PB。后期为2022年11月起，控制大盘一列加入同期沪深300全收益回报。列间差异并未做结构突变检验。</small>
+
+
+<p>请对照市场控制、股息门槛与长样本三列，检查方向是否稳定。部分月份通信行业仅一家企业入选。</p></section>
+<section id="part-02"><h2 class="ui-chapter"><span>02</span>逐月反应热图</h2>
+<label>模型 <select id="mode"></select></label><label>重点行业 <select id="sector"></select></label>
+<p id="note" class="tag"></p><article id="heat"></article>
+<small>0为收益率变化当月，1至12为之后的月份。绿色代表估值上升，橙色代表下降，颜色深浅随本表绝对值变化。★ 表示同一口径内通过5%多重检验校正。点选行切换行业。</small>
+<article id="plot"></article><small>色带为逐期95%置信区间。单月系数指该月的变化，累计口径从利率变动前一月末算起。切换模型可核对单一峰值的稳定性。</small>
+<article id="detail"></article>
+<p>PEAKS</p></section>
+<section id="part-03"><h2 class="ui-chapter"><span>03</span>估值与股息利差</h2><label>月末 <select id="date"></select></label><span id="bond"></span><article id="snap"></article><small>估值、股息率均为入选公司中位数。利差为过去12个月税前股息率减所选口径国债收益率，单位为百分点。分红时间错位可能令12个月内出现两次年末分红或没有年末分红。</small>
+<p><b id="universe"></b>　下表列出所选行业全部候选公司，行业与上方选择同步。</p><article id="stocks"></article>
+<button onclick="save(D,'行业月度')">行业月度 CSV</button><button onclick="save(W,'公司月度')">公司月度 CSV</button><button onclick="save(R,'逐期估计')">回归结果 CSV</button></section>
+<section id="part-04"><h2 class="ui-chapter"><span>04</span>样本、数据与限制</h2><article id="names"></article>
+<p>自行选取30家代表公司。每月使用上月末前18个月内至少有一次现金除息、连续两月有有效PB的股票。各股PB对数变动等权平均，避免新增成分直接改变估值水平。研究对象包括普通派息股，另设上月末过去12个月股息率至少3%子样本。石油、通信仅含各自的三家大型企业，电力混合水电和火电。淮北矿业从2019年起取值。固定候选池有事后选择和幸存者偏差，不能代表行业全体或可交易组合。</p>
+<p>估值来自<a href="https://data.eastmoney.com/gzfx/detail/601398.html">东方财富个股估值</a>的PB_MRQ、PE_TTM及日涨跌幅，股息来自<a href="https://data.eastmoney.com/yjfp/">实施分红</a>，按除息日归集并调整送转股。国债取<a href="https://data.eastmoney.com/cjsj/zmgzsyl.html">东方财富</a>，市场取<a href="https://www.csindex.com.cn/zh-CN/indices/index-detail/H00300">沪深300全收益</a>。长样本独立使用<a href="https://gushitong.baidu.com/stock/ab-601398">百度股市通</a>全历史图表各月最后可得PB，日期未必是月末，2010年3月起有效，不与主序列拼接。空缺不插值。</p>
+<p>逐月回归以t+h月行业估值变化解释为常数、t月收益率下降幅度和上月下降幅度的线性组合。主指标为PB，避免周期股亏损使PE失真。滚动PE仅保留连续两期正值，低盈利期极端值可能很大。总回报近似由日涨跌幅连乘计算。控制大盘使用结果月市场回报，只解释联动。相关列为收益率上升方向的简单相关。</p>
+<p>Newey–West标准误带宽取4和h+1的较大值。正态近似区间，Benjamini–Hochberg校正按每个模型分别对6个同期和72个滞后检验执行，未跨模型校正。少于25期不估计。峰值从多个时点中挑选，短样本和行业间共同波动会影响排名。未控制原油、煤价、信贷与盈利预期，不能据此认定因果或固定时滞。</p></section></main>
+<script>
+const [D,W,R]=DATASET;
+{{tables}}{{helpers}}
+const ns=uniq(R.map(x=>x.行业)),f=(v,n=2)=>v==null?'—':v.toFixed(n),sg=v=>v>0?'+'+f(v):f(v);
+opts('sector',ns);const requested=new URLSearchParams(location.search).get('sector');if(ns.includes(requested))$('sector').value=requested;opts('mode',uniq(R.map(x=>x.口径)));opts('date',uniq(D.map(x=>x.月份)).filter(x=>x>='2018-07').reverse());
+let late='三大运营商及三桶油齐备',get=(n,m)=>R.find(x=>x.行业==n&&x.口径==m&&x.滞后==0);
+table('summary',['行业','当月 %','95%区间','控制大盘','股息率≥3%','长样本','后期'],[...ns].sort((a,b)=>Math.abs(get(b,'基准').系数)-Math.abs(get(a,'基准').系数)).map(n=>{let x=get(n,'基准');return[n,sg(x.系数),f(x.下界)+' 至 '+sg(x.上界),...['控制大盘','股息率≥3%','长样本',late].map(m=>sg(get(n,m).系数))]}));
+table('names',['行业','候选公司'],ns.map(n=>[n,uniq(W.filter(x=>x.行业==n).map(x=>x.名称)).join('、')]));
+function snap(){let t=$('date').value,n=$('sector').value,d=D.filter(x=>x.月份==t);$('bond').textContent='　国债收益率 '+f(d[0][rateKey],3)+'%';table('snap',['行业','家数','PB倍','PE倍','股息率%','利差','PB月变化%'],d.map(x=>[x.行业,x.家数,...[x.PB,x.PE,x.股息率,x.利差,x.PB变动].map(v=>f(v))]));$('universe').textContent=n;table('stocks',['名称','代码','入选','PB','PE','股息率%','PB月变化%'],W.filter(x=>x.月份==t&&x.行业==n).map(x=>[x.名称,x.代码,x.入选?'是':'否',...[x.PB,x.PE,x.股息率,x.PB变动].map(v=>f(v))]))}
+function draw(){let m=$('mode').value,n=$('sector').value,b=R.filter(x=>x.口径==m),a=b.filter(x=>x.行业==n),max=Math.max(...b.map(x=>Math.abs(x.系数)));
+$('note').textContent=n+'　/　收益率下行10 BP　/　'+({'累计':'累计PB对数变化 × 100','长样本':'2010年起抽样PB，日期可能早于月末','早期':'2018年7月—2022年10月','滚动PE':'正PE对数变化 × 100','总回报近似':'股票月回报变化，单位为百分点','控制大盘':'控制结果月沪深300全收益回报','控制月份':'加入日历月份虚拟变量','另一利率口径':'月均与月末互换','纯后续':'次月至第h月累计PB对数变化 × 100','中位数':'取个股PB变化中位数','不筛分红':'股票池内不要求近期现金分红','股息率≥3%':'上月末股息率至少3%，各行业样本不同',[late]:'2022年11月—ENDCN'}[m]||'单月PB对数变化 × 100');
+table('heat',['行业',...a.map(x=>x.滞后)],ns.map(k=>[k,...b.filter(x=>x.行业==k).map(x=>sg(x.系数)+(x.校正p!=null&&x.校正p<.05?'★':''))]));
+Array.from($('heat').querySelectorAll('tbody tr')).forEach((tr,i)=>{tr.style.cursor='pointer';tr.onclick=()=>{$('sector').value=ns[i];draw()};b.filter(x=>x.行业==ns[i]).forEach((x,j)=>tr.cells[j+1].style.background='rgba('+(x.系数>0?'16,165,130,':'235,128,52,')+(.55*Math.abs(x.系数)/max)+')')});
+let l=Math.min(0,...a.map(x=>x.下界)),u=Math.max(0,...a.map(x=>x.上界)),X=x=>72+68*x.滞后,Y=y=>225-190*(y-l)/(u-l),pts=(v,k)=>v.map(x=>X(x)+','+Y(x[k])).join(' '),s='<svg viewBox="0 0 935 265" font-size="14" fill="#305969">';
+for(let j=0;j<=4;j++){let y=l+(u-l)*j/4;s+='<path d="M72 '+Y(y)+'h816" stroke="#dde6ea"/><text x="60" text-anchor="end" y="'+(Y(y)+5)+'">'+f(y)+'</text>'}
+s+='<polygon fill="#ccebe8" points="'+pts(a,'下界')+' '+pts([...a].reverse(),'上界')+'"/><path stroke="#526b7c" stroke-dasharray="5 4" d="M72 '+Y(0)+'h816"/><polyline stroke="#006b64" stroke-width="3" fill="none" points="'+pts(a,'系数')+'"/>';a.forEach(x=>s+='<circle cx="'+X(x)+'" cy="'+Y(x.系数)+'" r="5" fill="'+(x.校正p<.05?'#ce6120':'#006b64')+'"><title>'+sg(x.系数)+'</title></circle><text x="'+X(x)+'" y="249" text-anchor="middle">'+x.滞后+'月</text>');$('plot').innerHTML=s+'</svg>';
+table('detail',['滞后月','样本','系数','95%下界','95%上界','相关','p值','校正p值'],a.map(x=>[x.滞后,x.样本,...[x.系数,x.下界,x.上界,x.相关,x.p,x.校正p].map(v=>f(v,4))]));snap()}
+$('mode').onchange=$('sector').onchange=draw;$('date').onchange=snap;draw();
+
+</script>
+<script type="module">
+{{chapters}}</script>
+<script>{{timing}}</script></body></html>

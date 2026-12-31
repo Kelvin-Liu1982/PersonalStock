@@ -1,0 +1,219 @@
+[data-topic="carriers"] {
+  --ui-accent:#265e93;
+  --ui-tint:#edf5fc;
+  --mobile:#2066a4;
+  --telecom:#08786f;
+  --unicom:#72539a;
+}
+main {counter-reset:chapter}
+a,button,summary {color:var(--ui-accent)}
+.operators {display:flex;gap:22px}
+.operators span::before {
+  content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
+  margin-right:6px;background:var(--operator);
+}
+.jumpRow {
+  position:sticky;top:0;z-index:5;min-height:auto;padding:0;gap:0;
+  background:white;border-block:1px solid var(--ui-rule);
+}
+.jumpRow a {
+  flex:1;padding:10px 12px 7px;border-bottom:3px solid transparent;
+  font-weight:600;color:var(--ui-text);text-align:center;font-size:13px;
+}
+.jumpRow a:hover,.jumpRow a[aria-current] {
+  text-decoration:none;color:var(--ui-accent);background:var(--ui-tint);
+}
+.jumpRow a[aria-current] {border-color:currentColor}
+section,.line[id],button,input,select,summary {scroll-margin-top:56px}
+.line:has(>h2) {
+  margin:28px 0 16px;padding-bottom:10px;gap:6px 16px;border-bottom:1px solid var(--ui-rule);
+}
+h2 {font-size:var(--ui-section);line-height:1.5;font-weight:650}
+h2::before {
+  counter-increment:chapter;content:counter(chapter,decimal-leading-zero);
+  color:var(--ui-accent);font:600 .88em var(--ui-numbers);margin-right:10px;
+}
+h3 {font-size:15px;color:var(--ui-ink);font-weight:600}
+.line span,small,.note {color:var(--ui-muted);font-size:var(--ui-small)}
+.box {padding:0;border:0;border-radius:0}
+.box+.box {margin-top:var(--ui-gap)}
+p,.cards {color:var(--ui-text)}
+details {border-top:1px solid var(--ui-rule);padding:8px 0}
+summary {font-weight:550}
+details p,.cards {font-size:13px}
+.cards {gap:12px}
+.cards>* {
+  min-width:0;padding:14px 16px;background:var(--ui-subtle);border-radius:var(--ui-radius);
+}
+.cards small {color:var(--ui-text);font-size:13px}
+.cards p {margin-bottom:0}
+.cards strong,#insights h3 {
+  display:block;font-size:22px;line-height:1.45;font-weight:600;
+  color:var(--operator,var(--ui-accent));margin:4px 0;
+}
+/* 仅三家公司按移动、电信、联通固定排列的对比组使用识别色。 */
+:is(.operators,#tradeoffs,#vCards,#depreciation .cards,#checks,#cashCards)>:first-child {--operator:var(--mobile)}
+:is(.operators,#tradeoffs,#vCards,#depreciation .cards,#checks,#cashCards)>:nth-child(2) {--operator:var(--telecom)}
+:is(.operators,#tradeoffs,#vCards,#depreciation .cards,#checks,#cashCards)>:nth-child(3) {--operator:var(--unicom)}
+:is(#tradeoffs,#vCards,#depreciation .cards,#checks,#cashCards)>* {
+  border-top:2px solid var(--operator);border-radius:0 0 var(--ui-radius) var(--ui-radius);
+}
+#checks h3 {color:var(--operator)}
+#netRead,#driverReading,#mobileTest,#arResult,#creditRead {
+  padding:12px 16px;border-left:3px solid var(--ui-accent);
+  background:var(--ui-tint);color:var(--ui-ink);
+}
+.tabs {display:flex;flex-wrap:wrap;width:auto}
+button,select {border-radius:var(--ui-radius);border-color:var(--ui-rule)}
+button:hover {background:var(--ui-tint);text-decoration:none}
+.tabs [aria-pressed=true],.primary {background:var(--ui-accent);border-color:var(--ui-accent)}
+input {accent-color:var(--ui-accent)}
+.actions,.controls label {padding:12px 14px;background:var(--ui-subtle);border-radius:var(--ui-radius)}
+.actions {gap:8px 18px}
+.actions button {margin-left:auto}
+td,th {border-color:var(--ui-rule)}
+tr:first-child th {background:var(--ui-subtle);color:var(--ui-text)}
+tr:hover td {background:var(--ui-tint)}
+tr.em>* {background:#e9f5f3;color:#0d5557;font-weight:650}
+tr .negative,tr.em .negative {color:#a44019}
+
+/* 保留各分析模块的表格、情景控件和风险标记。 */
+#comparison tr:nth-child(5) th,#comparison tr:nth-child(9) th{border-top:1px solid #cad7e4}
+#comparison tr:nth-child(5) td,#comparison tr:nth-child(9) td{border-top:1px solid #cad7e4}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.controls output{float:right;color:#0d6473;font-weight:650}
+.controls input{display:block;width:100%;margin:12px 0 4px;accent-color:#107474}
+
+#fundSources a{margin-right:14px}#model details p{font-size:13px;color:#526478}
+@media(max-width:760px){#model th:first-child,#cashflow th:first-child{width:94px;min-width:80px}#model td,#cashflow td{padding-inline:4px}}
+#ocfControl{max-width:520px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#ocfControl input{flex:1;accent-color:#107474;min-width:110px}
+#ocfState{color:#0d6473;font-weight:650}
+#ocf tr:not(:first-child)>th{white-space:normal}
+@media(max-width:760px){#ocf th:first-child{width:90px;min-width:78px}#ocf td{padding-inline:4px}}
+#arSplit{display:flex;gap:3px;margin:16px 0;overflow:hidden;border-radius:var(--ui-radius)}
+#arSplit div{background:#15575d;color:white;padding:13px 0;text-align:center}
+#arSplit div:nth-child(2){background:#25486b}#arSplit div:last-child{background:#59687c}
+#arSplit b{font-size:19px}#arSplit small{color:white;display:block}
+#arControls{margin:14px 0}
+#receivables tr:not(:first-child)>th{white-space:normal}
+@media(max-width:760px){#arSplit b{font-size:14px}#arSplit small{font-size:11px;padding:0 4px}#receivables td{padding-inline:4px}#receivables th:first-child{min-width:80px;width:94px}#arCompare td{white-space:normal}}
+#creditClues article{border-top:3px solid #136c69}#creditClues article:nth-child(2){border-color:#b57739}#creditClues article:last-child{border-color:#59687c}
+#provision .tabs{display:flex;flex-wrap:wrap;width:auto;gap:7px}
+#companyCredit{margin-top:12px}
+@media(max-width:760px){#quality td{padding-inline:4px}#quality th:first-child{width:100px}}
+@media(max-width:760px){#depreciation td{padding-inline:4px}#depreciation th:first-child{width:100px}}
+#netLife {margin:12px 0}
+@media(max-width:760px) {
+  h2,h3 {text-wrap:balance}
+  .operators {width:100%;gap:4px;justify-content:space-between}
+  .operators span {max-width:30%}
+  .line:has(>h2) {margin:20px 0 12px}
+  .cards {gap:8px}
+  .cards>* {padding:12px}
+  .cards strong,#insights h3 {font-size:20px}
+  .actions {gap:10px}
+  #comparison th:first-child {min-width:70px}
+  #comparison td {padding:6px 4px}
+}
+.vFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:10px;margin:12px 0}
+.vFields label{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--ui-subtle);padding:8px;border-radius:var(--ui-radius)}
+.vFields input{width:94px;color:var(--ui-ink);font:inherit;font-weight:600;padding:5px;border:1px solid var(--ui-rule);border-radius:var(--ui-radius)}
+.vFields input:invalid{border-color:#b25117}
+#valuation h3{margin-top:18px}
+#valuation .chapterLead h3{margin-top:0}
+@media(max-width:760px){
+ #valuation td{padding-inline:3px}
+ #vCases td{white-space:normal;line-height:1.5}
+ #vCases table{table-layout:fixed}
+ #valuation th:first-child{width:90px}
+}
+.overviewStatus,.compareGuide {background:var(--ui-tint);padding:10px 14px;border-left:3px solid var(--ui-accent);color:var(--ui-ink)}
+.overviewStatus b,#tradeoffs h3 {color:var(--operator,var(--ui-accent))}
+#overview .metricHigh {font-weight:700;background:#e6f5ef;color:#13615a}
+#overview table {table-layout:fixed}
+#overview th:first-child {width:26%;white-space:normal}
+#tradeoffs p {margin-bottom:8px}
+.drill {margin:18px 0;border:1px solid var(--ui-rule);padding:0 14px;border-radius:var(--ui-radius)}
+.drill>summary {padding:12px 0}
+.drill[open] {padding-bottom:12px}
+.drill .line:first-child {margin-top:8px}
+@media(max-width:760px){
+ #overview th,#overview td {padding:7px 3px;white-space:normal;overflow-wrap:anywhere}
+ #overview th:first-child {min-width:0;width:29%}
+ .drill {padding-inline:7px}
+}
+.chapterLead .cards {margin:10px 0}
+.chapterLead article {border-top:2px solid var(--operator)}
+.chapterLead article:first-child {--operator:var(--mobile)}
+.chapterLead article:nth-child(2) {--operator:var(--telecom)}
+.chapterLead article:last-child {--operator:var(--unicom)}
+.chapterLead article h3,#insights article h3 {font-size:14px;color:var(--operator)}
+.chapterLead .cards strong {font-size:19px}
+.chapterLead .implication {border-top:1px solid var(--ui-rule);padding-top:7px;color:var(--ui-ink)}
+@media(max-width:760px){
+ .chapterLead .cards strong {font-size:16px}
+ .chapterLead article h3,.chapterLead article strong {display:inline-block;margin:0 8px 0 0}
+ .chapterLead .implication {padding:0;border:0;margin-top:2px}
+}
+#operating .co0{--operator:var(--mobile)}
+#operating .co1{--operator:var(--telecom)}
+#operating .co2{--operator:var(--unicom)}
+#qCharts article{background:white;border:1px solid var(--ui-rule);padding:12px 16px}
+.qRow {display:grid;grid-template-columns:32px 1fr 66px;gap:10px;align-items:center;margin-top:9px;color:var(--operator)}
+.qRow strong {font:600 14px var(--ui-numbers);text-align:right;margin:0}
+.qRail {height:11px;position:relative;background:var(--ui-subtle)}
+.qRail:after{position:absolute;content:"";top:-2px;bottom:-2px;left:var(--zero);border-left:1px solid #84929a}
+.qRail i {position:absolute;background:var(--operator);height:100%;border-radius:2px}
+#qTrend{display:grid;grid-template-columns:1.8fr 1fr;gap:24px;border:1px solid var(--ui-rule);padding:14px;border-radius:6px}
+.qPlot {position:relative;margin:0 8px 22px 44px;min-height:152px}
+.qPlot svg {width:100%;height:100%;position:absolute;z-index:1}
+.qPlot path {fill:none;stroke:var(--operator);stroke-width:2.6;vector-effect:non-scaling-stroke}
+.qTick {position:absolute;left:-44px;right:0;display:flex;align-items:center;gap:4px;transform:translateY(-50%);font-size:12px;color:var(--ui-muted)}
+.qTick:after{content:"";position:absolute;left:44px;right:0;border-top:1px dashed var(--ui-rule)}
+.qTickX {position:absolute;top:100%;transform:translateX(-50%);white-space:nowrap;font-size:12px}
+.qDot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--operator);border:1.5px solid white;z-index:2;transform:translate(-50%,-50%)}
+.qDeltas {display:grid;gap:10px;align-content:center}
+.qDeltas>div{border-left:3px solid var(--operator);padding-left:12px;color:var(--operator);font-size:13px}
+.qDeltas span{margin-left:12px;font-weight:600}
+.qDeltas small{display:block}
+#qCash{margin:10px 0 18px;font-size:14px;color:var(--ui-text)}
+#operating .drill{margin-block:10px}
+@media(max-width:900px){#qTrend{grid-template-columns:1fr}#qCharts{grid-template-columns:1fr}.qRow{margin-top:5px}.qRow strong{font-size:13px}.qPlot{margin-left:38px}.qDeltas span{margin-left:6px}}
+/* 首屏只补充图中没有的指标，复算和出处放在下方。 */
+.chapterLead .cv + .cards {margin:0 0 14px;gap:10px}
+.chapterLead .cv + .cards article {display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline;padding:10px 12px;border:0;border-left:3px solid var(--operator);border-radius:0}
+.chapterLead .cv + .cards h3,#valuation .chapterLead .cv + .cards h3 {margin:0;font-size:14px}
+.chapterLead .cv + .cards strong {font-size:16px;margin:0;color:var(--ui-ink)}
+.chapterLead .cv + .cards small {grid-column:2;color:var(--ui-muted);font-size:12px}
+main>section>details.drill,#operating .drill {margin:0;padding:8px 0;border:0;border-radius:0;border-top:1px solid var(--ui-rule)}
+main>section>details.drill>summary {padding:0}
+details>summary:hover {color:var(--ui-ink)}
+details[open]>summary {font-weight:650;margin-bottom:10px}
+@media(max-width:760px){
+ .chapterLead .cv + .cards {gap:4px}
+ .chapterLead .cv + .cards article {padding:6px 8px;grid-template-columns:auto 1fr auto;gap:6px}
+ .chapterLead .cv + .cards strong {font-size:13px}
+ .chapterLead .cv + .cards small {grid-column:auto;font-size:11px;max-width:150px;text-align:right}
+ #tradeoffs article {padding:8px 10px}
+ #tradeoffs article p {margin:3px 0}
+}
+#hkStatus{margin:0 0 12px;font-size:14px}
+#hkStatus>summary{cursor:pointer;color:#245e81;line-height:1.7}
+#hkStatus details{margin:6px 0}
+#hkStatus table{font-size:13px}
+#hkStatus a{margin-right:12px}
+#tradeoffs .watch h4{margin:10px 0 4px;font-size:15px;color:var(--ui-ink)}
+.watchRow{border-top:1px solid var(--ui-rule);padding:10px 0 6px}
+.watchHead{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.watchHead span{padding:2px 7px;font-size:12px;white-space:nowrap;border-radius:4px;font-weight:600}
+.watchHead .hit{color:#993911;background:#fff0e6}
+.watchHead .ok{color:#126151;background:#def3e9}
+.watchHead .pending{color:#525f69;background:#edf1f5}
+.watchValue{margin:4px 0;font-weight:600;font-variant-numeric:tabular-nums}
+#tradeoffs .watch small{display:block;color:var(--ui-muted);margin:4px 0;font-size:12px}
+#tradeoffs .watch p{line-height:1.55;margin:4px 0}
+#watchHistory details{margin:8px 0}
+#overview #watchHistory table{min-width:540px;table-layout:auto}
+#overview #watchHistory th:first-child{width:100px}
+#watchHistory td{white-space:normal;text-align:left}

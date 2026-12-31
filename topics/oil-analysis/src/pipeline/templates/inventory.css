@@ -1,0 +1,47 @@
+/* 数据目录 · 搜索、分类和核验表 */
+.inventory header{background:white;padding:20px 0 15px}
+.inventory header small{display:none}
+.inventory h1{font-size:var(--ui-title);line-height:1.4;margin:0}
+.inventory p{margin:6px 0 12px}
+.inventory header p{font-size:13px;color:var(--ui-muted)}
+.inventory header div{color:var(--ui-accent);font-size:13px;font-weight:600}
+.inventory nav{
+  display:flex;gap:10px;position:sticky;top:0;height:72px;align-items:center;
+  padding:10px 0;background:white;border-block:1px solid var(--line);z-index:2;overflow:auto;
+}
+.inventory nav>*{flex-shrink:0}
+.inventory nav :is(button,input,select){
+  border:1px solid #d5e1eb;background:white;color:inherit;font-weight:600;
+  font-size:13px;border-radius:4px;padding:8px 10px;
+}
+.inventory button{cursor:pointer}
+.inventory nav button.on{color:white;background:var(--ui-accent)}
+.inventory select{margin-left:auto}
+.inventory input{width:220px}
+.inventory aside{background:var(--ui-tint);border-left:3px solid var(--ui-accent);padding:12px 16px;margin:0 0 14px}
+.inventory aside strong{font-size:16px;color:#12304b}
+.inventory aside span{float:right;color:#526c82;font-size:13px}
+.inventory aside div{margin-top:4px}
+.inventory section{margin:16px 0 40px}
+.inventory section:first-of-type td:nth-child(3){color:#46647d;white-space:nowrap}
+.inventory section:first-of-type td:nth-child(4){min-width:124px}
+.inventory table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;background:white}
+.inventory td,.inventory th{padding:11px 12px;border-bottom:1px solid #e1eaf2;text-align:left;overflow-wrap:anywhere}
+.inventory th{position:sticky;top:72px;background:var(--ui-tint);color:var(--ui-accent);white-space:nowrap}
+.inventory td:first-child{color:var(--ui-accent);font-weight:650;white-space:nowrap}
+.inventory td:nth-child(2){font-weight:600;min-width:125px}
+.inventory td{max-width:380px}
+.inventory tr:hover{background:var(--ui-subtle)}
+@media(max-width:1200px){
+  .inventory section{overflow-x:auto}
+  .inventory table{min-width:1080px}
+  .inventory th{top:0}
+}
+@media(max-width:640px){
+  .inventory aside span{float:none;display:block}
+}
+@media(max-width:540px){
+  .inventory nav{flex-wrap:wrap;height:auto;gap:6px;position:static}
+  .inventory nav select{margin:0}
+  .inventory nav input{width:100%;flex:1 0 160px}
+}

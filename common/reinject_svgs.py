@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """重新注入：把 build 脚本重新生成的 .svg 文件内容，按 key(=文件名去扩展名) 写回
 HTML 的 var __CHARTS__ = {...} 对象。用于「改生成器样式后」刷新内联图表，而无需
-重跑整条 HTML 生成管线（coal/mobile/telecom 的 SVG 在 Phase 3 已内联进 HTML）。
+重跑整条 HTML 生成管线（china-coal 的 SVG 在 Phase 3 已内联进 HTML）。
 
 用法：
   python common/reinject_svgs.py <html> <svg_dir1> [<svg_dir2> ...]

@@ -13,9 +13,9 @@
  *   - 不直接写死任何看板的 DOM id；选择器由调用方在 init 时传入，保证子项目隔离。
  *
  * 历史（看板内原实现差异，已统一）：
- *   - mobile/telecom 的 sparkMini 以 min>=0 时归零为基线（与年度 SVG 一致）；
+ *   - sparkMini 以 min>=0 时归零为基线（与年度 SVG 一致）；
  *   - unicom 的 sparkMini 未归零、cosco 的 spark 也未归零；统一为 renderSparkline(opts.baselineZero)，
- *     默认值：sparkMini=true（与 mobile/telecom 一致），spark=false（与 cosco 原行为一致）。
+ *     默认值：sparkMini=true，spark=false（与 cosco 原行为一致）。
  */
 (function (global) {
   'use strict';
@@ -44,7 +44,7 @@
       '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
       '</svg>';
   }
-  // 按 id 取元素渲染（mobile/telecom/unicom 用法）：默认 0 基线
+  // 按 id 取元素渲染：默认 0 基线
   function sparkMini(id, values, color) {
     renderSparkline(document.getElementById(id), values, color, { baselineZero: true });
   }

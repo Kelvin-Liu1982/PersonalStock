@@ -1,0 +1,9 @@
+/* 煤炭专题。动力煤与炼焦煤沿用固定顺序，行情、预警、图表系列独立着色。 */
+[data-topic="coal"] {
+  --ui-accent:#465d70;
+  --ui-tint:#eef3f7;
+  --coal-gold:#8c5b1d;
+  --coal-sand:#fbf5eb;
+  --line:var(--ui-rule);
+}
+*{box-sizing:border-box}

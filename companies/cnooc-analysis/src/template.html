@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国海油 · 原油产量与油田资产追踪</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --line:#e3e8ee; --line2:#eef2f6;
+  --tx:#1a1f26; --mut:#6b7785; --acc:#1f5fa9; --acc2:#2f6fb5;
+  --up:#c0392b; --down:#1a7f4b; --warn:#b8860b; --todo:#fff6e5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:14px/1.6 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 56px}
+
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:4px 2px 18px}
+.hdr h1{margin:0;font-size:20px;font-weight:600;letter-spacing:-.2px}
+.hdr .sub{margin:6px 0 0;font-size:12.5px;color:var(--mut)}
+.badge{flex:none;font-size:11.5px;color:var(--warn);border:1px solid #e8d9b0;background:#fdf8ec;border-radius:20px;padding:3px 10px;white-space:nowrap}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.k-lab{font-size:12px;color:var(--mut);white-space:nowrap}
+.k-v{margin-top:6px;font-size:23px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:8px}
+.k-d{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.k-d.up{color:var(--up)} .k-d.down{color:var(--down)} .k-d.flat{color:var(--mut)}
+.k-s{margin-top:2px;font-size:10.5px;color:#9aa5b1}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.grid2 .card{margin-bottom:0}
+.card h2{margin:0;font-size:13.5px;font-weight:600;display:flex;align-items:baseline;gap:8px}
+.card h2 .n{font-size:11px;color:#b0b9c4;font-weight:400}
+.card .cap{margin:4px 0 10px;font-size:11.5px;color:var(--mut)}
+.card .src{margin:8px 0 0;font-size:10.5px;color:#9aa5b1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:2px 0 6px;font-size:11.5px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+.strip{display:flex;flex-wrap:wrap;gap:26px;margin:2px 0 14px;padding:12px 14px;background:#fafbfc;border:1px solid var(--line2);border-radius:8px}
+.strip div{font-size:11.5px;color:var(--mut)}
+.strip b{display:block;font-size:19px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.3}
+.strip b span{font-size:11px;font-weight:400;color:#9aa5b1;margin-left:3px}
+
+svg.chart{display:block;width:100%;height:auto}
+.tw{overflow-x:auto;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:660px}
+td.ell{overflow:hidden;text-overflow:ellipsis}
+#tbl_fields table{font-size:11.5px}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{font-weight:500;color:var(--mut);font-size:11px;background:#fafbfc;border-bottom:1px solid var(--line)}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{background:#eef3f8;color:#1f5fa9}
+th.sortable .arrow{color:#1f5fa9;margin-left:4px;font-size:10px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:#fafcfe}
+td.todo{background:var(--todo);color:var(--warn)}
+td.dim{color:#9aa5b1}
+.empty{padding:26px 0;text-align:center;color:#9aa5b1;font-size:12.5px}
+
+/* ---------- Stabroek FPSO 船队面板 ---------- */
+.fleet-title{border-bottom:1px solid #2b2f36;padding-bottom:9px;align-items:center}
+.fleet-title:before{content:"";display:inline-block;width:3px;height:15px;background:#d9a441;margin-right:8px}
+.fleet-title .n{margin-left:auto}
+.fleet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.fcard{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.fcard-hd{background:#f5f4f1;padding:13px 14px 12px;border-bottom:1px solid var(--line)}
+.fcard-ph{font-size:9.5px;letter-spacing:.11em;color:#92989f;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcard-nm{font-size:14px;font-weight:600;color:#1c2026;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcard-bd{padding:13px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.flab{font-size:9.5px;letter-spacing:.08em;color:#9aa2ab;font-weight:600}
+.fpill{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;letter-spacing:.04em;
+       border-radius:12px;padding:3px 9px;align-self:flex-start}
+.fpill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.fpill.producing{color:#1a7f4b;background:#ddf5e6}
+.fpill.developing{color:#9a6a08;background:#fff0c9}
+.fpill.proposed{color:#8a6a2f;background:#f7edd8}
+.fdetail{font-size:11.5px;font-weight:700;color:#2b3038;line-height:1.5}
+/* 合作方 chip 强制单行：4 列网格下卡片内宽约 240px，三枚 chip 需压到 9px 字号
+   才放得下；给 min-width:0 + 省略号兜底，防止窄屏溢出撑破卡片。 */
+/* 4 列网格下容器实测 237px，三枚 chip 需压到 229px 才留出余量（padding 4px + gap 3px）。
+   flex:0 0 auto 不可省：nowrap 下浏览器仍会压缩 chip 触发省略号。 */
+.fpartners{display:flex;flex-wrap:nowrap;gap:3px}
+/* 六方联合体（Mero）走 3+3 两行、左对齐。
+   ⚠️ 不能靠 flex-wrap 自动折行：实测容器 237px，8.5px 字号下首三枚合计 227px 明明放得下，
+   浏览器仍判为溢出而折成 3 行 2 个。故由 renderFleet 每 3 枚封一个独立 flex 容器，
+   行内不折、行间靠 margin 拉开，稳定两行三列。 */
+.fpartners + .fpartners{margin-top:3px}
+.fpartners.dense .fchip{font-size:8.5px;padding:1px 4px}
+.fchip{flex:0 0 auto;font-size:9px;color:#4c5560;background:#f2f3f5;border:1px solid #ebedf0;
+       border-radius:4px;padding:1px 4px;white-space:nowrap;letter-spacing:-.01em}
+@media(max-width:980px){.fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fleet-grid{grid-template-columns:1fr}}
+
+/* ---------- 重点关注标记 ----------
+   一个项目只染一种颜色（互斥），颜色＝「为什么该看这一行」。
+   色条画在首列 td 的 inset box-shadow 上，不新增列、不挤压表格宽度；
+   行底同色 5% 淡染是为了让整行可扫，不靠单点色块。 */
+.w-ops{background:rgba(179,84,30,.055)}
+.w-base{background:rgba(31,95,169,.06)}
+.w-gas{background:rgba(47,143,127,.06)}
+.w-gy{background:rgba(90,63,146,.06)}
+.w-bz{background:rgba(124,95,190,.06)}
+.w-me{background:rgba(155,134,207,.07)}
+.w-ramp{background:rgba(201,151,28,.07)}
+tbody tr.w-ops:hover{background:rgba(179,84,30,.11)}
+tbody tr.w-base:hover{background:rgba(31,95,169,.11)}
+tbody tr.w-gas:hover{background:rgba(47,143,127,.11)}
+tbody tr.w-gy:hover{background:rgba(90,63,146,.11)}
+tbody tr.w-bz:hover{background:rgba(124,95,190,.12)}
+tbody tr.w-me:hover{background:rgba(155,134,207,.14)}
+tbody tr.w-ramp:hover{background:rgba(201,151,28,.13)}
+tr.w-ops td:first-child{box-shadow:inset 3px 0 0 #b3541e}
+tr.w-base td:first-child{box-shadow:inset 3px 0 0 #1f5fa9}
+tr.w-gas td:first-child{box-shadow:inset 3px 0 0 #2f8f7f}
+tr.w-gy td:first-child{box-shadow:inset 3px 0 0 #5a3f92}
+tr.w-bz td:first-child{box-shadow:inset 3px 0 0 #7c5fbe}
+tr.w-me td:first-child{box-shadow:inset 3px 0 0 #9b86cf}
+tr.w-ramp td:first-child{box-shadow:inset 3px 0 0 #c9971c}
+.wt{display:inline-block;font-style:normal;font-size:9.5px;line-height:1.55;padding:0 4px;margin-right:6px;
+    border-radius:3px;border:1px solid;vertical-align:1.5px;letter-spacing:.02em;white-space:nowrap}
+.wt.t-ops{color:#9c4718;border-color:rgba(179,84,30,.45);background:rgba(179,84,30,.08)}
+.wt.t-base{color:#1a4f8c;border-color:rgba(31,95,169,.42);background:rgba(31,95,169,.08)}
+.wt.t-gas{color:#27796b;border-color:rgba(47,143,127,.42);background:rgba(47,143,127,.08)}
+.wt.t-gy{color:#4a3280;border-color:rgba(90,63,146,.42);background:rgba(90,63,146,.08)}
+.wt.t-bz{color:#5f46a0;border-color:rgba(124,95,190,.42);background:rgba(124,95,190,.08)}
+.wt.t-me{color:#6a5596;border-color:rgba(155,134,207,.5);background:rgba(155,134,207,.10)}
+.wt.t-ramp{color:#9a7310;border-color:rgba(201,151,28,.48);background:rgba(201,151,28,.10)}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:12px 0 4px}
+.wrow .legend{margin:0}
+.legend.watch span{display:inline-flex;align-items:center;white-space:nowrap}
+.legend.watch i.sw{width:9px;height:16px;border-radius:2px;margin-right:5px}
+.legend.watch b{margin-left:4px;font-weight:600;color:var(--tx);font-variant-numeric:tabular-nums}
+.only{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mut);
+      cursor:pointer;user-select:none;padding:3px 9px;border:1px solid var(--line);border-radius:14px;background:#fafbfc}
+.only:hover{border-color:#c9d7e6;color:#1f5fa9}
+.only input{accent-color:#1f5fa9;cursor:pointer;margin:0}
+.sub{margin:18px 0 0;font-size:12px;font-weight:600;color:#1f5fa9;letter-spacing:.02em;border-top:1px solid var(--line2);padding-top:14px}
+.note{margin:10px 0 0;padding:9px 12px;background:#f7f9fb;border-left:2px solid var(--acc2);border-radius:0 6px 6px 0;font-size:11.5px;color:#4d5865;line-height:1.7}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#9aa5b1;line-height:1.8}
+footer p{margin:8px 0 0;color:#5a6672;font-size:11.5px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}.kpis{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}.strip{gap:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div>
+    <h1>中国海油 · 原油产量与油田资产追踪</h1>
+    <p class="sub">研究框架：口径 → 资产 → 归因 → 驱动 → 前瞻 → 变现　·　数据截至 <span id="asof">—</span>　·　生成于 <span id="built">—</span></p>
+  </div>
+  <span class="badge">台账产量口径待补</span>
+</div>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>年度净产量与同比增速<span class="n">2020–2025</span></h2>
+    <p class="cap">柱为油气净产量（百万桶油当量），轴下为同比增速（涨红跌绿）</p>
+    <div class="legend">
+      <span><i style="background:#2f6fb5"></i>净产量</span>
+      <span><i style="background:#c0392b"></i>同比增速（正）</span>
+    </div>
+    <svg class="chart" id="ch_annual" viewBox="0 0 640 262" role="img" aria-label="年度油气净产量与同比增速"></svg>
+    <p class="src">来源：2025 年报、2026 三季报；2020–2023 年分项产量未披露</p>
+  </div>
+  <div class="card">
+    <h2>同比增速：原油走强，天然气转负<span class="n">2026Q3 / 2026 9M</span></h2>
+    <p class="cap">同一时期内，液体与天然气方向相反——油气当量口径正在掩盖原油的增长</p>
+    <div class="legend">
+      <span><i style="background:#1f5fa9"></i>2026Q3 单季同比</span>
+      <span><i style="background:#c3cfdc"></i>2026 9M 累计同比</span>
+    </div>
+    <svg class="chart" id="ch_yoy" viewBox="0 0 640 262" role="img" aria-label="液体、天然气与油气合计的同比增速对比"></svg>
+    <p class="src">来源：2026 三季报「净产量概要」；同比由本项目按分项计算</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>油田台账 · 开发资产<span class="n">资产层 · 国内 64 + 海外 26 项</span></h2>
+  <p class="cap">只收录已投产、在建与调试的开发项目——这些才进入产量分析。<b>同一张卡片里国内、海外各一张表</b>，上方统计与柱状图按两者合计口径。海外表同样只收已投产、在建、安装调试与已批准 FID 的项目，一起进产量桥的「新项目投产」一支。公司未披露逐项净产量，故不设净产量列；「公开披露产能」只记设计 / 高峰产能，口径不一、不可加总。国内表前 4 行是 <b>2020 年前投产的存量主力</b>（绥中36-1、秦皇岛32-6、蓬莱19-3 一期、渤中25-1/25-1南），补的是「产量底盘在谁手上」——只看 2021 年以来的新项目，会误以为国内产量全部来自新投产。</p>
+  <div class="strip" id="ledger_stats"></div>
+  <svg class="chart" id="ch_ledger" viewBox="0 0 640 250" role="img" aria-label="开发资产按区块与状态的数量分布"></svg>
+  <div class="legend" style="margin-top:8px">
+    <span><i style="background:#1f5fa9"></i>已投产（历年投产并在产）</span>
+    <span id="lg_onstream"><i style="background:#5b8fc9"></i><span id="lg_onstream_txt">在建 / 安装 / 调试 / 建造</span></span>
+  </div>
+  <div class="wrow">
+    <div class="legend watch" id="lg_watch"></div>
+    <label class="only"><input type="checkbox" id="only_watch">只看重点</label>
+  </div>
+  <p class="cap" style="margin:2px 0 0">颜色＝「为什么该看这一行」，<b>一个项目只标一类</b>，按下列优先级取第一条命中：<b>外方作业</b>（作业权不在公司手里，产量节奏不由公司决定）→ <b>产量底盘</b>（2020 年前投产的存量主力，决定分母）→ <b>天然气</b>（与油价不同步，2026Q3 单独下滑 9%，不能并进原油口径）→ <b>Stabroek / Búzios / Mero 三主线</b>（占海外权益产能九成以上，拆成三色是因为 26 项里 23 项属主线，合成一类等于没标）→ <b>爬坡增量</b>（2023 年起投产且权益产能 ≥ 1 万桶/日）。未标色＝按当前口径不需要单独盯，不等于不重要。标签由台账现成列派生，不占表格列宽，也不写进 xlsx——手改数据后标签自动跟着变。</p>
+  <p class="sub">国内油田<span id="n_fields">（51 项）</span></p>
+  <div class="tw" id="tbl_fields" style="margin-top:8px"></div>
+  <p class="note">「角色」决定进产量桥的哪一支：增量＝新产能，存量挖潜＝调整井与二次调整。把调整类算作增长，是这类研究最常见的系统性高估。状态已按后续公司新闻稿、合作方公告与年报更新为「已投产」并补投产年——早期材料里的「安装/建造/调试」只是披露时点值，不是当前状态。逐项备注（口径更正、合同生效日、作业权沿革等）与逐项出处保留在 xlsx 的「备注」「披露」两列，本表不显示。</p>
+
+  <p class="sub">国内气田<span id="n_gasfields">（13 项 · 天然气专题）</span></p>
+  <p class="cap" style="margin:2px 0 6px">气田单列，供天然气口径研究：产能列按项目约定统一折算为「万桶/日」油当量，与原披露口径（亿方/年、万方/日）不可混读，原口径见技术标签与 xlsx 备注。2026Q3 天然气产量单独下滑 9%，与原油不同步，不能并进原油趋势。</p>
+  <div class="tw" id="tbl_gasfields" style="margin-top:8px"></div>
+  <p class="sub">海外项目<span id="n_osdev">（26 项 · 已投产 18 / 在建 8）</span></p>
+  <div class="tw" id="tbl_os_dev" style="margin-top:8px"></div>
+  <p class="note">海外开发资产多为 PSC（产量分成）合同，权益比例是工作权益而非实得份额；产能按作业者披露，与国内口径不完全可比，且不可跨项目加总。地域分布：圭亚那 Stabroek 8 项、巴西 Santos Basin 15 项、英国北海 1 项、印尼 1 项、加拿大 1 项。状态沿用当年业绩材料原文，故早期披露为「陆地建造 / 建造」的项目（Buzzard 二期、Mero 一期）此后已陆续投产——Mero 一期已按 2022Q2 材料更正为已投产。<b>Búzios 1–4 是列入口径的例外</b>：这四期 2018–2019 年由巴西国油在 C_Onerosa_2010 合同下自建投产（巴西国油 100%），公司材料从未把它们列为新项目；收录理由是它们与 Búzios 5–8 同属一个单元化油田，中海油按一体化 7.34% 分享其产量，不列会让 Búzios 序列缺前四期。权益 7.34% 是单元分配比例，<b>不表示中海油是这四个合同的参与方</b>。<b>Búzios 9–11 是另一类例外</b>：中海油确实是该一体化项目的参与方（同一联合体 Petrobras 88.99 / CNOOC 7.34 / CNODC 3.67），但公司材料到 2026Q3 从未提及这三期在建项目，投产年与产能全部取自作业者巴西国油季报。产量层面的权益反推见下方 Búzios 与 Stabroek 两张卡片。点击任一表头可排序。</p>
+  <div class="tw" id="tbl_legend" style="margin-top:14px"></div>
+</div>
+
+<div class="card">
+  <h2 class="fleet-title">BÚZIOS 区块 · FPSO 船队<span class="n" id="bzfleet_stat">11 艘 · 在产 8 / 开发中 3</span></h2>
+  <div class="fleet-grid" id="bzfleet_grid"></div>
+
+  <p class="sub" style="margin-top:20px">分设施月度产量<span style="font-weight:400;color:#9aa5b1"> · 2026 年 · ANP 官方月报</span></p>
+  <p class="cap">ANP 月报披露到 FPSO 一级，可按八期拆解。堆叠高度＝区块总产量，各色带＝单船贡献；折线为按 <b>7.34%</b> 计算的中海油权益（右轴）。7.34% 适用于 Búzios/Tambuatá 共享油藏整体，本表合计含 Tambuatá，故较公司披露口径高约 0.65%。10 月 Búzios 8（P-79）未进前 30 标「待补」，不按 0 计入。</p>
+  <div class="legend" id="lg_buzfac"></div>
+  <svg class="chart" id="ch_buzfac" viewBox="0 0 640 300" role="img" aria-label="Búzios 八期分设施月度产量堆叠"></svg>
+  <div class="tw" id="tbl_buzfac" style="margin-top:12px"></div>
+
+  <p class="note">船队口径分两段：第 1–4 期是巴西国油在 C_Onerosa_2010 合同下自建，中海油仅按一体化单元分配 7.34%，不是该合同参与方；第 5–11 期才是 Petrobras 88.99 / 中海油 7.34 / CNODC 3.67 的一体化联合体。ANP 登记的 <b>BÚZIOS</b>（权利转让区，巴西国油 100%）与 <b>BÚZIOS_ECO</b>（surplus 区，巴西国油 85%／中海油 10%／CNODC 5%）两个代码不能只取其一，否则分别漏掉 26% 与 74%。</p>
+
+  <p class="src" style="margin-top:12px">来源：<b>船队</b>——FPSO 船名、首油日期、产能与状态取自 <code>data/01_油田台账.xlsx · 海外开发</code> 的 Búzios 11 行；第 5–8 期船名与首油月、第 9–11 期在建进度取自作业者巴西国油披露，公司材料至 2026Q3 未点名后三期。<b>分设施产量与权益</b>——<code>data/anp/ANP-2026*.pdf</code> 海上设施产量表，权益按 Búzios/Tambuatá 共享油藏一体化项目 7.34% 折算。</p>
+</div>
+
+<div class="card">
+  <h2 class="fleet-title">MERO 区块 · FPSO 船队<span class="n" id="merofleet_stat">4 艘 · 在产 4</span></h2>
+  <div class="fleet-grid" id="merofleet_grid"></div>
+
+  <p class="sub" style="margin-top:20px">四期月度产量<span style="font-weight:400;color:#9aa5b1"> · 2026 年 · ANP 官方月报</span></p>
+  <p class="cap">四期产量按 ANP 分设施表逐月还原，堆叠面积看各期贡献，深色合计线为油田总量（含早期试采的 Pioneiro de Libra）；折线为按 <b>9.65%</b> 计算的中海油权益（右轴）。注意台账「权益比例」列记的是 <b>10%</b>（Libra PSC 招标权益），单元化后实际权益为 9.65%，此处按后者计算。10 月合计由 768.7 降至 527.4，是 Guanabara 停产 28 天与 Alexandre de Gusmão 停产 7 天所致，并非数据缺失。</p>
+  <div class="legend" id="lg_merofac"></div>
+  <svg class="chart" id="ch_merofac" viewBox="0 0 640 300" role="img" aria-label="Mero 四期月度产量堆叠面积与合计线"></svg>
+  <div class="tw" id="tbl_merofac" style="margin-top:12px"></div>
+
+  <p class="note">口径提醒：台账「权益比例」列记 <b>10%</b>（Libra PSC 招标权益），但 Mero 是单元化油田，中海油实际油气权益为 <b>9.65%</b>（CNOOC Petroleum Brasil Ltda），本卡合作方按 9.65% 显示。联合体为 Petrobras 38.6%（作业者）/ Shell 19.3% / TotalEnergies 19.3% / CNPC 9.65% / 中海油 9.65% / PPSA 3.5%（代表政府管理非合同区）。四期均为 PSC，权益不等于实得，还需按成本油与利润油折算。</p>
+
+  <p class="cap" style="margin:12px 0 0">Libra 产品分成合同下的单元化油田，距里约热内卢约 180 公里、水深 1,800–2,100 米。四期在 3 年内全部投产，装机原油产能由 59 万桶/日提高到 <b>77 万桶/日</b>，是公司海外权益产量中除 Stabroek 外唯一成序列放量的资产。</p>
+
+  <p class="src" style="margin-top:12px">来源：FPSO 船名、首油日期、产能与状态取自 <code>data/01_油田台账.xlsx · 海外开发</code> 的 Mero 4 行；船名与首油月、HISEP 技术、77 万桶/日装机产能取自作业者 Petrobras 与 TotalEnergies / Shell 公告、公司新闻稿 2025-05-26。</p>
+</div>
+
+<div class="card">
+  <h2 class="fleet-title">STABROEK 区块 · FPSO 船队<span class="n" id="fleet_stat">8 艘 · 在产 4 / 开发中 3 / 规划 1</span></h2>
+  <div class="fleet-grid" id="fleet_grid"></div>
+
+  <p class="sub" style="margin-top:20px">产量与 PSC 实得<span style="font-weight:400;color:#9aa5b1"> · 资产层 → 归因层</span></p>
+  <p class="cap">同一块资产，两种口径：<b>左轴</b>为区块毛产量，<b>右轴</b>为中海油按 PSC 分成后的实得产量——后者还要扣掉政府权利金与利润油。双轴叠加后可以直接看出两者的张口在扩大。</p>
+  <div class="strip" id="gy_stats"></div>
+  <div class="legend">
+    <span><i style="background:#8fb3d9"></i>Stabroek 毛产量（左轴）</span>
+    <span><i style="background:#b5542f"></i>PSC 实得（右轴 · 2026 按 60.2%）</span>
+  </div>
+  <svg class="chart" id="ch_guyana" viewBox="0 0 640 280" role="img" aria-label="Stabroek 毛产量与 PSC 实得（双轴）"></svg>
+  <div class="tw" id="tbl_guyana" style="margin-top:12px"></div>
+  <p class="note">成本回收完成改变了分配：满额回收时政府拿 14.5%（2% 权利金 + 12.5% 利润油），承包商 85.5%；2026 年 8 月圭亚那总统披露政府份额已达 <b>39.8%</b>，承包商降至 60.2%。这意味着<b>毛产量增长 34.8% 的同时，中海油实得反而下滑约 5%</b>——同样的桶，估值要按后者算。</p>
+
+  <p class="src" style="margin-top:12px">来源：<b>船队</b>——首油月份、设计产能、状态与 FPSO 船名取自 <code>data/01_油田台账.xlsx · 海外开发</code> 的 Stabroek 8 行，合作方比例取自 <code>data/05_圭亚那反推.xlsx · 参数与来源</code>（ExxonMobil 45% 作业者 / Hess 30% / 中海油 25%），在建项目的首油为计划值、非承诺日期。<b>产量</b>——2026 年月度值为 OilNOW Daily Record 日度数据（<code>data/05_圭亚那反推.xlsx · 日度产量</code>，304 天）按自然月算术均值，由 <code>src/build_guyana.py</code> 自动派生；2025 同期对比仍用 OilNOW《Guyana's Oil Ledger》转引的政府报告数据，PSC 参数见同工作簿「参数与来源」。</p>
+</div>
+
+<div class="card">
+  <h2>产量桥<span class="n">归因层</span></h2>
+  <p class="cap">净产量变动 = 期初 − 自然递减 + 措施增产 + 新项目投产 ± 权益/合同变更</p>
+  <div class="tw" id="tbl_bridge"></div>
+  <div class="tw" id="tbl_assume" style="margin-top:14px"></div>
+  <p class="note">「权益/合同变更」四期已核定为 <b>0.0</b>（官方 WI 口径），其余三项仍是框架接口。分项加总与合计存在 ±0.1 的四舍五入差，对账以官方总计为准。</p>
+</div>
+
+<div class="card">
+  <h2>权益 / 合同变更桥<span class="n">归因层 · 已核定</span></h2>
+  <p class="cap">主桥该项核定为 <b>0.0</b>：期内没有权益比例变更，PSC 分成率变化只改变现金流桶数，不改变公司按 WI 口径披露的报表净产量。下面这条<b>影子桥</b>量化这笔报表与现金流之间的缺口——两张桥口径不同，<b>不得相加</b>。</p>
+  <div class="strip" id="eb_stats"></div>
+  <div class="legend">
+    <span><i style="background:#8fb3d9"></i>期初 / 期末实得</span>
+    <span><i style="background:#1f5fa9"></i>毛产量增长效应</span>
+    <span><i style="background:#b5542f"></i>合同变更效应</span>
+  </div>
+  <svg class="chart" id="ch_entitle" viewBox="0 0 640 240" role="img" aria-label="Stabroek 2025 9M 到 2026 9M 实得产量瀑布分解"></svg>
+  <p class="src">口径：PSC 实得 = 毛产量 × WI 25% × 承包商分成率；2025 按 85.5%，2026 按 60.2%（时点值简化）。明细见 data/06_权益变更桥.xlsx</p>
+  <div class="legend" style="margin-top:6px">
+    <span><i style="background:#b5542f"></i>实际实得（2026 按 60.2%）</span>
+    <span><i style="background:#aab6c3"></i>反事实（始终 85.5%）</span>
+    <span><i style="background:#f2dcd4"></i>差额 = 合同变更效应</span>
+  </div>
+  <svg class="chart" id="ch_entitle_step" viewBox="0 0 640 190" role="img" aria-label="Stabroek 逐月实得与反事实实得，展示 2026 年分成率台阶"></svg>
+  <p class="src">2026-01 起按 60.2% 简化的实得曲线，与「始终 85.5%」反事实曲线之间的面积即合同变更效应。</p>
+  <div class="tw" id="tbl_entitle" style="margin-top:12px"></div>
+  <div class="tw" id="tbl_entitle_scen" style="margin-top:14px"></div>
+  <div class="tw" id="tbl_entitle_month" style="margin-top:14px"></div>
+  <div class="tw" id="tbl_entitle_buz" style="margin-top:14px"></div>
+  <p class="note"><b>可证伪的判断</b>：若年报附注显示公司按 PSC 实得口径披露海外净产量，主桥该项应从 0.0 改为影子桥的合同变更效应，结论随之反转。另需注意 60.2% 是 2026-08 的时点值，成本回收是渐变过程，真实效应落在 <b>0 ~ −15.4 百万桶</b>之间；Búzios 一体化权益期内恒定 7.34%，其权益产量增长归「新项目投产」而非本项。</p>
+</div>
+
+<div class="card">
+  <h2>海外三块权益产量桥<span class="n">归因层 · 2026Q1 → Q3</span></h2>
+  <p class="cap">把巴西 Búzios、巴西 Mero、圭亚那 Stabroek 三块放在同一张桥上：<b>巴西两块合计 +32.4 千桶/日，抵消 Stabroek −10.3 后净增 22.2</b>。这是海外权益产量今年唯一一条成规模的增长来源——圭亚那在递减，巴西在爬坡。</p>
+  <div class="strip" id="osb_stats"></div>
+  <div class="legend">​
+    <span><i style="background:#8fb3d9"></i>期初 / 期末权益产量</span>
+    <span><i style="background:#1f5fa9"></i>Búzios 贡献</span>
+    <span><i style="background:#4e86bd"></i>Mero 贡献</span>
+    <span><i style="background:#b5542f"></i>Stabroek 贡献</span>
+  </div>
+  <svg class="chart" id="ch_os_bridge" viewBox="0 0 640 250" role="img" aria-label="海外三块权益产量桥 2026Q1 到 2026Q3"></svg>
+  <div class="tw" id="tbl_os_bridge" style="margin-top:12px"></div>
+  <p class="note">三块权益口径并不等价，图上按<b>权益法</b>统一：Búzios 7.34%（一体化共享油藏，含 Tambuatá）、Mero 9.65%（单元化后实际权益，非台账的 10% 招标权益）、Stabroek <b>WI 25%</b>。⚠️ Stabroek 的 25% 是工作权益，按 PSC 分成后实得仅约 60.2%（2026-09：WI 226.5 对应实得 136.4），故这一列会<b>高估圭亚那的经济实质</b>，不可当「实得产量」读。窗口取 2026Q1→Q3，因为 Stabroek 月度数据仅从 2026-01 起，三块共同覆盖只有这一年。桥只做资产级分解，不拆「自然递减 / 措施增产」——ANP 设施表给不出这个粒度，老船月度波动多为检修节奏，强行拆分会得到伪精确。</p>
+  <p class="src">数据：Búzios / Mero 取自 <code>04_巴西反推.xlsx</code> 分设施表（ANP 官方月报），Stabroek 取自 <code>05_圭亚那反推.xlsx</code> 月度产量（OilNOW Daily Record）；季度值按三个月算术平均，权益产量 = 季度均值 × 权益比例。</p>
+</div>
+
+<div class="card">
+  <h2>新项目投产节奏<span class="n">前瞻层</span></h2>
+  <p class="cap">2026 年前三季度共投产 9 个新项目，其中 3 个属调整类；Q3 单季投产 4 个，2 个未具名。</p>
+  <div class="tw" id="tbl_projects"></div>
+  <div class="tw" id="tbl_projects_next" style="margin-top:12px"></div>
+</div>
+
+<div class="card">
+  <h2>数据缺口清单<span class="n">待补事项</span></h2>
+  <p class="cap">按影响层与优先级排序。每一项都对应一个具体的取数动作，而不是一句「待研究」。</p>
+  <div class="tw" id="tbl_todo"></div>
+</div>
+
+<footer>
+  数据来源：中国海洋石油有限公司 2026 年第三季度报告（2026-10-30）、2026 年半年度报告、2025 年年度报告。所有「推算」口径指标均在表内或注释中标注，未标注者均为公司披露原值。<br>
+  更新频率：季度（经营数据）+ 半年度（分项明细）。构建方式：<code>src/build_html.py</code> 读 <code>data/*.xlsx</code> 生成，请勿直接编辑本文件。
+</footer>
+
+</div>
+
+<script>
+/*CNOOC_DATA_START*/
+window.CNOOC = {};
+/*CNOOC_DATA_END*/
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var D = window.CNOOC || {};
+  var M = {};
+  (D.metrics || []).forEach(function (r) { if (r && r.name) M[r.name] = r; });
+
+  function num(v) {
+    if (v === null || v === undefined) return null;
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    var s = String(v).replace(/,/g, "").trim();
+    if (!s || s === "—" || s === "-") return null;
+    var f = parseFloat(s);
+    return isNaN(f) ? null : f;
+  }
+  function dec(v, n) {
+    var f = num(v);
+    return f === null ? "—" : f.toFixed(n === undefined ? 1 : n);
+  }
+  function txt(v) {
+    return (v === null || v === undefined || v === "") ? "—" : String(v);
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function pctText(v, n) {
+    var f = num(v);
+    if (f === null) return "—";
+    return (f > 0 ? "+" : "") + f.toFixed(n === undefined ? 1 : n) + "%";
+  }
+
+  document.getElementById("asof").textContent = (D.meta && D.meta.asOf) || "—";
+  document.getElementById("built").textContent = (D.meta && D.meta.built) || "—";
+
+  /* ---------- KPI ---------- */
+  var per = {};
+  (D.periods || []).forEach(function (r) { if (r && r.period) per[String(r.period).trim()] = r; });
+  var cur = per["2026 9M"] || {};
+  var prv = per["2025 9M"] || {};
+
+  function yoy(key) {
+    var a = num(cur[key]), b = num(prv[key]);
+    if (a === null || b === null || !b) return null;
+    return (a / b - 1) * 100;
+  }
+  function badge(p) {
+    if (p === null) return "";
+    var cls = p > 0.05 ? "up" : (p < -0.05 ? "down" : "flat");
+    return '<span class="k-d ' + cls + '">' + pctText(p) + "</span>";
+  }
+
+  var gasShare = (num(cur.total) && num(cur.liquid)) ? (100 - num(cur.liquid) / num(cur.total) * 100) : null;
+  var KPI = [
+    { label: "油气净产量", unit: "百万桶油当量", v: cur.total, p: yoy("total"), sub: "2026 前三季度" },
+    { label: "石油液体", unit: "百万桶", v: cur.liquid, p: yoy("liquid"), sub: "原油主体" },
+    { label: "天然气", unit: "十亿立方英尺", v: cur.gas, p: yoy("gas"), sub: "当量占比 " + (gasShare === null ? "—" : gasShare.toFixed(1) + "%") },
+    { label: "中国", unit: "百万桶油当量", v: cur.china, p: yoy("china"), sub: "占净产量 68.8%" },
+    { label: "海外", unit: "百万桶油当量", v: cur.osTotal, p: yoy("osTotal"), sub: "占净产量 31.2%" },
+    { label: "实现油价", unit: "美元/桶", v: (M["实现油价"] || {}).value, p: 26.4, sub: "布伦特均价 88.86", d: 2 },
+    { label: "桶油主要成本", unit: "美元/桶油当量", v: (M["桶油主要成本"] || {}).value, p: null, sub: "官方 · 9M", d: 2 }
+  ];
+
+  document.getElementById("kpis").innerHTML = KPI.map(function (k) {
+    return '<div class="kpi">' +
+      '<div class="k-lab">' + esc(k.label) + '</div>' +
+      '<div class="k-v">' + dec(k.v, k.d === undefined ? 1 : k.d) + badge(k.p) + '</div>' +
+      '<div class="k-s">' + esc(k.unit + " · " + k.sub) + '</div></div>';
+  }).join("");
+
+  /* ---------- 图 1：年度净产量 ---------- */
+  function drawAnnual() {
+    var el = document.getElementById("ch_annual");
+    var rows = (D.annual || []).filter(function (r) { return num(r.total) !== null; });
+    if (!rows.length) { el.innerHTML = '<text x="320" y="126" text-anchor="middle" font-size="12" fill="#9aa5b1">暂无数据</text>'; return; }
+
+    var X0 = 46, X1 = 592, Y0 = 26, Y1 = 196, vmax = 850;
+    var band = (X1 - X0) / rows.length;
+    var bw = Math.min(38, band * 0.46);
+    var s = [];
+
+    [0, 200, 400, 600, 800].forEach(function (v) {
+      var y = Y1 - v / vmax * (Y1 - Y0);
+      s.push('<line x1="' + X0 + '" y1="' + y.toFixed(1) + '" x2="' + X1 + '" y2="' + y.toFixed(1) + '" stroke="#eef2f6" stroke-width="1"/>');
+      s.push('<text x="' + (X0 - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#9aa5b1">' + v + '</text>');
+    });
+
+    rows.forEach(function (r, i) {
+      var cx = X0 + band * i + band / 2;
+      var v = num(r.total);
+      var y = Y1 - v / vmax * (Y1 - Y0);
+      s.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (Y1 - y).toFixed(1) + '" rx="2" fill="#2f6fb5"/>');
+      s.push('<text x="' + cx.toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" font-size="11" fill="#1f4e79" font-weight="500">' + v.toFixed(1) + '</text>');
+      s.push('<text x="' + cx.toFixed(1) + '" y="' + (Y1 + 17) + '" text-anchor="middle" font-size="11.5" fill="#6b7785">' + esc(txt(r.year)) + '</text>');
+      var g = num(r.yoy);
+      s.push('<text x="' + cx.toFixed(1) + '" y="' + (Y1 + 34) + '" text-anchor="middle" font-size="11" fill="' + (g === null ? "#c3ccd6" : (g >= 0 ? "#c0392b" : "#1a7f4b")) + '">' + (g === null ? "—" : pctText(g)) + '</text>');
+    });
+    s.push('<line x1="' + X0 + '" y1="' + Y1 + '" x2="' + X1 + '" y2="' + Y1 + '" stroke="#dfe5eb" stroke-width="1"/>');
+    el.innerHTML = s.join("");
+  }
+
+  /* ---------- 图 2：Q3 同比分解 ---------- */
+  function drawYoy() {
+    var el = document.getElementById("ch_yoy");
+    var d = (D.meta || {}).derived || {};
+    var q3 = d.q3Yoy || {}, m9 = d.m9Yoy || {};
+    var CAT = [
+      { label: "石油液体", a: q3.liquid, b: m9.liquid },
+      { label: "天然气", a: q3.gas, b: m9.gas },
+      { label: "油气合计", a: q3.total, b: m9.total }
+    ];
+    if (CAT.every(function (c) { return num(c.a) === null; })) {
+      el.innerHTML = '<text x="320" y="126" text-anchor="middle" font-size="12" fill="#9aa5b1">暂无数据</text>';
+      return;
+    }
+    var X0 = 64, X1 = 600, Y0 = 26, Y1 = 214;
+    var vmin = -12, vmax = 6;
+    var zero = Y1 - (0 - vmin) / (vmax - vmin) * (Y1 - Y0);
+    var band = (X1 - X0) / CAT.length;
+    var bw = 54, gap = 14;
+    var s = [];
+
+    [-12, -6, 0, 6].forEach(function (v) {
+      var y = Y1 - (v - vmin) / (vmax - vmin) * (Y1 - Y0);
+      s.push('<line x1="' + X0 + '" y1="' + y.toFixed(1) + '" x2="' + X1 + '" y2="' + y.toFixed(1) + '" stroke="' + (v === 0 ? "#c9d2dc" : "#eef2f6") + '" stroke-width="1"/>');
+      s.push('<text x="' + (X0 - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#9aa5b1">' + v + '%</text>');
+    });
+
+    CAT.forEach(function (c, i) {
+      var cx = X0 + band * i + band / 2;
+      [[c.b, "#c3cfdc", 0], [c.a, "#1f5fa9", 1]].forEach(function (t) {
+        var v = num(t[0]);
+        if (v === null) return;
+        var y = Y1 - (v - vmin) / (vmax - vmin) * (Y1 - Y0);
+        var x = cx - bw - gap / 2 + t[2] * (bw + gap);
+        var top = Math.min(y, zero), h = Math.abs(y - zero);
+        s.push('<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="2" fill="' + t[1] + '"/>');
+        var inside = h >= 20;
+        var ly = inside ? (top + h / 2 + 3.8) : (v >= 0 ? top - 7 : top + h + 13);
+        var lf = inside ? (t[2] ? "#ffffff" : "#3d4a58") : (t[2] ? "#1f4e79" : "#7b8794");
+        s.push('<text x="' + (x + bw / 2).toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="10.5" fill="' + lf + '">' + pctText(v) + '</text>');
+      });
+      s.push('<text x="' + cx.toFixed(1) + '" y="' + (Y1 + 18) + '" text-anchor="middle" font-size="11.5" fill="#6b7785">' + esc(c.label) + '</text>');
+    });
+    el.innerHTML = s.join("");
+  }
+
+  /* ---------- 图 3：台账结构 ---------- */
+  function drawLedger() {
+    var el = document.getElementById("ch_ledger");
+    var rows = (D.ledger && D.ledger.byBlock) || [];
+    if (!rows.length) { el.innerHTML = '<text x="320" y="120" text-anchor="middle" font-size="12" fill="#9aa5b1">台账为空</text>'; return; }
+
+    var X0 = 100, X1 = 596, TOP = 18, ROWH = 32, BARH = 20;
+    el.setAttribute("viewBox", "0 0 640 " + (TOP + rows.length * ROWH + 8));
+    var vmax = 1;
+    rows.forEach(function (r) { if ((r.total || 0) > vmax) vmax = r.total; });
+    var s = [];
+    s.push('<line x1="' + X0 + '" y1="' + (TOP - 8) + '" x2="' + X0 + '" y2="' + (TOP + ROWH * rows.length - 8) + '" stroke="#dfe5eb" stroke-width="1"/>');
+
+    rows.forEach(function (r, i) {
+      var y = TOP + i * ROWH;
+      s.push('<text x="' + (X0 - 10) + '" y="' + (y + BARH / 2 + 4) + '" text-anchor="end" font-size="11.5" fill="#4d5865">' + esc(r.block) + '</text>');
+      var acc = 0;
+      [["producing", "#1f5fa9"], ["onstream", "#5b8fc9"], ["reserve", "#cfd9e4"]].forEach(function (seg) {
+        var v = r[seg[0]] || 0;
+        if (!v) return;
+        var w = v / vmax * (X1 - X0);
+        var x = X0 + acc / vmax * (X1 - X0);
+        s.push('<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(w - 1, 1).toFixed(1) + '" height="' + BARH + '" fill="' + seg[1] + '"/>');
+        if (v >= 1) s.push('<text x="' + (x + w / 2 - 0.5).toFixed(1) + '" y="' + (y + BARH / 2 + 4) + '" text-anchor="middle" font-size="10.5" fill="' + (seg[0] === "reserve" ? "#5a6672" : "#ffffff") + '">' + v + '</text>');
+        acc += v;
+      });
+      var end = X0 + acc / vmax * (X1 - X0);
+      s.push('<text x="' + (end + 8).toFixed(1) + '" y="' + (y + BARH / 2 + 4) + '" font-size="11" fill="#6b7785">' + acc + '</text>');
+    });
+    el.innerHTML = s.join("");
+
+    // 图例跟着数据走：某个状态区间全为 0 时置灰并标注，避免「图例有、图上没有」的误读
+    var lg = document.getElementById("lg_onstream");
+    var lgt = document.getElementById("lg_onstream_txt");
+    if (lg && lgt) {
+      var on = 0;
+      rows.forEach(function (r) { on += (r.onstream || 0); });
+      lg.style.opacity = on ? 1 : 0.4;
+      lgt.textContent = on ? "在建 / 安装 / 调试 / 建造" : "在建 / 安装 / 调试 / 建造（当前 0 项）";
+    }
+  }
+
+  /* ---------- 图：ANP 分设施月度产量（Mero 四期面积 / Búzios 八期堆叠） ----------
+     数据来自 04_巴西反推.xlsx 的两个新 sheet，由 fetch_anp_facility.py 从 ANP 月报解析。
+     「待补 / 未投产」在 num() 下为 null：堆叠时按 0 计，但表格保留原文本，不伪造数值。 */
+  var SERIES_MERO = [
+    { k: "m1", label: "Mero 1", c: "#bcd3e8" },
+    { k: "m2", label: "Mero 2", c: "#8fb3d9" },
+    { k: "m3", label: "Mero 3", c: "#4e86bd" },
+    { k: "m4", label: "Mero 4", c: "#1f5fa9" }
+  ];
+  var SERIES_BUZ = [
+    { k: "b1", label: "Búzios 1", c: "#c9dced" },
+    { k: "b2", label: "Búzios 2", c: "#a9c6e2" },
+    { k: "b3", label: "Búzios 3", c: "#87add2" },
+    { k: "b4", label: "Búzios 4", c: "#6b94c1" },
+    { k: "b5", label: "Búzios 5", c: "#e3c9a8" },
+    { k: "b6", label: "Búzios 6", c: "#d9a441" },
+    { k: "b7", label: "Búzios 7", c: "#b5542f" },
+    { k: "b8", label: "Búzios 8", c: "#7c4a35" }
+  ];
+
+  function facLegend(id, series) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = series.map(function (x) {
+      return '<span><i style="background:' + x.c + '"></i>' + esc(x.label) + "</span>";
+    }).join("");
+  }
+
+  /* Mero：四期堆叠面积 + 合计线（合计取油田合计，含早期试采） */
+  function drawMeroFacility() {
+    var el = document.getElementById("ch_merofac");
+    var rows = (D.meroMonthly || []).filter(function (r) { return num(r.total) !== null; });
+    facLegend("lg_merofac", SERIES_MERO.concat([{ label: "油田合计线", c: "#2b3038" }, { label: "中海油权益 9.65%（右轴）", c: "#b5542f" }]));
+    if (!rows.length) {
+      el.innerHTML = '<text x="320" y="130" text-anchor="middle" font-size="12" fill="#9aa5b1">暂无数据（先运行 src/fetch_anp_facility.py）</text>';
+      return;
+    }
+    var X0 = 52, X1 = 574, Y0 = 30, Y1 = 212, vmax = 900, emax = 100;
+    var band = (X1 - X0) / rows.length;
+    var cx = rows.map(function (_, i) { return X0 + band * i + band / 2; });
+    var y = function (v) { return Y1 - v / vmax * (Y1 - Y0); };
+    var ey = function (v) { return Y1 - v / emax * (Y1 - Y0); };
+    var s = [];
+    [0, 225, 450, 675, 900].forEach(function (v) {
+      var yy = y(v);
+      s.push('<line x1="' + X0 + '" y1="' + yy.toFixed(1) + '" x2="' + X1 + '" y2="' + yy.toFixed(1) + '" stroke="#eef2f6" stroke-width="1"/>');
+      s.push('<text x="' + (X0 - 8) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#9aa5b1">' + v + '</text>');
+    });
+    s.push('<text x="' + X0 + '" y="' + (Y0 - 12) + '" font-size="10.5" fill="#9aa5b1">千桶/日</text>');
+    // 右轴：中海油权益（千桶/日，9.65%）
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      s.push('<text x="' + (X1 + 8) + '" y="' + (ey(v) + 3.5).toFixed(1) +
+        '" text-anchor="start" font-size="10.5" fill="#b5542f">' + v + '</text>');
+    });
+    s.push('<text x="' + X1 + '" y="' + (Y0 - 12) + '" text-anchor="end" font-size="10.5" fill="#b5542f">权益 千桶/日</text>');
+
+    // 逐期累加上边界：先画四期色带，再在最上层画合计折线
+    var lower = rows.map(function () { return 0; });
+    SERIES_MERO.forEach(function (ser) {
+      var upper = rows.map(function (r, i) { return lower[i] + (num(r[ser.k]) || 0); });
+      var pts = [];
+      for (var i = 0; i < rows.length; i++) pts.push(cx[i].toFixed(1) + "," + y(upper[i]).toFixed(1));
+      for (var i = rows.length - 1; i >= 0; i--) pts.push(cx[i].toFixed(1) + "," + y(lower[i]).toFixed(1));
+      s.push('<polygon points="' + pts.join(" ") + '" fill="' + ser.c + '" stroke="#fff" stroke-width=".6"/>');
+      lower = upper;
+    });
+
+    var totalPts = [];
+    rows.forEach(function (r, i) {
+      var v = num(r.total);
+      if (v !== null) totalPts.push([cx[i], y(v)]);
+      var lx = cx[i].toFixed(1), ly = Y1 + 12;
+      s.push('<text x="' + lx + '" y="' + ly + '" transform="rotate(-90 ' + lx + ' ' + ly + ')" ' +
+        'text-anchor="end" font-size="10.5" fill="#8d99a6">' + esc(String(r.month).slice(5)) + '月</text>');
+    });
+    if (totalPts.length >= 2) {
+      s.push('<polyline points="' + totalPts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
+        '" fill="none" stroke="#2b3038" stroke-width="1.8" stroke-linejoin="round"/>');
+      totalPts.forEach(function (p) {
+        s.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.2" fill="#fff" stroke="#2b3038" stroke-width="1.2"/>');
+      });
+    }
+    var last = totalPts[totalPts.length - 1];
+    if (last) {
+      s.push('<text x="' + last[0].toFixed(1) + '" y="' + (last[1] - 9).toFixed(1) + '" text-anchor="end" font-size="11" fill="#2b3038" font-weight="600">' +
+        num(rows[rows.length - 1].total).toFixed(0) + '</text>');
+    }
+    // 权益折线（右轴，9.65%）
+    var epts = [];
+    rows.forEach(function (r, i) {
+      var v = num(r.equity);
+      if (v !== null) epts.push([cx[i], ey(v)]);
+    });
+    if (epts.length >= 2) {
+      s.push('<polyline points="' + epts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
+        '" fill="none" stroke="#b5542f" stroke-width="1.8" stroke-linejoin="round"/>');
+      epts.forEach(function (p) {
+        s.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.2" fill="#fff" stroke="#b5542f" stroke-width="1.2"/>');
+      });
+      var eLast = epts[epts.length - 1];
+      // 权益末值放到点下方：合计线标注在上方，两者同 x 时上移/下移可避免叠字
+      s.push('<text x="' + (eLast[0] - 4).toFixed(1) + '" y="' + (eLast[1] + 13).toFixed(1) +
+        '" text-anchor="end" font-size="11" fill="#b5542f" font-weight="600" ' +
+        'paint-order="stroke" stroke="#fff" stroke-width="3">' +
+        num(rows[rows.length - 1].equity).toFixed(0) + '</text>');
+    }
+    s.push('<line x1="' + X0 + '" y1="' + Y1 + '" x2="' + X1 + '" y2="' + Y1 + '" stroke="#dfe5eb" stroke-width="1"/>');
+    el.setAttribute("viewBox", "0 0 640 290");
+    el.innerHTML = s.join("");
+
+    table("tbl_merofac", [
+      { k: "month", label: "月份" },
+      { k: "total", label: "油田合计", num: true, fmt: f1 },
+      { k: "equity", label: "权益", num: true, fmt: f1 },
+      { k: "m1", label: "Mero 1", num: true, fmt: f1 },
+      { k: "m2", label: "Mero 2", num: true, fmt: f1 },
+      { k: "m3", label: "Mero 3", num: true, fmt: f1 },
+      { k: "m4", label: "Mero 4", num: true, fmt: f1 },
+      { k: "early", label: "早期试采", num: true, fmt: f1 }
+    ], rows, "暂无分设施数据", 1000);
+  }
+
+  /* Búzios：八期堆叠柱 */
+  function drawBuziosFacility() {
+    var el = document.getElementById("ch_buzfac");
+    var rows = (D.buziosFacility || []).filter(function (r) { return num(r.total) !== null; });
+    facLegend("lg_buzfac", SERIES_BUZ.concat([{ label: "中海油权益 7.34%（右轴）", c: "#b5542f" }]));
+    if (!rows.length) {
+      el.innerHTML = '<text x="320" y="130" text-anchor="middle" font-size="12" fill="#9aa5b1">暂无数据（先运行 src/fetch_anp_facility.py）</text>';
+      return;
+    }
+    var X0 = 52, X1 = 574, Y0 = 30, Y1 = 212, vmax = 1300, emax = 100;
+    var band = (X1 - X0) / rows.length;
+    var bw = Math.min(34, band * 0.64);
+    var y = function (v) { return Y1 - v / vmax * (Y1 - Y0); };
+    var ey = function (v) { return Y1 - v / emax * (Y1 - Y0); };
+    var s = [];
+    [0, 325, 650, 975, 1300].forEach(function (v) {
+      var yy = y(v);
+      s.push('<line x1="' + X0 + '" y1="' + yy.toFixed(1) + '" x2="' + X1 + '" y2="' + yy.toFixed(1) + '" stroke="#eef2f6" stroke-width="1"/>');
+      s.push('<text x="' + (X0 - 8) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#9aa5b1">' + v + '</text>');
+    });
+    // 右轴：中海油权益（千桶/日）
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      s.push('<text x="' + (X1 + 8) + '" y="' + (ey(v) + 3.5).toFixed(1) +
+        '" text-anchor="start" font-size="10.5" fill="#b5542f">' + v + '</text>');
+    });
+    s.push('<text x="' + X0 + '" y="' + (Y0 - 12) + '" font-size="10.5" fill="#9aa5b1">千桶/日</text>');
+    s.push('<text x="' + X1 + '" y="' + (Y0 - 12) + '" text-anchor="end" font-size="10.5" fill="#b5542f">权益 千桶/日</text>');
+
+    rows.forEach(function (r, i) {
+      var cx = X0 + band * i + band / 2;
+      var acc = 0;
+      SERIES_BUZ.forEach(function (ser) {
+        var v = num(r[ser.k]);
+        if (v === null || v <= 0) return;
+        var y1 = y(acc + v), y0 = y(acc);
+        s.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) +
+          '" width="' + bw.toFixed(1) + '" height="' + (y0 - y1).toFixed(1) +
+          '" fill="' + ser.c + '"/>');
+        acc += v;
+      });
+      var lx = cx.toFixed(1), ly = Y1 + 12;
+      s.push('<text x="' + lx + '" y="' + ly + '" transform="rotate(-90 ' + lx + ' ' + ly + ')" ' +
+        'text-anchor="end" font-size="10.5" fill="#8d99a6">' + esc(String(r.month).slice(5)) + '月</text>');
+    });
+    var lastV = num(rows[rows.length - 1].total);
+    if (lastV !== null) {
+      var lcx = X0 + band * (rows.length - 1) + band / 2;
+      s.push('<text x="' + lcx.toFixed(1) + '" y="' + (y(lastV) - 8).toFixed(1) + '" text-anchor="end" font-size="11" fill="#3d6f9e" font-weight="500">' + lastV.toFixed(0) + '</text>');
+    }
+    // 权益折线（右轴），带末值标注
+    var epts = [];
+    rows.forEach(function (r, i) {
+      var v = num(r.equity);
+      if (v !== null) epts.push([X0 + band * i + band / 2, ey(v)]);
+    });
+    if (epts.length >= 2) {
+      s.push('<polyline points="' + epts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
+        '" fill="none" stroke="#b5542f" stroke-width="1.8" stroke-linejoin="round"/>');
+      epts.forEach(function (p) {
+        s.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.2" fill="#fff" stroke="#b5542f" stroke-width="1.2"/>');
+      });
+      var eLast = epts[epts.length - 1];
+      // 权益末值置于点下方，与柱顶合计标注错开（同 x 时上/下分置避免叠字）
+      s.push('<text x="' + (eLast[0] - 4).toFixed(1) + '" y="' + (eLast[1] + 14).toFixed(1) +
+        '" text-anchor="end" font-size="11" fill="#b5542f" font-weight="600" ' +
+        'paint-order="stroke" stroke="#fff" stroke-width="3">' +
+        num(rows[rows.length - 1].equity).toFixed(0) + '</text>');
+    }
+    s.push('<line x1="' + X0 + '" y1="' + Y1 + '" x2="' + X1 + '" y2="' + Y1 + '" stroke="#dfe5eb" stroke-width="1"/>');
+    el.setAttribute("viewBox", "0 0 640 290");
+    el.innerHTML = s.join("");
+
+    var cols = [{ k: "month", label: "月份" }, { k: "total", label: "合计", num: true, fmt: f1 },
+                { k: "equity", label: "权益", num: true, fmt: f1 }];
+    SERIES_BUZ.forEach(function (ser) { cols.push({ k: ser.k, label: ser.label.replace("Búzios ", ""), num: true, fmt: f1 }); });
+    table("tbl_buzfac", cols, rows, "暂无分设施数据", 1180);
+  }
+
+  /* ---------- 图 5：Stabroek 反推（上下双面板） ---------- */
+  function drawGuyana() {
+    var el = document.getElementById("ch_guyana");
+    var G = D.guyana;
+    if (!G || !G.rows || !G.rows.length) {
+      el.innerHTML = '<text x="320" y="150" text-anchor="middle" font-size="12" fill="#9aa5b1">暂无数据（先运行 src/build_guyana.py）</text>';
+      return;
+    }
+    var rows = G.rows;
+    var X0 = 58, X1 = 574;            // 绘图区：右侧留 66px 给右轴刻度
+    var Y0 = 34, Y1 = 198;            // 柱基线；下方留给竖向月份标签
+    var vmax = 1000, emax = 250;      // 左轴毛产量 / 右轴 PSC 实得
+    var band = (X1 - X0) / rows.length;
+    var bw = Math.min(34, band * 0.62);
+    var yL = function (v) { return Y1 - v / vmax * (Y1 - Y0); };
+    var yR = function (v) { return Y1 - v / emax * (Y1 - Y0); };
+    var s = [];
+
+    // 左右轴共用同一组水平网格：0/250/500/750/1000 ↔ 0/62.5/125/187.5/250
+    [0, 250, 500, 750, 1000].forEach(function (v, i) {
+      var y = yL(v);
+      s.push('<line x1="' + X0 + '" y1="' + y.toFixed(1) + '" x2="' + X1 + '" y2="' + y.toFixed(1) + '" stroke="#eef2f6" stroke-width="1"/>');
+      s.push('<text x="' + (X0 - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#9aa5b1">' + v + '</text>');
+      s.push('<text x="' + (X1 + 9) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" font-size="10.5" fill="#c19a6b">' + (i * 62.5) + '</text>');
+    });
+    s.push('<text x="' + X0 + '" y="' + (Y0 - 11) + '" font-size="10.5" fill="#9aa5b1">毛产量（千桶/日）</text>');
+    s.push('<text x="' + X1 + '" y="' + (Y0 - 11) + '" text-anchor="end" font-size="10.5" fill="#c19a6b">PSC 实得（千桶/日）</text>');
+
+    var pEnt = [];
+    rows.forEach(function (r, i) {
+      var cx = X0 + band * i + band / 2;
+      var v = num(r.total);
+      if (v !== null) {
+        var y = yL(v);
+        s.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (Y1 - y).toFixed(1) + '" rx="2" fill="#8fb3d9"/>');
+      }
+      var e = num(r.entApplied);
+      if (e !== null) pEnt.push([cx, yR(e)]);
+      // 每根柱子下面都标月份，逆时针转 90° 竖排；text-anchor=end 让其从轴向下延伸
+      var lx = cx.toFixed(1), ly = Y1 + 12;
+      s.push('<text x="' + lx + '" y="' + ly + '" transform="rotate(-90 ' + lx + ' ' + ly + ')" ' +
+        'text-anchor="end" font-size="10.5" fill="#8d99a6">' + esc(String(r.month).slice(2)) + '</text>');
+    });
+
+    if (pEnt.length >= 2) {
+      s.push('<polyline points="' + pEnt.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
+        '" fill="none" stroke="#b5542f" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round"/>');
+      pEnt.forEach(function (p) {
+        s.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2" fill="#fff" stroke="#b5542f" stroke-width="1.3"/>');
+      });
+    }
+
+    var lv = num(rows[rows.length - 1].total);
+    if (lv !== null) {
+      var lastX = X0 + band * (rows.length - 1) + band / 2;
+      s.push('<text x="' + lastX.toFixed(1) + '" y="' + (yL(lv) - 7).toFixed(1) + '" text-anchor="end" font-size="11" fill="#3d6f9e" font-weight="500">' + lv.toFixed(0) + '</text>');
+    }
+    s.push('<line x1="' + X0 + '" y1="' + Y1 + '" x2="' + X1 + '" y2="' + Y1 + '" stroke="#dfe5eb" stroke-width="1"/>');
+    el.setAttribute("viewBox", "0 0 640 280");
+    el.innerHTML = s.join("");
+  }
+
+  /* ---------- 图 6：权益/合同变更瀑布（9M 分解） ---------- */
+  function drawEntitle() {
+    var el = document.getElementById("ch_entitle");
+    var E = D.entitle, wf = (E && E.waterfall) || [];
+    var ok = wf.length === 4 && wf.every(function (v) { return num(v) !== null; });
+    if (!ok) {
+      el.innerHTML = '<text x="320" y="115" text-anchor="middle" font-size="12" fill="#9aa5b1">暂无权益变更数据（先运行 src/build_entitlement_bridge.py）</text>';
+      return;
+    }
+    var beg = num(wf[0]), vol = num(wf[1]), rate = num(wf[2]), end = num(wf[3]);
+    var X0 = 62, X1 = 604, Y0 = 26, Y1 = 196, vmax = 60, band = (X1 - X0) / 4, bw = 78;
+    var y = function (v) { return Y1 - v / vmax * (Y1 - Y0); };
+    var s = [];
+    [0, 15, 30, 45, 60].forEach(function (v) {
+      var gy = y(v);
+      s.push('<line x1="' + X0 + '" y1="' + gy.toFixed(1) + '" x2="' + X1 + '" y2="' + gy.toFixed(1) + '" stroke="' + (v === 0 ? "#c9d2dc" : "#eef2f6") + '" stroke-width="1"/>');
+      s.push('<text x="' + (X0 - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#9aa5b1">' + v + '</text>');
+    });
+    s.push('<text x="' + X0 + '" y="14" font-size="10.5" fill="#9aa5b1">百万桶</text>');
+
+    var bars = [
+      { from: 0, to: beg, color: "#8fb3d9", lab: beg.toFixed(1), dark: false },
+      { from: beg, to: beg + vol, color: "#1f5fa9", lab: (vol > 0 ? "+" : "") + vol.toFixed(1), dark: true },
+      { from: beg + vol, to: end, color: "#b5542f", lab: (rate > 0 ? "+" : "") + rate.toFixed(1), dark: true },
+      { from: 0, to: end, color: "#8fb3d9", lab: end.toFixed(1), dark: false }
+    ];
+    var LABELS = ["2025 9M 实得", "毛产量增长", "分成率变化", "2026 9M 实得"];
+    bars.forEach(function (b, i) {
+      var cx = X0 + band * i + band / 2;
+      var top = Math.min(y(b.from), y(b.to)), h = Math.abs(y(b.to) - y(b.from));
+      s.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="2" fill="' + b.color + '"/>');
+      var ly = (i === 0 || i === 3 || h < 20) ? top - 8 : top + h / 2 + 4;
+      var lf = (i === 0 || i === 3 || h < 20) ? (i === 0 || i === 3 ? "#3d6f9e" : b.color) : "#ffffff";
+      s.push('<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="500" fill="' + lf + '">' + b.lab + '</text>');
+      s.push('<text x="' + cx.toFixed(1) + '" y="' + (Y1 + 20) + '" text-anchor="middle" font-size="11" fill="#6b7785">' + LABELS[i] + '</text>');
+      if (i < 3) {
+        var ly = y(i === 0 ? beg : (i === 1 ? beg + vol : end));
+        s.push('<line x1="' + (cx + bw / 2).toFixed(1) + '" y1="' + ly.toFixed(1) + '" x2="' + (cx + band - bw / 2).toFixed(1) + '" y2="' + ly.toFixed(1) + '" stroke="#b8c2cd" stroke-width="1" stroke-dasharray="3 3"/>');
+      }
+    });
+    var yoy = num(E && E.stats && E.stats.yoyEnt);
+    if (yoy !== null) {
+      s.push('<text x="' + X1 + '" y="14" text-anchor="end" font-size="11" fill="#b5542f">实得同比 ' +
+        (yoy > 0 ? "+" : "") + yoy.toFixed(1) + '%（2025 9M → 2026 9M）</text>');
+    }
+    el.innerHTML = s.join("");
+  }
+
+  /* ---------- 图 7：月度实得 vs 反事实（分成率台阶） ---------- */
+  /* ---------- 海外三块权益产量桥（2026Q1 → Q3） ---------- */
+  function drawOverseasBridge() {
+    var el = document.getElementById("ch_os_bridge");
+    var B = D.overseasBridge;
+    if (!B || !B.blocks || B.blocks.length < 3) {
+      el.innerHTML = '<text x="320" y="120" text-anchor="middle" font-size="12" fill="#9aa5b1">暂无三块产量数据</text>';
+      return;
+    }
+    var stats = document.getElementById("osb_stats");
+    if (stats) {
+      stats.innerHTML = [
+        ["期初 2026Q1", B.begin, "千桶/日"],
+        ["期末 2026Q3", B.end, "千桶/日"],
+        ["净增", B.delta, "千桶/日"],
+        ["增幅", B.begin ? (B.end / B.begin - 1) * 100 : null, "%"]
+      ].map(function (x) {
+        var v = (x[1] === null || x[1] === undefined) ? "—"
+          : (x[2] === "%" ? (x[1] > 0 ? "+" : "") + x[1].toFixed(1) : x[1].toFixed(1));
+        return "<div><b>" + v + "<span>" + x[2] + "</span></b>" + esc(x[0]) + "</div>";
+      }).join("");
+    }
+
+    var wf = B.waterfall;                       // [期初, +Búz, +Mero, +Stab, 期末]
+    var beg = wf[0], end = wf[wf.length - 1];
+    var X0 = 56, X1 = 590, Y0 = 30, Y1 = 196;
+    var vmax = Math.ceil(end * 1.15 / 150) * 150; // 向上取到 150 的整数倍，刻度落 0/150/300/450
+    var band = (X1 - X0) / wf.length, bw = Math.min(64, band * 0.58);
+    var y = function (v) { return Y1 - v / vmax * (Y1 - Y0); };
+    var s = [];
+    [0, vmax / 3, vmax * 2 / 3, vmax].forEach(function (v) {
+      var gy = y(v);
+      s.push('<line x1="' + X0 + '" y1="' + gy.toFixed(1) + '" x2="' + X1 + '" y2="' + gy.toFixed(1) +
+        '" stroke="' + (v === 0 ? "#c9d2dc" : "#eef2f6") + '" stroke-width="1"/>');
+      s.push('<text x="' + (X0 - 8) + '" y="' + (gy + 3.5).toFixed(1) +
+        '" text-anchor="end" font-size="10.5" fill="#9aa5b1">' + Math.round(v) + '</text>');
+    });
+    s.push('<text x="' + X0 + '" y="' + (Y0 - 12) + '" font-size="10.5" fill="#9aa5b1">千桶/日（权益）</text>');
+
+    var COLORS = ["#8fb3d9", "#1f5fa9", "#4e86bd", "#b5542f"];
+    var LABELS = ["2026Q1 期初"].concat(B.blocks.map(function (b) { return b.name; })).concat(["2026Q3 期末"]);
+    var cursor = 0;
+    wf.forEach(function (val, i) {
+      var isEnd = i === 0 || i === wf.length - 1;
+      var from, to;
+      if (i === 0) {                      // 期初：0 → 总量，并把游标抬到总量
+        from = 0; to = val; cursor = val;
+      } else if (isEnd) {                 // 期末：0 → 总量（不与游标累加）
+        from = 0; to = val;
+      } else {                            // 中间各块：从上一根柱顶起浮
+        from = cursor; to = cursor + val; cursor = to;
+      }
+      var cx = X0 + band * i + band / 2;
+      var top = Math.min(y(from), y(to)), h = Math.abs(y(to) - y(from));
+      var color = isEnd ? "#8fb3d9" : COLORS[i];
+      s.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) +
+        '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) +
+        '" rx="2" fill="' + color + '"/>');
+      // 数值标在柱顶上方，避免与柱内文字冲突
+      var lab = isEnd ? val.toFixed(1) : (val > 0 ? "+" : "") + val.toFixed(1);
+      s.push('<text x="' + cx.toFixed(1) + '" y="' + (top - 6).toFixed(1) +
+        '" text-anchor="middle" font-size="11.5" font-weight="600" fill="' +
+        (isEnd ? "#3d6f9e" : COLORS[i]) + '">' + lab + '</text>');
+      s.push('<text x="' + cx.toFixed(1) + '" y="' + (Y1 + 18) + '" text-anchor="middle" font-size="10.5" fill="#6b7785">' +
+        esc(LABELS[i]) + '</text>');
+      // 连接虚线：到下一根的起点
+      if (i < wf.length - 1) {
+        var ly = y(isEnd ? val : to);
+        s.push('<line x1="' + (cx + bw / 2).toFixed(1) + '" y1="' + ly.toFixed(1) +
+          '" x2="' + (X0 + band * (i + 1) + band / 2 - bw / 2).toFixed(1) + '" y2="' + ly.toFixed(1) +
+          '" stroke="#b8c2cd" stroke-width="1" stroke-dasharray="3 3"/>');
+      }
+    });
+    var pct = B.begin ? (B.end / B.begin - 1) * 100 : null;
+    if (pct !== null) {
+      s.push('<text x="' + X1 + '" y="' + (Y0 - 12) + '" text-anchor="end" font-size="11" fill="#b5542f">' +
+        (pct > 0 ? "+" : "") + pct.toFixed(1) + '%（' + esc(B.period) + '）</text>');
+    }
+    el.innerHTML = s.join("");
+
+    table("tbl_os_bridge", [
+      { k: "name", label: "资产" },
+      { k: "rate", label: "权益比例" },
+      { k: "grossQ1", label: "毛产量 Q1", num: true, fmt: f1 },
+      { k: "grossQ3", label: "毛产量 Q3", num: true, fmt: f1 },
+      { k: "entQ1", label: "权益 Q1", num: true, fmt: f1 },
+      { k: "entQ3", label: "权益 Q3", num: true, fmt: f1 },
+      { k: "delta", label: "权益变化", num: true, fmt: f1 },
+      { k: "pct", label: "环比 %", num: true, fmt: f1 }
+    ], B.blocks, "暂无三块数据", 860);
+  }
+
+  function drawEntitleStep() {
+    var el = document.getElementById("ch_entitle_step");
+    var E = D.entitle, rows = (E && E.monthly) || [];
+    if (!rows.length) {
+      el.innerHTML = '<text x="320" y="90" text-anchor="middle" font-size="12" fill="#9aa5b1">暂无月度效应数据</text>';
+      return;
+    }
+    var X0 = 48, X1 = 600, Y0 = 18, Y1 = 146, vmax = 220, band = (X1 - X0) / rows.length;
+    var px = function (i) { return X0 + band * i + band / 2; };
+    var py = function (v) { return Y1 - v / vmax * (Y1 - Y0); };
+    var s = [];
+    [0, 50, 100, 150, 200].forEach(function (v) {
+      var gy = py(v);
+      s.push('<line x1="' + X0 + '" y1="' + gy.toFixed(1) + '" x2="' + X1 + '" y2="' + gy.toFixed(1) + '" stroke="#eef2f6" stroke-width="1"/>');
+      s.push('<text x="' + (X0 - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#9aa5b1">' + v + '</text>');
+    });
+    s.push('<text x="' + X0 + '" y="11" font-size="10" fill="#9aa5b1">千桶/日</text>');
+
+    var split = -1;
+    rows.forEach(function (r, i) { if (split < 0 && String(r.month) >= "2026-01") split = i; });
+    if (split >= 0) {
+      var poly = [];
+      for (var i = split; i < rows.length; i++) {
+        var c = num(rows[i].cf);
+        if (c !== null) poly.push(px(i).toFixed(1) + "," + py(c).toFixed(1));
+      }
+      for (var j = rows.length - 1; j >= split; j--) {
+        var a2 = num(rows[j].act);
+        if (a2 !== null) poly.push(px(j).toFixed(1) + "," + py(a2).toFixed(1));
+      }
+      if (poly.length > 2) s.push('<polygon points="' + poly.join(" ") + '" fill="#b5542f" fill-opacity="0.12"/>');
+      var sx = px(split) - band / 2;
+      s.push('<line x1="' + sx.toFixed(1) + '" y1="' + Y0 + '" x2="' + sx.toFixed(1) + '" y2="' + Y1 + '" stroke="#c9d2dc" stroke-width="1" stroke-dasharray="4 3"/>');
+      s.push('<text x="' + (sx + 6).toFixed(1) + '" y="' + (Y0 + 12) + '" font-size="10" fill="#8d99a6">分成率切换（简化）</text>');
+    }
+
+    [["cf", "#aab6c3", "4 3"], ["act", "#b5542f", ""]].forEach(function (spec) {
+      var pts = [];
+      rows.forEach(function (r, i) {
+        var v = num(r[spec[0]]);
+        if (v !== null) pts.push([px(i), py(v)]);
+      });
+      if (pts.length < 2) return;
+      s.push('<polyline points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") +
+        '" fill="none" stroke="' + spec[1] + '" stroke-width="1.8"' + (spec[2] ? ' stroke-dasharray="' + spec[2] + '"' : "") + ' stroke-linejoin="round"/>');
+    });
+    rows.forEach(function (r, i) {
+      if (i % 3 === 0 || i === rows.length - 1) {
+        s.push('<text x="' + px(i).toFixed(1) + '" y="' + (Y1 + 18) + '" text-anchor="middle" font-size="10" fill="#8d99a6">' + esc(String(r.month).slice(2)) + '</text>');
+      }
+    });
+    s.push('<line x1="' + X0 + '" y1="' + Y1 + '" x2="' + X1 + '" y2="' + Y1 + '" stroke="#dfe5eb" stroke-width="1"/>');
+    el.innerHTML = s.join("");
+  }
+
+  /* ---------- 通用表格 ---------- */
+  /* 表头排序：首次点击升序，再点降序，第三次恢复原序。
+     只作用于显式传 sortable=true 的表，其余表保持不变。 */
+  var TABLE_STATE = {};
+  var WL = {};
+  (D.watchLegend || []).forEach(function (w) { WL[w.key] = w.label; });
+  window.sortTable = function (id, idx) {
+    var st = TABLE_STATE[id];
+    if (!st || !st.cols[idx]) return;
+    if (st.sortIdx === idx) {
+      st.sortDir = st.sortDir === 1 ? -1 : 0;
+      if (st.sortDir === 0) st.sortIdx = -1;
+    } else {
+      st.sortIdx = idx;
+      st.sortDir = 1;
+    }
+    drawTable(id, st.cols, st.rows.slice(), st.emptyMsg, st.minWidth, st);
+  };
+  function cmpVal(a, b) {
+    var na = num(a), nb = num(b);
+    if (na !== null && nb !== null) return na - nb;
+    return txt(a).localeCompare(txt(b), "zh-Hans-CN");
+  }
+  function drawTable(id, cols, rows, emptyMsg, minWidth, st) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!rows || !rows.length) { el.innerHTML = '<div class="empty">' + esc(emptyMsg || "暂无数据") + '</div>'; return; }
+    if (st && st.sortIdx >= 0) {
+      var key = cols[st.sortIdx].k;
+      rows.sort(function (a, b) { return st.sortDir * cmpVal(a[key], b[key]); });
+    }
+    var head = "<tr>" + cols.map(function (c, i) {
+      var active = st && st.sortIdx === i;
+      var arrow = active ? '<span class="arrow">' + (st.sortDir > 0 ? "▲" : "▼") + "</span>" : "";
+      var sortAttr = st ? ' onclick="sortTable(\'' + id + '\',' + i + ')" title="点击排序"' : "";
+      return '<th class="' + (c.num ? "num " : "") + (st ? "sortable" : "") + '"' +
+        (c.w ? ' style="min-width:' + c.w + 'px"' : "") + sortAttr + '>' + esc(c.label) + arrow + "</th>";
+    }).join("") + "</tr>";
+    var body = rows.map(function (r) {
+      var open = r.watch ? '<tr class="w-' + r.watch + '">' : "<tr>";
+      return open + cols.map(function (c) {
+        var raw = r[c.k];
+        var v = c.fmt ? c.fmt(raw) : txt(raw);
+        var cls = [];
+        if (c.num) cls.push("num");
+        if (typeof raw === "string" && raw.indexOf("待") === 0) cls.push("todo");
+        if (c.dim) cls.push("dim");
+        if (c.mw) cls.push("ell");
+        var sty = c.mw ? ' style="max-width:' + c.mw + 'px"' : "";
+        // 关注标签只挂在带 c.tag 的列（项目名）前，不占列宽；
+        var inner = esc(v);
+        if (c.tag && r.watch) inner = '<i class="wt t-' + r.watch + '">' + esc(WL[r.watch] || "") + "</i>" + inner;
+        return '<td class="' + cls.join(" ") + '"' + sty + (c.mw ? ' title="' + esc(v) + '"' : "") + ">" + inner + "</td>";
+      }).join("") + "</tr>";
+    }).join("");
+    el.innerHTML = "<table " + (minWidth ? 'style="min-width:' + minWidth + 'px"' : "") + ">" + head + body + "</table>";
+  }
+  function table(id, cols, rows, emptyMsg, minWidth, sortable) {
+    if (sortable) {
+      TABLE_STATE[id] = { cols: cols, rows: (rows || []).slice(), emptyMsg: emptyMsg,
+                          minWidth: minWidth, sortIdx: -1, sortDir: 0 };
+      drawTable(id, cols, rows, emptyMsg, minWidth, TABLE_STATE[id]);
+    } else {
+      drawTable(id, cols, rows, emptyMsg, minWidth, null);
+    }
+  }
+
+  var f1 = function (v) { return dec(v, 1); };
+  var f2 = function (v) { return num(v) === null ? txt(v) : num(v).toFixed(2); };
+  var stake = function (v) {
+    if (num(v) === null) return txt(v);
+    var pct = num(v) * 100;
+    return (Math.abs(pct - Math.round(pct)) < 0.001 ? pct.toFixed(0) : pct.toFixed(2)) + "%";
+  };
+
+  /* ---------- FPSO 船队面板（Stabroek / Búzios 共用渲染） ----------
+     两块卡片共用 .fcard 契约：phase / name / status / statusLabel / detail / partners。
+     合作方 chip 由 Python 侧按合同分别派生（Búzios 1–4 不是联合体），前端不做口径判断。 */
+  function renderFleet(cards, gridId, statId, emptyMsg) {
+    var grid = document.getElementById(gridId);
+    if (grid) {
+      grid.innerHTML = cards.map(function (c) {
+        // 合作方按 perRow 分组，每组一个独立 flex 容器：六方联合体走 3+3 两行，
+        // 三/两方的卡 perRow 等于总数，仍然是一行。
+        var parts = c.partners || [];
+        var per = c.wrap ? 3 : parts.length || 1;
+        var chipLines = [];
+        for (var i = 0; i < parts.length; i += per) {
+          chipLines.push('<div class="fpartners' + (c.wrap ? " dense" : "") + '">' +
+            parts.slice(i, i + per).map(function (p) {
+              return '<span class="fchip">' + esc(p.name) + " " + esc(p.pct) + "</span>";
+            }).join("") + "</div>");
+        }
+        var chips = chipLines.join("");
+        return '<div class="fcard">' +
+          '<div class="fcard-hd"><div class="fcard-ph">' + esc(c.phase) + "</div>" +
+          '<div class="fcard-nm" title="' + esc(c.name) + '">' + esc(c.name) + "</div></div>" +
+          '<div class="fcard-bd">' +
+            '<div><div class="flab">状态</div><span class="fpill ' + esc(c.status) + '">' + esc(c.statusLabel) + "</span></div>" +
+            '<div><div class="flab">详情</div><div class="fdetail">' + esc(c.detail) + "</div></div>" +
+            '<div><div class="flab">合作方</div>' + chips + "</div>" +
+          "</div>" +
+          "</div>";
+      }).join("");
+      if (!cards.length) grid.innerHTML = '<div class="empty">' + esc(emptyMsg) + "</div>";
+    }
+    var stat = document.getElementById(statId);
+    if (stat) {
+      var cnt = { producing: 0, developing: 0, proposed: 0 };
+      cards.forEach(function (c) { if (cnt[c.status] !== undefined) cnt[c.status] += 1; });
+      stat.textContent = cards.length + " 艘 · 在产 " + cnt.producing + " / 开发中 " +
+        cnt.developing + " / 规划 " + cnt.proposed;
+    }
+  }
+  renderFleet(D.guyanaFleet || [], "fleet_grid", "fleet_stat", "台账中暂无 Stabroek 项目");
+  renderFleet(D.buziosFleet || [], "bzfleet_grid", "bzfleet_stat", "台账中暂无 Búzios 项目");
+  renderFleet(D.meroFleet || [], "merofleet_grid", "merofleet_stat", "台账中暂无 Mero 项目");
+
+  /* ---------- Stabroek 统计条与表 ---------- */
+  var GY = D.guyana;
+  if (GY && GY.last) {
+    var gyStrip = [
+      ["最新毛产量", num(GY.last.total), "千桶/日"],
+      ["工作权益 25%", num(GY.last.wi), "千桶/日"],
+      ["PSC 实得", num(GY.last.entNow), "千桶/日"],
+      ["1–9 月实得", GY.entNow26, "百万桶"],
+      ["毛产量同比", GY.yoyGross, "%"],
+      ["实得同比", GY.yoyEnt, "%"]
+    ];
+    document.getElementById("gy_stats").innerHTML = gyStrip.map(function (x) {
+      var val = (x[1] === null || x[1] === undefined) ? "—"
+        : (x[2] === "%" ? (x[1] > 0 ? "+" : "") + x[1].toFixed(1) : x[1].toFixed(1));
+      return "<div><b>" + val + "<span>" + x[2] + "</span></b>" + esc(x[0]) + "</div>";
+    }).join("");
+
+    table("tbl_guyana", [
+      { k: "month", label: "月份" },
+      { k: "total", label: "毛产量", num: true, fmt: f1 },
+      { k: "liza1", label: "Liza 1", num: true, fmt: f1 },
+      { k: "liza2", label: "Liza 2", num: true, fmt: f1 },
+      { k: "payara", label: "Payara", num: true, fmt: f1 },
+      { k: "ytail", label: "Yellowtail", num: true, fmt: f1 },
+      { k: "wi", label: "WI 25%", num: true, fmt: f1 },
+      { k: "rate", label: "分成率", num: true, fmt: function (v) { return num(v) === null ? "—" : (num(v) * 100).toFixed(1) + "%"; } },
+      { k: "entApplied", label: "实得", num: true, fmt: f1 }
+    ], GY.rows, "无月度数据", 980);
+  }
+
+  /* ---------- 台账统计条（国内 + 海外 合并一份） ---------- */
+  var st = (D.ledger && D.ledger.stats) || {};
+  var OSD = D.overseasDev || [];
+  var STRIP = [
+    ["开发资产", st.total], ["已投产", st.producing], ["在建/调试", st.onstream],
+    ["存量挖潜", st.tap], ["已披露产能", st.capKnown], ["海外", OSD.length]
+  ];
+  document.getElementById("ledger_stats").innerHTML = STRIP.map(function (s) {
+    return "<div><b>" + (s[1] === undefined ? "—" : s[1]) + '<span>个</span></b>' + esc(s[0]) + "</div>";
+  }).join("");
+
+  /* ---------- 台账表 ---------- */
+  var contractCell = function (r) {
+    var c = txt(r.contract), o = txt(r.operator);
+    if (c === "—") return c;
+    if (c === "待补") return (o && o !== "—" && o !== "待补") ? "待补 · " + o : c;
+    if (o && o !== "—" && o !== "中国海油" && o !== "待补") return c + " · " + o;
+    return c;
+  };
+  var enrich = function (r) {
+    var o = {};
+    for (var k in r) o[k] = r[k];
+    o.contract2 = contractCell(r);
+    var pl = txt(r.play);
+    o.block2 = txt(r.block) + (pl && pl !== "—" ? " · " + pl : "");
+    return o;
+  };
+  var rows4table = (D.fields || []).map(enrich);
+  var rows4gas = (D.gasFields || []).map(enrich);
+  var rows4osd = OSD.map(enrich);
+
+  /* 关注标签：一个项目只拿一个标签（后端按优先级判，互斥），故行只有一种底色。
+     标签只加在项目名列，不新增列——90 行的表再加一列会把「区块 · 区带」挤成折行。 */
+  var WCOL = { ops: "#b3541e", base: "#1f5fa9", gas: "#2f8f7f",
+               gy: "#5a3f92", bz: "#7c5fbe", me: "#9b86cf", ramp: "#c9971c" };
+  var COLS_F = [
+    { k: "name", label: "项目", w: 205, tag: true },
+    { k: "block2", label: "区块 · 区带" },
+    { k: "kind", label: "资产类型" },
+    { k: "role", label: "角色" },
+    { k: "status", label: "状态" },
+    { k: "contract2", label: "合同 / 作业者", w: 200, mw: 200, ell: true },
+    { k: "stake", label: "权益", num: true, fmt: stake },
+    { k: "year", label: "投产年" },
+    { k: "cap", label: "公开披露产能", mw: 128, ell: true },
+    { k: "tech", label: "技术标签", mw: 120, ell: true }
+  ];
+  var COLS_O = [
+    { k: "name", label: "项目", w: 205, tag: true },
+    { k: "play", label: "国家 · 区带" },
+    { k: "kind", label: "资产类型" },
+    { k: "status", label: "状态" },
+    { k: "contract2", label: "合同 / 作业者", w: 168, mw: 168, ell: true },
+    { k: "stake", label: "权益", num: true, fmt: stake },
+    { k: "year", label: "投产年" },
+    { k: "cap", label: "公开披露产能", mw: 128, ell: true },
+    { k: "tech", label: "技术标签", mw: 130, ell: true }
+  ];
+
+  var ONLY_WATCH = false;
+  function renderLedger() {
+    var f = ONLY_WATCH ? rows4table.filter(function (r) { return !!r.watch; }) : rows4table;
+    var o = ONLY_WATCH ? rows4osd.filter(function (r) { return !!r.watch; }) : rows4osd;
+    table("tbl_fields", COLS_F, f,
+      ONLY_WATCH ? "国内油田里没有标注为重点的项" : "油田台账为空，请在 data/01_油田台账.xlsx 中录入", 980, true);
+    var g = ONLY_WATCH ? rows4gas.filter(function (r) { return !!r.watch; }) : rows4gas;
+    table("tbl_gasfields", COLS_F, g,
+      ONLY_WATCH ? "国内气田里没有标注为重点的项" : "气田台账为空", 980, true);
+    var ng = document.getElementById("n_gasfields");
+    if (ng) ng.textContent = "（" + g.length + " 项" + (ONLY_WATCH ? " · 仅重点" : " · 天然气专题") + "）";
+    table("tbl_os_dev", COLS_O, o,
+      ONLY_WATCH ? "海外项目里没有标注为重点的项" : "无海外开发资产", 1060, true);
+    var nf = document.getElementById("n_fields");
+    if (nf) nf.textContent = "（" + f.length + " 项" + (ONLY_WATCH ? " · 仅重点" : "") + "）";
+    var no = document.getElementById("n_osdev");
+    if (no) {
+      var prod = 0;
+      o.forEach(function (r) { if (txt(r.status) === "已投产") prod += 1; });
+      no.textContent = "（" + o.length + " 项 · 已投产 " + prod + " / 在建 " + (o.length - prod) + "）" +
+        (ONLY_WATCH ? " · 仅重点" : "");
+    }
+  }
+
+  var lgW = document.getElementById("lg_watch");
+  if (lgW) {
+    lgW.innerHTML = (D.watchLegend || []).map(function (w) {
+      var on = w.count > 0;
+      return '<span style="opacity:' + (on ? 1 : 0.35) + '"><i class="sw" style="background:' +
+        (WCOL[w.key] || "#c9d1d9") + '"></i>' + esc(w.label) + "<b>" + w.count + "</b></span>";
+    }).join("");
+  }
+  var cbOnly = document.getElementById("only_watch");
+  if (cbOnly) {
+    cbOnly.addEventListener("change", function () { ONLY_WATCH = cbOnly.checked; renderLedger(); });
+  }
+  renderLedger();
+
+  table("tbl_legend", [
+    { k: "field", label: "字段" },
+    { k: "value", label: "取值" },
+    { k: "meaning", label: "含义", dim: true }
+  ], D.fieldLegend, "无字段说明");
+
+  /* ---------- 产量桥 ---------- */
+  table("tbl_bridge", [
+    { k: "period", label: "期次" },
+    { k: "begin", label: "期初", num: true, fmt: f2 },
+    { k: "decline", label: "自然递减", num: true, fmt: f2 },
+    { k: "measure", label: "措施增产", num: true, fmt: f2 },
+    { k: "newproj", label: "新项目", num: true, fmt: f2 },
+    { k: "entitle", label: "权益变更", num: true, fmt: f2 },
+    { k: "end", label: "期末", num: true, fmt: f2 },
+    { k: "delta", label: "实际变动", num: true, fmt: f2 },
+    { k: "status", label: "状态" }
+  ], D.bridge, "产量桥为空");
+
+  table("tbl_assume", [
+    { k: "param", label: "测算假设" },
+    { k: "value", label: "取值" },
+    { k: "note", label: "说明", dim: true }
+  ], D.assume, "无假设表");
+
+  /* ---------- 权益 / 合同变更桥 ---------- */
+  var ENT = D.entitle;
+  var signed = function (v) { var x = num(v); return x === null ? txt(v) : (x > 0 ? "+" : "") + x.toFixed(1); };
+  var pctf = function (v) { var x = num(v); return x === null ? txt(v) : (x > 0 ? "+" : "") + x.toFixed(1) + "%"; };
+  var ratef = function (v) { var x = num(v); return x === null ? txt(v) : (x * 100).toFixed(1) + "%"; };
+  if (ENT && ENT.stats) {
+    var es = ENT.stats;
+    var ebStrip = [
+      ["主桥该项 · 官方 WI", es.mainItem, "百万桶", 0],
+      ["毛产量增长效应", es.volEffect, "百万桶", 1],
+      ["合同变更效应", es.rateEffect, "百万桶", 1],
+      ["9M 期初实得", es.beg, "百万桶", 0],
+      ["9M 期末实得", es.end, "百万桶", 0],
+      ["实得同比", es.yoyEnt, "%", 1]
+    ];
+    document.getElementById("eb_stats").innerHTML = ebStrip.map(function (x) {
+      var v = num(x[1]);
+      var val = v === null ? "—" : (x[3] && v > 0 ? "+" : "") + v.toFixed(1);
+      return "<div><b>" + val + "<span>" + x[2] + "</span></b>" + esc(x[0]) + "</div>";
+    }).join("");
+
+    table("tbl_entitle", [
+      { k: "period", label: "期次", w: 150 },
+      { k: "basis", label: "口径", mw: 150, ell: true },
+      { k: "begin", label: "期初实得", num: true, fmt: f1 },
+      { k: "vol", label: "毛产量增长效应", num: true, fmt: signed },
+      { k: "rate", label: "合同变更效应", num: true, fmt: signed },
+      { k: "end", label: "期末实得", num: true, fmt: f1 },
+      { k: "yoy", label: "实得同比", num: true, fmt: pctf },
+      { k: "main", label: "主桥该项(WI)", num: true, fmt: f1 },
+      { k: "note", label: "说明", dim: true, mw: 140, ell: true }
+    ], ENT.shadow, "无影子桥数据", 1040);
+
+    table("tbl_entitle_scen", [
+      { k: "tag", label: "分成率情景", w: 210 },
+      { k: "ent", label: "2026 9M 实得", num: true, fmt: f1 },
+      { k: "eff", label: "合同变更效应", num: true, fmt: signed },
+      { k: "yoy", label: "实得同比", num: true, fmt: pctf },
+      { k: "note", label: "说明", dim: true, mw: 300, ell: true }
+    ], ENT.scenarios, "无情景数据", 900);
+
+    table("tbl_entitle_month", [
+      { k: "month", label: "月份" },
+      { k: "gross", label: "毛产量", num: true, fmt: f1 },
+      { k: "wi", label: "WI 25%", num: true, fmt: f1 },
+      { k: "rate", label: "分成率", num: true, fmt: ratef },
+      { k: "act", label: "实得", num: true, fmt: f1 },
+      { k: "cf", label: "反事实@85.5%", num: true, fmt: f1 },
+      { k: "eff", label: "合同效应", num: true, fmt: signed },
+      { k: "cumAct", label: "实得累计", num: true, fmt: f1 },
+      { k: "cumCf", label: "反事实累计", num: true, fmt: f1 }
+    ], ENT.monthly, "无月度效应数据", 940);
+
+    table("tbl_entitle_buz", [
+      { k: "month", label: "月份", w: 150 },
+      { k: "f25", label: "2025 油田合计", num: true, fmt: f1 },
+      { k: "f26", label: "2026 油田合计", num: true, fmt: f1 },
+      { k: "e25", label: "2025 权益", num: true, fmt: f1 },
+      { k: "e26", label: "2026 权益", num: true, fmt: f1 },
+      { k: "delta", label: "权益增量", num: true, fmt: signed },
+      { k: "note", label: "增减归属", dim: true, mw: 300, ell: true }
+    ], ENT.buzios, "无 Búzios 对照数据", 1000);
+  } else {
+    document.getElementById("eb_stats").innerHTML = "<div><b>—<span>暂无数据</span></b>权益变更桥</div>";
+  }
+
+  /* ---------- 项目 ---------- */
+  table("tbl_projects", [
+    { k: "no", label: "#" },
+    { k: "name", label: "项目", w: 220 },
+    { k: "block", label: "区块" },
+    { k: "kind", label: "类型" },
+    { k: "quarter", label: "投产季度" },
+    { k: "note", label: "备注", dim: true }
+  ], D.projects, "无投产记录");
+
+  table("tbl_projects_next", [
+    { k: "name", label: "2027 年及以后" },
+    { k: "block", label: "区块" },
+    { k: "kind", label: "类型" },
+    { k: "status", label: "状态" },
+    { k: "note", label: "备注", dim: true }
+  ], D.projectsNext, "待补");
+
+  /* ---------- 待补 ---------- */
+  table("tbl_todo", [
+    { k: "no", label: "#" },
+    { k: "item", label: "事项", w: 420 },
+    { k: "layer", label: "影响层" },
+    { k: "prio", label: "优先级" }
+  ], D.todo, "无待补事项");
+
+  /* ---------- 页脚推算 ---------- */
+  var d = (D.meta || {}).derived;
+  if (d && d.q3Daily) {
+    var foot = document.querySelector("footer");
+    if (foot) {
+      var p = document.createElement("p");
+      var q4 = (d.q4 && d.q4.mid) || null;
+      p.textContent = "推算：H1 日均 " + d.h1Daily + "、Q3 日均 " + d.q3Daily + "、9M 日均 " + d.m9Daily +
+        " 千桶油当量/日，Q3 较 H1 " + String(d.q3VsH1).replace("-", "−") + "%。" +
+        (q4 ? "若全年落于指引中值，Q4 需 " + q4.need + " 百万桶油当量（日均 " + q4.daily + "）。" : "") +
+        "Q3 单季液体 " + pctText((d.q3Yoy || {}).liquid) + "、天然气 " + pctText((d.q3Yoy || {}).gas) + "，方向相反。";
+      foot.appendChild(p);
+    }
+  }
+
+  drawAnnual();
+  drawYoy();
+  drawLedger();
+  drawMeroFacility();
+  drawBuziosFacility();
+  drawGuyana();
+  drawOverseasBridge();
+  drawEntitle();
+  drawEntitleStep();
+})();
+</script>
+</body>
+</html>

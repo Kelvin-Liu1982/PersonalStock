@@ -1,0 +1,24 @@
+<section id="extension">
+<h2 class="ui-chapter">加入政策利率、债券供需和信用利差，解释度提高了吗？</h2>
+<div class="ui-note" id="gain"></div>
+<small id="periodNote"></small>
+<article id="tests"></article>
+<small>每行均在共同基准上重新估计。增量单位为百分点，误差单位为 BP。改善月数按绝对残差缩小统计。利差滞后一期保留当期政策与供需。单项增量不能相加。</small>
+<details><summary>为什么这里的基准与下方原模型不同？</summary>
+<p>三个模块的共同数据从2017年1月开始。共同基准使用原模型的变量，训练起点同步缩短，前60个月用于初始化。训练上限为120个月时，未满120个月就用此前全部可用数据。下方原模型保留2010年以来的历史，不能直接跨样本相减。</p>
+<p>滚动解释度为 1 − 残差平方和 ÷ 相对训练期均值的偏差平方和。负值代表弱于历史均值。95%区间固定各月已估计结果，按连续6个月循环分块、配对重抽2000次，未校正方案筛选。宏观数据有发布时滞，信用利差与利率同步定价，仅衡量事后解释能力。</p>
+</details>
+<h2 class="ui-chapter" id="modules">三项指标与当月贡献</h2>
+<div id="monitor" aria-live="polite"></div>
+<div id="expandMonth"><article id="extended"></article><p id="reconcile"></p></div>
+<label>历史序列 <select id="viewFactor"><option>政策利率</option><option>政府债净融资</option><option>对政府债权增量</option><option selected>信用利差</option></select></label>
+<article id="seriesPlot"></article>
+<details><summary>查看指标历史与数据来源</summary>
+<article id="indicators"></article>
+<p><b>政策利率</b>　按月末有效的逆回购操作利率变动计入两种模型。2026年11月2日起从7天转为隔夜，切换产生的期限差计作零政策变动。模型按训练均值中心化，未调整月份的贡献仍可能非零。<a href="https://ic.yolo.blue/rate/omo/">调整记录</a> · <a href="https://www.xinhuanet.com/20261030/b8bd71fbd5e94d879e08b4303824955d/c.html">制度变更</a></p>
+<p><b>债券供需</b>　供给取社融政府债券净融资，含中央和地方政府。需求以其他存款性公司对政府债权月增量近似，可能包括贷款和估值变化，未覆盖保险等机构。<a href="flows.html">查看分券种净发行、机构持仓及传导时滞 →</a>两项均以千亿元入模。2017—2018年采用2019年社融表附列的回溯值。<a href="https://www.pbc.gov.cn/diaochatongjisi/116219/116319/index.html">人民银行统计数据</a></p>
+<p><b>信用利差</b>　中债企业债AAA指数减国债总指数，均用3—5年分段的平均市值法到期收益率。按共同报价日取月均或最后值，以利差环比变化入模。同期限区间仍有久期、流动性和成分差异。<a href="https://yield.chinabond.com.cn/cbweb-mn/indices/single_index_query">中债指数</a></p>
+</details>
+<button id="exportTest">导出全部检验</button><button id="exportData">导出月度指标</button><button id="exportAttr">导出扩展归因</button><button id="exportErrors">导出逐月回测</button>
+</section>
+<h2 class="ui-chapter" id="original">原模型 · 长样本归因</h2>

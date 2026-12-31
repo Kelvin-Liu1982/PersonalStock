@@ -5,9 +5,7 @@ import os, re, json, sys
 
 WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DASH = {
-    "coal": "china-coal/china-coal-dashboard.html",
-    "mobile": "china-mobile/china-mobile-dashboard.html",
-    "telecom": "china-telecom/china-telecom-dashboard.html",
+    "coal": "companies/china-coal/china-coal-dashboard.html",
 }
 
 ok = True

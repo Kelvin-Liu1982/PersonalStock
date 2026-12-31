@@ -1,0 +1,15 @@
+.tools{display:flex;gap:6px 16px;flex-wrap:wrap;margin:16px 0;align-items:center}
+#cards{--ui-cols:4}
+#cards strong{font-size:24px}
+#cards div:last-child{grid-column:auto}
+#summary{margin:16px 0}
+#heat{max-height:none}
+#heat tbody tr{cursor:pointer}
+#heat tr:hover td:first-child{background:#e9f5f4}
+#heat .picked{font-weight:bold;color:var(--signal)}
+summary{margin:12px 0}
+#sensitivity{max-height:none}
+button{margin:5px 0}
+#delta td:nth-child(4){font-weight:650}
+.down{color:#9d4c25}
+.up{color:#087769}

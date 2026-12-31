@@ -1,0 +1,98 @@
+[data-topic="rates"] {--signal:#00736a;--nav-height:44px}
+main.ui-shell {padding-bottom:48px}
+h1,h2 {margin:0}
+a {color:var(--ui-accent);text-underline-offset:3px}
+a:hover {text-decoration-thickness:2px}
+.ui-heading {flex-wrap:wrap}
+.ui-title span {display:inline-block;font-size:.65em;font-weight:500;color:var(--ui-accent);margin-left:6px}
+.ui-meta {font-variant-numeric:tabular-nums}
+nav {
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  position:sticky;top:0;z-index:5;background:white;border-block:1px solid var(--ui-rule);
+}
+nav .ui-tabs {scrollbar-width:none}
+nav a {
+  display:block;flex:none;text-decoration:none;line-height:42px;
+  padding:0 13px;font-size:13px;font-weight:550;color:var(--ui-text);
+}
+.reports a {padding-inline:20px}
+nav a:hover,nav [aria-current] {color:var(--ui-accent)}
+nav [aria-current] {box-shadow:inset 0 -2px currentColor;font-weight:650}
+.reports a:hover,.reports [aria-current] {background:var(--ui-tint)}
+.reports [aria-current] {box-shadow:inset 0 -3px var(--ui-accent)}
+header {margin:20px 0 0}
+header .ui-note {color:var(--ui-text);line-height:1.8}
+header .question {font-weight:650;font-size:var(--ui-section);color:#44395e;margin-bottom:4px;line-height:1.5}
+.row {margin-top:16px;--ui-cols:3}
+.row strong {display:block;font:600 28px/1.4 var(--ui-numbers),var(--ui-font);letter-spacing:-.02em}
+.row small {font-size:13px;color:var(--ui-text)}
+section {margin-top:28px;scroll-margin-top:calc(var(--nav-height) + 14px)}
+h2.ui-chapter {display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--ui-rule);padding-bottom:9px;margin-bottom:14px}
+h2 span {font:600 16px var(--ui-numbers);color:var(--ui-accent)}
+p {margin:10px 0;color:var(--ui-text);line-height:1.8}
+p b {color:var(--ui-accent)}
+section p:has(>b:first-child) {padding:10px 0;border-bottom:1px solid var(--ui-rule);margin:0}
+section p:has(>b:first-child):last-child {border:0}
+section p:has(>b:first-child) b:first-child {font-weight:650}
+small {font-size:12px;color:var(--ui-muted)}
+section>small {display:block;margin:8px 0 12px;line-height:1.75}
+.tag,#label {background:var(--ui-tint);border-left:3px solid var(--ui-accent);padding:10px 14px}
+#key,#bond,label {display:inline-block;color:var(--ui-text);font-size:13px}
+select,button {
+  cursor:pointer;max-width:100%;font:13px/1.5 var(--ui-font);border:1px solid #d4d7df;
+  background:white;padding:6px 10px;border-radius:var(--ui-radius);
+  margin:3px 8px 3px 0;color:var(--ui-ink);
+}
+button {background:var(--ui-tint);color:var(--ui-accent);border-color:transparent;font-weight:600}
+button:hover,select:hover {border-color:var(--ui-accent)}
+details {margin:16px 0;color:var(--ui-text)}
+summary {font-weight:600;cursor:pointer;color:var(--ui-accent);padding:5px 0}
+
+/* 宽表保留横向滚动，固定行名与表头。 */
+article {overflow:auto;max-height:410px;border:1px solid var(--ui-rule);border-radius:var(--ui-radius);margin:12px 0 8px}
+article:has(svg) {max-height:none;padding:10px 12px}
+article svg {display:block;width:100%;min-width:740px;height:auto}
+table {border-spacing:0;border-collapse:separate;width:100%;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+th,td {padding:7px 12px;text-align:right;border-bottom:1px solid var(--ui-rule)}
+th {background:#f5f5f9;position:sticky;top:0;z-index:2;color:#514762;font-weight:600}
+td:first-child,th:first-child {text-align:left;position:sticky;left:0}
+th:first-child {z-index:3}
+td:first-child {background:white;font-weight:550;z-index:1}
+td b {color:var(--signal);font-weight:700}
+tbody tr:last-child td {border-bottom:none}
+tbody tr:hover td {background:var(--ui-tint)}
+#heat td,#heat th {padding:9px 7px}
+#heat tbody tr:hover td:first-child {color:var(--ui-accent);box-shadow:inset 3px 0 var(--ui-accent)}
+#names td:last-child {white-space:normal}
+@media(min-width:1001px) {
+  section p:has(>b:first-child) {padding-left:190px;position:relative;min-height:46px}
+  section p:has(>b:first-child) b:first-child {position:absolute;left:0;max-width:184px}
+}
+@media(max-width:980px){
+  [data-topic="rates"] {--nav-height:74px}
+  nav {display:block}
+  nav a,.reports a {flex:1 0 auto;text-align:center;line-height:36px;padding-inline:12px}
+  .row strong {font-size:23px}
+}
+@media(max-width:620px){
+  header {margin-top:15px}
+  .ui-title span {margin-left:3px}
+  .ui-meta {font-size:11px}
+  nav a,.reports a {padding-inline:10px;font-size:12px}
+  [data-topic] .row.ui-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row div:last-child {grid-column:1/-1}
+  .row small {font-size:12px}
+  section {margin-top:22px}
+  article {max-height:350px}
+  td,th {padding:7px 9px}
+  label {max-width:100%}
+  select {text-overflow:ellipsis}
+  #key {display:block}
+  .ui-note {overflow-wrap:anywhere}
+}
+@media print {
+  .ui-bar,nav,button {display:none!important}
+  article {overflow:visible;max-height:none}
+  article svg {min-width:0}
+  section {break-inside:avoid}
+}

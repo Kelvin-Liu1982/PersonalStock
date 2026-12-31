@@ -1,0 +1,68 @@
+/* Drewry 与 Alphaliner · 数据卡、联动趋势图和航线明细 */
+:root{--red:#c93248;--hidden-opacity:.55}
+.blk-badge{font-size:12px;font-weight:650}
+.blk-meta{margin-left:auto;text-align:right}
+summary{color:var(--teal);font-size:13px}
+.kps-h{font-weight:650;white-space:nowrap}
+em,i{font-style:normal}
+.kps em{font-size:14px;font-weight:500;color:var(--ink)}
+ol{margin:10px 0 0;padding-left:22px}
+li+li{margin-top:5px}
+.chart-grid{align-items:start}
+.wide{grid-column:1/-1}
+.kpi{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px}
+.kpi-l,.kpi-v{grid-column:1/-1}
+.kpi-c{font-weight:600;line-height:1.8}
+.kpi-2 i{margin-right:4px}
+.kpi-s{grid-column:2;grid-row:3/5;text-align:right;align-self:center}
+.kpi-s svg{width:min(100%,130px);display:block;height:38px;margin-left:auto}
+.toolbar{gap:14px}
+h3,.chart-hd{font-weight:650}
+.choices,.zoom{margin-left:auto}
+.chart-hd{min-height:26px}
+.legend{min-height:34px;flex-wrap:wrap;gap:4px 15px}
+.key{color:#435d70;white-space:nowrap}
+.plot{height:clamp(211px,15.8vw,255px)}
+.cursor{bottom:26px}
+.tip{top:9px;background:#112b40f2;line-height:1.85;z-index:2}
+.tip div{display:flex;gap:18px;justify-content:space-between}
+.tip .key{color:white}
+.caption{flex-wrap:wrap;gap:4px;margin-top:7px}
+.analysis{margin-left:auto;font-size:13px}
+.analysis summary{font-size:12px;text-align:right}
+.analysis summary:after{content:' ﹀'}.analysis[open] summary:after{content:' ︿'}
+.analysis[open]{width:100%}
+.ann,.note{line-height:1.7;margin-top:8px}
+.ann b,.note b{color:#394f62}
+.analysis .ann{font-size:13px;border-top:1px solid var(--line);padding-top:9px}
+table{margin-top:8px}
+th,td{padding:5px 7px}
+table:not(.routes) tr:nth-child(2),#wci tr:nth-child(2){background:var(--ui-tint);font-weight:600}
+.routes td,.wide td{padding:8px}
+.routes td:nth-child(4){font-weight:600}
+#iaci .routes:not(.sorted) tr:nth-child(6){border-top:2px solid #bdd2da}
+.routes th button{color:var(--teal);font-weight:600}
+.routes td[data-change]{position:relative}
+.routes td[data-change]:after{content:"";position:absolute;bottom:2px;right:8px;width:var(--size);height:3px;background:currentColor;border-radius:2px;opacity:.55}
+.foot{padding-bottom:24px;display:flex;justify-content:space-between;gap:32px}
+dialog{color:var(--ink)}
+dialog .plot{height:68vh}
+@media(max-width:1240px){
+ td,th,.routes td,.wide td{padding:6px 4px;font-size:12px}
+ .chart{padding:12px}
+ .toolbar small{font-size:11px}
+ .legend{gap:4px 9px}
+ .blk-sub{max-width:38%}
+}
+@media(max-width:1000px){
+ .blk-meta{margin:0;text-align:left}
+ .blk-sub{max-width:none}
+}
+@media(max-width:820px){
+ .toolbar{gap:6px 12px}
+ .foot{display:grid;gap:8px}
+}
+@media(max-width:640px){
+ .legend{gap:4px 10px}
+ .kpi-s svg{margin:3px auto 0;height:30px}
+}

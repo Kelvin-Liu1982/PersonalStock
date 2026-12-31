@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>中证红利与10年期国债</title>
+{{styles}}
+</head><body data-topic="rates"><main class="ui-shell">
+{{bar}}
+<div class="ui-heading"><h1 class="ui-title">国债利率研究 <span>中证红利</span></h1><small class="ui-meta">股票估值研究　 /　 中国 A 股　 /　 2010.01 — ENDDOT</small></div>
+<nav aria-label="国债利率研究"><div class="reports ui-tabs">{{links}}</div><div class="chapters ui-tabs"><a href="#part-01">股息利差</a><a href="#part-02">估值联动</a><a href="#part-03">市场环境</a><a href="#part-04">回报预测</a><a href="#part-05">月度数据</a></div></nav>
+{{comparison}}<header><div class="ui-note"><p class="question">利率下行时，红利股占优吗？</p>SUMMARY</div></header>
+<section id="part-01"><h2 class="ui-chapter"><span>01</span>利差有多宽？</h2>
+<p>SPREAD</p>
+<select id="line" aria-label="对照指标"></select><span id="key"></span><article id="svg"></article><small>悬停曲线查看月度数值。股息率为过去12个月的估算值。利差不包含股价变化、分红调整、税费或债券价格波动。滚动相关为过去36个月国债收益率变动与红利超额回报的相关系数。</small></section>
+<section id="part-02"><h2 class="ui-chapter"><span>02</span>估值和利率是否同步变化？</h2>
+<p>比较当月估值和历史利率变动的关系。盈利预期和风险溢价可能抵消贴现率下降的影响。</p>
+<select id="period" aria-label="样本口径"></select><article id="rel"></article><small>相关系数按收益率上行方向计算，回归系数按下行10 BP列示。PE变化是月度百分比变化，回报差异为百分点。滞后口径用此前1个月或3个月的利率变动解释当月结果。</small>
+</section>
+<section id="part-03"><h2 class="ui-chapter"><span>03</span>把大盘涨跌和利率方向分开</h2><article id="regime"></article>
+
+<p>CONTROL　分组使用当月已实现涨跌，无法在月初直接交易。</p></section>
+<section id="part-04"><h2 class="ui-chapter"><span>04</span>利差能否预测未来回报？</h2>
+<select id="obj" aria-label="预测对象"></select><select id="signal" aria-label="预测变量"></select><article id="test"></article>
+<small>低、中、高三组按各期限有效样本的信号值等分。表中为随后累计回报均值（%），超额为百分点。误差降幅为相对历史平均预测的RMSE降幅，负值表示预测变差。分组仅用于回顾。</small>
+<p>FORECAST</p></section>
+
+<section id="part-05"><h2 class="ui-chapter"><span>05</span>月度数据库与复核</h2><button onclick="save(D,'月度')">下载月度 CSV</button><button onclick="save(S,'联动')">下载联动 CSV</button><button onclick="save(U,'预测')">下载预测 CSV</button><article id="db"></article>
+<details open><summary>数据、方法和限制</summary>
+<p>中证指数公司<a href="https://www.csindex.com.cn/zh-CN/indices/index-detail/000922">中证红利</a>及<a href="https://www.csindex.com.cn/zh-CN/indices/index-detail/000300">沪深300</a>，价格指数000922、000300，全收益指数H00922、H00300。国债数据沿用<a href="https://data.eastmoney.com/cjsj/zmgzsyl.html">东方财富</a>统一数据库，股票按月末最后有效值对齐。数据截至ENDCN，2008年末起行情用于初始化。月度回报包含税前分红再投资，红利超额为两指数累计回报之差。无交易费用。</p>
+<p>每日分红点数近似为前日价格点位乘以全收益与价格指数日收益率之差，过去12个月累计点数除以月末价格。会受调样、权重和舍入影响。2026年11月末，官方计算用股本口径股息率为<a href="https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/000922indicator.xls">红利4.30%</a>和<a href="https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/indicator/000300indicator.xls">沪深300 2.61%</a>，链接会更新。仅核对这一时点。PE用中证历史行情滚动字段peg，区别于快照的静态PE。2011年6月前和2012年1、2月PE缺测，月变化不跨缺口。</p>
+<p>同期回归含常数项，Newey–West标准误带宽3个月。预测回归以当月末变量解释未来h个月累计回报，带宽取3和h较大值。95%区间为单项正态近似，未校正多重检验。预测斜率按信号增加1单位计，利差和股息率用百分点，国债变动用BP。样本外自2018年1月逐月扩展，仅使用当时已结束的收益窗口，至少60期。长期窗口重叠且周期有限，不能把重叠的12个月窗口当成独立年份。指数构成会变，未控制行业、盈利和风险偏好。</p></details></section></main>
+<script>
+const [D,S,U,C,F,L]=DATASET;
+{{tables}}{{helpers}}
+const fmt=(x,n=2)=>x==null?'—':x.toFixed(n);
+const charts={'股息率和国债收益率 (%)':['红利股息率','沪深300股息率',rateKey],'股息利差 (百分点)':['红利利差','沪深300利差'],'盈利收益率减国债 (百分点)':['红利盈利利差','沪深300盈利利差'],'滚动市盈率 (倍)':['红利PE','沪深300PE'],'36个月相关系数':['滚动相关']},colors=['#04776b','#c87a18','#4369ae'];
+opts('line',Object.keys(charts));($('line').onchange=()=>{let keys=charts[$('line').value],vals=D.flatMap(x=>keys.map(k=>x[k])).filter(x=>x!=null),lo=Math.min(0,...vals),hi=Math.max(...vals),X=i=>65+860*i/(D.length-1),Y=v=>240-210*(v-lo)/(hi-lo),svg='<svg viewBox="0 0 955 280" font-size="13" fill="#526669">';
+$('key').innerHTML=keys.map((k,i)=>'<span style="color:'+colors[i]+'">　● '+k+'</span>').join('');
+for(let i=0;i<=5;i++){let v=lo+(hi-lo)*i/5;svg+='<path d="M65 '+Y(v)+'h860" stroke="#e1e7e7"/><text x="56" y="'+(Y(v)+4)+'" text-anchor="end">'+fmt(v)+'</text>'}
+svg+='<path d="M65 '+Y(0)+'h860" stroke="#819394"/>';
+keys.forEach((k,j)=>{let path='';D.forEach((x,i)=>{if(x[k]!=null)path+=(D[i-1]?.[k]==null?'M':'L')+X(i)+' '+Y(x[k])});svg+='<path fill="none" stroke-width="2.4" stroke="'+colors[j]+'" d="'+path+'"/>'});
+D.forEach((x,i)=>{if(i%24==0)svg+='<text x="'+X(i)+'" y="265" text-anchor="middle">'+x.月份.slice(0,4)+'</text>';svg+='<rect x="'+(X(i)-2.2)+'" width="4.5" y="25" height="220" fill="transparent"><title>'+x.月份+' '+keys.map(k=>k+' '+fmt(x[k])).join(' / ')+'</title></rect>'});$('svg').innerHTML=svg+'</svg>'})();
+opts('period',S.map(x=>x.口径));($('period').onchange=()=>table('rel',['指标','月份数','相关系数','下行10BP对应变化','95%下界','95%上界'],S.filter(x=>x.口径==$('period').value).map(x=>[x.指标,x.样本,...[x.与收益率变化相关,x.估计,x.下界,x.上界].map(v=>fmt(v,3))])))();
+table('regime',['收益率','沪深300','月数','红利月回报%','大盘月回报%','超额百分点','跑赢率%','红利上涨率%'],C.map(r=>r.map((v,i)=>i<3?v:fmt(v))));
+opts('obj',['超额','红利','沪深300']);opts('signal',U.map(x=>x.变量));($('obj').onchange=$('signal').onchange=()=>table('test',['未来','样本','相关','斜率','95%下界','95%上界','低组','中组','高组','误差降幅%'],U.filter(x=>x.对象==$('obj').value&&x.变量==$('signal').value).map(x=>[x.月数+'个月',x.样本,...[x.相关,x.斜率,x.下界,x.上界,x.低组,x.中组,x.高组,x.误差降幅].map(v=>fmt(v))])))();
+let cols=['月份',rateKey,'红利股息率','红利利差','沪深300股息率','红利PE','沪深300PE','红利总回报','沪深300总回报','红利超额'];table('db',cols,D.slice().reverse().map(x=>cols.map(k=>k=='月份'?x[k]:fmt(x[k],3))));
+
+</script>
+<script type="module">
+{{chapters}}</script>
+<script>{{timing}}</script></body></html>

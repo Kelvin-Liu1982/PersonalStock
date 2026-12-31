@@ -1,0 +1,24 @@
+{
+  "status": "pending",
+  "message": "EIA API 和 Excel 2026-12-25 待补齐：商业原油库存（未收到有效响应）、原油产量（未收到有效响应）、汽油库存（未收到有效响应）、炼厂开工率（未收到有效响应）、汽油表观需求（未收到有效响应）、战略储备（未收到有效响应）。已保留原版，请稍后重试。",
+  "at": "2026-12-31T07:53:00+08:00",
+  "elapsed": 276,
+  "period": "2026-12-18",
+  "channels": {
+    "excelFiles": {
+      "https://ir.eia.gov/wpsr/psw01.xls": "CalledProcessError 28",
+      "https://ir.eia.gov/wpsr/psw02.xls": "CalledProcessError 56",
+      "https://ir.eia.gov/wpsr/psw04.xls": "CalledProcessError 56",
+      "https://www.eia.gov/petroleum/supply/weekly/xls/psw01.xls": "CalledProcessError 28",
+      "https://www.eia.gov/petroleum/supply/weekly/xls/psw02.xls": "CalledProcessError 22",
+      "https://www.eia.gov/petroleum/supply/weekly/xls/psw04.xls": "CalledProcessError 28",
+      "https://www.eia.gov/dnav/pet/hist_xls/WCESTUS1w.xls": "CalledProcessError 28",
+      "https://www.eia.gov/dnav/pet/hist_xls/WCRFPUS2w.xls": "CalledProcessError 28",
+      "https://www.eia.gov/dnav/pet/hist_xls/WGTSTUS1w.xls": "CalledProcessError 28",
+      "https://www.eia.gov/dnav/pet/hist_xls/WPULEUS3w.xls": "CalledProcessError 28",
+      "https://www.eia.gov/dnav/pet/hist_xls/WGFUPUS2w.xls": "CalledProcessError 28",
+      "https://www.eia.gov/dnav/pet/hist_xls/WCSSTUS1w.xls": "CalledProcessError 28"
+    },
+    "excelFilled": {}
+  }
+}

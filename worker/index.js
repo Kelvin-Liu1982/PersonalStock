@@ -54,6 +54,36 @@ export default {
       return new Response(null, { status: 204, headers: CORS });
     }
 
+    // 保留迁移前的公开网址，逐段匹配，避免将编码过的斜杠解释为路径分隔符。
+    const parts = url.pathname.split('/');
+    const folder = part => {
+      try { return decodeURIComponent(part); } catch { return part; }
+    };
+    const root = folder(parts[1]);
+    if (['china-coal', 'cosco-shipping', 'cnooc-analysis'].includes(root)) {
+      parts.splice(1, 0, 'companies');
+      if (root === 'cosco-shipping' && parts.length === 4 &&
+          /^(cosco-dashboard|(alphaliner|sse|drewry)-weekly)(\.html)?$/.test(parts[3])) {
+        parts.splice(3, 0, 'output');
+      }
+    } else if (root === '公司分析' || root === '专题分析') {
+      parts[1] = root === '公司分析' ? 'companies' : 'topics';
+    } else {
+      parts.length = 0;
+    }
+    if (parts.length) {
+      const folders = new Map([
+        ['carrier- cloud- analysis', 'carrier-cloud'], ['carrier- cross- analysis', 'carrier-comparison'],
+        ['国债利率', 'treasury-rates'], ['行业红利', 'sector-dividends'], ['红利研究', 'dividend-index'],
+        ['Annual Outlook', 'annual-outlook'], ['数据源', 'source-data'], ['业绩和推介材料', 'earnings-materials'],
+      ]);
+      for (let i = 2; i < parts.length; i++) {
+        parts[i] = folders.get(folder(parts[i])) ?? parts[i];
+      }
+      url.pathname = parts.join('/');
+      return Response.redirect(url.href, 308);
+    }
+
     if (url.pathname === '/api/quote') {
       return handleQuote(request, url, ctx);
     }

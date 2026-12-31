@@ -11,11 +11,11 @@ Phase 3: 把各看板外链 <img src="...svg"> 大图改为内联 data-img + __C
   占位键，重新读取磁盘 svg 文件生成 __CHARTS__（用于数据更新后重跑）。
 
 用法:
-  python3 common/embed_svgs_phase3.py            # 迁移 coal / mobile / telecom
-  python3 common/embed_svgs_phase3.py --only mobile   # 只跑某个看板
+  python3 common/embed_svgs_phase3.py            # 迁移 coal
+  python3 common/embed_svgs_phase3.py --only coal   # 只跑某个看板
   python3 common/embed_svgs_phase3.py --dry       # 不改写，只打印将要做的事
 
-依赖: 各看板需在 <head>/<body> 已引入 ../common/charts.js（coal/mobile/telecom 均已引入）。
+依赖: 各看板需在 <head>/<body> 已引入 ../../common/charts.js（coal 已引入）。
 """
 import os
 import re
@@ -26,19 +26,9 @@ WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DASHBOARDS = {
     "coal": {
-        "html": "china-coal/china-coal-dashboard.html",
-        "svg_dir": "china-coal/svg",
+        "html": "companies/china-coal/china-coal-dashboard.html",
+        "svg_dir": "companies/china-coal/svg",
         "kind": "coal",
-    },
-    "mobile": {
-        "html": "china-mobile/china-mobile-dashboard.html",
-        "svg_dir": "china-mobile/svg 图",
-        "kind": "figure",
-    },
-    "telecom": {
-        "html": "china-telecom/china-telecom-dashboard.html",
-        "svg_dir": "china-telecom/svg",
-        "kind": "figure",
     },
 }
 

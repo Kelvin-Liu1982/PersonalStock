@@ -1,0 +1,4 @@
+当前版本请在上级国债利率目录运行 python3 -B update.py。详见上级目录的更新与复核.md。
+
+旧版复现包说明
+使用 Python 3、pandas 2.3、numpy，在解压后的目录运行 python3 model.py 即可离线复现。raw/base.json 来自上个红利研究模块，含国债和沪深300。raw 下各证券的 _0 是分红，_1 到 _5 为估值分页。pb 前缀为百度股市通全历史图抽样。fetch.py 和 extend.py 记录公开数据来源。估计口径见报告。

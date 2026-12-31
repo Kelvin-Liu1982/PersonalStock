@@ -1,0 +1,34 @@
+/* 电力专题。沿用图表、涨跌、预警与来源各自的语义色。 */
+[data-topic="electricity"] {
+  --ui-accent:#167668;
+  --ui-tint:#edf6f2;
+  --txt:var(--ui-ink);--ink:var(--ui-ink);
+  --txt-dim:var(--ui-text);--txt-faint:var(--ui-muted);--muted:var(--ui-muted);
+  --panel-2:var(--ui-subtle);--line:var(--ui-rule);--line-2:#d3dedc;
+  --cyan:var(--ui-accent);--teal:var(--ui-accent);--sea:var(--ui-tint);
+}
+
+* {box-sizing:border-box}
+.wrap {
+  --bg:#fff;--panel:#fff;--amber:#9a6a12;--up:#c23b2e;--down:#17875b;
+  padding-bottom:56px;
+}
+.mono {font-family:"IBM Plex Mono",ui-monospace,monospace}
+.topbar h1 {margin:0}
+.topbar h1 .ac {font-size:.65em;font-weight:500;color:var(--ui-accent);margin-left:5px;display:inline-block}
+.topbar .st b,.foot b {color:var(--ui-text);font-weight:500}
+.live {display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--down);margin-right:5px;vertical-align:1px}
+.foot {
+  margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;
+  color:var(--txt-faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.home00 h2,.dim-head h3,.gen h4,.by_source .sec-h,.framework .top h2 {
+  font-size:var(--ui-section);font-weight:650;color:var(--ui-ink);line-height:1.5;
+}
+.home00 h2:before {content:counter(chapter,decimal-leading-zero);margin-right:10px}
+.home00 h2:before,.dim-head .id,.by_source .sec-h .tag {
+  color:var(--ui-accent);background:none;font:600 16px/1.4 var(--ui-numbers);padding:0;
+}
+@media print {
+  .wrap > .ui-bar {display:none}
+}

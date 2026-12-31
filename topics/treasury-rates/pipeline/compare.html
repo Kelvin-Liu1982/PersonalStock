@@ -1,0 +1,20 @@
+<div class="rate-panel">
+<label>10年期国债收益率　<select id="rateBasis"><option value="avg">月均</option><option value="end">月末</option></select></label>
+<span id="rateReading"></span>
+<details id="timing"><summary>对照时滞口径　·　收益率下行 10 BP</summary>
+<p>令 t 为变动月。单月只看第 h 月，累计从 t−1 月末算到 t+h，纯后续从 t 月末算到 t+h。h=0 为当月，纯后续从 h=1 开始。月均序列按月均水平之差计算。</p>
+<label>观察第 <select id="horizon"></select> 个月</label>
+<article id="timingTable"></article>
+<small>点估计 [逐项95%区间] · 有效样本数。各列独立估计，样本与控制变量可能不同。COMPARISON</small>
+</details></div>
+<script>
+const basis=new URLSearchParams(location.search).get('basis')==='end'?'月末':'月均',rateKey=basis==='月均'?'中债10年':'月末10年';
+(()=>{
+const sel=document.getElementById('rateBasis');
+sel.value=basis==='月末'?'end':'avg';
+sel.onchange=()=>{let u=new URL(location);u.searchParams.set('basis',sel.value);location.assign(u)};
+document.querySelectorAll('.reports a').forEach(a=>a.search='?basis='+sel.value);
+document.documentElement.dataset.basis=sel.value;
+document.getElementById('rateReading').textContent=READINGS[basis];
+})();
+</script>

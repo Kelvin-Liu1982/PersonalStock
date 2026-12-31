@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公司研究档案</title>
+<link rel="stylesheet" href="common/workbench/research.css">
+</head>
+<body>
+<header><nav><a href="index.html">← 投研工作台</a><b>公司研究档案</b><select id="company" aria-label="切换公司"></select></nav></header>
+<main>
+<div class="title"><h1 id="name"></h1><span id="codes"></span></div>
+<div class="box intro"><div><strong id="business"></strong><p id="focus"></p></div><div id="related" class="links"></div></div>
+<div class="line"><h2>财报时间轴</h2><div class="tabs" id="periods"></div></div>
+<div class="box" id="report"></div>
+<div class="line" id="verify"><h2>跨期验证</h2><div class="links"><button id="backup">导出核对记录</button><button id="restore">导入记录</button><input hidden type="file" id="file" accept=".json"></div></div>
+<div class="box">
+<div id="pairs" class="tabs"></div>
+<div class="line"><span id="progress" role="status"></span><select id="filter" aria-label="筛选验证状态"><option>全部事项</option></select></div>
+<p class="note">以原报告的跟踪事项为起点，核对后一期披露。候选原文按词语匹配，不能替代判断。个人结论仅保存在当前浏览器，可导出备份。</p>
+<div id="checks"></div>
+</div>
+</main>
+<script src="registry/catalog.js"></script>
+<script src="registry/profiles.js"></script>
+<script src="common/workbench/research-ui.js"></script>
+<script src="common/workbench/company.js"></script>
+</body></html>

@@ -1,11 +1,9 @@
 const { JSDOM, VirtualConsole } = require('jsdom');
 const path = require('path');
 const fs = require('fs');
-const WS = '/Users/sto1/WorkBuddy/业绩追踪看板';
+const WS = path.resolve(__dirname, '..');
 const DASH = {
-  coal: 'china-coal/china-coal-dashboard.html',
-  mobile: 'china-mobile/china-mobile-dashboard.html',
-  telecom: 'china-telecom/china-telecom-dashboard.html',
+  coal: 'companies/china-coal/china-coal-dashboard.html',
 };
 
 async function check(name, rel) {
@@ -16,10 +14,10 @@ async function check(name, rel) {
   let html = fs.readFileSync(file, 'utf8');
   // 内联 common/charts.js，避免 jsdom 去 fetch 外部 file:// 资源导致挂起
   const chartsJs = fs.readFileSync(path.join(WS, 'common/charts.js'), 'utf8');
-  html = html.replace('<script src="../common/charts.js"></script>', '<script>' + chartsJs + '</script>');
+  html = html.replace('<script src="../../common/charts.js"></script>', '<script>' + chartsJs + '</script>');
   // 去掉其它外部脚本（本校验不需要）
-  html = html.replace(/<script src="\.\.\/quote-live\.js"[^>]*><\/script>/g, '');
-  html = html.replace(/<script src="\.\.\/chart-zoom\.js"[^>]*><\/script>/g, '');
+  html = html.replace(/<script src="\.\.\/\.\.\/common\/quote-live\.js"[^>]*><\/script>/g, '');
+  html = html.replace(/<script src="\.\.\/\.\.\/common\/chart-zoom\.js"[^>]*><\/script>/g, '');
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
     virtualConsole: vc,

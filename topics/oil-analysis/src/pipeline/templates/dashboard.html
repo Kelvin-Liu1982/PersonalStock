@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原油市场研究</title>
+<script src="vendor/chart.umd.min.js"></script>
+<script>if(typeof Chart==="undefined"){document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"><\/script>');}</script>
+<script src="vendor/echarts.min.js"></script>
+<style>__CSS__</style>
+</head>
+<body data-topic="oil">
+<div class="wrap ui-shell">
+__OIL_PATH__
+<header class="top ui-heading">
+  <h1 class="ui-title">原油市场研究</h1>
+  <div id="asof" class="ui-meta">
+    <span>行情截至 <time id="marketAsOf"></time></span>
+    <span>EIA 周报截至 <time id="weeklyAsOf"></time></span>
+  </div>
+</header>
+<div id="status" role="status"></div>
+<div class="operationRow">
+<!-- oil-operations --><!-- oil-operations -->
+  <button type="button" id="checkWeek">↻ 检查并更新周报</button>
+</div>
+<div role="status" id="weekProgress"></div>
+<details id="weekResult" hidden><summary id="weekTitle"></summary><div id="weekBody"></div></details>
+<div class="deskNav">
+<div class="tabs ui-tabs" id="tabs">
+  <button data-d="overview" class="on" onclick="switchTab('overview',this)">市场总览</button>
+  <button data-d="supply" onclick="switchTab('supply',this)">供给侧</button>
+  <button data-d="demand" onclick="switchTab('demand',this)">需求侧</button>
+  <button data-d="geo" onclick="switchTab('geo',this)">地缘政治</button>
+  <button data-d="macro" onclick="switchTab('macro',this)">宏观金融</button>
+  <button data-d="other" onclick="switchTab('other',this)">其他突发</button>
+  <button data-d="corr" onclick="switchTab('corr',this)">关联性</button>
+  <button data-d="outlook" onclick="switchTab('outlook',this)">未来展望</button>
+
+</div>
+<div class="periods" id="periods" aria-label="分析区间"></div>
+</div>
+<div class="dateline"><span id="scope"></span><span id="calendar"></span></div>
+<details class="oilNotes" id="analysisNotes"></details>
+<details id="judgments"><summary>历史研判与变化对比</summary><div></div></details>
+<div id="panels">
+<div class="panel on" id="p_overview">
+  <div class="kpis ui-strip" id="kpis"></div>
+  <div id="homeStatus"></div>
+  <section class="card" id="brief"></section>
+  <section class="card study geoStudy homePlot" id="home_market"></section>
+  <section class="card study" id="homeDrivers">
+    <div id="drivers"><div id="riskItems"></div></div>
+    <details class="signalRules" id="riskRevisions"></details>
+    <details class="signalRules">
+      <summary>评分方法与数据覆盖</summary>
+      <p>综合风险衡量未来 20 个交易日的波动压力。供给占 25%，需求、地缘政治和宏观金融各占 20%，其他突发占 15%。独立方向判断单独展示。</p>
+      <p>按 Brent 观测日锁定已发布评分，修订结果单独展示。带 * 的可用日为估算值。覆盖不足的日期留空。</p>
+    </details>
+  </section>
+  <section class="card study geoStudy homePlot" id="home_riskTrend"></section>
+  <section class="card study" id="homePhysical"></section>
+  <section class="card study" id="balance"></section>
+  <section class="card study" id="ranks"></section>
+</div>
+  <div class="panel" id="p_supply"></div>
+  <div class="panel" id="p_demand"></div>
+  <div class="panel" id="p_geo"></div>
+  <div class="panel" id="p_macro"></div>
+  <div class="panel" id="p_other"></div>
+  <div class="panel" id="p_corr"></div>
+  <div class="panel" id="p_outlook"></div>
+</div>
+</div>
+
+<script type="application/json" id="oilArchive">{}</script>
+<script>__JS__</script>
+</body>
+</html>

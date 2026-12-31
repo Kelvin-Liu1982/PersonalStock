@@ -17,3 +17,21 @@
 
 # WorkBuddy 本地记忆
 .workbuddy
+
+# 退役看板的本地备份
+**/旧版备份/**
+
+# 本地资料、凭据、开发文件和重复构建产物
+**/.workbuddy/**
+.sheet-materials/**
+**/.tmp/**
+**/.DS_Store
+**/.env*
+**/_keys_local.py
+**/_bak-*
+**/working-papers/**
+**/tests/**
+**/web/dist/**
+**/web/src/**
+docs/**
+tools/**

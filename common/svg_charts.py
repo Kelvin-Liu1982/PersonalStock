@@ -2,9 +2,8 @@
 """跨看板通用 SVG 图表生成库（/业绩追踪看板/common）。
 
 本模块是从各看板「本地副本」抽出来的**泛型**工具，不含任何项目数据/品牌：
-- 原 china-mobile/gen_line_svg.py 与 china-telecom/gen_line_svg.py 逐字节相同，
-  于 2026-09-05 合并到此（Phase 0 重构）；
-- cosco-shipping/build_tracker.py 的 make_stacked_bar_svg / make_pct_stacked_bar_svg
+- 紧凑版折线图于 2026-09-05 合并到此（Phase 0 重构）；
+- companies/cosco-shipping/src/build_tracker.py 的 make_stacked_bar_svg / make_pct_stacked_bar_svg
   与宽幅折线图 make_line_svg_wide 于 2026-09-05 收进本模块（Phase 2 重构）。
   说明：make_line_svg（移动端紧凑版）与 make_line_svg_wide（cosco 宽幅副标题版）
   渲染风格不同，二者并存而非强行合并——强行统一会改变任一侧既有图表像素，

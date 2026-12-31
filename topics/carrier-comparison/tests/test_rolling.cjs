@@ -1,0 +1,37 @@
+const fs=require('./fixtures.cjs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ctx={window:{},fields:{revenue:1,profit:1,cash:1}};
+for(const f of ['../../registry/profiles','rolling','quarter','valuation'])vm.runInNewContext(fs.readText(f+'.js','utf8'),ctx);
+const group=Object.values(ctx.window.companyResearch.carriers);
+for(const c of group)for(const p of Object.keys(c.records))if(ctx.periodNumber(p)>ctx.periodNumber('2026Q3'))delete c.records[p];
+const get=()=>ctx.rollingHK(group);
+assert.equal(get().profit,'2026Q3');
+assert.equal(get().cash,'2026H1');
+function report(values){
+  return {metrics:Object.fromEntries(Object.entries(values).map(([k,v])=>[k,{now:v,prior:v-1}]))};
+}
+const fy={profit:1800,revenue:12500,cash:3000,paid:1500,lease:200,shares:250,payout:74,dividend:1280};
+for(const c of group.slice(1))c.records['2026FY']=report(fy);
+assert.equal(get().periods.at(-1),'2026Q3');
+const first=group[0];
+first.records['2026FY']={...report(fy),excluded:'待核对'};
+assert.equal(get().profit,'2026Q3');
+delete first.records['2026FY'].excluded;
+const fourth=ctx.quarterMetrics(first,'2026FY','2026Q3');
+assert.equal(Math.round(fourth.profit.now*100),73802);
+assert(!ctx.quarterMetrics(first,'2026FY','2025Q3').profit);
+let live=get().values(first);
+assert.deepEqual([live.end,live.count,live.rate,live.dividend,live.fcf,live.trailing],[2026,250,74,1280,1300,1800]);
+assert.equal(live.series.length,5);
+assert.equal(live.series[4][0],3000);
+for(const c of group)c.records['2027Q1']=report({profit:404,revenue:2300,cash:750,paid:256,lease:28});
+delete first.records['2027Q1'].metrics.lease;
+live=get().values(first);
+assert.equal(live.trailing,1801);
+assert.equal(live.cash,'2026FY');
+first.records['2027Q1'].metrics.lease={now:28,prior:22};
+assert.equal(get().values(first).fcf,1294);
+for(const c of group)c.records['2028Q3']=report(fy);
+assert.equal(get().profit,'2027Q1');
+assert.equal(get().cash,'2027Q1');
+assert(!ctx.quarterMetrics(first,'2028Q3','2028H1').profit);
+console.log('分批披露、跨年单季、五年滚动、缺项和缺年检测通过');

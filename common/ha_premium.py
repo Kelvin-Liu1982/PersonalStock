@@ -21,11 +21,11 @@
 
 用法（命令行）：
     python common/ha_premium.py --a sh601898 --h hk01898 --title "中煤能源 H/A 溢价率" \\
-        --csv 数据源/ha_premium_601898.csv \\
+        --csv source-data/ha_premium_601898.csv \\
         --trend svg/trend_ha_premium.svg --spark svg/spark_ha_premium.svg
 
     python common/ha_premium.py --a 601898 --h 01898 --bars 400          # 代码可省略市场前缀
-    python common/ha_premium.py --offline --csv 数据源/ha_premium_601898.csv \\
+    python common/ha_premium.py --offline --csv source-data/ha_premium_601898.csv \\
         --trend svg/trend_ha_premium.svg                                 # 只重绘，不联网
 
 用法（作为库）：

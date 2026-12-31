@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运营商横向对比 · 三家公司对比</title>
+<link rel="stylesheet" href="../../common/workbench/research.css">
+<link rel="stylesheet" href="../../common/topic-ui/topic.css">
+<link rel="stylesheet" href="src/carriers.css">
+<link rel="stylesheet" href="src/visuals.css">
+</head>
+<body data-topic="carriers">
+<main class="ui-shell">
+<div class="ui-bar">
+  <div class="ui-path">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4.9 15a10 10 0 0 1 0-14M19.1 1a10 10 0 0 1 0 14M7.8 12.2a6 6 0 0 1 0-8.4M16.2 3.8a6 6 0 0 1 0 8.4M8 22l4-12 4 12M10 18h4"/>
+      <circle cx="12" cy="8" r="1.6"/>
+    </svg>
+    <a href="../../index.html">投研工作台</a><i>/</i>专题分析<i>/</i><b>通信运营商</b>
+  </div>
+  <div class="ui-tools"><a id="cloud">运营商云与智算 ↗</a></div>
+</div>
+<div class="ui-heading">
+  <h1 class="ui-title">运营商横向对比</h1>
+  <div class="ui-meta operators"><span>中国移动 00941.HK</span><span>中国电信 00728.HK</span><span>中国联通 00762.HK</span></div>
+</div>
+<details id="hkStatus"><summary>港股数据 · 等待载入</summary>
+<p class="note">人民币亿元，股本为亿股，派息率为百分比。共同可比期按指标分别计算。2025 年基准和部分中报付款来自已核对的港股底稿。股价、汇率为手动快照。修改报告后请刷新研究目录，或运行本目录的「监听财报更新.command」。</p>
+</details>
+<nav class="jumpRow ui-tabs" aria-label="专题章节">
+  <a href="#overview">投资总览</a><a href="#valuation">估值与回报</a><a href="#model">分红能力</a><a href="#cashflow">自由现金流</a><a href="#quality">盈利质量</a><a href="#receivables">回款风险</a><a href="#operating">季度经营</a>
+</nav>
+<section id="overview">
+<div class="line"><h2>三家各有何优势，输入价格能否达标？</h2><a href="#valuation">调整股价与目标回报 ↓</a></div>
+<div id="overviewLive" aria-live="polite"></div>
+<div class="line"><h3>哪些变化会推翻投资判断？</h3><span>各公司单独验证 · 人民币亿元</span></div>
+<div class="cards" id="tradeoffs">
+<article><h3>移动</h3><p></p><a href="#quality">盈利质量</a> · <a href="#ocf">现金流归因</a></article>
+<article><h3>电信</h3><p></p><a href="#cashflow">现金覆盖</a> · <a href="#dividends">增派门槛</a></article>
+<article><h3>联通</h3><p></p><a href="#provision">计提敏感性</a> · <a href="#operating">季度变化</a></article>
+</div>
+<details id="watchHistory"><summary>逐季验证记录、计算方法与港股来源</summary>
+<p>卡片首行沿用三家共同期。下方按各自最新港股报告验证，第一项检验分红假设，第二项提示经营风险。临界值是研究条件，不代表公司承诺。触发后需重新评估相应假设，不自动改动估值参数。</p>
+<p>每期以其上一完整财年的人民币股息总额为基准，年报也与上年比。电信按上年派息率反推所需利润。近一年取上年全年加本期累计减上年同期，年报直接取全年。现金扣除实际购建付款和租赁付款，移动扣本息，电信扣本金。总览上图统一截止期，个股最新值可能不同。</p>
+<p>移动比较期末应收净额与累计收入的同比增速，增速差不能直接推断坏账。联通比较本季与上年同季的归属利润率。两项以零为界。按未取整数据判断，缺项不计为通过。点击期次查原报告。</p>
+</details>
+</section>
+<section id="valuation">
+<div class="line"><h2>估值与投资回报 · 港股买入价上限</h2><span>2026 年 12 月 28 日收盘快照 · 每股港元 · 税费前</span></div>
+<div class="box">
+<div class="line"><div id="vScenario" class="tabs"></div><div id="vPeriod" class="tabs"></div><button id="vReset">恢复收盘价与默认假设</button></div>
+<form id="valueForm">
+<div class="vFields">
+<label>移动 HK$ <input name="price0" type="number" required min="0.001" max="10000" step="any" value="79.20"></label>
+<label>电信 HK$ <input name="price1" type="number" required min="0.001" max="10000" step="any" value="4.53"></label>
+<label>联通 HK$ <input name="price2" type="number" required min="0.001" max="10000" step="any" value="5.18"></label>
+<label>目标年化 % <input name="target" type="number" required min="0" max="50" step="any" value="8"></label>
+</div>
+<details><summary>调整汇率、现金预留、近期权重与退出股息率</summary>
+<div class="vFields">
+<label>1 港元兑人民币 <input name="fx" type="number" required min="0.1" max="3" step="any" value="0.85507"></label>
+<label>现金预留 % <input name="reserve" type="number" min="0" max="100" required step="any" value="10"></label>
+<label>近一年权重 % <input name="recent" type="number" min="0" max="100" required step="any" value="50"></label>
+<label>移动退出率 % <input name="exit0" type="number" min="1.1" max="30" required step="any" value="6"></label>
+<label>电信退出率 % <input name="exit1" type="number" min="1.1" max="30" required step="any" value="6.5"></label>
+<label>联通退出率 % <input name="exit2" type="number" min="1.1" max="30" required step="any" value="7.5"></label>
+</div>
+<p class="note">退出率指卖出时市场要求的下一年股息率。默认按盈利韧性和分红不确定性依次提高，属于估值假设。将三项调成相同数值，可去掉这层主观差异。近期权重调至 0% 或 100% 可分别只看五年均值或近一年。</p>
+</details>
+</form>
+<div class="chapterLead" aria-live="polite"><p class="compareGuide"></p><div class="cards" id="vCards"></div></div>
+<p id="vError" role="alert" hidden>请检查输入值。价格须为正，目标年化 0–50%，汇率 0.1–3，预留与权重 0–100%，退出股息率 1.1–30%。</p>
+<div id="vOutput">
+<p id="vStatus" class="note"></p>
+<details><summary>所选情景的每股股息、估值与买入上限</summary>
+<p class="note">买入上限为达到目标年化回报的最高价格。股价与汇率为静态快照，可手动更新。</p>
+<div id="vMain"></div>
+<p id="vReason"></p>
+</details>
+<details><summary>对比三年、五年的悲观、中性和乐观买价</summary>
+<p class="note">每格依次列出按输入价买入的年化回报、达到所选目标回报的买入上限。悲观、乐观分别假设首年可派额减少 15%、增加 10%，之后每年增长 −3%、4%，退出股息率加、减 1 个百分点。中性从可派额起步，每年增长 1%。情景未赋概率。</p>
+<div id="vCases"></div>
+</details>
+<details><summary>正常化自由现金流与可持续分红 · 五年逐项复算</summary>
+<div id="vCash"></div>
+<p>现金 FCF ＝ 经营净现金流 − 实际购建付款 − 租赁付款。移动扣租赁本息，电信和联通扣租赁本金，沿用<a href="#cashflow">现金流模块</a>。维持性投资未完整拆分，保守扣除全部购建支出，包含扩张项目。未加回处置所得、借款或动用现金储备。</p>
+<p>最近五个连续完整年度的均值平滑营运资金与付款时点。再与最近可比的十二个月加权，默认各半，两个窗口重叠，近期权重更高。利润与现金分别取三家最近共同可比期。五年历史包含业务结构变化，近期现金反弹也可能来自应付变化。</p>
+<p>盈利取<a href="#quality">2025 默认调整后归属利润</a>与近十二个月报表归属利润中较低者。按最近共同可用年度派息率估计盈利上限，与正常化现金预留后余额取小，再施加情景变化。首年为未来完整年度，未假设补派。联通 2026 中期未派息，实际分红可能更低。折旧、坏账等模块的手动情景不重复叠加。</p>
+</details>
+</div>
+<details><summary>定价公式、快照与港股财报来源</summary>
+<p>每股港元股息 ＝ 可派人民币总额 ÷ 港股合并主体全部普通股股数 ÷ 汇率。以最近共同可用总股本固定测算，不使用境内股价。期末价为下一年每股股息除以退出股息率。买价上限为每年末股息与期末价按目标年化折现之和。IRR 为使折现值等于输入价的收益率。累计回报不计股息再投资，假设汇率固定、忽略税费及交易成本。零派息情景下股息定价模型给出零终值，不代表清算价值。</p>
+<p>2026-12-28 港股未复权收盘价采用同一来源历史表 <a href="https://stockanalysis.com/quote/hkg/0941/history/">移动 79.20</a> · <a href="https://stockanalysis.com/quote/hkg/0728/history/">电信 4.53</a> · <a href="https://stockanalysis.com/quote/hkg/0762/history/">联通 5.18</a> · <a href="https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-12-28">中国外汇交易中心中间价 0.85507</a>。</p>
+<p>港股合并现金流量表含比较期。移动 <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2023/0413/2023041300727_c.pdf#page=99">2022</a> · <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0415/2024041500630_c.pdf#page=99">2023</a>，电信 <a href="https://ar2022.chinatelecom-h.com/English/consolidated-statement-of-cash-flows.html">2022</a> · <a href="https://www.chinatelecom-h.com/en/ir/report/annual2024/annual2024_19.pdf">2024</a>，联通 <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2022.pdf#page=102">2022</a> · <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2024.pdf#page=99">2024</a>。<a href="#fundSources">2025 年报与现金口径</a>。2026 中报股本及损益 <a href="../../reports/materials/00941.HK-2026Q2.pdf">移动</a> · <a href="../../reports/materials/00728.HK-2026Q2.pdf">电信</a> · <a href="../../reports/materials/00762.HK-2026Q2.pdf">联通</a>。</p>
+</details>
+</div></section>
+<section id="model">
+<div class="line"><h2>2026 年分红压力测试</h2><span>情景估算 · 以 2025 年分红总额为基数</span></div>
+<div class="box">
+<div class="line"><h3>全年分红情景</h3><div class="tabs" id="presets"></div></div>
+<p class="note">移动、电信采用前三季实绩。联通现金流取上半年，利润取前三季。兑现比例指资本开支降额转为付款节省的比例。电信资本开支假设为 730 亿元。</p>
+<div class="controls" id="knobs"></div>
+<div class="chapterLead" aria-live="polite"><p class="compareGuide"></p><div class="cards" id="verdict"></div></div>
+<p class="note" id="leaseSensitivity"></p>
+<details><summary>全年分红测算、所需派息率与移动租赁付款差异</summary>
+<div id="forecast"></div>
+<p class="note">移动在<a href="../../reports/materials/00941.HK-2026Q2.pdf#page=20">中报</a>列示 2025 上半年租赁本息付款 180.34 亿元，<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1020/2026102000963.pdf#page=10">前三季度公告</a>同期累计为 153.58 亿元。未核实两者差异原因，不推断第三季发生退款。模型采用前三季付款加上年第四季付款，并列全年持平的敏感性。</p>
+<p class="note">本页按人民币分红总额比较，未预测每股股息或汇率。现金覆盖倍数＝扣租赁后 FCF ÷ 目标全年股息。所需派息率＝目标全年股息 ÷ 预计归属利润。派息率高于 100% 表示目标超过当年盈利。基准派息率沿用 2025 年，公司可调整，测算不包含动用存款或举债。</p>
+</details>
+<details><summary>展开推算过程、盈亏平衡条件与数据来源</summary><div id="steps"></div>
+<p>以 2026 年前三季度可取得的港股报表为起点。剩余期间经营现金流和利润按去年同期乘以所选增幅，租赁付款沿用去年同期。预计全年购建付款＝去年全年付款 − 资本开支预计降额 × 兑现比例。已付款从全年预算中扣除，避免把年内节省重复计算。兑现比例允许为负，模拟资本开支下降但现金付款上升。</p>
+<p>目标按人民币分红总额计算，包含中期已宣派金额。实际每股股息还取决于股数和汇率。若利润与现金都要支持分红，表中参考金额取扣租赁后 FCF 和预计归属利润 × 上年派息率的较小值，最低为零。没有为偿债或其他投资预留额，因此不能当作安全派息上限。</p>
+<div id="fundSources"></div>
+</details>
+</div>
+<details class="drill"><summary>三年增派门槛与情景测试</summary>
+<div class="line" id="dividends"><h3>连续三年提高分红，需要什么条件？</h3><span>2025 → 2028 · 反推门槛</span></div>
+<div class="box">
+<div class="line"><h3>人民币股息总额年复合增速</h3><div class="tabs" id="longTabs"></div></div>
+<div id="longTerm"></div>
+<p class="note">从 2025 年度股息出发，按所选增速复利三年。2028 年沿用 2025 年派息率，购建和租赁付款固定在上方 2026 年情景水平。所需经营现金流＝目标股息＋购建付款＋租赁付款。2026 至 2028 的增速门槛随上方情景变化，负值表示有余量。仅检验终点，仍须逐年验证，未计额外偿债、投资和流动性储备。</p>
+</div>
+</details>
+</section>
+<section id="cashflow">
+<div class="line"><h2>资本开支少了多少，现金留下多少？</h2><span>人民币亿元 · 三家港股合并报表</span></div>
+<div class="box">
+<div class="line"><h3>扣租赁后的现金变化</h3><div id="cashTabs" class="tabs"></div></div>
+<div class="chapterLead" aria-live="polite"><p class="compareGuide"></p><div class="cards" id="cashCards"></div></div>
+<details><summary>从资本开支到实际付款及自由现金流</summary>
+<div id="bridge"></div>
+<p class="note">现金口径自由现金流（FCF）＝经营现金流净额 − 购建资产实际付款。资本开支按公司披露，付款受结算周期与资产范围影响。正数代表释放现金，负数代表多占用现金。近 12 个月按上年全年加本期累计减同期累计计算，年报直接取全年。下表扣除融资活动中的租赁付款，移动含本息，电信和联通仅本金。</p>
+</details>
+<details><summary>年度股息、年内实付与近一年现金覆盖</summary><div id="cover"></div>
+<p class="note">当期实付股息可能包含上年末期股息。分红压力测试另按所属年度计算。半年与全年存在季节性差异，未将中报翻倍。集团现金余额仍需承担其他融资、投资及子公司资金限制。</p></details>
+</div>
+<details class="drill"><summary>经营现金流归因与恢复情景</summary>
+<section id="ocf">
+<div class="line"><h3>经营现金流为何下降，能恢复多少？</h3><span>港股合并现金流量表 · 人民币亿元</span></div>
+<div class="box">
+<h3>中国移动 · 付款提速的影响在消退，回款压力仍在</h3>
+<p>2025 年经营现金流少了 <b>828.22</b> 亿元。应付账款及应计费用的现金贡献同比减少 <b>532.44</b> 亿元，应付票据减少 <b>289.15</b> 亿元，合计相当于净降额的 <b>99.2%</b>。<a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0829/2025082901050_c.pdf#page=47">公司在中报中解释</a>，为支持产业链上下游发展，上半年加快了付款。全年拆分来自现金流量表，公司没有把全部降幅归为一次性支出。<a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300753_c.pdf#page=86">查看移动年报原表 ↗</a></p>
+<div id="mobileTrend"></div>
+<p>2024 年应付项目贡献 592.24 亿元，抬高了比较基数。2025 年转为净占用 229.35 亿元。即使付款节奏稳定，提前支付过的款项也不会自动回流。剔除这两项后，2023 至 2025 年的经营现金流仍连续下滑。</p>
+<details><summary>核对移动上下半年、应收账龄及其他现金流变化</summary>
+<div id="mobileHalves"></div>
+<p>2025 年下半年经营现金流环比回升，但较 2024 年下半年仍少 352.77 亿元。2026 年上半年同比增加额相当于上年同期降幅的约 65%，仍比 2024 年同期少 165.23 亿元。应付两项同比改善 341.17 亿元，超过现金流净增额 310.22 亿元。</p>
+<p>2025 年应收账款占用 314.12 亿元，比上年少占用 28.12 亿元。合同成本和存货却分别多占用 91.69、60.57 亿元。2026 年上半年应收占用同比改善 87.69 亿元，期末较长账龄余额仍在增加。</p>
+<div id="aging"></div>
+<p class="note">账龄按发生日起算，政企客户信用期一般不超过一年。长账龄增加需要跟踪合同到期及期后回款，不能直接认定为坏账。中期与年末余额也有季节差异。</p>
+</details>
+<div class="line"><h3>同一期间，哪些项目带来或消耗现金？</h3><div class="tabs" id="ocfTabs"></div></div>
+<p class="note">下表为现金流量表各项对同比变化的贡献。正数增加现金，负数减少现金。小计包含前四项，只加一次。</p>
+<div id="cashDrivers"></div>
+<p id="driverReading"></p>
+<details><summary>查看上年同期与本期原值、口径及港股出处</summary>
+<div id="driverDetail"></div>
+<p>主要应付项目按各自报表列示，移动含账款、应计费用及票据，电信仅应付账款，联通含应付账款及应计负债。电信预提费用及其他应付款归入其他营运资金。联通年报营运资金变动前金额由经营产生现金减营运资金各行求得，2024 年使用重列数。中报利息等未在经营活动中单列的，按表内净额计算。原值保留现金流方向。</p>
+<div id="ocfSources"></div>
+</details>
+</div>
+<div class="cards" id="checks">
+<article class="box"><h3>移动 · 关注应收账龄</h3><p>营运资金变动前现金流从 2023 年的 3,619.33 亿元降至 2025 年的 3,477.67 亿元。若下半年仍下降、长账龄应收继续上升，付款压力缓解也难以恢复往年高点。</p></article>
+<article class="box"><h3>电信 · 看四季度回款</h3><p><a href="https://www.chinatelecom-h.com/en/ir/report/annual2025/annual2025_07.pdf#page=28">管理层提及产业数字化回款周期长和按约付款</a>。2026 年前三季度应付、应收分别改善 127.47、77.39 亿元，营运资金变动前减少 75.57 亿元。第三季度单季经营现金流同比少 30.53 亿元，增势已放缓。</p></article>
+<article class="box"><h3>联通 · 核对税款与回款</h3><p>2025 年应收占用改善 152.11 亿元，应付贡献却少了 171.42 亿元。2026 年上半年净增 39.41 亿元，其中 14.22 亿元来自少付所得税。应收净额较年初增加 144.21 亿元，三季报未披露现金流。</p></article>
+</div>
+<div class="box">
+<div class="line"><h3>恢复到 2024 年，需要多大增幅？</h3><span id="ocfState"></span></div>
+<p class="note">先用相同的近 12 个月比较。全年情景保留各家最新实绩，只调整尚未披露期间。2024 年是历史参照，联通当年已低于 2023 年。上下浮动 10% 仅用于敏感性分析。</p>
+<div id="ocfControl"></div>
+<div id="ocfRun"></div>
+<p id="mobileTest"></p>
+<p class="note">移动应付贡献归零是独立敏感性测试。上表与<a href="#model">分红压力测试</a>共用剩余期间增速、资本开支和分红目标。默认剩余期间同比持平，未把上半年增幅外推全年。</p>
+</div>
+</section>
+</details>
+</section>
+<section id="quality">
+<div class="line"><h2>盈利质量 · 剔除特殊收益后，谁的利润更稳？</h2><span>2025 年对比 2024 年 · 港股合并报表 · 人民币亿元</span></div>
+<div id="qualityTabs" class="tabs"></div>
+<div class="actions"><label><input type="checkbox" id="qualityEcl" checked> 重点客户沿用 2024 年分档计提率</label>
+<label><input type="checkbox" id="qualityDA"> 折旧摊销固定在 2024 年金额</label><button id="qualityReset">恢复默认</button></div>
+<div class="chapterLead" aria-live="polite"><p class="compareGuide"></p><div class="cards" id="qualityCards"></div></div>
+<div class="box">
+<details><summary>调整前后利润、派息率与现金覆盖</summary>
+<p id="qualityExplanation"></p>
+<div id="qualityResults"></div>
+<p class="note">旧计提率与折旧持平只调整 2025 年利润，不改变历史现金或其他模块的测算。</p>
+</details>
+<details><summary>复算所选口径 · 税前调整、所得税及股东应占利润</summary>
+<div id="qualityMath"></div>
+<p>表内减去负值即加回损失。按各年报表有效税率估算税效，权益法收益按税后全额扣除，非控股权益不变。严格口径从经营利润加净融资直接重建，不重复剔除股权处置或应付款。联营、合营收益可以持续，严格口径用于观察依赖度。经营及归属利润率均以营业收入为分母。</p>
+<p>沿用旧比例是年末准备余额差额一次计入损益的假设，含组合构成变化，详见<a href="#provision">计提与核销</a>。折旧持平会使移动、电信、联通税前利润分别变化 −11.02、+31.54、−25.61 亿，只检验敏感度，不能据此还原旧设备年限。两种估算均不改变历史现金。</p>
+<p>现金覆盖用经营净现金减购建付款及租赁付款，再除以 2025 年度股息估算额。移动扣租赁本息，电信、联通扣本金。两年合计改用同期实付股息，近十二个月截至 2026 年 6 月。资产处置回款未计入该现金口径。单年缺口可由现金储备等弥补，覆盖倍数不代表派息承诺。</p>
+</details>
+<details><summary>三家调整边界与港股财报原文</summary>
+<p><b>移动</b>　2024 年起部分 5G 设备折旧年限由 7 年改为 10 年，当年减少折旧 190.69 亿，两年均采用新年限。经营资产处置净损失由 4.19 降至 0.80，默认加回。金融资产相关收益从 167.30 降至 130.11，其他收益净额从 49.70 转为净损失 4.26。套餐涉税事项影响未单列，默认保留，不倒推精确金额。<a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300753_c.pdf#page=81">移动年报 · 损益表及附注</a></p>
+<p><b>电信</b>　处置损失及其他 18.40 亿无法拆分，两档调整均保留。股票增值权费用从 19.30 降至 3.05，同比节省 16.25 亿，仍属薪酬成本。投资等其他净收益由 0.72 升至 7.20，仅严格口径移除。<a href="https://www.chinatelecom-h.com/en/ir/report/annual2025.pdf#page=150">电信年报</a> · <a href="https://www.chinatelecom-h.com/en/ir/report/annual2025/annual2025_19.pdf#page=85">股份支付附注</a></p>
+<p><b>联通</b>　<a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2024.pdf#page=160">2024 年报 · 设备年限</a> · <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2025.pdf#page=101">2025 年报 · 损益表</a> · <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2025.pdf#page=109">现金流调节</a> · <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2025.pdf#page=159">费用及其他收入</a> · <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0903/2025090300794_c.pdf#page=29">2025 中报</a> · <a href="#fundSources">三家后续现金与股息来源</a></p>
+</details>
+</div>
+<details><summary>联通个案 · 折旧与减值对利润增长的影响</summary>
+<p><b>联通同比增减的分界在计提假设。</b>仅剔除处置和应付转回，2025 年归属利润约 175.26 亿，同比仍增 5.57%。再按旧计提率重估，税后减少约 20.17 亿，同比转为下降 6.58%。若进一步假设折旧摊销持平，利润约 134.05 亿，维持股息需派出 95.18%。</p>
+<h3>联通经营利润增加 25.58 亿，折旧摊销少了 25.61 亿</h3>
+<div class="cards">
+<article><small>折旧前经营表现 · EBITDA</small><strong>994.25 → 994.22</strong>收入增加 26.34 亿，成本几乎同步上升。剔除折旧摊销变动后，经营利润基本持平。</article>
+<article><small>设备处置与应付款转回收益</small><strong>48.86 → 38.99</strong>两年都有，金额取决于资产更新和债务清理时点。2025 年另有股权处置收益 1.06 亿。</article>
+<article><small>股东应占利润</small><strong>206.13 → 208.16</strong>其他净收入减少 27.39 亿，抵消大部分经营利润增量。归属利润仅增长 0.98%。</article>
+</div>
+<p><b>折旧年限的影响跨年延续。</b>联通综合考虑网络演进、设备升级、利用率和同业做法，从 2024 年 10 月起将部分 4G 无线设备使用年限从 7 年延至 10 年，当季少提 11.80 亿。2025 年全年适用，通信设备折旧由 525.51 亿降至 499.86 亿。存量设备到期、新增和退网也改变折旧，年报未单列延寿对 2025 年的净影响，不能将上年一季的节省额直接乘四。</p>
+<p><b>减值收益集中在下半年。</b>利润表预期信用损失从 69.72 亿降至 52.74 亿。半年报列支 80.83 亿，倒算下半年净转回 28.09 亿，上年同期净转回 2.63 亿。该科目覆盖多类资产，不能视为同额现金回款，也不能在旧比例重算后再扣一次。</p>
+<details><summary>联通利润增量逐项核对 · 从经营利润到归属利润</summary>
+<div id="qualityBridge"></div>
+<p>其他净收入中，无需支付的应付款收益由 20.59 降至 12.05，政府补助及其他由 22.85 降至 5.55，金融资产相关收益由 6.07 降至 4.52。补助与其他项目合并列报，无法把差额全归因于补贴。现金流调节表另列的股权处置收益 1.06 已含在报表利润内。</p>
+<p>净融资改善主要来自财务费用下降，其中租赁利息从 15.43 降至 11.18。资本化合同成本计入当期损益的金额从 71.29 降至 62.33，研发加计扣除带来的税收利益从 10.98 增至 13.14。未见这些项目被披露为新增估计变更，均保留。应收款列报调整不改变利润。未找到另行量化的 2025 年重大折旧估计变更。</p>
+</details>
+</details>
+<details class="drill"><summary>统一设备折旧年限的压力测试</summary>
+<section id="depreciation">
+<div class="line"><h3>设备折旧 · 延长三年，释放了多少利润？</h3><span>港股合并报表 · 人民币亿元</span></div>
+<div class="box">
+<h3>2024 年首次生效，移动覆盖全年，联通只覆盖第四季度</h3>
+<div class="cards">
+<article><small>移动 · 5G 无线及相关传输设备</small><strong>少提 190.69 亿</strong>2024 年 1 月起由 7 年延至 10 年。公司预计 5G 与 6G 协同组网，原有投资可继续使用。估算增厚税后利润 148.08 亿，超过当年利润增量 66.07 亿。</article>
+<article><small>电信 · 通信网络设备</small><strong>5–10 年</strong>2024、2025 年报未见单列同类延寿增益。2025 年该类折旧及减值反而增加 26.60 亿。不能据此假定所有设备均按 7 年折旧。</article>
+<article><small>联通 · 4G 无线相关设备</small><strong>少提 11.80 亿</strong>2024 年 10 月起由 7 年延至 10 年，考虑设备利用率、网络演进及同业做法。估算增厚税后利润 9.69 亿，约占当年利润增量的一半。</article>
+</div>
+<p><b>如果维持原年限，移动 2024 年归属利润同比约降 6.22%，联通仍增长 4.90%。</b>两家采用未来适用法，把变更时尚未折完的金额分摊到新的剩余年限。设备最终按计划使用至期满时，累计应折金额不变。若提前退网，未折完的账面价值会增加处置损失或减值风险。</p>
+<details><summary>2024 年披露与 2025 年推算分开看</summary>
+<div id="netHistory"></div>
+<p>2024 年只撤回该项估计变更。税后影响按当年有效税率估算，非控股权益不变。横线代表没有单列对应调整。2025 年两家公司均未披露沿用旧年限的差额。</p>
+<p>末三行仅假设 2024 年生效月份的月均节省持续一年，对应移动 190.69 亿、联通 47.20 亿税前。联通比上年多覆盖九个月，机械推算同比多节省 35.40 亿。旧年限届满、退网、转固会改变这一数值，甚至使个别批次由节省转为多提。此假设不参与下方统一年限测算。</p>
+</details>
+<details><summary>核对网络设备原值、净值与折旧费用</summary>
+<div id="netAssets"></div>
+<p>三家通信设备均采用直线法，披露区间为 5–10 年，残值率 0–3%。设备范围包含不同代际、传输及配套资产，年末净值率还受已折足仍在用设备影响。净值除以费用是观察指标，不能直接当成设备使用寿命。</p>
+<p>移动 2025 年设备折旧下降 23.62 亿，联通下降 25.65 亿。联通还提到精准投资、共建共享与网络精简。电信固定资产附注把折旧及减值合并列示，以下用合计数近似折旧，若有减值会高估重算后的利润。</p>
+</details>
+</div>
+<div class="box">
+<h3>2025 年统一网络设备年限 · 存量压力测试</h3>
+<p>每批设备的投产日期、已折足原值和剩余寿命没有完整披露。这里把三家整个通信设备组合放在相同使用进度上比较，范围大于两家实际延寿的设备。默认统一 10 年、平均剩余一半、残值为零。选择 7 年可观察更快更新的影响。</p>
+<div id="netLife" class="tabs" aria-label="统一折旧年限"></div>
+<div class="actions">
+<label>平均剩余寿命占比 <select id="netRemain"><option value="40">40%</option><option value="50" selected>50%</option><option value="60">60%</option><option value="70">70%</option></select></label>
+<label>残值率 <select id="netResidual"><option value="0">0%</option><option value="1">1%</option><option value="2">2%</option><option value="3">3%</option></select></label>
+<label><input id="netClean" type="checkbox"> 先剔除处置、应付转回并沿用旧计提率</label>
+<button id="netReset">恢复默认</button>
+</div>
+<p id="netRead" aria-live="polite"></p>
+<div id="netResults"></div>
+<h3>同一使用进度下，利润对年限有多敏感？</h3>
+<div id="netRange"></div>
+<p class="note">最后一行只看 2025 年新增及在建转入的通信设备，假设全部计提完整一年，从 7 年改为 10 年的税后差额。它与存量情景分开计算，不再叠加。实际投产月份会影响首年金额。</p>
+<p><b>利润能否覆盖股息，取决于还剩几年可折。</b>从报表出发、残值为零时，移动约需 3.39 年，电信需 4.45 年，联通需 4.51 年。若平均剩余 4 年，只有移动利润足够。若剩余 5 年，三家都够。设备年龄假设足以改变结论。</p>
+<p><b>现金结论独立。</b>2025 年电信扣租赁后的现金足够支付股息，移动和联通分别缺 596.29 亿和 36.09 亿。延长折旧不能补上这笔钱。长期可持续性还要看设备能否真正延后替换、经营回款能否覆盖更新投资和分红。<a href="#cashflow">核对现金流</a> · <a href="#quality">核对盈利调整</a></p>
+<details><summary>复算公式、适用范围与三家港股原文</summary>
+<p>统一年折旧 ≈（年初年末平均设备净值 − 平均原值 × 残值率）÷（统一年限 × 平均剩余寿命占比）。把设备看成同一批次，固定报表账面价值，只替换年度费用，不追溯改写历史成本。残值以全部原值近似，可能包含已折足设备。若有各批次数据，应逐笔以剩余可折金额除以剩余寿命。</p>
+<p>归属利润变化 ≈（报表设备费用 − 统一年折旧）×（1 − 当年有效税率）。统一从报表或盈利质量默认调整后利润出发，不叠加折旧持平或等月均节省。假定非控股权益和其他费用不变，亏损情景的税盾未必能兑现。最低剩余期按情景利润等于年度股息反解。现金流沿用实际收付，不假设所得税现金同步改变。</p>
+<p>移动 <a href="https://www.hkexnews.hk/listedco/listconews/sehk/2025/0411/2025041100489_c.pdf#page=134">2024 年报附注 15</a> · <a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300753_c.pdf#page=95">2025 折旧政策</a> · <a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300753_c.pdf#page=121">固定资产</a></p>
+<p>电信 <a href="https://ar2024.chinatelecom-h.com/English/annual2024.pdf#page=169">2024 年报</a> · <a href="https://www.chinatelecom-h.com/en/ir/report/annual2025/annual2025_19.pdf#page=5">2025 折旧政策</a> · <a href="https://www.chinatelecom-h.com/en/ir/report/annual2025/annual2025_19.pdf#page=27">附注 4</a></p>
+<p>联通 <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2024.pdf#page=160">2024 年报附注 16</a> · <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2025.pdf#page=120">2025 折旧政策</a> · <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2025.pdf#page=165">固定资产</a> · <a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2025.pdf#page=25">管理层分析</a></p>
+</details>
+</div></section>
+</details>
+</section>
+<section id="receivables">
+<div class="line"><h2>回款风险 · 应收增长是否超过收入增长？</h2><span>仅港股合并报表 · 人民币亿元</span></div>
+<div class="line"><h3>比较期末应收净额</h3><div class="tabs" id="arPeriods"></div></div>
+<div class="chapterLead" aria-live="polite"><p class="compareGuide"></p><div class="cards" id="creditCards"></div></div>
+<div class="box">
+<p class="note">电信按总额披露账龄，移动与联通按净额披露。一年以上应收只看各自变化，不按金额或占比排名。</p>
+<details><summary>应收净额与一年以上账龄明细</summary>
+<div id="arCompare"></div>
+<p>电信 2026 年中应收净额同比仅增 2.37%，但一年以上总额增 34.88%。三季度末应收净额为 720.76 亿元，未补充分档。联通中报一年以上净额同比增 39.93%，主要集团客户的信用期通常可至一年，中报未披露逐户回款。</p>
+</details>
+<details><summary>2025 年末 · 三家重点客户的信用损失准备</summary>
+<div id="arEcl"></div>
+<p>移动政企一年以上总额 382.34 亿元，已提准备 278.95 亿元。剩余 103.39 亿元是该组合的账面风险敞口。仅对一年以上部分沿用上年分档比例，另需约 22.40 亿元准备。全部五档及税后利润影响见<a href="#provision">计提与核销</a>。</p>
+<p class="note">电信企业客户两年以上组合已全额计提。联通信用矩阵用合同逾期年限，不能与按账单日起算的账龄表直接相减。信用损失准备是存续期估计，不等于本年核销、违约概率或预计明年实收金额。上年比例重算仅为敏感性检验。</p>
+</details>
+<details><summary>全部应收账款的计提、核销及港股出处</summary>
+<div id="arRoll"></div>
+<p class="note">期初准备＋本期计提−核销等减少额＝期末准备。电信核销行包含其他减少。已计提部分在核销时不重复扣利润。联通 2024 年用重列数。原表按 PDF 页码定位，中报原件链接供本地使用。</p>
+<div id="arSources"></div>
+</details>
+</div>
+<details><summary>压力测试 · 回款推迟或减值增加会影响多少分红？</summary>
+<div class="box">
+<p>下表读取<a href="#model">分红压力测试</a>的当前假设，再单独施加应收冲击。默认演示年内少收相当于中报应收净额的 5%，并额外计提净额的 1%。两者均为假设，可切回「无额外冲击」。</p>
+<div class="tabs" id="arCases"></div>
+<div class="controls" id="arControls">
+<label>年内额外回款 / 中报净额<output id="collectionValue"></output><input id="collection" type="range" min="-20" max="20" step="1" value="-5" aria-label="年内额外回款占中报净额比例"></label>
+<label>新增减值 / 中报净额<output id="chargeValue"></output><input id="charge" type="range" min="0" max="10" step="0.5" value="1" aria-label="额外计提占中报净额比例"></label>
+</div>
+<p id="arResult" aria-live="polite"></p>
+<div id="arImpact"></div>
+<p class="note">回款变动只影响未披露期间现金流，负值表示收款推迟到年后。新增减值是非现金费用，仅按不考虑税收抵减及少数股东分摊的简化假设压低归属利润，不再从现金流扣款。两项冲击均在原情景之外，不要把同一变化重复计入分红模型。电信以中报净额作统一压力基数，现金流实绩保留至 9 月。此处结果不改写下方原情景。</p>
+</div>
+</details>
+<details class="drill"><summary>移动个案 · 哪些政企应收推高了一年以上净额？</summary>
+<div class="box">
+<h3>移动一年以上应收净额增加 67.32 亿元，政企组合可解释 39.27 亿元</h3>
+<p>2024 年末至 2025 年末，一年以上应收净额从 93.37 亿增至 160.69 亿元，增长 72.10%。其中，政企客户组合净额从 64.12 亿增至 103.39 亿元，解释增量的 58.33%。个人客户一年以上应收两年均已全额计提，账面净额为零。</p>
+<div id="arSplit" aria-label="一年以上应收净增额拆分"></div>
+<p>按 2024 年各档实际准备比例重算，政企长账龄余额与结构变化使净额增加 <b>16.87 亿元</b>，各档准备比例下降再增加 <b>22.40 亿元</b>。余下 <b>28.05 亿元</b> 是总表与组合表增量之差，无法归给具体客户。</p>
+<details><summary>政企客户分档 · 1 至 2 年贡献净增额最多</summary>
+<div id="mobileBook"></div>
+<p class="note">先固定旧比例、再改变比例。准备比例用附注中的准备金额除以总额复算。2025 年移动细分了政企组合并调整账龄分析方法，测算包含客户构成和估计变化，不能据此认定少提坏账或回款好转。</p>
+</details>
+<div class="cards" id="arFacts">
+<article><h3>哪些业务值得追踪？</h3><p>移动披露政企客户 3,617 万家，2025 年政企收入 2,404 亿元、增长 6.1%，同期政企一年以上应收总额增长 28.5%。应优先核对政企合同的结算日和回款。云、算力、行业数智服务只披露收入或业务进展，不能据此分配欠款。</p></article>
+<article><h3>哪些客户无法确认？</h3><p>客户组合没有细分到政府、国企、民企或具体欠款人。两张表的差额也不能全部归入运营商结算。政企信用期一般不超过一年，账龄从发生日算，与合同逾期天数不同。</p></article>
+<article><h3>下一批长账龄风险</h3><p>2026 年中，移动一年以上净额升至 189.59 亿元，同比增速放缓至 26.72%。另有 521.85 亿元处于 91 天至一年。下一期要同时查旧账收回、转入一年以上的金额和核销，不能把余额差当成实际收款。</p></article>
+</div>
+<p class="note">2026 中报未更新政企分档矩阵，以上客户归因止于 2025 年末。<a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300753_c.pdf#page=161">移动信用风险附注 ↗</a>　<a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300753_c.pdf#page=18">政企业务披露 ↗</a></p>
+</div>
+</details>
+<details class="drill"><summary>计提与核销 · 沿用旧比例，哪家利润受影响最大？</summary>
+<section id="provision">
+<div class="line"><h3>移动降低政企坏账计提比例，有多少证据支持？</h3><span>2022–2025 年港股年报 · 人民币亿元</span></div>
+<div class="box">
+<h3>有部分改善迹象，但公开数据不足以验证下调幅度</h3>
+<p>移动在<a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300753_c.pdf#page=161">年报附注 42</a>解释，政企客户规模扩大、结构更加多样，公司细分组合，分别估计违约损失率，并调整账龄分析方法。估计还参考历史支付、信用损失和宏观因素。年报列的是组合综合比例，无法从中判断每类客户的风险是否都下降。</p>
+<div class="cards" id="creditClues">
+<article><h3>支持 · 旧账留存比例下降</h3><p>移动政企两年以上总额占上年一年以上总额的比例由 79.21% 降至 64.68%。应收增加对现金的占用同比也减少 28.12 亿元。两项都与回款改善相容。</p></article>
+<article><h3>保留 · 核销强度未降</h3><p>2025 年移动核销 21.76 亿元，比上年多 6.36 亿元。核销占期初应收总额连续两年约 1.96%。同期政企两年以上总额从 145.22 亿增至 192.37 亿元。</p></article>
+<article><h3>仍需验证 · 实际收回多少</h3><p>三家均未给出能逐年匹配同一批企业欠款的实收、核销及最终损失明细。旧账减少还可能来自核销、重分类和组合调整。不能把 100% 减去留存比例当作回款率。</p></article>
+</div>
+<div class="line"><h3>长账龄余额如何变化？</h3><span>按重点客户组合总额计算，未扣减值</span></div>
+<div id="cohorts"></div>
+<p class="note">例如，移动 2025 年两年以上应收总额 192.37 亿元，除以 2024 年一年以上总额 297.44 亿元，得到 64.68%。这是跨期余额之比，无法识别同一笔账款。移动、电信按账龄，联通按逾期时间。核销行覆盖全公司应收，电信还含其他减少。</p>
+<p>电信的跨期比例上升，企业客户分档准备比例基本稳定。联通的跨期比例下降，但主要集团客户逾期 2–3 年的披露损失率从 80% 降至 66%，对利润的相对影响最大。不能用当年核销率直接验证整个存续期的损失率。下一步最有判断价值的是按旧分组重列的期后实收、核销与存量欠款余额。</p>
+<details><summary>查看移动四年明细、三家应收占用与核销原值</summary>
+<div id="cmChecks"></div>
+<div id="creditFlows"></div>
+<p class="note">应收占用是现金流量表中应收增加额，按流出正数列示。它受赊销新增和结算共同影响，不能直接当作实际回款。联通 2023 年采用当年原列报，2024 年按 2025 年报重列，相关方和运营商往来等列报发生变化，不宜直接比较两年总额。移动 2022 年采用 2023 年报比较数。</p>
+<div id="creditSources"></div>
+<p><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0415/2024041500630_c.pdf#page=155">移动 2023 年报 · 核销及 2022 比较数 ↗</a>　<a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2025.pdf#page=152">联通列报调整 ↗</a>　<a href="https://www.chinatelecom-h.com/en/ir/report/annual2024/annual2024_19.pdf#page=2">电信 2023 年现金流比较数 ↗</a></p>
+</details>
+</div>
+<div class="line"><h3>若沿用 2024 年分档比例，2025 年利润和分红会怎样？</h3><span>历史敏感性测算 · 不改变已派股息</span></div>
+<div class="box">
+<div class="line"><div class="tabs" id="scopeCredit"></div><div class="tabs" id="taxCredit"></div></div>
+<p id="creditRead" aria-live="polite"></p>
+<div id="creditImpact"></div>
+<p>保持 2025 年末各档总额，套用 2024 年该档准备金额除以总额所得比例。默认覆盖五档，含一年以内。仅看一年以上可与移动个案拆分核对。电信的小额差异来自按百万元列报数据复算，经济影响近零。</p>
+<p class="note">保持期初准备、核销和其他项目不变，把期末准备差额计入当年损益。估算税后影响时以各公司所得税费用除以税前利润近似税收抵减比例，假设全部差额归上市公司股东。实际税务处理和子公司分摊未披露。由于分组方法变化，无法复原公司旧模型或单独识别管理层调整的净影响。</p>
+<p class="note">分红以归属利润乘公司披露派息率作同口径对照。移动披露的 75% 按年末汇率折算，与中末期实际人民币支付额有汇差。新增计提本身不产生等额现金流出，实际少收才直接影响现金。此处不叠加至 2026 年分红压力测试。</p>
+<details><summary>逐档核对准备差额及税率来源</summary>
+<div class="tabs" id="companyCredit"></div><div id="rateDetail"></div>
+<p class="note">正差额为沿用上年比例需多提的金额。联通前两档是未逾期及逾期一年内。损失率按准备和总额复算，可能与年报展示的整数百分比略有差异。</p>
+<p>所得税费用 / 税前利润（百万元）　<a href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042300753_c.pdf#page=81">移动 38,344 / 175,608 ↗</a>　<a href="https://www.chinatelecom-h.com/en/ir/report/annual2025/annual2025_19.pdf#page=56">电信 9,457 / 42,680 ↗</a>　<a href="https://www.chinaunicom.com.hk/en/ir/reports/ar2025.pdf#page=101">联通 4,543 / 25,453 ↗</a></p>
+</details>
+</div>
+</section>
+</details>
+</section>
+<section id="operating">
+<div class="line"><h2>季度经营 · 谁保住了利润，谁在改善？</h2><div id="periods" class="tabs"></div></div>
+<div class="line"><div class="tabs" id="mode"></div><span id="range"></span></div>
+<p id="qLead" class="compareGuide" aria-live="polite"></p>
+<div id="qCharts" class="cards"></div>
+<p class="note">各图独立排序和缩放。零线左侧为下降，条长仅在同一图内可比。</p>
+<div id="growth" class="line"><h3>单季利润同比 · 谁的增速在改善？</h3><span id="trendYear"></span></div>
+<div id="qTrend"></div>
+<p id="qCash"></p>
+<details><summary>三家利润变化归因与投资影响</summary>
+<div class="chapterLead"><div class="cards" id="insights"></div></div>
+</details>
+<details class="drill"><summary>核对收入、利润、现金流及同比明细</summary>
+<p class="note" id="scope"></p>
+<div id="comparison"></div>
+<p class="note">金额单位为人民币亿元，增速由本期与上年同期金额复算，份额仅以三家合计为分母，非全行业市占率。归属利润率＝归属上市公司股东利润 ÷ 收入，经营现金流率＝经营现金流净额 ÷ 收入。利润变动按上年利润率计算收入变化影响，余项为利润率变化影响，仅作算术拆分。缺项显示「—」，不补零。</p>
+</details>
+<details id="ledger"><summary>来源与口径核对</summary><div id="sources"></div></details>
+<details class="drill"><summary>查看各单季收入、利润及经营现金流同比明细</summary>
+<div id="trend"></div><p class="note">每项指标共用刻度。联通只披露了半年经营现金流，未用累计值推算缺失的季度。</p>
+</details>
+</section>
+</main>
+<script src="../../registry/catalog.js"></script>
+<script src="../../registry/profiles.js"></script>
+<script src="../../common/workbench/research-ui.js"></script>
+<script src="src/visuals.js"></script>
+<script src="src/comparisons.js"></script>
+<script src="src/quarter.js"></script>
+<script src="src/rolling.js"></script>
+<script src="src/watch.js"></script>
+<script src="src/carriers.js"></script>
+<script src="src/ocf.js"></script>
+<script src="src/receivables.js"></script>
+<script src="src/provision.js"></script>
+<script src="src/quality.js"></script>
+<script src="src/depreciation.js"></script>
+<script src="src/valuation.js"></script>
+<script src="src/funding.js"></script>
+<script src="src/carrier-nav.js"></script>
+<!--research-nav--><script defer src="../../registry/catalog.js"></script><script defer src="../../common/research-nav.js" data-page="topics/carrier-comparison/carriers.html"></script><!--/research-nav-->
+</body></html>

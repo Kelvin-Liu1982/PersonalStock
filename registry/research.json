@@ -1,0 +1,382 @@
+{
+  "companies": [
+    {
+      "name": "中国移动",
+      "category": "telecom",
+      "categoryLabel": "通信运营商",
+      "codes": [
+        "600941.SH",
+        "00941.HK"
+      ],
+      "business": "移动通信、家庭宽带与政企服务",
+      "focus": "客户规模如何转化为服务收入，算力投入能否形成可回收的现金流？"
+    },
+    {
+      "name": "中煤能源",
+      "category": "coal",
+      "categoryLabel": "煤炭",
+      "codes": [
+        "601898.SH",
+        "01898.HK"
+      ],
+      "dashboard": "companies/china-coal/china-coal-dashboard.html",
+      "business": "自产煤、贸易煤与煤化工",
+      "focus": "分开观察销量、实现价格、单位成本及内部抵销。"
+    },
+    {
+      "name": "中远海控",
+      "category": "shipping",
+      "categoryLabel": "航运",
+      "codes": [
+        "601919.SH",
+        "01919.HK"
+      ],
+      "dashboard": "companies/cosco-shipping/output/cosco-dashboard.html",
+      "business": "集装箱航运与码头",
+      "focus": "运价指数如何传导至实际单箱收入，运力和成本如何变化？"
+    },
+    {
+      "name": "中国电信",
+      "category": "telecom",
+      "categoryLabel": "通信运营商",
+      "codes": [
+        "601728.SH",
+        "00728.HK"
+      ],
+      "business": "移动、固网与产业数字化",
+      "focus": "服务收入和政企回款能否覆盖网络与算力投入？"
+    },
+    {
+      "name": "中国联通",
+      "category": "telecom",
+      "categoryLabel": "通信运营商",
+      "codes": [
+        "600050.SH",
+        "00762.HK"
+      ],
+      "business": "通信服务、终端及算力",
+      "focus": "区分香港上市主体与 A 股主体，核对服务收入、人工成本与现金转化。"
+    },
+    {
+      "name": "腾讯控股",
+      "category": "internet",
+      "categoryLabel": "互联网",
+      "codes": [
+        "00700.HK"
+      ],
+      "business": "增值服务、广告与金融科技",
+      "focus": "分业务观察毛利、研发开支和资本投入的现金影响。"
+    },
+    {
+      "name": "中国海洋石油",
+      "category": "oil",
+      "categoryLabel": "石油",
+      "codes": [
+        "600938.SH",
+        "00883.HK"
+      ],
+      "aliases": [
+        "中国海油",
+        "中海油"
+      ],
+      "dashboard": "companies/cnooc-analysis/output/index.html",
+      "business": "油气勘探开发与生产",
+      "focus": "分开观察实现价格、自然递减、新项目产量与资本支出。"
+    },
+    {
+      "name": "中国石油",
+      "category": "oil",
+      "categoryLabel": "石油",
+      "codes": [
+        "601857.SH"
+      ],
+      "business": "油气生产、炼化、销售与天然气",
+      "focus": "追踪上下游分部利润、库存和现金流的传导。"
+    },
+    {
+      "name": "格力电器",
+      "category": "consumer",
+      "categoryLabel": "消费",
+      "codes": [
+        "000651.SZ"
+      ],
+      "business": "空调及家电制造",
+      "focus": "区分公司库存和渠道库存，跟踪回款及终端需求。"
+    },
+    {
+      "name": "伊利股份",
+      "category": "consumer",
+      "categoryLabel": "消费",
+      "codes": [
+        "600887.SH"
+      ],
+      "business": "液态奶、奶粉与冷饮",
+      "focus": "核对销量、产品结构、原奶成本与渠道费用。"
+    },
+    {
+      "name": "美的集团",
+      "category": "consumer",
+      "categoryLabel": "消费",
+      "codes": [
+        "000333.SZ"
+      ],
+      "business": "智能家居与工业技术",
+      "focus": "拆分内外销、分部利润、汇率与营运资金变化。"
+    },
+    {
+      "name": "招商银行",
+      "category": "finance",
+      "categoryLabel": "金融",
+      "codes": [
+        "600036.SH"
+      ],
+      "business": "零售与公司银行",
+      "focus": "跟踪息差、手续费、资产质量及拨备覆盖。"
+    },
+    {
+      "name": "中国平安",
+      "category": "finance",
+      "categoryLabel": "金融",
+      "codes": [
+        "601318.SH"
+      ],
+      "business": "保险、银行与投资",
+      "focus": "分开观察新业务价值、投资收益与资本约束。"
+    },
+    {
+      "name": "国电电力",
+      "category": "power",
+      "categoryLabel": "电力",
+      "codes": [
+        "600795.SH"
+      ],
+      "business": "火电、水电与新能源",
+      "focus": "拆分上网电量、电价、燃料成本及新增装机回报。"
+    },
+    {
+      "name": "内蒙华电",
+      "category": "power",
+      "categoryLabel": "电力",
+      "codes": [
+        "600863.SH"
+      ],
+      "aliases": [
+        "华能蒙电"
+      ],
+      "business": "电力与供热",
+      "focus": "核对装机利用、结算电价和燃料成本的变化。"
+    },
+    {
+      "name": "中联重科",
+      "category": "machinery",
+      "categoryLabel": "工程机械",
+      "codes": [
+        "000157.SZ"
+      ],
+      "business": "工程机械制造与销售",
+      "focus": "区分产品与区域结构，核对应收、存货和汇兑影响。"
+    },
+    {
+      "name": "顺丰控股",
+      "category": "logistics",
+      "categoryLabel": "物流",
+      "codes": [
+        "002352.SZ"
+      ],
+      "business": "快递、快运与供应链",
+      "focus": "观察业务量、单票收入、网络成本与现金投入。"
+    },
+    {
+      "name": "华润电力",
+      "category": "power",
+      "categoryLabel": "电力",
+      "codes": [
+        "00836.HK"
+      ],
+      "business": "火电与可再生能源",
+      "focus": "区分燃料敏感性、利用小时和资本投入。"
+    },
+    {
+      "name": "长江电力",
+      "category": "power",
+      "categoryLabel": "电力",
+      "codes": [
+        "600900.SH"
+      ],
+      "business": "流域梯级水电",
+      "focus": "比较来水、电量、电价与财务费用的变化。"
+    },
+    {
+      "name": "大秦铁路",
+      "category": "rail",
+      "categoryLabel": "铁路",
+      "codes": [
+        "601006.SH"
+      ],
+      "business": "铁路货运",
+      "focus": "核对煤运需求、运量、运价与固定成本摊薄。"
+    }
+  ],
+  "topics": [
+    {
+      "id": "power",
+      "name": "电力行业",
+      "path": "topics/electricity-analysis/output/index.html",
+      "description": "发电结构 · 供需平衡",
+      "colors": [
+        "#117c70",
+        "#e4f5ef"
+      ],
+      "relations": {
+        "发电业务": [
+          "600900.SH",
+          "600795.SH",
+          "600863.SH",
+          "00836.HK"
+        ],
+        "下游用煤需求": [
+          "01898.HK"
+        ]
+      }
+    },
+    {
+      "id": "coal",
+      "name": "煤炭行业",
+      "path": "topics/coal-analysis/output/index.html",
+      "description": "产能库存 · 价格政策",
+      "colors": [
+        "#465e79",
+        "#e8eef5"
+      ],
+      "relations": {
+        "煤炭生产": [
+          "01898.HK"
+        ],
+        "燃料成本": [
+          "600795.SH",
+          "600863.SH",
+          "00836.HK"
+        ],
+        "煤运需求": [
+          "601006.SH"
+        ]
+      }
+    },
+    {
+      "id": "gold",
+      "name": "国际黄金",
+      "path": "topics/gold-analysis/output/gold-terminal.html",
+      "description": "价格驱动 · 供需结构",
+      "colors": [
+        "#b17511",
+        "#fff3d8"
+      ],
+      "relations": {}
+    },
+    {
+      "id": "oil",
+      "name": "原油市场研究",
+      "path": "topics/oil-analysis/output/framework.html",
+      "description": "供需框架 · 油价与盈利",
+      "colors": [
+        "#23669b",
+        "#e4f2fc"
+      ],
+      "relations": {
+        "油气业务": [
+          "00883.HK",
+          "601857.SH"
+        ],
+        "燃料成本": [
+          "01919.HK"
+        ]
+      },
+      "pages": {
+        "原油市场看板": "topics/oil-analysis/output/crude_oil_dashboard.html"
+      },
+      "navigationOnly": true
+    },
+    {
+      "id": "shipping",
+      "name": "航运周报",
+      "description": "集装箱运价 · 运力跟踪",
+      "colors": [
+        "#3364bc",
+        "#e6eeff"
+      ],
+      "relations": {
+        "集装箱航运": [
+          "01919.HK"
+        ]
+      },
+      "sharedMonitorTopic": true,
+      "branches": [
+        {
+          "id": "drewry",
+          "name": "Drewry 周报",
+          "label": "Drewry",
+          "path": "companies/cosco-shipping/output/drewry-weekly.html"
+        },
+        {
+          "id": "alphaliner",
+          "name": "Alphaliner 周报",
+          "label": "Alphaliner",
+          "path": "companies/cosco-shipping/output/alphaliner-weekly.html"
+        },
+        {
+          "id": "sse",
+          "name": "SSE 周报",
+          "label": "SSE",
+          "path": "companies/cosco-shipping/output/sse-weekly.html"
+        }
+      ]
+    },
+    {
+      "id": "carriers",
+      "name": "通信运营商",
+      "description": "横向对比 · 云与智算",
+      "colors": ["#265e93", "#e6f3f6"],
+      "navigationOnly": true,
+      "branches": [
+        {
+          "id": "carriers",
+          "name": "运营商横向对比",
+          "label": "横向对比",
+          "path": "topics/carrier-comparison/carriers.html"
+        },
+        {
+          "id": "cloud",
+          "name": "运营商云",
+          "label": "云与智算",
+          "path": "topics/carrier-cloud/index.html"
+        }
+      ],
+      "relations": {
+        "三大运营商": ["00941.HK", "00728.HK", "00762.HK"]
+      }
+    },
+    {
+      "id": "rates",
+      "name": "国债利率",
+      "path": "topics/treasury-rates/output/framework.html",
+      "description": "利率框架 · 跨资产研究",
+      "colors": [
+        "#93586a",
+        "#fbecef"
+      ],
+      "relations": {
+        "利率环境": [
+          "600036.SH",
+          "601318.SH"
+        ]
+      },
+      "pages": {
+        "驱动归因": "topics/treasury-rates/output/drivers.html",
+        "债券供需": "topics/treasury-rates/output/flows.html",
+        "国债传导": "topics/treasury-rates/国债传导研究.html",
+        "中证红利": "topics/treasury-rates/dividend-index/红利与国债.html",
+        "行业红利": "topics/treasury-rates/sector-dividends/行业红利与国债.html"
+      }
+    }
+  ]
+}

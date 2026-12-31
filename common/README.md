@@ -1,7 +1,6 @@
 # common/ — 跨看板通用能力
 
-本目录只放**泛型**工具，不含任何项目数据/品牌，供各子看板（china-coal / china-mobile /
-china-telecom / china-unicom / cosco-shipping …）共用。项目间仍保持严格隔离：指标语义、
+工作台页面资源集中在 workbench/，专题共用样式在 topic-ui/。行情、图表和导航脚本由各看板按需引入。各项目独立管理指标语义、
 卡片结构、配色由各看板本地决定。
 
 | 文件 | 作用 |
@@ -48,15 +47,15 @@ premium = H股收盘价(港元) × HKD/CNY ÷ A股收盘价 − 1
 python common/ha_premium.py \
   --a sh601898 --h hk01898 \
   --title "中煤能源 H/A 溢价率（日频）" \
-  --csv  china-coal/数据源/ha_premium_601898.csv \
-  --trend china-coal/svg/trend_ha_premium.svg \
-  --spark china-coal/svg/spark_ha_premium.svg
+  --csv  companies/china-coal/source-data/ha_premium_601898.csv \
+  --trend companies/china-coal/svg/trend_ha_premium.svg \
+  --spark companies/china-coal/svg/spark_ha_premium.svg
 
 # 代码可省略市场前缀：601898 → sh601898，01898 → hk01898
 python common/ha_premium.py --a 601898 --h 01898 --bars 400
 
 # 离线重绘（完全不联网，保证 SVG 逐字节可重建；适合上线前回归）
-python common/ha_premium.py --offline --csv 数据源/ha_premium_601898.csv \
+python common/ha_premium.py --offline --csv source-data/ha_premium_601898.csv \
   --trend svg/trend_ha_premium.svg --no-fill
 ```
 
@@ -79,7 +78,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from common.ha_premium import build_series, render_trend_svg, render_spark_svg, save_csv
 
 rows, meta = build_series("sh601898", "hk01898", bars=400)   # [{date,a,h,fx,pct}, ...]
-save_csv("数据源/ha_premium_601898.csv", rows, meta)          # 快照（可离线重建）
+save_csv("source-data/ha_premium_601898.csv", rows, meta)          # 快照（可离线重建）
 svg = render_trend_svg(rows, "中煤能源 H/A 溢价率（日频）")
 ```
 

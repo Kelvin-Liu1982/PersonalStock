@@ -1,0 +1,6 @@
+/* 原油专题共用色板。涨跌、各维度和风险等级保留各自的语义色。 */
+[data-topic="oil"] {
+  --ui-accent:#215675;--ui-tint:#edf4f8;
+  --ink:var(--ui-ink);--line:var(--ui-rule);
+}
+*{box-sizing:border-box}
