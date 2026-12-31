@@ -92,3 +92,46 @@ assert.equal(r.monthlyStocks({...oecdFixture,oecdCrude:[999,300,210,null,260]}).
 assert.equal(r.monthlyStocks({...oecdFixture,oecdMonths:[]}),null);
 assert.equal(JSON.stringify(s),before);
 console.log("PASS weekly boundary, missing weeks, SPR share, OECD monthly coverage and sample guards");
+
+// SPR is measured on the last Friday. Check every closing date independently.
+assert(!Object.keys(s).some(k=>k.startsWith("usSpr")));
+const sprDays=new Map(s.eiaDates.map((d,i)=>[d,s.eiaWeekly.spr[i]]));
+const monthEnds=r.sprMonthEnds(s);
+assert(monthEnds.length>0);
+for(const row of monthEnds){
+  const [y,m]=row.month.split("-").map(Number);
+  const end=new Date(Date.UTC(y,m,0));
+  while(end.getUTCDay()!==5)end.setUTCDate(end.getUTCDate()-1);
+  assert.equal(row.closing,end.toISOString().slice(0,10));
+  if(row.status==="partial"){
+    assert.equal(row,monthEnds.at(-1));
+    assert(row.date<row.closing);
+    assert.equal(row.value,sprDays.get(row.date));
+  }else{
+    assert.equal(row.value,sprDays.get(row.closing)??null);
+    if(row.value!=null)assert.equal(row.date,row.closing);
+  }
+}
+const sprFixture=(dates,spr)=>({eiaDates:dates,eiaWeekly:{spr},kpis:{latest_date:dates.at(-1)}});
+const y=+monthEnds.at(-1).month.slice(0,4);
+const fridays=[];
+for(let d=Date.UTC(y-1,11,1);d<Date.UTC(y+1,0,1);d+=86400000){
+  if(new Date(d).getUTCDay()===5)fridays.push(new Date(d).toISOString().slice(0,10));
+}
+const vals=fridays.map((_,i)=>300+i);
+const src=sprFixture(fridays,vals);
+const annual=r.sprMonthEnds(src);
+assert.equal(annual.length,13);
+assert(annual.every(t=>t.status==="closed"&&t.value===vals[fridays.indexOf(t.closing)]));
+assert.equal(r.sprMonthEnds(src,1).length,1);
+assert.equal(r.sprMonthEnds(sprFixture(fridays.slice(0,2),vals.slice(0,2)))[0].status,"partial");
+const closing=fridays.indexOf(annual[0].closing);
+const drop=a=>a.filter((_,i)=>i!==closing);
+assert.equal(r.sprMonthEnds(sprFixture(drop(fridays),drop(vals)))[0].value,null);
+vals[closing]=null;
+assert.equal(r.sprMonthEnds(src)[0].status,"missing");
+vals[closing]=222.345;
+assert.equal(r.sprMonthEnds(src)[0].value,222.345);
+vals[closing-1]=null;
+assert.equal(r.sprMonthEnds(src)[0].value,222.345);
+console.log("PASS SPR month ends, partial months, missing weeks and revisions",monthEnds.length);

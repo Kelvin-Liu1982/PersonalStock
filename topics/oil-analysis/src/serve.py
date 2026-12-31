@@ -14,8 +14,10 @@ _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
+from src.paths import OUTPUT_DIR as OUT_DIR, ensure_node
 from src.pipeline import manual
-from src.paths import OUTPUT_DIR as OUT_DIR
+
+ensure_node()
 
 # 静态文件根目录的真实路径（解析掉符号链接）；路径穿越校验以它为准，只算一次。
 _OUT_REAL = os.path.realpath(OUT_DIR)

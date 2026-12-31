@@ -7,28 +7,42 @@
     "eia_aeo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "pmi_manufacturing.xlsx": "fde5f3a13d76839207870647793ac619b9b7df1a6b00db0d600b773f6efce8bc",
     "cn_crude_import and processing.xlsx": "a75eeef6389b5f2ca7b139dd78ac186f93289bbd8e6ec9e2cebad8bc56fc05b9",
-    "processed": "4d223d42d5b38b8dceac60970e9c6060b1875e7919a3e1a13ff25e47429386d1",
-    "dataset": "fdc8e3cab6550f2d0cb12dac5897d643c7e0c0603a14ce587010f68292cac4fa",
-    "rules": "e9902b3c6d75377cac0eadbb561da2da393584dbd3cfd1246cb3242f527d3332"
+    "processed": "6d14ffe80e68e3aaa2c81d0c13347851b2ac66d8cfd43a2f67ef874b6b9c0361",
+    "dataset": "3402ea387d119974968d7103aa2bf2ea81b08a4ad456db5f936915278ec7b3e2",
+    "rules": "0a1406246e5340b0a26fea4aec0cef1c4f31c69b886a8d626573cc946c208877"
   },
   "tasks": {
     "weekly": {
-      "target": "2026-12-18",
-      "state": "已恢复",
-      "checked": "2026-12-24T08:38:23+08:00",
+      "target": "2026-12-25",
+      "state": "已更新",
+      "checked": "2026-12-31T13:46:09+08:00",
       "failures": 0,
-      "success": "2026-12-24T08:38:23+08:00"
+      "success": "2026-12-31T13:46:09+08:00"
+    },
+    "steo": {
+      "target": "2026-12",
+      "state": "已恢复",
+      "checked": "2026-12-31T15:43:19+08:00",
+      "failures": 0,
+      "success": "2026-12-31T15:43:19+08:00"
+    },
+    "opec": {
+      "target": "2026",
+      "state": "无变化",
+      "checked": "2026-12-31T11:58:16+08:00",
+      "failures": 0,
+      "success": "2026-12-31T11:58:16+08:00"
     }
   },
-  "at": "2026-12-24T08:38:23+08:00",
+  "at": "2026-12-31T15:43:19+08:00",
   "mode": "update",
-  "period": "2026-12-18",
-  "asOf": "2026-12-22",
-  "score": 42.83962578027967,
-  "edition": 2,
-  "version": "e0ba4026f12fc9af1e94ba787d318f42fc7f72491ff419ae9de6b4458f556fc8",
+  "period": "2026-12-25",
+  "asOf": "2026-12-29",
+  "score": 39.31165967842031,
+  "edition": 4,
+  "version": "5eaf646f525c6d60477a89478d20c83aa6fc5d80963a252f3a427252d372a12e",
   "status": "已更新",
-  "next": "2026-12-25T08:30:00+08:00",
+  "next": "2027-01-01T08:30:00+08:00",
   "reminders": [
     "IEA OMR 待核对 2026-12",
     "OPEC MOMR 待核对 2026-12",
@@ -40,207 +54,26 @@
     "Brent 月表与接口有差异 2021-08"
   ],
   "executed": [
-    "weekly"
+    "steo"
   ],
   "pending": [],
   "sources": {
-    "cushing": "advanced",
-    "total": "advanced",
-    "prod": "advanced",
-    "gasinv": "advanced",
-    "util": "advanced",
-    "gasSupplied": "advanced",
-    "spr": "advanced",
-    "brent": "advanced",
-    "wti": "advanced",
-    "dxy": "advanced",
-    "dff": "advanced",
-    "dgs10": "advanced",
-    "ovx": "advanced",
-    "brentTerm": "advanced",
-    "gas": "advanced",
-    "brentCot": "received"
+    "steo": "revised",
+    "steoEdition": {
+      "issue": "2026-12",
+      "release": "2026-12-08",
+      "basis": "EIA 发布月份与分国分界核对",
+      "fingerprint": "f6919235baa781d0948b28659fd10b116985bce0b3970ec9bead353f2deff18d",
+      "spareSeries": "COPS_OPEC",
+      "series": 26
+    }
   },
   "changes": [
     {
-      "module": "overview",
-      "name": "行情观察",
-      "before": "Brent 现货",
-      "after": "Brent 现货"
-    },
-    {
-      "module": "overview",
-      "name": "短期 · 1–4 周",
-      "before": "多空分化",
-      "after": "待确认"
-    },
-    {
-      "module": "overview",
-      "name": "价格验证",
-      "before": "短期基本面方向未统一，暂停方向验证",
-      "after": "短期基本面方向未统一，暂停方向验证"
-    },
-    {
-      "module": "overview",
-      "name": "波动压力",
-      "before": "中 · 边际缓解",
-      "after": "中 · 基本持平"
-    },
-    {
       "module": "supply",
-      "name": "美国商业原油",
-      "before": "偏多",
-      "after": "中性"
-    },
-    {
-      "module": "supply",
-      "name": "库欣原油",
-      "before": "WTI 偏多",
-      "after": "中性"
-    },
-    {
-      "module": "supply",
-      "name": "战略石油储备",
-      "before": "短期偏空",
-      "after": "短期偏空"
-    },
-    {
-      "module": "supply",
-      "name": "含战略储备总库存",
-      "before": "中长期偏多",
-      "after": "中性"
-    },
-    {
-      "module": "supply",
-      "name": "美国产量",
-      "before": "明显偏空",
-      "after": "明显偏空"
-    },
-    {
-      "module": "demand",
-      "name": "汽油库存",
-      "before": "偏空",
-      "after": "中性"
-    },
-    {
-      "module": "demand",
-      "name": "汽油表观需求",
-      "before": "偏空",
-      "after": "中性"
-    },
-    {
-      "module": "demand",
-      "name": "炼厂开工率",
-      "before": "同期对照",
-      "after": "同期对照"
-    },
-    {
-      "module": "demand",
-      "name": "开工验证",
-      "before": "偏多",
-      "after": "偏多"
-    },
-    {
-      "module": "demand",
-      "name": "零售端价差",
-      "before": "仅观察",
-      "after": "仅观察"
-    },
-    {
-      "module": "demand",
-      "name": "汽油消化",
-      "before": "偏空",
-      "after": "方向待确认"
-    },
-    {
-      "module": "demand",
-      "name": "实物需求",
-      "before": "偏空",
-      "after": "方向待确认"
-    },
-    {
-      "module": "geo",
-      "name": "市场定价",
-      "before": "风险溢价回吐迹象",
-      "after": "信号分化"
-    },
-    {
-      "module": "geo",
-      "name": "波动预期",
-      "before": "风险定价回落",
-      "after": "定价方向待确认"
-    },
-    {
-      "module": "geo",
-      "name": "区域价差",
-      "before": "区域价差收窄",
-      "after": "区域价差变化有限"
-    },
-    {
-      "module": "geo",
-      "name": "实物验证",
-      "before": "实物信号分化",
-      "after": "实物待确认"
-    },
-    {
-      "module": "geo",
-      "name": "基金持仓",
-      "before": "净多处于低位",
-      "after": "净多处于低位"
-    },
-    {
-      "module": "geo",
-      "name": "压力变化",
-      "before": "风险回落",
-      "after": "风险强化"
-    },
-    {
-      "module": "macro",
-      "name": "5 期共同窗口",
-      "before": "长短端分化",
-      "after": "偏空"
-    },
-    {
-      "module": "macro",
-      "name": "20 期共同窗口",
-      "before": "长短端分化",
-      "after": "偏空"
-    },
-    {
-      "module": "macro",
-      "name": "60 期共同窗口",
-      "before": "偏空",
-      "after": "美元偏空"
-    },
-    {
-      "module": "other",
-      "name": "冲击方向",
-      "before": "下行冲击占优",
-      "after": "双向剧烈震荡"
-    },
-    {
-      "module": "other",
-      "name": "跳变强度",
-      "before": "冲击边际缓解",
-      "after": "冲击高位维持"
-    },
-    {
-      "module": "other",
-      "name": "波动结构",
-      "before": "高波动边际回落",
-      "after": "高波动边际回落"
-    },
-    {
-      "module": "other",
-      "name": "近期价格",
-      "before": "下跌延续",
-      "after": "上涨延续"
-    },
-    {
-      "module": "corr",
-      "name": "Brent 与广义美元",
-      "before": "弱相关",
-      "after": "弱相关"
+      "name": "产能缓冲",
+      "before": "缓冲极低",
+      "after": "缓冲极低"
     }
   ],
   "recomputed": [
@@ -253,15 +86,15 @@
     "corr",
     "outlook"
   ],
-  "weeklyTarget": "2026-12-18",
-  "expectedRelease": "2026-12-23T23:30:00+08:00",
+  "weeklyTarget": "2026-12-25",
+  "expectedRelease": "2026-12-30T23:30:00+08:00",
   "summary": {
     "overview": [
       {
         "name": "短期 · 1–4 周",
         "label": "待确认",
         "dates": [
-          "2026-12-18"
+          "2026-12-25"
         ]
       },
       {
@@ -280,9 +113,9 @@
       },
       {
         "name": "波动压力",
-        "label": "中 · 基本持平",
+        "label": "中 · 边际缓解",
         "dates": [
-          "2026-12-22"
+          "2026-12-29"
         ]
       }
     ],
@@ -300,7 +133,7 @@
         "name": "实物需求",
         "label": "方向待确认",
         "dates": [
-          "2026-12-18",
+          "2026-12-25",
           "2026-11"
         ]
       }
@@ -310,7 +143,7 @@
         "name": "市场定价",
         "label": "信号分化",
         "dates": [
-          "2026-12-22"
+          "2026-12-29"
         ]
       }
     ],
@@ -319,37 +152,37 @@
         "name": "20 期共同窗口",
         "label": "偏空",
         "dates": [
-          "2026-12-18"
+          "2026-12-24"
         ]
       }
     ],
     "other": [
       {
         "name": "冲击方向",
-        "label": "双向剧烈震荡",
+        "label": "下行冲击占优",
         "dates": [
-          "2026-12-22"
+          "2026-12-29"
         ]
       }
     ]
   },
   "observed": {
-    "brent": "2026-12-22",
-    "wti": "2026-12-22",
-    "dxy": "2026-12-18",
-    "dff": "2026-12-22",
-    "dgs10": "2026-12-22",
-    "ovx": "2026-12-22",
-    "brentTerm": "2026-12-22",
-    "gas": "2026-12-21",
-    "eiaWeekly.cushing": "2026-12-18",
-    "eiaWeekly.total": "2026-12-18",
-    "eiaWeekly.prod": "2026-12-18",
-    "eiaWeekly.gasinv": "2026-12-18",
-    "eiaWeekly.util": "2026-12-18",
-    "eiaWeekly.gasSupplied": "2026-12-18",
-    "eiaWeekly.spr": "2026-12-18",
-    "brentCot": "2026-12-21",
+    "brent": "2026-12-29",
+    "wti": "2026-12-29",
+    "dxy": "2026-12-24",
+    "dff": "2026-12-29",
+    "dgs10": "2026-12-29",
+    "ovx": "2026-12-29",
+    "brentTerm": "2026-12-29",
+    "gas": "2026-12-28",
+    "eiaWeekly.cushing": "2026-12-25",
+    "eiaWeekly.total": "2026-12-25",
+    "eiaWeekly.prod": "2026-12-25",
+    "eiaWeekly.gasinv": "2026-12-25",
+    "eiaWeekly.util": "2026-12-25",
+    "eiaWeekly.gasSupplied": "2026-12-25",
+    "eiaWeekly.spr": "2026-12-25",
+    "brentCot": "2026-12-28",
     "steoWorldMonthly": "2026-11",
     "steoOpecMonthly": "2026-11",
     "steoNonOpecMonthly": "2026-11",
@@ -364,13 +197,11 @@
     "pmiEuro": "2026-10",
     "cnProc": "2026-11",
     "cnImport": "2026-11",
-    "rigWorld": "2026-10",
-    "usUtil": "2026-12",
-    "usSpr": "2026-11"
+    "rigWorld": "2026-10"
   },
   "validation": "通过",
-  "revisedScore": 42.83962578027967,
-  "revisionCount": 2,
+  "revisedScore": 39.30058916257504,
+  "revisionCount": 757,
   "daily": {
     "brent": "advanced",
     "wti": "advanced",
@@ -379,5 +210,25 @@
     "dgs10": "advanced",
     "ovx": "advanced",
     "brentTerm": "advanced"
+  },
+  "steoEdition": {
+    "issue": "2026-12",
+    "release": "2026-12-08",
+    "basis": "EIA 发布月份与分国分界核对",
+    "fingerprint": "f6919235baa781d0948b28659fd10b116985bce0b3970ec9bead353f2deff18d",
+    "spareSeries": "COPS_OPEC",
+    "series": 26,
+    "description": "已采用 STEO 2026-12（EIA 发布月份与分国分界核对） · 历史至 2026-11 · 预测至 2027-12 · 原油产量 25 项、OPEC 剩余产能总量 1 项校验通过"
+  },
+  "steoAudit": {
+    "issue": "2026-12",
+    "fingerprint": "f6919235baa781d0948b28659fd10b116985bce0b3970ec9bead353f2deff18d",
+    "source": "EIA STEO.zip",
+    "api": "timeout",
+    "lastUpdated": "2026-12-08T17:41:44-05:00",
+    "sha256": {
+      "STEO.zip": "9b21f3be294e08ad78980880b26230f40315261208f8aee21efa819a64cf65ed",
+      "dec26.xlsx": "301dcb145c3eab85192ce824da4a31a0049ab3a97a6d5d0b7dff1b53a6e0dac0"
+    }
   }
 }

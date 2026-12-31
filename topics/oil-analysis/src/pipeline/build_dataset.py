@@ -30,10 +30,10 @@ from src.fetch.geo import ovx as geo_ovx
 from src.fetch.geo import cftc_cot, brent_term
 from src.fetch.macro import fred_macro
 from src.fetch.shocks import events as shock_events
-from src.fetch.supply import eia_weekly, opec_annual, opec_spare, steo_monthly
+from src.fetch.supply import eia_weekly, opec_annual, steo_monthly
 from src.paths import DATA_PROCESSED
 from src.score import engine
-from src.pipeline import weekly, governance, brent_months
+from src.pipeline import weekly, governance, brent_months, schedule
 
 # 2026-10-08：Brent/WTI 改直连 EIA 日度现货。FRED 的 DCOILBRENTEU / DCOILWTICO
 # 是这两条的**转载**（抽样 12/12 个交易日同值），但 FRED 平台每周才批量补更一次，
@@ -184,14 +184,14 @@ def build(force=False):
         governance.load_releases(data)
         log=weekly.collect(data,stamp,force)
         data["meta"]["source"]=META_SOURCE
-        for prefix,method in (("opecSpare",opec_spare.fetch),("opec",opec_annual.fetch)):
-            axis,values=weekly.fetch(log,prefix,method,([],[]))
-            key=prefix+("Years" if prefix=="opec" else "Months")
-            if axis and len(axis)==len(values) and (not data.get(key) or axis[-1]>=data[key][-1]):
-                data[key],data[prefix]=axis,values
-                log[prefix]="received"
-            else:
-                log.setdefault(prefix,"cache")
+        axis,values=weekly.fetch(log,"opec",opec_annual.fetch,([],[]))
+        if axis and len(axis)==len(values) and (not data.get("opecYears") or axis[-1]>=data["opecYears"][-1]):
+            data["opecYears"],data["opec"]=axis,values
+            log["opec"]="received"
+        else:
+            log.setdefault("opec","cache")
+        target,_=schedule.due_monthly("steo",datetime.datetime.fromisoformat(stamp).astimezone(schedule.ZONE).date())
+        steo_monthly.refresh(data,target,log)
         if log.get("brent")=="same_batch" and data.get("brentMonthly"):
             monthly={}
             log["brentMonthly"]="same_batch"
@@ -199,7 +199,7 @@ def build(force=False):
             monthly=weekly.fetch(log,"brentMonthly",prices.fetch_brent_monthly,{})
         brent_months.reconcile(data,monthly)
         log.setdefault("brentMonthly","received" if monthly else "cache")
-        for source in (_offline_supply(log),_offline_demand()):
+        for source in (_offline_supply(),_offline_demand()):
             governance.merge_offline(data,source,log)
         derive_market(data)
         governance.publish(data,"dataset",log,stamp)
@@ -210,23 +210,9 @@ def build(force=False):
         raise
 
 
-def _offline_supply(log=None, online=True):
-    """供给侧离线产物：OPEC 月度产量 / 美国 SPR / OECD 库存 / 全球钻井数。"""
+def _offline_supply():
+    """供给侧本地 OECD 库存和全球钻井数。"""
     out = {}
-
-    # ⚠️ 2026-10-11「OPEC 原油产量」图换源（MOMR 表 5-7 12 国 → STEO 表 3d 11 国）+
-    #    「Non-OPEC DoC 原油产量」图同步换源（MOMR 10 国 → STEO 表 3d 10 国）后，
-    #    旧键 opecMonths / opecMonthly / opecMonthlyCountries / opecMonthlyMeta /
-    #    nonOpecDoCMonths / nonOpecDoCTotal / nonOpecDoCCountries / nonOpecDoCMeta
-    #    全部随之下线；原 `opec_momr.py` 脚本与其存档 opec_monthly.json 已于
-    #    2026-10-23 移出仓库（口径要点留档在 README「已下线口径留档」）。
-    #    两张图现都走下方 STEO 表 3d 分项键（见 swm 块）。
-
-    spr = load_processed("us_spr.json")
-    out["usSprMonths"] = spr.get("months", [])
-    out["usSpr"] = spr.get("spr", [])
-    out["usSprMeta"] = spr.get("source", "")
-
     oecd = load_processed("oecd_stocks.json")
     out["oecdMonths"] = oecd.get("months", [])
     out["oecdCrude"] = oecd.get("crude", [])
@@ -242,52 +228,6 @@ def _offline_supply(log=None, online=True):
     out["rigDetail"] = rig.get("detail")
     out["rigMonthlyMeta"] = " | ".join(
         part for part in (rig.get("source", ""), rig.get("scope", "")) if part)
-
-    # 全球视角：EIA STEO 官方 API 的**月度**原油产量（世界 / OPEC / 非 OPEC）。
-    # ⚠️ 2026-10-10 起由**季度**改**月度**：用户提供 STEO base tables Excel
-    #    （data/raw/eia_steo/oct26_base.xlsx / 3atab），里面有 2022-01~2027-12 共 72 个月的
-    #    月度列，分辨率远高于季度。旧季度口径脚本 `steo_world.py` 已废弃不用，
-    #    其键 steoQuarters / steoWorld / steoOpec / steoNonOpec / nonOpecDoCQuarter /
-    #    othersQuarter 随之移除（DoC/Others 那两条拆分线本就依赖 MOMR，与月度口径不同源）。
-    #    值是 mb/d 日均速率（月值即该月日均），**不得做任何月度加总/平均换算**。
-    # 2026-10-16 换源：STEO 月度产量由「手工下载 base tables xlsx + 解析」改为
-    # **EIA STEO 官方 API**（src/fetch/supply/steo_monthly.py），并随本步骤实时抓取，
-    # 使 `python run.py build` 每月自动拿到最新一期（此前挂在 extract 步骤，build 不刷新）。
-    # ⚠️ API 失败/返回空时回落 processed json（上次成功快照），保证流水线不中断。
-    if not online:
-        return out
-    swm = None
-    try:
-        swm = steo_monthly.fetch()
-    except Exception as exc:                      # 任何异常都不阻断流水线
-        print(f"  [offline]  STEO 月度 API 抓取异常：{exc}")
-    if log is not None:
-        log["steo"]="received" if swm else "cache"
-    if not swm:
-        print("  [offline]  STEO 月度 API 无数据，回落上次快照 steo_world_monthly.json")
-        swm = load_processed("steo_world_monthly.json")
-    out["steoMonths"] = swm.get("months", [])
-    out["steoForecastStart"] = swm.get("forecastStart")
-    out["steoForecastIndex"] = swm.get("forecastIndex")
-    out["steoLastHistorical"] = swm.get("lastHistorical")
-    out["steoWorldMonthly"] = (swm.get("world") or {}).get("crude", [])
-    out["steoOpecMonthly"] = (swm.get("opec") or {}).get("crude", [])
-    out["steoNonOpecMonthly"] = (swm.get("nonOpec") or {}).get("crude", [])
-    out["steoWorldMeta"] = " | ".join(
-        part for part in (swm.get("meta", ""), swm.get("source", "")) if part)
-    # OPEC 11 国分项（EIA STEO API COPR_*，脚注 c 口径、不含阿联酋）。
-    # ⚠️ 2026-10-11「OPEC 原油产量」图换源：MOMR 表 5-7 12 国 → 本键 11 国。
-    #    72 月轴与 steoMonths 对齐；分国行仅历史段有值（预测月为 null），合计的
-    #    预测段仍由 steoOpecMonthly 承载（徽章经 steoHistCut 标到末个历史月）。
-    out["steoOpecMembers"] = swm.get("opecMembers", {})
-    out["steoOpecMembersMeta"] = swm.get("opecMembersMeta", "")
-    # OPEC+ 非 OPEC 参与国（DoC）10 国分项 + 合计（EIA STEO API COPR_*，脚注 b 的
-    # other participants 段）。⚠️ 2026-10-11「Non-OPEC DoC 原油产量」图换源：
-    # MOMR 表 5-7（31 月，2024-02 起）→ 本键（57 月历史段 2022-01 起，与全球图同轴）。
-    # 分国行仅历史段有值（预测月为 null）；合计行含预测段，徽章经 steoHistCut 标到末个历史月。
-    out["steoDocMembers"] = swm.get("docMembers", {})
-    out["steoDoCTotal"] = swm.get("docTotal", [])
-    out["steoDoCMeta"] = swm.get("docMembersMeta", "")
 
     return out
 
@@ -364,8 +304,7 @@ def _offline_demand():
     }
 
     ref = load_processed("refinery.json")
-    for key in ("usUtilMonths", "usUtil", "usUtilMeta",
-                "cnProcMonths", "cnProc", "cnProcMeta",
+    for key in ("cnProcMonths", "cnProc", "cnProcMeta",
                 "cnImportMonths", "cnImport", "cnImportMeta"):
         out[key] = ref.get(key, [])
 

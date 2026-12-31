@@ -48,6 +48,7 @@ def isolated():
             return stack.enter_context(patch.object(obj,name,return_value=value))
         stack.enter_context(patch.object(socket,'create_connection',side_effect=AssertionError('offline')))
         stack.enter_context(patch.object(dt,'datetime',Clock))
+        feed(m.jobs.b.steo_monthly,'fetch',{})
         api=feed(w.eia_weekly,'fetch',raw)
         prices=feed(w.prices,'fetch',dict(brent=quotes,wti=quotes,gas={date(i):3 for i in (3,10,17)}))
         feed(w.prices,'fetch_brent_monthly',{s.month(now.date(),1):80})

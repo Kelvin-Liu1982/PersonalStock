@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""需求侧 · 中游炼厂高频指标（美国开工率 + 中国加工量/进口量）。
+"""需求侧 · 中国原油加工量与进口量工作簿解析。
 
 产出 data/processed/refinery.json，注入 data/dataset/ 由
 src/pipeline/build_dataset.py 统一负责（本模块不写域数据）。
 
-- usUtilMonths / usUtil : 美国炼厂开工率月均（2024-01 .. 最新），来自 EIA 周度
-                          PET.WPULEUS3.W，按自然月对周度值取平均。
 - cnProcMonths / cnProc : 中国原油加工量（国家统计局，万吨/月）。用户依据统计局
                           月度数据手动录入，现改由 data/raw/cn_crude_import and processing.xlsx
                           （sheet「中国原油加工量」）维护（2024-01 起，1/2 月为非官方均分估算）。
@@ -18,13 +16,8 @@ src/pipeline/build_dataset.py 统一负责（本模块不写域数据）。
 """
 import datetime, json, os
 
-from src import config
 from src.common.deps import require_openpyxl
-from src.common.http import fetch_json_curl, fetch_json_urlopen
 from src.paths import DATA_PROCESSED, DATA_RAW
-
-SID = "PET.WPULEUS3.W"
-START_MONTH = "2024-01"  # 与原油加工量(中国) xlsx 窗口对齐，展示更多历史
 
 # 中国原油进口量 / 加工量手动数据源（xlsx，已合并为单一工作簿，按 sheet 分别读取）。
 # 缺失时回退到内置硬编码 fallback。
@@ -33,35 +26,6 @@ CN_IMPORT_XLSX = os.path.join(DATA_RAW, "cn_crude_import and processing.xlsx")
 # 中国原油加工量手动数据源（同一合并工作簿，sheet「中国原油加工量」）。
 # 缺失时回退到内置硬编码 fallback。
 CN_PROC_XLSX = os.path.join(DATA_RAW, "cn_crude_import and processing.xlsx")
-
-
-def fetch_eia(sid=SID):
-    """抓取 EIA 周度序列，返回 ``{period: value}``；失败返回 {}（不抛错）。
-
-    ⚠️ 2026-12-17：改走 curl + ``length=600`` 限流。urlopen 直连该序列会返回
-    500KB+ 全量响应并频繁 ``IncompleteRead``（实测连续 3 次失败 → usUtil 被写空），
-    curl 通道 + 限流后稳定（600 点、最新 2026-12-11）。站位仍需覆盖 2024-01 起，
-    600 周 ≈ 11.5 年，充足。
-    """
-    url = f"https://api.eia.gov/v2/seriesid/{sid}?api_key={config.EIA_KEY}&length=600"
-    payload = fetch_json_curl(url, tries=2, pause=2, timeout=20)
-    if not payload or "error" in payload:
-        print(f"  [demand]  {sid} 抓取失败: {payload.get('error') if payload else 'empty'}")
-        return {}
-    rows = payload.get("response", {}).get("data", [])
-    # period 形如 "2026-07-24"（周截止周五），value 为浮点数
-    return {x["period"]: float(x["value"]) for x in rows if x.get("value") is not None}
-
-
-def month_avg(pmap):
-    """average weekly values per YYYY-MM, return sorted (months, vals)."""
-    by = {}
-    for p, v in pmap.items():
-        m = p[:7]
-        by.setdefault(m, []).append(v)
-    months = sorted(m for m in by if m >= START_MONTH)
-    vals = [round(sum(by[m]) / len(by[m]), 2) for m in months]
-    return months, vals
 
 
 def load_cn_import_xlsx(path=CN_IMPORT_XLSX):
@@ -209,20 +173,8 @@ def _missing_months(months):
     return gap
 
 
-def build(pmap):
-    """组装 refinery.json 的内容。pmap 为空时美国开工率段留空。"""
-    months, vals = month_avg(pmap) if pmap else ([], [])
-    if months:
-        print("US util monthly:", months[0], "->", months[-1], "n=", len(months))
-        print("latest 3 monthly util:", list(zip(months[-3:], vals[-3:])))
-    else:
-        print("  [demand]  美国开工率无数据，该段留空")
-
-    us_util_meta = (
-        "美国炼厂开工率：EIA 周度 PET.WPULEUS3.W（炼油厂开工率，%），"
-        "按自然月对周度值取平均。最新月 " + (months[-1] if months else "—") + "。"
-    )
-
+def build():
+    """组装中国原油加工和进口序列。"""
     # ---- China crude processing (国家统计局 原油加工量, 万吨/月) ----
     # 用户依据国家统计局月度数据手动录入，现改由 xlsx 维护。
     # 口径：国家统计局「能源主要产品产量 → 原油加工量」，单位 万吨/月。
@@ -272,15 +224,13 @@ def build(pmap):
     )
 
     return {
-        "usUtilMonths": months, "usUtil": vals, "usUtilMeta": us_util_meta,
         "cnProcMonths": cn_months, "cnProc": cn_vals, "cnProcMeta": cn_meta,
         "cnImportMonths": ci_months, "cnImport": ci_vals, "cnImportMeta": ci_meta,
     }
 
 
 def main():
-    pmap = fetch_eia()
-    ref = build(pmap)
+    ref = build()
     os.makedirs(DATA_PROCESSED, exist_ok=True)
     path = os.path.join(DATA_PROCESSED, "refinery.json")
     with open(path, "w") as f:

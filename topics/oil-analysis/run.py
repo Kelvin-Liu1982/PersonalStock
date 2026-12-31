@@ -48,11 +48,10 @@ EXTRACTORS = [
     #    实时 API**，并移到 `dataset` 步骤（build_dataset 里调用 steo_monthly.fetch()），
     #    这样 `python run.py build` 每月自动取到最新一期 —— 挂在 extract 步骤时 build 不刷新。
     #    （data/raw/eia_steo/*_base.xlsx 与旧解析逻辑留档，不再参与流水线。）
-    ("美国 SPR (EIA 周度石油周报 API · PET.WCSSTUS1.W)", "src.fetch.supply.us_spr"),
     ("OECD 商业原油库存 (MOMR 表 9-1)", "src.fetch.supply.oecd_stocks"),
     ("全球钻井数 (Baker Hughes Excel)", "src.fetch.supply.rig_count"),
     ("制造业 PMI / GDP 预期", "src.fetch.demand.pmi_gdp"),
-    ("炼厂开工率 / 中国加工量进口量", "src.fetch.demand.refinery"),
+    ("中国原油加工量及进口量", "src.fetch.demand.refinery"),
     # 2026-10-14 新增：EIA STEO 表 2 的 Brent/WTI 现货均价预测（逐期年度值），
     # 供「未来展望」模块 outlook8（EIA 油价基准预测）使用。与 IMF 的季度油价面板
     # 并列成「原油价格预测」组 —— 全球只有这两家发布油价预测。
@@ -209,6 +208,8 @@ def main():
         print('用法：python run.py serve [1-65535]',file=sys.stderr)
         return 2
     # Re-exec before importing the pipeline, keeping symlinked venv paths intact.
+    from src.paths import ensure_node
+    ensure_node()
     if not os.environ.pop('_OIL_CLI_REEXEC',None):
         if cmd not in ('check','status','template','tick'):
             print('正在选择项目 Python 环境…',file=sys.stderr,flush=True)

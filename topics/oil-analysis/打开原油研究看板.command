@@ -2,6 +2,8 @@
 set -eu
 cd "${0:A:h}"
 export PATH="/Applications/ChatGPT.app/Contents/Resources:/opt/homebrew/bin:/usr/local/bin:$PATH"
+wb_node="$(ls -d "$HOME"/.workbuddy/binaries/node/versions/current/bin 2>/dev/null || true)"
+[[ -n "$wb_node" && -x "$wb_node/node" ]] && export PATH="$wb_node:$PATH"
 url="http://127.0.0.1:8765"
 ready() {
   curl --noproxy '*' -fsS --max-time 2 "$url/api/update/status" 2>/dev/null | grep -q '"service": "oil-weekly"'

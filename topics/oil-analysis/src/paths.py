@@ -40,6 +40,32 @@ ECHARTS_VENDOR_SRC = os.path.join(ASSETS_VENDOR, "echarts.min.js")
 OUTPUT_DIR = os.path.join(WORKSPACE, "output")
 VENDOR_DIR = os.path.join(OUTPUT_DIR, "vendor")
 DASHBOARD_HTML = os.path.join(OUTPUT_DIR, "crude_oil_dashboard.html")
+
+
+# ---- node 兜底 ----
+# 评分引擎（src/score/engine.py 调 engine.js）与 HTML 渲染（build_html.py 调
+# analyze.cjs）都以 ``subprocess.run(["node", …])`` 按 PATH 找 node。普通终端
+# 与 launchd 环境既没有 WorkBuddy 注入的 PATH，也没有 homebrew node，实测会
+# FileNotFoundError（2026-12-31 的 build「分析」/ html「看板」两次失败即此）。
+# 这里只在系统里确实找不到 node 时，回退到 WorkBuddy 托管 node；用户自装的
+# node（homebrew / nvm 等）优先级不变。
+def ensure_node():
+    import shutil
+    if shutil.which("node"):
+        return
+    import glob
+    home = os.path.expanduser("~")
+    patterns = (
+        os.path.join(home, ".workbuddy", "binaries", "node", "versions", "current", "bin"),
+        os.path.join(home, ".workbuddy", "binaries", "node", "versions", "*", "bin"),
+        os.path.join(home, ".workbuddy", "binaries", "node", "platforms", "*", "versions", "current", "bin"),
+        os.path.join(home, ".workbuddy", "binaries", "node", "platforms", "*", "versions", "*", "bin"),
+    )
+    for pat in patterns:
+        for d in sorted(glob.glob(pat), reverse=True):
+            if os.path.exists(os.path.join(d, "node")):
+                os.environ["PATH"] = d + os.pathsep + os.environ.get("PATH", "")
+                return
 CHART_VENDOR = os.path.join(VENDOR_DIR, "chart.umd.min.js")
 ECHARTS_VENDOR = os.path.join(VENDOR_DIR, "echarts.min.js")
 

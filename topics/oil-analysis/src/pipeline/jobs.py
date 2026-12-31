@@ -8,7 +8,6 @@ from copy import deepcopy
 
 from src import dataio
 from src.fetch.demand import refinery
-from src.fetch.supply import us_spr
 from src.common.progress import emit
 from src.pipeline import build_dataset as b, governance as g, weekly, schedule as s
 
@@ -23,8 +22,7 @@ def parse_files(changes):
         if module=='china':
             if not refinery.load_cn_import_xlsx() or not refinery.load_cn_proc_xlsx():
                 raise ValueError('中国进出口或加工文件无法解析')
-            obj=b.load_processed('refinery.json')
-            obj.update({k:v for k,v in refinery.build({}).items() if k.startswith('cn')})
+            obj=refinery.build()
             g.atomic(s.ROOT/'data/processed/refinery.json',json.dumps(obj,ensure_ascii=False).encode())
         else:
             subprocess.run([sys.executable,'-m',module,*args],check=True,timeout=180,
@@ -57,23 +55,10 @@ def collect(k,target,data,now,log,force=False,*,wpsr=None):
         if not batch['complete']:
             return '待补齐'
     elif k=='steo':
-        source=b._offline_supply(log)
-        if log.get('steo')!='received':
-            return '失败'
-        g.merge_offline(data,{k:v for k,v in source.items() if k.startswith('steo')},log)
-        if log.get('steoMonths')=='cache' or (data.get('steoForecastStart') or '')<target:
-            return '待发布'
-    elif k in ('opec','spare','refinery','spr'):
-        axis,key={'opec':('opecYears','opec'),'spare':('opecSpareMonths','opecSpare'),
-                  'refinery':('usUtilMonths','usUtil'),'spr':('usSprMonths','usSpr')}[k]
-        if k=='spare':
-            days,vals=b.opec_spare.fetch(allow_cache=False)
-        elif k=='opec':
-            days,vals=b.opec_annual.fetch()
-        elif k=='refinery':
-            days,vals=refinery.month_avg(refinery.fetch_eia())
-        else:
-            days,vals=us_spr.fetch_eia_monthly()
+        return b.steo_monthly.refresh(data,target,log)
+    elif k=='opec':
+        axis,key='opecYears','opec'
+        days,vals=b.opec_annual.fetch()
         if not days or not vals:
             return '失败'
         if data.get(axis) and days[-1]<data[axis][-1]:
@@ -85,15 +70,13 @@ def collect(k,target,data,now,log,force=False,*,wpsr=None):
             return '待补齐'
         data[axis]=sorted(merged)
         data[key]=[merged[d] for d in data[axis]]
-        if k=='opec' and int(days[-1])<int(target)-1:
-            return '待发布'
-        if k in ('refinery','spr') and days[-1]<s.month(dt.date.fromisoformat(target+'-01'),1):
+        if int(days[-1])<int(target)-1:
             return '待发布'
     elif k=='local':
         # Only take the families corresponding to files that were actually edited.
         families={'rig_count':('rig',),'opec_momr':('oecd',),'eia_steo':('eiaSteoPrice','eiaSteoBrent'),
                   'pmi_manufacturing.xlsx':('pmi',),'cn_crude_import and processing.xlsx':('cn',)}
-        for src in (b._offline_supply(log,online=False),b._offline_demand()):
+        for src in (b._offline_supply(),b._offline_demand()):
             if target:
                 prefixes=tuple(prefix for name in target for prefix in families.get(name,()))
                 src={key:value for key,value in src.items() if key.startswith(prefixes)}

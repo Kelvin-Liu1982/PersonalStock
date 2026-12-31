@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" width="680" height="420" role="img" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>oil-analysis 调度状态机与容错守卫</title>
+  <desc>左侧为 check/update/retry 驱动的到期判断与批次状态流转（完成、待补齐、待发布、失败），失败与待补齐回流 retry 补查；右侧为容错与守卫层的四道防线。</desc>
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#8a93a0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    .th { font-size: 13.5px; font-weight: 500; }
+    .ts { font-size: 12px; font-weight: 400; }
+    .lane { font-size: 12px; font-weight: 400; fill: #6b7684; }
+    .arr { stroke: #8a93a0; stroke-width: 1.5; fill: none; }
+    .b { fill: #edf3fb; stroke: #4a7ac2; stroke-width: 0.5; }
+    .bt { fill: #1e3a5f; }
+    .bs { fill: #52709c; }
+    .ct { fill: #f4f5f7; stroke: #9aa1ab; stroke-width: 0.5; }
+    .ctt { fill: #333a45; }
+    .cts { fill: #6b7684; }
+    .ok   { fill: #e7f5ec; }
+    .okt  { fill: #1e7d46; }
+    .warn { fill: #fbf3e4; }
+    .warnt{ fill: #9a6a12; }
+    .info { fill: #e8f1fb; }
+    .infot{ fill: #2b6cb0; }
+    .bad  { fill: #fbeaea; }
+    .badt { fill: #b54242; }
+  </style>
+
+  <g>
+    <rect class="b" x="60" y="44" width="200" height="44" rx="8"/>
+    <text class="th bt" x="160" y="66" text-anchor="middle" dominant-baseline="central">check / update / retry</text>
+  </g>
+  <line class="arr" x1="160" y1="88" x2="160" y2="128" marker-end="url(#arrowhead)"/>
+
+  <g>
+    <rect class="b" x="60" y="132" width="200" height="56" rx="8"/>
+    <text class="th bt" x="160" y="152" text-anchor="middle" dominant-baseline="central">到期判断 · schedule.py</text>
+    <text class="ts bs" x="160" y="171" text-anchor="middle" dominant-baseline="central">周批次 · 月度 8/15 日 · 年度 7 月</text>
+  </g>
+  <line class="arr" x1="160" y1="188" x2="160" y2="222" marker-end="url(#arrowhead)"/>
+  <text class="lane" x="170" y="212" text-anchor="start">批次状态</text>
+
+  <g>
+    <rect class="ok" x="48" y="226" width="66" height="36" rx="6"/>
+    <text class="ts okt" x="81" y="244" text-anchor="middle" dominant-baseline="central">完成</text>
+  </g>
+  <g>
+    <rect class="warn" x="120" y="226" width="66" height="36" rx="6"/>
+    <text class="ts warnt" x="153" y="244" text-anchor="middle" dominant-baseline="central">待补齐</text>
+  </g>
+  <g>
+    <rect class="info" x="192" y="226" width="66" height="36" rx="6"/>
+    <text class="ts infot" x="225" y="244" text-anchor="middle" dominant-baseline="central">待发布</text>
+  </g>
+  <g>
+    <rect class="bad" x="264" y="226" width="66" height="36" rx="6"/>
+    <text class="ts badt" x="297" y="244" text-anchor="middle" dominant-baseline="central">失败</text>
+  </g>
+
+  <polyline class="arr" points="297,262 297,288 200,288 200,308" marker-end="url(#arrowhead)"/>
+
+  <g>
+    <rect class="b" x="120" y="312" width="160" height="44" rx="8"/>
+    <text class="th bt" x="200" y="334" text-anchor="middle" dominant-baseline="central">retry 补查</text>
+  </g>
+
+  <polyline points="280,334 302,334 302,66 264,66" fill="none" stroke="#8a93a0" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowhead)"/>
+  <text class="lane" x="308" y="200" text-anchor="start">补查回流</text>
+
+  <g>
+    <rect class="ct" x="352" y="44" width="288" height="356" rx="16"/>
+    <text class="th ctt" x="496" y="72" text-anchor="middle" dominant-baseline="central">容错与守卫</text>
+    <text class="ts cts" x="496" y="90" text-anchor="middle" dominant-baseline="central">http.py · jobs.py · weekly.py</text>
+  </g>
+
+  <g>
+    <rect class="b" x="372" y="112" width="248" height="54" rx="8"/>
+    <text class="th bt" x="496" y="131" text-anchor="middle" dominant-baseline="central">HTTP 重试</text>
+    <text class="ts bs" x="496" y="149" text-anchor="middle" dominant-baseline="central">仅 408 / 429 / 5xx 可重试</text>
+  </g>
+  <g>
+    <rect class="b" x="372" y="178" width="248" height="54" rx="8"/>
+    <text class="th bt" x="496" y="197" text-anchor="middle" dominant-baseline="central">单源失败不中断</text>
+    <text class="ts bs" x="496" y="215" text-anchor="middle" dominant-baseline="central">异常记入 log 继续跑</text>
+  </g>
+  <g>
+    <rect class="b" x="372" y="244" width="248" height="54" rx="8"/>
+    <text class="th bt" x="496" y="263" text-anchor="middle" dominant-baseline="central">保底快照</text>
+    <text class="ts bs" x="496" y="281" text-anchor="middle" dominant-baseline="central">失败时不写文件保留旧 JSON</text>
+  </g>
+  <g>
+    <rect class="b" x="372" y="310" width="248" height="54" rx="8"/>
+    <text class="th bt" x="496" y="329" text-anchor="middle" dominant-baseline="central">前端卡内告警</text>
+    <text class="ts bs" x="496" y="347" text-anchor="middle" dominant-baseline="central">brentTermMeta 状态落卡展示</text>
+  </g>
+</svg>

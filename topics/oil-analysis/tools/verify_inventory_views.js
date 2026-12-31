@@ -58,6 +58,22 @@ const assert=require("node:assert/strict");
         await shot("week"+k);
         if(k==="spr"){
           await choose("sprAxis","change");await checkData(false);await choose("sprAxis","share");
+          await choose("supplyView","month");
+          assert.equal(await panel.innerText(),detail);
+          await checkWidth();
+          for(const range of ["1M","全部","1Y"]){
+            await p.locator("#periods").getByText(range,{exact:true}).click();
+            assert(await p.evaluate(()=>{
+              const chart=charts.annual_supply.data,rows=Research.sprMonthEnds(STATE,periodMonths);
+              return rows.length===chart.labels.length&&chart.datasets.length===1&&
+                rows.every((v,i)=>v.month===chart.labels[i]&&v.value===chart.datasets[0].data[i]);
+            }));
+          }
+          await choose("supply","gross");
+          assert.equal(await p.locator('[data-choice="supplyView"][data-value="month"]').count(),0);
+          await choose("supply","spr");
+          await choose("supplyView","weekly");
+          await checkData(true);
         }
         if(k===fields[0]){
           for(const name of ["1M","5Y","全部","1Y"]){

@@ -120,11 +120,11 @@
       const a=weekly.current,cn=[...chinaRates(true)].at(-1);
       const monthly=mode==="compare"||mode==="month";
       const side=monthly?block("美国月均开工率 · "+r.caption,fmt(r.value,1),"%",[
-        ["月内周报数",r.n+" 周"],["最新周值 · "+a.date,fmt(a.value,1,"%")],
+        ["已收 / 全月周报",r.n+" / "+r.expected+" 周"],["最新周值 · "+a.date,fmt(a.value,1,"%")],
         ["较上周",delta(a.change,1," 个百分点")],["近五年同周均值",fmt(a.avg,1,"%")],
         ["周值较同期均值",delta(a.gap,1," 个百分点")],
         ...(mode==="compare"&&cn?[["中国加工 · "+cn[0],fmt(cn[1].value,2," 万吨/日")]]:[])],
-        mode==="compare"?"左右轴单位不同。中国 1–2 月菱形点共用两月日均值，未发布月份留空。":"同期取前五年相近周报，至少有三年样本才显示均值。"):
+        r.missing.length?"缺少 "+r.missing.join("、")+" 的有效周值，暂不计算月均。":mode==="compare"?"左右轴单位不同。中国 1–2 月菱形点共用两月日均值，未发布月份留空。":"同期取前五年相近周报，至少有三年样本才显示均值。"):
         `<aside class="metricBox utilDetail"><header><small>炼厂开工率 · ${a.date}</small>${badge(activeSignals.items.util)}</header>
         <strong>${fmt(a.value,1)} <small>%</small></strong>
         <dl>${[["同期均值",fmt(a.avg,2,"%")],["较均值",delta(a.gap,2)],["同期分位",fmt(a.rank,0,"%")],["样本",a.n+" 年"],
@@ -132,11 +132,12 @@
         <div class="excess">超季节性变化<b>${signed(a.excess,"util")} 个百分点</b></div>
         <p class="demandReading"><b>基本面解读</b>　${activeSignals.items.util.reason}</p></aside>`;
       const history=mode==="weekly"?weeklyHistory("util",periodMonths):[];
-      const caption=monthly?"":mode==="weekly"?"开工率用左轴，周变化按相隔 7 天的周报计算，缺周留空。":
+      const gaps=monthly?demandMonths([...rows.keys()]).filter(m=>rows.get(m).missing.length):[];
+      const caption=monthly?(gaps.length?"缺周月份已留空："+gaps.join("、"):""):mode==="weekly"?"开工率用左轴，周变化按相隔 7 天的周报计算，缺周留空。":
         `${weekly.year-5}–${weekly.year-1} 年同周（±3 天）匹配 ${a.n} 年，其中 ${a.paired} 年有相邻两周数据。`;
       return {meta:"EIA 周报 · % · 截至 "+a.date,side,
         legend:monthly?"":weeklyLegend("util",weekly.year,mode==="weekly"),
-        caption:caption&&caption+" 开工率差值和周变化均为百分点。",
+        caption:monthly?caption:caption&&caption+" 开工率差值和周变化均为百分点。",
         paint:mode==="compare"?null:id=>{
         if(!monthly){
           const box=$("box_"+id);
@@ -147,7 +148,7 @@
         }else{
           const ms=demandMonths([...rows.keys()]);
           plot(id,ms,[{name:"月均开工率",data:ms.map(m=>rows.get(m).value),tip:i=>{
-            const a=rows.get(ms[i]);return [fmt(a.value,1,"%"),a.n+" 周 · 末周 "+a.day];
+            const a=rows.get(ms[i]);return [fmt(a.value,1,"%"),a.caption+" · "+a.n+"/"+a.expected+" 周"];
           }}],"%",1);
         }
       }};

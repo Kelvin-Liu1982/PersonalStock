@@ -24,8 +24,8 @@ POL=config('update_policy')
 ZONE=ZoneInfo(CFG['zone'])
 ET=ZoneInfo(CFG['weekly']['zone'])
 DAY=dt.timedelta(days=1)
-LABEL={'weekly':'EIA 周批次','steo':'STEO 产量','spare':'剩余产能','refinery':'月度开工率',
-       'spr':'月度 SPR','opec':'OPEC 年产量','local':'本地报告','render':'数据与规则'}
+LABEL={'weekly':'EIA 周批次','steo':'EIA STEO 月报',
+       'opec':'OPEC 年产量','local':'本地报告','render':'数据与规则'}
 
 
 def stamp(t):
@@ -74,7 +74,9 @@ def fingerprints(root=ROOT):
     for name,(_,pattern,*_) in POL['inputs'].items():
         p=root/'data/raw'/name
         inputs[name]=signature(p.glob(pattern) if pattern else [p])
-    inputs['processed']=signature((root/'data/processed').glob('*.json'))
+    # API output, never an input of the local file parser.
+    inputs['processed']=signature(f for f in (root/'data/processed').glob('*.json')
+                                  if f.name!='steo_monthly.json')
     inputs['dataset']=signature([*(root/'data/dataset').glob('*.json'),root/'data/governance/releases.json'])
     inputs['rules']=signature([*(root/'config').glob('*.json'),*(root/'annual-outlook/data').glob('*.json'),*(root/'src/pipeline/templates').glob('*'),*(root/'src/score').rglob('*.js'),
                                root/'src/pipeline/judgments.py',root/'src/pipeline/build_html.py'])
@@ -134,8 +136,10 @@ def plan(data,state,now,files,mode='update',scope=''):
         failed=last.get('state') in ('失败','待补齐','待发布')
         if mode=='retry':
             due=failed or (key=='weekly' and bool(batch.get('retry') or batch.get('missing')))
-        elif failed and last.get('target')==target and key!='weekly' and not (key=='local' and changes):
+        elif failed and not (mode=='update' and scope=='monthly') and last.get('target')==target and key!='weekly' and not (key=='local' and changes):
             due=bool(last.get('retryAt') and last['retryAt']<=stamp(now))
+            if key=='steo' and last.get('state')=='待发布' and not last.get('retryAt'):
+                due=last.get('checked','')<stamp(at(date,CFG['daily']))
             if last.get('retryAt') and not due:
                 future.append(dt.datetime.fromisoformat(last['retryAt']))
         if due and (not scope or key==scope or (scope=='monthly' and key in CFG['monthly'])):
@@ -164,10 +168,8 @@ def inventory(rows,state):
     for cadence,name,grain,coverage,_,_,_,key,_ in rows:
         if cadence=='周度' or key=='brentMonthly':
             source='weekly'
-        elif key.startswith('steo'):
+        elif key.startswith('steo') or key=='opecSpare':
             source='steo'
-        elif key=='opecSpare':
-            source='spare'
         elif key=='opec':
             source='opec'
         elif key.startswith(('rig','pmi','cn','eiaSteoBrent','eiaAeo','ieaOutlook','oecd')) or key in ('brent','wti'):

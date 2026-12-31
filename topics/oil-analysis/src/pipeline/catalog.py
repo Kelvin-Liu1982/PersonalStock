@@ -28,10 +28,10 @@ def catalog(page):
     add('周','NYMEX Brent 管理基金多空与净头寸',span(page['brentCotMeta']['records']),'手','CFTC 06765T · fetch/geo/cftc_cot.py','地缘','brentCotMeta.records / brentCot','仅期货，统计日与发布日期分开')
     for k,name,sid in [('total','美国商业原油库存','WCESTUS1'),('cushing','库欣库存','W_EPC0_SAX_YCUOK_MBBL'),('spr','战略储备','WCSSTUS1'),('prod','美国原油产量','WCRFPUS2'),('gasinv','汽油库存','WGTSTUS1'),('gasSupplied','汽油表观需求','WGFUPUS2'),('util','炼厂开工率','WPULEUS3')]:
         a = [d for d,v in zip(page['eiaDates'],page['eiaWeekly'][k],strict=True) if v is not None]
-        add('周',name,span(a),'%' if k=='util' else '百万桶/日' if k in ['prod','gasSupplied'] else '百万桶','EIA PET.'+sid+'.W，仅 API，缺项按批次补查 · fetch/supply/eia_weekly.py',('需求' if k in ['gasinv','gasSupplied','util'] else '供给')+'、总览','eiaWeekly.'+k,'逐序列核验，原始千桶按需换算；同周齐备后组合')
+        add('周',name,span(a),'%' if k=='util' else '百万桶/日' if k in ['prod','gasSupplied'] else '百万桶','EIA PET.'+sid+'.W，仅 API，缺项按批次补查 · fetch/supply/eia_weekly.py',('需求' if k in ['gasinv','gasSupplied','util'] else '供给')+'、总览','eiaWeekly.'+k,'周五截止日归月，周值等权平均。月内标明截至日，缺周留空，不单独采集月度数据' if k=='util' else '月末库存取当月最后一个周五的周报值，月内单列，缺末周留空，不单独采集' if k=='spr' else '逐序列核验，原始千桶按需换算；同周齐备后组合')
     for k,name in [('steoWorldMonthly','世界'),('steoOpecMonthly','OPEC'),('steoNonOpecMonthly','非 OPEC'),('steoDoCTotal','非 OPEC 合作国'),('opecSpare','OPEC 有效剩余产能')]:
         spare = k=='opecSpare'
-        add('月',name+('' if spare else '原油产量'),seq('opecSpareMonths' if spare else 'steoMonths',k),'百万桶/日','EIA STEO API · fetch/supply/'+('opec_spare.py' if spare else 'steo_monthly.py'),'供给、总览',k,('借用产量预测边界，' if spare else '')+page['steoForecastStart']+' 起按预测处理')
+        add('月',name+('' if spare else '原油产量'),seq('opecSpareMonths' if spare else 'steoMonths',k),'百万桶/日','EIA STEO 月报 · fetch/supply/steo_monthly.py','供给、总览',k,('COPS_OPEC 官方总量（中东＋其他地区），旧版仅计中东，' if spare else '')+page['steoForecastStart']+' 起按预测处理')
     for k,name in [('steoOpecMembers','OPEC'),('steoDocMembers','非 OPEC 合作国')]:
         group=page[k]
         dates=[d for d,vs in zip(page['steoMonths'],zip(*group.values(),strict=True),strict=True) if all(v is not None for v in vs)]

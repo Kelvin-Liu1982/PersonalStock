@@ -55,13 +55,44 @@ def panel(state):
     for key,t in state['tasks'].items():
         values=(s.LABEL[key],t['target'],fmt(t['checked']),fmt(t['success']),t['state'],t['failures'],fmt(t.get('retryAt')))
         cells.append('<tr>'+''.join('<td>'+escape(str(v))+'</td>' for v in values)+'</tr>')
+    edition=state.get('steoEdition',{})
+    detail=escape(edition.get('description',''))
+    audit=state.get('steoAudit',{})
+    link=''
+    if audit.get('fingerprint')==edition.get('fingerprint') and audit.get('issue'):
+        link='　·　EIA 官方批量包与月报底表核验　<a href="steo_validation.html">联网核验报告</a>'
     tips='　·　'.join(state['reminders']) or '暂无待维护事项'
     return f"""<details id="oilOps"><summary>更新与运行状态　<b>{state['status']}</b>
     <span>周报 {state['period']}　·　最近核验 {fmt(state['at'])}　·　待核对 {len(state['reminders'])} 项</span></summary>
     <div>行情截至 {state['asOf']}　　建议下次检查 {fmt(state['next'])}（北京时间）　　研判第 {state['edition']} 版　　<a href="oil_data_inventory.html">数据目录</a>　<a href="oil_update.json">运行报告</a></div>
     <table><thead><tr><th>来源</th><th>目标期</th><th>最近检查</th><th>最近成功</th><th>状态</th><th>连续异常</th><th>计划补查</th></tr></thead>
     <tbody>{''.join(cells) or '<tr><td colspan="7">尚无调度采集记录，当前仅核验本地快照。</td></tr>'}</tbody></table>
-    <div>{escape(tips)}</div></details>"""
+    <div>{detail}{link}</div><div>{escape(tips)}</div></details>"""
+
+
+def sync_steo(data,raw,state):
+    """Check the committed panels and rebuild a missing local mirror without fetching."""
+    from src.fetch.supply import steo_monthly as steo
+    if data.get('steoMonths'):
+        try:
+            cache=s.read(steo.CACHE,{})
+        except json.JSONDecodeError:
+            cache={}
+        if not isinstance(cache,dict):
+            cache={}
+        supply=steo.assemble(steo.unpack(data))
+        info=steo.snapshot(supply,cache.get('release'))
+        if any(data[k]!=v for k,v in supply.items()):
+            raise ValueError('STEO 分界或数据错位')
+        if any(cache.get(k)!=v for k,v in info.items()):
+            if raw.get('steoEdition'):
+                raise ValueError('STEO 缓存发布不一致')
+            info=steo.snapshot(supply)
+            save(steo.CACHE,dict(info,retrieved=None))
+        state['steoEdition']={k:v for k,v in info.items() if k!='data'}
+        state['steoEdition']['description']=(
+            f"已采用 STEO {info['issue']}（{info['basis']}） · 历史至 {supply['steoLastHistorical']} · "
+            f"预测至 {supply['steoMonths'][-1]} · 原油产量 25 项、OPEC 剩余产能总量 1 项校验通过")
 
 
 def worker(cmd,args,*,manual=None):
@@ -69,6 +100,10 @@ def worker(cmd,args,*,manual=None):
     from src.pipeline import jobs,build_html
     now=dt.datetime.now(s.ZONE)
     state=s.read(s.STATE,{})
+    records=state.setdefault('tasks',{})
+    legacy=records.pop('spare',None)
+    if legacy and (legacy.get('failures') or legacy.get('target')!=records.get('steo',{}).get('target')):
+        records.pop('steo',None)
     before=s.fingerprints()
     data=dataio.load_data()
     scope=args[0][2:] if args and args[0] in ('--weekly','--monthly') else ''
@@ -102,6 +137,7 @@ def worker(cmd,args,*,manual=None):
         emit('看板','生成八模块分析和 HTML')
         build_html.main()
         data=dataio.load_data()
+    sync_steo(data,raw,state)
     after=s.fingerprints()
     seen=state.setdefault('fingerprints',{})
     for k,v in after.items():

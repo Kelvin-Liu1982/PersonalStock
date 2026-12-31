@@ -142,9 +142,10 @@
         <div class="prodSwitch">${controls("spareFuture",[["history","仅历史"],["off","至参考月"],["on","含预测"]])}
         ${controls("spareMode",[["level","产能趋势"],["ratio","全球供给缓冲率"],["price","油价对照"]])}</div></div>
         ${layout(id,legend(keys,palette),side,empty)}
+        <p class="rnote">口径变更 · 全段采用 OPEC 官方总量 COPS_OPEC。旧版仅计中东，已发布评分与历史研判保留原口径。</p>
         <p class="rnote">${runs?"红点为零值（"+runs+"），缺失留空。":""}按 STEO 全球产量自 ${forecast} 标示预测参考区。${oil&&labels.includes(today)&&finite(prices[today])?today+" Brent 为空心点，按月内已采集价格计算。":""}${oil&&STATE.meta?.brentMonthly?.count?" 月内 "+STATE.meta.brentMonthly.count+" 个报价日，截至 "+STATE.meta.brentMonthly.through+"。":""}
         ${oil?Object.keys(STATE.meta?.brentMonthly?.conflicts||{}).filter(m=>labels.includes(m)).map(m=>m+" 月表与接口有差异，沿用已核验月值。").join(""):""}</p>
-        ${source("EIA STEO · COPS_OPEC_R05 无独立预测标记，借用全球产量预测分界。参考月为行情月及以前最近可用值，可能为预测。历史统计仅含分界前已完成月份。缓冲率分母为 COPR_WORLD。Brent 已结束月份采用 EIA 月频数据，来源冲突时保留已核验月表值。未完月仅平均实际报价，不填充休市日。相关系数只用已完成历史月份，缺样本或无波动时留空。风险分区按低于 1、1 至不足 2、2 至不足 4、4 及以上划分。剩余产能仅计入供给维度，使用预测期前的有效观测。连续月份截至参考月，缺值中断。恢复与远期按参考月后序列估算，产能及变化量单位均为百万桶/日。")}</section>`;
+        ${source("EIA STEO · Table 3d · COPS_OPEC 为 OPEC 合计（中东及其他地区）。预测分界沿用月报历史截止次月。参考月为行情月及以前最近可用值，可能为预测。历史统计仅含分界前已完成月份。缓冲率分母为 COPR_WORLD。Brent 已结束月份采用 EIA 月频数据，来源冲突时保留已核验月表值。未完月仅平均实际报价，不填充休市日。相关系数只用已完成历史月份，缺样本或无波动时留空。风险分区按低于 1、1 至不足 2、2 至不足 4、4 及以上划分。剩余产能仅计入供给维度，使用预测期前的有效观测。连续月份截至参考月，缺值中断。恢复与远期按参考月后序列估算，产能及变化量单位均为百万桶/日。")}</section>`;
       bind(root,spare);
       if(!empty)plot(id,labels,datasets,{plugins,scales,title:i=>labels[i]+(labels[i]>=forecast?" · 预测参考":"")+(oil&&labels[i]===today?" · 月内均价":""),
         tip:c=>c.dataset.label==="参考线"?null:c.dataset.label+"　"+fmt(c.raw)+(c.dataset.yAxisID==="price"?" 美元/桶":suffix)});

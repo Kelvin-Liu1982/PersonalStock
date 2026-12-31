@@ -107,7 +107,16 @@ def prepare(plan,state,now):
     plan['tasks']['weekly']=period
     state.setdefault('tasks',{})['weekly']=jobs.record(state['tasks'],'weekly',period,status,now)
     op.save(s.ROOT/'.progress',{'phase':'计算风险评分与八模块分析'})
-    if changed:
+    due=s.plan(data,state,now,s.fingerprints(),scope='monthly')['tasks']
+    if 'steo' in due:
+        target=due['steo']
+        plan['tasks']['steo']=target
+        op.save(s.ROOT/'.progress',{'phase':'核对 EIA STEO 月报'})
+        prior=data.get('steoForecastStart')
+        status=jobs.collect('steo',target,data,now,log)
+        status=status or ('无变化' if prior==data.get('steoForecastStart') else '已更新')
+        state['tasks']['steo']=jobs.record(state['tasks'],'steo',target,status,now)
+    if data!=before:
         jobs.b.derive_market(data)
         g.publish(data,'dataset',log,s.stamp(now))
     return log
@@ -207,7 +216,10 @@ def refresh(progress=lambda phase:None):
                     v['added']=v['count']-initial[k]['count']
                 periods=weeks(old['period'],result['period'])
                 label=result['tasks']['weekly']['state']
-                return finish('success','更新完成' if periods else '同一期已修订' if label=='已修订' else '暂无新一期',
+                message='更新完成' if periods else '同一期已修订' if label=='已修订' else '暂无新一期'
+                if 'steo' in result.get('executed',[]):
+                    message+=' · STEO 月报'+result['tasks']['steo']['state']
+                return finish('success',message,
                               previous=old['period'],previousAsOf=old['asOf'],weeks=periods,
                               coverage=end,weekly=list(w.WEEKLY),daily=list(w.DAILY),
                               **{k:result[k] for k in ('period','asOf','score','revisionCount','edition','validation','version')})

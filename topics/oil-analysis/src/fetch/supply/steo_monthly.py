@@ -1,47 +1,21 @@
-# -*- coding: utf-8 -*-
-"""供给侧 · 世界 / OPEC / 非 OPEC 的**月度**原油产量 —— EIA STEO 官方 API。
-
-2026-10-16 换源：由「STEO base tables Excel（3atab / 3dtab）**手工下载** + openpyxl 解析」
-改为 **EIA STEO 官方 API**（`/v2/steo/data/`，月度，与周度 WPSR 同为 EIA v2、同一把 key）。
-⚠️ 只换**取数方式**，输出契约（data/processed/steo_world_monthly.json 的键）保持不变，
-   故 build_dataset.py 无需改动即可继续消费。
-
-序列口径（**COPR_* = Crude Oil Production，仅原油，百万桶/日**）：
-    世界      COPR_WORLD
-    OPEC      COPR_OPEC
-    非 OPEC   COPR_NONOPEC
-    OPEC 11 国分项（脚注 c，**不含阿联酋**）  COPR_SA/IZ/IR/KU/VE/NI/LY/AG/CF/EK/GB
-    DoC 10 国分项（OPEC+ 非 OPEC 参与国）    COPR_RS/KZ/MX/MU/AJ/MY/OD/BX/BA/SU
-    DoC 合计                                COPR_OPECPLUS_OTHER
-⚠️ 勿混用 COPC_*（产能）与 PAPR_*（液体总量，含凝析油）—— 本图标题是「**原油**产量」。
-
-与换源前 xlsx 口径一致、已实测复刻（2026-10-16 @2026-09 逐项数值吻合，4 合计 + 21 分国）：
-  ① 分国行**只有历史段有值**（预测月 API 返回空），合计行才有预测段；
-  ② 因此**预测边界可由「任一分国行最后一个非空月」反推**（= lastHistorical，次月即
-     forecastStart），不再依赖 xlsx 的 Dates 表；
-  ③ API 起点是 1993-01，而看板窗口自 **2022-01** 起，故按 WINDOW_START 截断，
-     否则图会被拉长到 30 余年。
-  ④ API 只给**最新一期** STEO（无历史 vintage）—— 本图只需「最新一期的历史+预测」，
-     故无影响（与 outlook8 的逐期修订图不同，那张必须继续用 PDF）。
-
-恒等式：OPEC + 非 OPEC == 世界（原油），容差 0.05，脚本内自验。
-预测守卫：若 API 未给出预测数据（无边界或预测段全空），按需求**直接删除预测段**。
-
-运行：仓库根目录 `python -m src.fetch.supply.steo_monthly`（抓 API 并写 processed json）。
-"""
+"""EIA STEO monthly supply. Fetch one edition, validate it before replacing either panel."""
+from collections import Counter
+from datetime import date
+import hashlib
 import json
-import os
+import math
+from pathlib import Path
 import urllib.parse
 
 from src import config
 from src.common.http import fetch_json_curl
+from src.common.progress import emit
 from src.paths import DATA_PROCESSED
 
-# 看板窗口起点：与换源前 xlsx 的 72 月窗口左端一致。API 实际从 1993-01 起，必须截断。
+CACHE = Path(DATA_PROCESSED) / 'steo_monthly.json'
 WINDOW_START = "2022-01"
-
-# 三组合计（原油）
-GROUPS = [("world", "世界合计"), ("opec", "OPEC"), ("nonOpec", "非 OPEC")]
+SPARE = "COPS_OPEC"  # Table 3d total, including Middle East and Other
+PAGE_SIZE = 5000
 SERIES = {"world": "COPR_WORLD", "opec": "COPR_OPEC", "nonOpec": "COPR_NONOPEC"}
 
 # OPEC 11 国分项（脚注 c：阿尔及利亚/刚果/赤道几内亚/加蓬/伊朗/伊拉克/科威特/利比亚/
@@ -63,14 +37,6 @@ DOC_MEMBERS = [
 ]
 DOC_TOTAL = "COPR_OPECPLUS_OTHER"
 
-# 预测边界探针：任一分国行即可（分国行只有历史段有值，其最后非空月 = lastHistorical）
-BOUNDARY_PROBE = "COPR_SA"
-
-# 单次请求批量取的序列（合计 3 + OPEC 11 + DoC 10 + DoC 合计 1 = 25）
-_ALL_IDS = [SERIES[k] for k in ("world", "opec", "nonOpec")] \
-    + [sid for sid, _ in OPEC_MEMBERS] \
-    + [sid for sid, _ in DOC_MEMBERS] + [DOC_TOTAL]
-
 
 def _next_month(ym):
     y, m = int(ym[:4]), int(ym[5:7])
@@ -91,148 +57,159 @@ def _month_range(start, end):
     return out
 
 
-def _fetch_all():
-    """一次请求抓全部序列，返回 ``{seriesId: {period: float}}``。失败返回 {}。"""
-    params = [("frequency", "monthly"), ("data[0]", "value"),
-              ("sort[0][column]", "period"), ("sort[0][direction]", "asc"),
-              ("length", "5000"), ("start", WINDOW_START)]
-    for sid in _ALL_IDS:
-        params.append(("facets[seriesId][]", sid))
-    url = ("https://api.eia.gov/v2/steo/data/?" + urllib.parse.urlencode(params)
-           + "&api_key=" + config.EIA_KEY)
-    payload = fetch_json_curl(url, timeout=30, tries=2)
-    out = {}
-    for row in (payload or {}).get("response", {}).get("data", []):
-        sid, period, value = row.get("seriesId"), row.get("period"), row.get("value")
-        if not sid or not period or value is None:
-            continue
-        try:
-            out.setdefault(sid, {})[period] = float(value)
-        except (TypeError, ValueError):
-            continue
-    return out
+TOTALS = {SERIES['world']: 'steoWorldMonthly', SERIES['opec']: 'steoOpecMonthly',
+          SERIES['nonOpec']: 'steoNonOpecMonthly', DOC_TOTAL: 'steoDoCTotal'}
+GROUPS = [('steoOpecMembers', OPEC_MEMBERS, 'steoOpecMonthly'),
+          ('steoDocMembers', DOC_MEMBERS, 'steoDoCTotal')]
+MEMBERS = OPEC_MEMBERS + DOC_MEMBERS
+IDS = [*TOTALS, *(sid for sid, _ in MEMBERS), SPARE]
+
+
+class Pending(ValueError):
+    """An older release or incomplete publication, retry later."""
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def month(value):
+    require(isinstance(value, str) and date.fromisoformat(value+'-01').isoformat()[:7] == value,
+            '月份格式异常')
+    return value
 
 
 def fetch():
-    """抓 API 并组装成 processed json 的结构（dict）。失败/空返回 None。"""
-    raw = _fetch_all()
-    world_raw = raw.get(SERIES["world"]) or {}
-    if not world_raw:
-        print("  [supply]  steo monthly: 世界序列为空（API 失败？），放弃")
-        return None
-
-    # 窗口：WINDOW_START → 世界合计最后一个有值的月
-    end = max(world_raw)
-    months = _month_range(WINDOW_START, end)
-    print("  [supply]  steo monthly: %d 序列, 窗口 %s ~ %s (%d 月)"
-          % (len(raw), months[0], months[-1], len(months)))
-
-    # 预测边界：分国探针的最后一个非空月 = 末个历史月，次月即预测起点
-    probe = raw.get(BOUNDARY_PROBE) or {}
-    last_hist = max(probe) if probe else None
-    fc = _next_month(last_hist) if last_hist else None
-    fc_i = months.index(fc) if (fc and fc in months) else None
-    if fc_i is None:
-        # 预测起点不在窗口内 ⇒ 本期窗口里根本没有预测段（如 EIA 只给到历史月）
-        fc = None
-
-    def aligned(sid):
-        s = raw.get(sid) or {}
-        return [s.get(m) for m in months]
-
-    world = aligned(SERIES["world"])
-    opec = aligned(SERIES["opec"])
-    non_opec = aligned(SERIES["nonOpec"])
-    members = {zh: aligned(sid) for sid, zh in OPEC_MEMBERS}
-    doc_members = {zh: aligned(sid) for sid, zh in DOC_MEMBERS}
-    doc_total = aligned(DOC_TOTAL)
-
-    # ---- 预测守卫：API 若无预测数据（无边界 / 预测段全空），按需求直接删除预测段 ----
-    if fc_i is not None and not any(v is not None for v in world[fc_i:]):
-        # fc_i 有值但预测段全空 —— 同样是「没有预测」，一并清掉（避免 forecastStart
-        # 指向一个不存在的预测段，前端会把它当边界画虚线）
-        print("  [supply]  steo monthly: API 未提供预测数据 → 删除预测段")
-        fc, fc_i = None, None
-    if fc_i is None and last_hist and last_hist in months:
-        cut = months.index(last_hist) + 1
-        months = months[:cut]
-        world, opec, non_opec = world[:cut], opec[:cut], non_opec[:cut]
-        members = {k: v[:cut] for k, v in members.items()}
-        doc_members = {k: v[:cut] for k, v in doc_members.items()}
-        doc_total = doc_total[:cut]
-        print("  [supply]  steo monthly: 窗口截断至 %s（仅历史段，共 %d 月）"
-              % (months[-1], len(months)))
-
-    out = {
-        "unit": "mb/d",
-        "frequency": "月度",
-        "months": months,
-        "lastHistorical": last_hist,
-        "forecastStart": fc,
-        "forecastIndex": fc_i,
-        "source": "EIA 短期能源展望（STEO）API /v2/steo/data/（月度，最新一期）",
-        "meta": ("世界 / OPEC / 非 OPEC 的**月度原油**产量，来自 EIA STEO 官方 API 的 "
-                 "COPR_* 序列（Crude Oil Production，仅原油、不含 NGL），单位百万桶/日 "
-                 "(mb/d) 日均速率，**不做任何月度加总/平均换算**。OPEC 为 11 国口径"
-                 "（不含阿联酋）。"
-                 + (("%s~%s 为历史实际值、%s 起为 STEO 预测值。" % (months[0], last_hist, fc))
-                    if (last_hist and fc) else
-                    ("%s~%s 为历史实际值（EIA 本期未提供预测段）。" % (months[0], last_hist)
-                     if last_hist else ""))),
-    }
-    for key, zh in GROUPS:
-        out[key] = {"label": zh, "crude": {"world": world, "opec": opec, "nonOpec": non_opec}[key]}
-
-    out["opecMembers"] = members
-    out["opecMembersMeta"] = (
-        "EIA STEO API 的 OPEC 11 国分项（脚注 c 口径：沙特/伊拉克/伊朗/科威特/委内瑞拉/"
-        "尼日利亚/利比亚/阿尔及利亚/刚果/赤道几内亚/加蓬，不含阿联酋）。原油 COPR_*，mb/d；"
-        "分国行仅历史段（至 %s）有值，STEO 不提供分国预测。"
-        % (last_hist or "—"))
-    out["docMembers"] = doc_members
-    out["docTotal"] = doc_total
-    out["docMembersMeta"] = (
-        "EIA STEO API 的 OPEC+ 非 OPEC 参与国（DoC）10 国分项与合计（脚注 b 的 other "
-        "participants：俄罗斯/哈萨克斯坦/墨西哥/阿曼/阿塞拜疆/马来西亚/南苏丹/文莱/巴林/苏丹）。"
-        "原油 COPR_*，mb/d；分国行仅历史段（至 %s）有值，合计行%s。"
-        % (last_hist or "—", "含 STEO 预测段" if fc else "本期也无预测段"))
-
-    # ---- 恒等校验：OPEC + 非 OPEC == 世界（原油），容差 0.05 ----
-    bad = []
-    for i, m in enumerate(months):
-        w, o, n = world[i], opec[i], non_opec[i]
-        if w is None or o is None or n is None:
-            continue
-        if abs(o + n - w) > 0.05:
-            bad.append("%s:%.3fvs%.3f" % (m, o + n, w))
-    print("  [supply]  恒等校验（OPEC + 非OPEC = 世界，原油）：",
-          "通过" if not bad else "偏差 " + ",".join(bad[:5]))
-
-    return out
+    start = min(WINDOW_START, config.SPARE_FROM)
+    params = [('frequency','monthly'), ('data[0]','value'), ('start',start),
+              ('sort[0][column]','period'), ('sort[0][direction]','asc'),
+              ('sort[1][column]','seriesId'), ('sort[1][direction]','asc'),
+              ('length', PAGE_SIZE), *[('facets[seriesId][]', sid) for sid in IDS]]
+    raw = {sid:{} for sid in IDS}
+    offset = 0
+    while True:
+        url = 'https://api.eia.gov/v2/steo/data/?' + urllib.parse.urlencode(
+            params + [('offset',offset), ('api_key',config.EIA_KEY)])
+        payload = fetch_json_curl(url, timeout=30, tries=2, label=f'EIA STEO 月报 · 第 {offset+1} 行起')
+        response = payload.get('response') or {}
+        rows = response.get('data')
+        require(isinstance(rows,list) and rows, '响应为空或分页中断')
+        count = int(response['total'])
+        edition = response.get('vintage') or response.get('releaseDate')
+        if not offset:
+            total, release = count, edition
+        require((count,edition)==(total,release) and offset+len(rows)<=total, '分页期间版本或行数变化')
+        for row in rows:
+            sid, m = row['seriesId'], month(row['period'])
+            require(sid in raw and m>=start and m not in raw[sid], '意外序列或重复月份')
+            unit = row.get('unit') or row.get('units')
+            require(not unit or unit.strip().lower() in
+                    ('million barrels per day','millions of barrels per day','million barrels/day',
+                     'mb/d','million barrels per day (mb/d)'),
+                    'STEO 单位需核对')
+            v = row['value']
+            try:
+                raw[sid][m] = None if v is None else float(v)
+            except (ValueError,TypeError):
+                raise ValueError(f'{sid} {m} 非数值') from None
+        offset += len(rows)
+        if offset == total:
+            return raw, release
 
 
-def main():
-    data = fetch()
-    if not data:
-        print("!! STEO 月度产量抓取失败，未写出文件")
-        return
-    os.makedirs(DATA_PROCESSED, exist_ok=True)
-    p = os.path.join(DATA_PROCESSED, "steo_world_monthly.json")
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-
-    months = data["months"]
-    print("\n%-9s%10s%10s%11s" % ("月份", "世界", "OPEC", "非OPEC"))
-    fc_i = data["forecastIndex"]
-    for i, m in enumerate(months):
-        mark = "  <- 预测起点" if i == fc_i else ""
-        print("%-9s%10.2f%10.2f%11.2f%s" % (m, data["world"]["crude"][i],
-              data["opec"]["crude"][i], data["nonOpec"]["crude"][i], mark))
-    print("\n共 %d 个月 %s ~ %s，来源 %s，预测起点 %s（index %s）"
-          % (len(months), months[0], months[-1], data["source"],
-             data["forecastStart"], fc_i))
-    print("已写出:", p)
+def unpack(data):
+    """Reconstruct source rows from the published panels, never from legacy partial caches."""
+    months = data['steoMonths']
+    def pairs(axis, values):
+        return {m:v for m,v in zip(axis,values,strict=True) if v is not None}
+    raw = {sid:pairs(months,data[key]) for sid,key in TOTALS.items()}
+    for key, group, _ in GROUPS:
+        for sid, name in group:
+            raw[sid] = pairs(months,data[key][name])
+    raw[SPARE] = pairs(data['opecSpareMonths'],data['opecSpare'])
+    return raw
 
 
-if __name__ == "__main__":
-    main()
+def assemble(raw):
+    require(set(raw)==set(IDS), '序列清单不完整')
+    latest = {}
+    for sid, rows in raw.items():
+        valid = [month(m) for m,v in rows.items() if v is not None]
+        require(valid, sid+' 无有效数据')
+        require(all(math.isfinite(rows[m]) and rows[m]>=0 for m in valid),sid+' 数值异常')
+        latest[sid] = max(valid)
+    end = latest[SERIES['world']]
+    require(all(latest[sid]==end for sid in [*TOTALS,SPARE]), '产量与剩余产能预测覆盖不一致')
+    hist, votes = Counter(latest[sid] for sid,_ in MEMBERS).most_common(1)[0]
+    require(votes>=len(MEMBERS)-1 and hist<=end, '分国历史边界冲突')
+    issue = _next_month(hist)
+    months = _month_range(WINDOW_START,end)
+    spare = _month_range(config.SPARE_FROM,end)
+    require(hist in months and hist in spare and months[-1]==spare[-1]==end, '覆盖范围异常')
+    cut = months.index(hist)+1
+    def values(sid, axis):
+        result = [raw[sid].get(m) for m in axis]
+        require(None not in result, sid+' 月份缺失')
+        return result
+    panel = dict(steoMonths=months,steoLastHistorical=hist,
+                 steoForecastStart=issue if hist<end else None,
+                 steoForecastIndex=cut if hist<end else None,
+                 opecSpareMonths=spare,opecSpare=values(SPARE,spare))
+    for sid,key in TOTALS.items():
+        panel[key] = values(sid,months)
+    for key, group, total in GROUPS:
+        panel[key] = {name:values(sid,months[:cut])+[None]*(len(months)-cut) for sid,name in group}
+        for i,m in enumerate(months[:cut]):
+            require(abs(sum(v[i] for v in panel[key].values())-panel[total][i])<=0.05,
+                    f'{m} {total} 与成员国合计偏差超过 0.05')
+    for i,m in enumerate(months):
+        require(abs(panel['steoWorldMonthly'][i]-panel['steoOpecMonthly'][i]-
+                    panel['steoNonOpecMonthly'][i])<=0.05, m+' 全球产量恒等校验失败')
+    return panel
+
+
+def snapshot(panel, release=None):
+    digest = hashlib.sha256(json.dumps(panel,sort_keys=True,allow_nan=False).encode()).hexdigest()
+    return dict(issue=_next_month(panel['steoLastHistorical']),release=release,
+                basis='分国历史截止次月推定' if not release else 'EIA 发布月份与分国分界核对',
+                fingerprint=digest,spareSeries=SPARE,series=len(IDS),data=panel)
+
+
+def refresh(data, target, log):
+    """Never patch individual columns with stale observations."""
+    try:
+        result = fetch()
+        require(result, '未收到数据')
+        raw, release = result
+        panel = assemble(raw)
+        entry = snapshot(panel,release)
+        issue = entry['issue']
+        if release and month(release[:7])!=issue:
+            raise Pending('接口版本与推定报告期不一致')
+        if issue!=target or issue<(data.get('steoForecastStart') or '') or (
+                panel['steoLastHistorical']<(data.get('steoLastHistorical') or '')):
+            raise Pending(f'目标 {target}，推定报告期 {issue}')
+        if not panel['steoForecastStart'] or panel['steoMonths'][-1]<data.get('steoMonths',[''])[-1]:
+            raise Pending('预测段尚未齐备')
+        for axis in ('steoMonths','opecSpareMonths'):
+            require(not data.get(axis) or panel[axis][0]<=data[axis][0], '历史覆盖回退')
+    except Pending as exc:
+        emit('EIA STEO',str(exc),'WARN')
+        log['steo']='pending'
+        return '待发布'
+    except (ValueError, TypeError, AttributeError, KeyError, OverflowError, OSError) as exc:
+        emit('EIA STEO',str(exc) if type(exc) is ValueError else type(exc).__name__,'ERROR')
+        log['steo']='failed'
+        return '失败'
+    same = all(data.get(k)==v for k,v in panel.items())
+    revision = not same and data.get('steoForecastStart')==issue
+    if not same:
+        hist = panel['steoLastHistorical']
+        data.update(panel,steoWorldMeta=f'EIA STEO COPR_* 原油产量，百万桶/日，历史至 {hist}，{issue} 起为预测。',
+                    steoOpecMembersMeta=f'OPEC 11 国（不含阿联酋），历史至 {hist}。',
+                    steoDoCMeta=f'DoC 10 国，历史至 {hist}，合计含预测。')
+    log['steo']='revised' if revision else 'received'
+    log['steoEdition']={k:v for k,v in entry.items() if k!='data'}
+    emit('EIA STEO',f'{issue} · 产量 25 项及剩余产能 1 项校验通过 · {entry["fingerprint"][:12]}')
+    return '已修订' if revision else None

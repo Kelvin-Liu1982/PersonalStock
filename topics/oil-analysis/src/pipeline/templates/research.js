@@ -325,6 +325,55 @@ const Research=(()=>{
       borderDash:i?[4,3]:[]
     })),{ticks:{maxTicksLimit:12}});
   }
+  // SPR is a stock. Never carry an earlier week across a missing closing Friday.
+  function sprMonthEnds(s=STATE,months=0){
+    const values=s.eiaWeekly?.spr||[], dates=s.eiaDates||[];
+    const cutoff=s.kpis?.latest_date||dates.at(-1);
+    const observed=new Map();
+    let first,end;
+    dates.forEach((d,i)=>{
+      if(d>cutoff)return;
+      end=d;
+      if(!finite(values[i]))return;
+      first=first||d;
+      observed.set(d.slice(0,7),{date:d,value:values[i]});
+    });
+    if(!first)return [];
+    const start=months?monthStart(end.slice(0,7)+"-01",months-1):first;
+    const cursor=new Date((start>first?start:first).slice(0,7)+"-01T00:00:00Z");
+    const rows=[];
+    while(iso(cursor)<=end){
+      const month=iso(cursor).slice(0,7);
+      cursor.setUTCMonth(cursor.getUTCMonth()+1);
+      const last=new Date(cursor.getTime()-day);
+      const closing=iso(last.getTime()-((last.getUTCDay()+2)%7)*day);
+      const point=observed.get(month);
+      const expected=closing>end?end:closing;
+      const status=point?.date!==expected?"missing":expected===closing?"closed":"partial";
+      rows.push({month,closing,status,date:point?.date??null,value:status==="missing"?null:point.value});
+    }
+    return rows;
+  }
+  function renderSprMonths(el,id,current){
+    const rows=sprMonthEnds(STATE,periodMonths),latest=rows.at(-1);
+    if(!latest)return;
+    const missing=rows.filter(r=>r.status==="missing").map(r=>r.month);
+    const partial=latest.status==="partial";
+    const note=missing.length?" 缺少目标周报，留空月份："+missing.join("、")+"。":"";
+    el.insertAdjacentHTML("beforeend",`<div class="seasonLayout"><div>
+      ${legend(partial?["月末库存","月内最新周值"]:["月末库存"],[colors[0],colors[2]])}
+      <div class="rplot"><canvas id="${id}"></canvas></div></div>
+      ${detail("spr",current)}</div>
+      <p class="rnote">月末库存取当月最后一个周五的 EIA 周报值，单位为百万桶。${partial?"本月暂列 "+latest.date+" 周值。":""}${note} 右侧研判沿用最新周报。</p>`);
+    line(id,rows.map(r=>r.month),[{
+      label:"SPR 月末库存",data:rows.map(r=>r.value),borderColor:colors[0],spanGaps:false,
+      pointRadius:rows.map(r=>r.status==="partial"?5:rows.length<=36?3:1),
+      pointBackgroundColor:rows.map(r=>r.status==="partial"?colors[2]:colors[0])
+    }],{tip:{label:ctx=>{
+      const r=rows[ctx.dataIndex];
+      return (r.status==="partial"?"月内截至 ":"月末周报 ")+r.date+" · "+fmtNum(r.value,3)+" 百万桶";
+    }}});
+  }
   function weeklyLegend(key,year,historyView,share=false){
     return historyView?(share?legend(["SPR 库存（左轴）","占总库存比重（右轴）"],[colors[0],colors[2]]):
       legend([seriesName(key)+"（左轴）","周增加（右轴）","周减少（右轴）"],[colors[0],"#df817a","#43ab8c"])):
@@ -338,16 +387,20 @@ const Research=(()=>{
       demand.clearRetail();
     }
     const keys=tab==="supply"?supplyKeys:demandKeys;
+    if(tab==="supply"&&key!=="spr"&&choices.supplyView==="month")choices.supplyView="weekly";
+    const views=[["annual","季节性分析"],["weekly","历史趋势与周变化"]];
+    if(key==="spr")views.push(["month","月末库存"]);
     const a=seasonal(key), historyView=choices[tab+"View"]==="weekly";
     chart(id,null);
     const cutoff=a?"　截至 "+a.current.date:"";
     el.innerHTML=`<div class="card-hd"><h3>${tab==="supply"?"美国原油库存":"美国汽油供需"}分析 <small>EIA 周报 · ${unit(key)}${cutoff}</small></h3>
       ${tab==="demand"?demand.gasTabs():controls(tab,keys.map(k=>[k,stocks[k]]))}</div>
-      <div class="weeklyControls">${controls(tab+"View",[["annual","季节性分析"],["weekly","历史趋势与周变化"]])}
+      <div class="weeklyControls">${controls(tab+"View",views)}
       ${historyView&&key==="spr"?controls("sprAxis",[["share","右轴 · 占总库存比重"],["change","右轴 · 周变化"]]):""}</div>`;
     bind(el,()=>season(tab));
     if(!a){el.insertAdjacentHTML("beforeend",'<p class="rnote">该序列暂无有效周报。</p>');return;}
     const {year,current:c}=a;
+    if(key==="spr"&&choices.supplyView==="month")return renderSprMonths(el,id,c);
     const rows=historyView?weeklyHistory(key,periodMonths):[];
     const share=key==="spr"&&choices.sprAxis==="share";
     const labels=weeklyLegend(key,year,historyView,share);
@@ -416,5 +469,5 @@ const Research=(()=>{
   /* __MACRO__ */
   /* __OTHER__ */
   /* __ANALYSIS__ */
-  return {visit,analysis,homeReport,overviewSignals,overviewData,forecastSignals,forecastData,corrStats,other,macro,geo,demandSignals,demand,capacity,supplyStudy,production,overview,season,weeklyHistory,monthlyStocks,oecd,correlation,forecast,seasonal,direction,combined,compare,pairSeries,regression,rolling,rank,history};
+  return {visit,analysis,homeReport,overviewSignals,overviewData,forecastSignals,forecastData,corrStats,other,macro,geo,demandSignals,demand,capacity,supplyStudy,production,overview,season,weeklyHistory,sprMonthEnds,monthlyStocks,oecd,correlation,forecast,seasonal,direction,combined,compare,pairSeries,regression,rolling,rank,history};
 })();

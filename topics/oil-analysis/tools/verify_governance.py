@@ -47,7 +47,6 @@ def main():
         mock(w.cftc_cot,'fetch_with_status',({cot:1},{'records':{cot:dict(net=1,long=3,short=2)}}))
         monthly=mock(b.prices,'fetch_brent_monthly',{})
         mock(b.opec_annual,'fetch',([],[]))
-        mock(b.opec_spare,'fetch',([],[]))
         mock(b.steo_monthly,'fetch',{})
         mock(g,'now',stamp)
         first=b.build()

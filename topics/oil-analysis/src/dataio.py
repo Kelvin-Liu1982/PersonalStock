@@ -46,15 +46,13 @@ GROUPS = {
                      # OPEC+ 非 OPEC 参与国（DoC）10 国分项 + 合计（COPR_OPECPLUS_OTHER，
                      # 2026-10-11 起供「Non-OPEC DoC 原油产量」图）
                      "steoDocMembers", "steoDoCTotal", "steoDoCMeta"],
-    "stocks.json":  ["usSpr", "usSprMonths", "usSprMeta",
-                     "oecdCrude", "oecdMonths", "oecdProducts", "oecdTotal", "oecdMeta",
+    "stocks.json":  ["oecdCrude", "oecdMonths", "oecdProducts", "oecdTotal", "oecdMeta",
                      "oecdDays", "oecdReportedChanges"],  # 表 9-1 环比按月手工补录
     "rig.json":     ["rigWorld", "rigMonths", "rigMonthlyMeta", "rigDetail"],
     "macro.json":   ["macroNative", "pmiMonths", "pmiUS", "pmiChina", "pmiEuro", "pmiMeta",
                      "gdpYears", "gdpValues", "gdpActual", "gdpMeta",
                      # IMF《WEO》期次面板（与 GDP 快照同源于 pmi_gdp.py 的 WOE_VINTAGES 矩阵）
-                     "imfWoeMonths", "imfWoe2026Growth", "imfWoe2027Growth", "imfWoeMeta",
-                     "usUtilMonths", "usUtil", "usUtilMeta"],
+                     "imfWoeMonths", "imfWoe2026Growth", "imfWoe2027Growth", "imfWoeMeta"],
     "china.json":   ["cnProcMonths", "cnProc", "cnProcMeta",
                      "cnImportMonths", "cnImport", "cnImportMeta"],
     # IEA 预测体系（OMR 月度滚动修正 +《Oil 20XX》中期展望），2026-09 新增「未来展望」看板

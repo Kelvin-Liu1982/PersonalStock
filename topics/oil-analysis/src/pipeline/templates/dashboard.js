@@ -186,7 +186,7 @@ const DIMS = {
     groups:[
       {id:"gas",title:"美国汽油供需",desc:"结合库存和产品供应量观察汽油市场，表观需求按 EIA 产品供应量计算。",charts:[]},
       {id:"refinery",title:"炼厂运行",desc:"开工率反映美国炼厂运行水平。",charts:[
-        {id:"util",title:"美国炼厂开工率",key:"refinery",source:"EIA 周报 PET.WPULEUS3.W，按周报截止日归月。中美对照采用美国月均开工率和中国原油日均加工量，分别使用左右轴。"},
+        {id:"util",title:"美国炼厂开工率",key:"refinery",source:"EIA 周报 PET.WPULEUS3.W，按周报截止日归月，周值等权平均，缺周留空。中美对照采用美国月均开工率和中国原油日均加工量，分别使用左右轴。"},
         {id:"crack",title:"美国汽油零售－WTI 价差",key:"crack",source:"FRED GASREGW 周度常规汽油零售价（美元/加仑，沿用至下次更新）× 42 − WTI（美元/桶）。月均按 WTI 交易日计算。"}]},
       {id:"apparent",title:"中国原油加工与进口",desc:"日均量按自然日折算。进口反映采购和到港节奏，需结合加工与库存判断终端消费。",charts:[
         {id:"cnproc",title:"中国原油加工量",key:"cnProc",source:"国家统计局月度数据。1–2 月使用合计量计算联合日均，月总量按两月合计均分估算。"},
@@ -383,12 +383,29 @@ function retailView(){
   const ix=(STATE.sessions?.wti||[]).filter(i=>Number.isFinite(STATE.crack?.[i]));
   return {ix,rows:monthlyMean(STATE.dates,STATE.crack,ix)};
 }
-function utilizationView(){
-  const dates=STATE.eiaDates||[];
-  const rows=monthlyMean(dates,STATE.eiaWeekly?.util,dates.keys());
-  // 与已有月度序列覆盖起点一致，允许新周报延伸到下一月。
-  const start=STATE.usUtilMonths?.[0];
-  for(const m of rows.keys())if(m<start)rows.delete(m);
+// 开工率按周报观测日所属自然月统计，完整性取决于当月应有的周五。
+function utilizationView(state=STATE){
+  const dates=state.eiaDates||[], values=state.eiaWeekly?.util||[];
+  const start=state.dates?.[0]?.slice(0,7), end=dates.at(-1);
+  const rows=new Map();
+  if(!start||!end)return rows;
+  const weekly=new Map(dates.map((d,i)=>[d,values[i]]));
+  const cursor=new Date(start+"-01T00:00:00Z");
+  while(cursor.toISOString().slice(0,7)<=end.slice(0,7)){
+    const m=cursor.toISOString().slice(0,7), days=monthDays(m);
+    const fridays=[];
+    for(let n=1+(5-cursor.getUTCDay()+7)%7;n<=days;n+=7)
+      fridays.push(m+"-"+String(n).padStart(2,"0"));
+    const due=fridays.filter(d=>d<=end);
+    const valid=due.filter(d=>Number.isFinite(weekly.get(d)));
+    const missing=due.filter(d=>!Number.isFinite(weekly.get(d)));
+    const day=valid.at(-1), n=valid.length, expected=fridays.length;
+    const complete=n===expected;
+    const value=n&&!missing.length?valid.reduce((sum,d)=>sum+weekly.get(d),0)/n:null;
+    const caption=missing.length?m+" 缺 "+missing.length+" 周":complete?m+" 月均":"月内截至 "+day;
+    if(due.length)rows.set(m,{value,n,day,expected,complete,missing,caption});
+    cursor.setUTCMonth(cursor.getUTCMonth()+1);
+  }
   return rows;
 }
 function monthDays(m){
@@ -438,7 +455,7 @@ function demandStat(key){
   if(key==="refinery"){
     const us=[...utilizationView().values()].at(-1);
     const cn=[...chinaRates(true)].at(-1);
-    return "美 "+(us?us.value.toFixed(1)+"% · "+us.caption:"—")+"　中 "+(cn?cn[1].label+" · "+cn[0]:"—");
+    return "美 "+(us?(us.value==null?"—":us.value.toFixed(1)+"%")+" · "+us.caption:"—")+"　中 "+(cn?cn[1].label+" · "+cn[0]:"—");
   }
   if(key==="cnCrudeImport"){
     const cn=[...chinaRates(false)].at(-1);
@@ -593,7 +610,6 @@ function buildPanels(){
       const lastMonth=(STATE.steoMonths&&STATE.steoMonths.length)?STATE.steoMonths[STATE.steoMonths.length-1]:"-";
       const lastRig=(STATE.rigMonths&&STATE.rigMonths.length)?STATE.rigMonths[STATE.rigMonths.length-1]:"-";
       const lastOecd=(STATE.oecdMonths&&STATE.oecdMonths.length)?STATE.oecdMonths[STATE.oecdMonths.length-1]:"-";
-      const lastSpr=(STATE.usSprMonths&&STATE.usSprMonths.length)?STATE.usSprMonths[STATE.usSprMonths.length-1]:"-";
       const lastSpare=(STATE.opecSpareMonths&&STATE.opecSpareMonths.length)?STATE.opecSpareMonths[STATE.opecSpareMonths.length-1]:"-";
       let groupsHtml="";
       for(const g of cfg.groups){
@@ -603,7 +619,7 @@ function buildPanels(){
         }
         const cards=g.charts.map(c=>{
           const boxId="box_"+key+"_"+g.id+"_"+c.id;
-          const note=c.note?`<div class="note" style="border:none;background:none;padding:6px 0">${c.note.replace(/\{lastMonth\}/g,lastMonth).replace(/\{lastRig\}/g,lastRig).replace(/\{lastOecd\}/g,lastOecd).replace(/\{lastSpr\}/g,lastSpr).replace(/\{lastSpare\}/g,lastSpare)}</div>`:"";
+          const note=c.note?`<div class="note" style="border:none;background:none;padding:6px 0">${c.note.replace(/\{lastMonth\}/g,lastMonth).replace(/\{lastRig\}/g,lastRig).replace(/\{lastOecd\}/g,lastOecd).replace(/\{lastSpare\}/g,lastSpare)}</div>`:"";
           return `<div class="card"><h3>${c.title}<span class="cstat" data-stat="${c.key}"></span></h3><div class="box" id="${boxId}"></div>${note}</div>`;
         }).join("");
         groupsHtml+=`<div class="subgroup"><div class="subhead"><span class="subnum">${g.title}</span>`+(g.desc?`<span class="subdesc">${g.desc}</span>`:"")+`</div><div class="${g.charts.length>1?'grid2':'grid1'}">${cards}</div></div>`;
@@ -1277,7 +1293,7 @@ const SUPPLY_RENDERERS = {
             const m=months[cx.dataIndex];
             if(cx.dataset.yAxisID==="y"){
               const r=us.get(m);
-              return "美国 "+r.value.toFixed(1)+"% · "+r.n+" 周均值 · 末周 "+r.day;
+              return r?.value==null?"美国 "+(r?.caption||"暂无数据"):"美国 "+r.value.toFixed(1)+"% · "+r.caption+" · "+r.n+"/"+r.expected+" 周";
             }
             const r=cn.get(m);
             return ["中国 "+r.label,r.detail];

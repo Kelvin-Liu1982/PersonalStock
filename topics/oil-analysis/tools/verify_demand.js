@@ -38,6 +38,40 @@ const assert=require("node:assert/strict");
     await choose("demand","crack");
     assert.match(await p.innerText("#season_demand .demandReading"),/仅观察/);
     assert.equal(await p.locator(".demandReading").count(),6);
+    await choose("utilMode","month");
+    await p.evaluate(()=>{
+      const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+      const c=charts.demand_refinery_util;
+      check(!("usUtil" in STATE||"usUtilMonths" in STATE||"usUtilMeta" in STATE),"retired monthly payload");
+      const monthly=utilizationView();
+      c.data.labels.forEach((m,i)=>check(c.data.datasets[0].data[i]===monthly.get(m).value,"trend "+m));
+      // Generate every Friday across a year boundary, including four- and five-week months.
+      const y=Number(STATE.eiaDates.at(-1).slice(0,4));
+      const dates=[],values=[];
+      for(let t=Date.UTC(y-1,11,1);t<Date.UTC(y+1,0,1);t+=86400000){
+        const d=new Date(t);
+        if(d.getUTCDay()===5){dates.push(d.toISOString().slice(0,10));values.push(80+dates.length%11);}
+      }
+      const view=(ds,vs)=>utilizationView({dates:[dates[0]],eiaDates:ds,eiaWeekly:{util:vs}});
+      const rows=view(dates,values);
+      check(rows.size===13&&new Set([...rows.values()].map(r=>r.n)).size===2,"month/annual rollover");
+      for(const [m,r] of rows){
+        const v=values.filter((_,i)=>dates[i].startsWith(m));
+        check(r.complete&&r.n===v.length&&r.value===v.reduce((x,y)=>x+y,0)/v.length,"full "+m);
+      }
+      const early=[...view(dates.slice(0,2),values.slice(0,2)).values()][0];
+      check(!early.complete&&early.caption.includes(dates[1])&&early.value===(values[0]+values[1])/2,"month to date");
+      const drop=a=>a.filter((_,i)=>i!==1);
+      const missing=[...view(drop(dates),drop(values)).values()][0];
+      check(missing.value===null&&missing.missing[0]===dates[1],"absent week");
+      const revised=values.slice();
+      revised[1]=null;
+      check([...view(dates,revised).values()][0].value===null,"missing weekly value");
+      revised[1]=values[1]+1;
+      const first=[...rows.values()][0];
+      check(Math.abs([...view(dates,revised).values()][0].value-first.value-1/first.n)<1e-8,"revised month");
+    });
+    console.log("PASS derived utilization, calendar boundary, month-to-date, gaps and revision");
     await choose("utilMode","compare");
     await choose("cnimpMode","season");
     for(const n of [1,3,6,12,36,60,0]){
@@ -65,7 +99,7 @@ const assert=require("node:assert/strict");
         axis(pmi.xAxis[0].data,s.pmiMonths.filter((m,i)=>[s.pmiUS,s.pmiChina,s.pmiEuro].some(a=>Number.isFinite(a[i]))),"PMI range");
         check(imports.data.labels.length===12,"annual independence");
         axis(spread.data.labels,s.sessions.wti.filter(i=>Number.isFinite(s.gas[i])).map(i=>s.dates[i].slice(0,7)),"spread range");
-        const us=s.eiaDates.filter((d,i)=>d>=s.usUtilMonths[0]&&Number.isFinite(s.eiaWeekly.util[i])).map(d=>d.slice(0,7));
+        const us=s.eiaDates.filter((d,i)=>d>=s.dates[0].slice(0,7)&&Number.isFinite(s.eiaWeekly.util[i])).map(d=>d.slice(0,7));
         const china=s.cnProcMonths.filter((m,i)=>{
           if(!Number.isFinite(s.cnProc[i]))return false;
           const mo=m.slice(5);
@@ -78,8 +112,12 @@ const assert=require("node:assert/strict");
         const avg=ix.reduce((a,i)=>a+s.gas[i]*42-s.wti[i],0)/ix.length;
         check(close(avg,spread.data.datasets[0].data.at(-1))&&statText("crack").includes(avg.toFixed(2)),"monthly spread");
         check(spread.config.options.plugins.tooltip.callbacks.label({parsed:{y:avg},dataIndex:spread.data.labels.length-1}).includes(ix.length+" 个交易日"),"spread tooltip");
-        const weeks=s.eiaWeekly.util.filter((v,i)=>v!=null&&s.eiaDates[i].startsWith(ref.data.labels.at(-1)));
-        check(close(ref.data.datasets[0].data.at(-1),weeks.reduce((a,b)=>a+b,0)/weeks.length),"month mean");
+        ref.data.labels.forEach((month,j)=>{
+          const weeks=s.eiaWeekly.util.filter((v,i)=>Number.isFinite(v)&&s.eiaDates[i].startsWith(month));
+          const row=utilizationView().get(month),point=ref.data.datasets[0].data[j];
+          if(!row||row.missing.length)check(point===null,"month gap "+month);
+          else check(close(point,weeks.reduce((a,b)=>a+b,0)/weeks.length),"month mean "+month);
+        });
         const cn=ref.data.datasets[1];
         if(cn)ref.data.labels.forEach((m,i)=>{
           const [y,mo]=m.split("-").map(Number),j=s.cnProcMonths.indexOf(m);

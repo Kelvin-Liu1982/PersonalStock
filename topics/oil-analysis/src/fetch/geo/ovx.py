@@ -26,7 +26,7 @@ def fetch(tries=2):
     """抓取 Yahoo ^OVX 日度序列，返回 ``{YYYY-MM-DD: float}``。失败返回 {}。"""
     for attempt in range(tries):
         for url in ENDPOINTS:
-            payload = fetch_json_curl(url, tries=1, timeout=20, user_agent=_BROWSER_UA)
+            payload = fetch_json_curl(url, timeout=20, user_agent=_BROWSER_UA)
             try:
                 result = payload["chart"]["result"][0]
                 timestamps = result["timestamp"]

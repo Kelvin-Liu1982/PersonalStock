@@ -20,6 +20,16 @@ def clock(stamp):
 
 
 def planner():
+    assert 'spr' not in s.CFG['monthly'] and 'spr' not in s.CAL and 'spr' not in s.LABEL
+    assert not any(k.startswith('usSpr') for k in dataio.load_data())
+    assert 'spr' not in s.read(s.STATE)['tasks'] and 'spr' not in s.read(s.STATE)['pending']
+    assert 'spr' in w.WEEKLY and 'gross' in dataio.load_data()['eiaWeekly']
+    assert 'refinery' not in s.CFG['monthly'] and 'refinery' not in s.CAL
+    assert 'refinery' not in s.LABEL
+    assert not any(k.startswith('usUtil') for k in dataio.load_data())
+    assert not any(k.startswith('usUtil') for k in jobs.b.load_processed('refinery.json'))
+    assert 'refinery' not in s.read(s.STATE)['tasks']
+    assert 'refinery' not in s.read(s.STATE)['pending']
     assert s.release(dt.date(2027,7,7)).hour==22
     assert s.release(dt.date(2027,1,6)).hour==23
     assert s.release(dt.date(2026,11,11)).date()==dt.date(2026,11,13)
@@ -106,7 +116,7 @@ def isolated():
             def now(cls,tz=None):
                 return now.astimezone(tz)
         stack.enter_context(patch.object(dt,'datetime',Clock))
-        for name in ['opec_annual','opec_spare','steo_monthly']:
+        for name in ['opec_annual','steo_monthly']:
             stack.enter_context(patch.object(getattr(jobs.b,name),'fetch',side_effect=AssertionError('unrelated job')))
         probe={k:{period:10000} for k in w.WEEKLY if k!='gasinv'}
         probe['util'][period]=88

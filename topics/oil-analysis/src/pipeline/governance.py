@@ -18,7 +18,7 @@ AXES={
     'steoMonths':('steoWorldMonthly','steoOpecMonthly','steoNonOpecMonthly','steoDoCTotal'),
     'opecSpareMonths':('opecSpare',),'oecdMonths':('oecdCrude','oecdProducts','oecdTotal','oecdDays'),
     'pmiMonths':('pmiUS','pmiChina','pmiEuro'),'cnProcMonths':('cnProc',),'cnImportMonths':('cnImport',),
-    'rigMonths':('rigWorld',),'usUtilMonths':('usUtil',),'usSprMonths':('usSpr',),
+    'rigMonths':('rigWorld',),
     'opecYears':('opec',),'gdpYears':('gdpValues','gdpActual'),
     'ieaOutlookYears':(), 'eiaAeoYears':('eiaAeoConsBase','eiaAeoConsLow','eiaAeoConsHigh'),
 }
@@ -248,6 +248,14 @@ def publish(data,stage,log,stamp,html=None,analysis=None):
     changed=sorted(k for k in set(prior)|set(data) if data.get(k)!=prior.get(k))
     version=archive(data)
     paths=[root/name for name in dataio.GROUPS]
+    edition=log.get('steoEdition')
+    if edition:
+        from src.fetch.supply import steo_monthly as steo
+        cache=steo.snapshot(steo.assemble(steo.unpack(data)),edition['release'])
+        if cache['fingerprint']!=edition['fingerprint'] or any(data[k]!=v for k,v in cache['data'].items()):
+            raise ValueError('STEO 缓存与发布数据不一致')
+        cache['retrieved']=stamp
+        paths.append(steo.CACHE)
     book=score_history()
     if html is not None:
         frozen.remember(book,data,stamp,version)
@@ -309,6 +317,8 @@ def publish(data,stage,log,stamp,html=None,analysis=None):
         if html is not None:
             atomic(BASE/frozen.NAME,frozen_bytes)
             atomic(DASHBOARD_HTML,html.encode())
+        if edition:
+            atomic(steo.CACHE,json.dumps(cache,ensure_ascii=False,allow_nan=False).encode())
         atomic(current,json.dumps(event,ensure_ascii=False,indent=2).encode())
     except Exception:
         for path,raw in saved.items():

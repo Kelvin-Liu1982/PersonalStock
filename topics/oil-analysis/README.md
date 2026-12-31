@@ -215,11 +215,11 @@ pdfplumber
 | -------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 美国原油产量                     | 百万桶/日，周度 | <span style="color:rgb(222, 60, 54)">EIA 周度石油周报</span> `PET.WCRFPUS2.W`                                                                                                                     | `src/fetch/supply/eia_weekly.py`  | 图表·产量与产能 / KPI「美国产量」                                                                                                                                                                                                                                                                                                    |
 | OPEC 原油产量                  | 百万桶/日，月度 | EIA 短期能源展望（STEO）**API** `COPR_OPEC` ＋ OPEC 11 国分项 `COPR_SA/IZ/IR/KU/VE/NI/LY/AG/CF/EK/GB`（2026-10-16 起走 API；2026-10-11 换源为 STEO 表 3d 11 国，原为 <span style="color:rgb(248, 136, 37)">OPEC MOMR</span> 表 5-7 的 12 国口径，差阿联酋）                                                                                      | `src/fetch/supply/steo_monthly.py` | 图表·产量与产能                                                                                                                                                                                                                                                                                                                |
-| OPEC 有效剩余产能                | 百万桶/日，月度 | EIA 短期能源展望（STEO）`COPS_OPEC_R05`（2026-03 起剩余产能实际降至 0，2027-04 起预测回升至 2.35）                                                                                                                    | `src/fetch/supply/opec_spare.py`  | 图表·OPEC 剩余产能缓冲（<b>柱状图</b>，蓝柱=实际值 / 橙柱=EIA 预测段）                                                                                                                                                                                                                                                                          |
+| OPEC 有效剩余产能                | 百万桶/日，月度 | EIA 短期能源展望（STEO）`COPS_OPEC`（官方合计，沿用产量预测分界）                                                                                                                    | `src/fetch/supply/steo_monthly.py`  | 图表·OPEC 剩余产能缓冲（<b>柱状图</b>，蓝柱=实际值 / 橙柱=EIA 预测段）                                                                                                                                                                                                                                                                          |
 | 库欣原油库存                     | 百万桶，周度   | <span style="color:rgb(222, 60, 54)">EIA 周度石油周报</span> `PET.W_EPC0_SAX_YCUOK_MBBL.W`（Cushing, OK Ending Stocks excluding SPR，约 22–30 百万桶）                                                                                                                     | `src/fetch/supply/eia_weekly.py`  | 库存NYMEX WTI 原油期货的实物交割地，反应的是 WTI 这张合约本身的交割状况。当库欣的储槽接近装满，卖方的交割压力会上升；反之，可交割的实物变少，近月合约容易被推高。<br />库存数据有相当固定的季节性倾向<br />**春季（约 2 至 4 月）**：炼油厂春季岁修，开工率下降，原油库存倾向上升。<br />**夏季（约 5 月底至 9 月初）**：美国的开车旺季，汽油需求上升，炼油厂开工率拉到全年高点，原油库存倾向下降。<br />**秋季（约 9 至 10 月）**：第二轮岁修，开工率再度下滑，原油库存倾向上升。<br />**冬季**：取暖需求推升馏分油的消耗，寒流会让柴油与取暖油库存快速下降。 |
 | 全美商业原油库存                   | 百万桶，周度   | <span style="color:rgb(222, 60, 54)">EIA 周度石油周报</span> `PET.WCESTUS1.W`（U.S. Ending Stocks <b>excluding SPR</b>，约 425–430 百万桶）                                                                                                                     | `src/fetch/supply/eia_weekly.py`  | 全美商业库存反映整体供需，库存下降，可能是炼厂开工率提高了，原油加工量增加；也可能是进口减少；还可能是出口增加。                                                                                                                                                                                                                                                                |
 | OECD 商业库存（原油 / 成品油）        | 百万桶，月度   | <span style="color:rgb(248, 136, 37)">OPEC MOMR</span> 表 9-1（IEA 编制、OPEC 转引）的 **Crude oil** 与 **Products** 两行：商业原油库存约 1,285–1,392、成品油库存（含石化产品）约 1,400–1,536（2023-09~2026-08，36 期，量级接近故同轴对照） | `src/fetch/supply/oecd_stocks.py` | 图表·库存指标「OECD 商业库存：原油 / 成品油」/ KPI「OECD 原油库存」                                                                                                                                                                                                                                                                             |
-| 美国战略石油储备 （SPR）             | 百万桶，月度   | <span style="color:rgb(222, 60, 54)">EIA 周度石油周报</span> `PET.WCSSTUS1.W`（2026-10-07 换源，原为 <span style="color:rgb(248, 136, 37)">OPEC MOMR</span> 表 9-2，现仅作兜底）                                                                                                                                | `src/fetch/supply/us_spr.py`      | 定义：<span style="color:rgb(133, 133, 133)">是美国政府在国家安全和紧急情况下使用的石油储备，以应对突发事件，如石油供应中断或国际油价飙升。</span>                                                                                                                                                                                                                        |
+| 美国战略石油储备（SPR） | 百万桶，周度 | EIA 周报 `PET.WCSSTUS1.W` | `src/fetch/supply/eia_weekly.py` | 月末库存取当月最后一个周五的观测值。月内单列最新周值，缺少末周时留空。 |
 | 全球旋转钻井平台数（World Rig Count） | 台，月度     | Baker Hughes Worldwide Rig Count Excel（<b>需手动下载</b>：官网 `rigcount.bakerhughes.com/intl-rig-count` 有 Akamai 403，脚本自动发现失败后会回退解析 `data/raw/rig_count/` 下最新期次的本地 xlsx）                           | `src/fetch/supply/rig_count.py`   | 图表·前瞻性指标。<br />⚠️ <b>口径断裂</b>：2024-01 起明细并入沙特 **Operating Rigs**（约 +263 台），官方 Worldwide = Active + Operating；此前仅 Active 口径，故 2023-12 = 1,739 → 2024-01 = 2,002（+15%）为口径台阶而非真实跳升，<b>前后两段不可直接比较</b>。图上已在 2024-01 处加「口径调整」竖线标注。                                                                                            |
 
 
@@ -235,11 +235,11 @@ pdfplumber
 | 制造业 PMI（中 / 美 / 欧）                         | %，月度           | 美国 ISM / 中国国家统计局 / 欧元区 HCOB（S\&P Global），手工维护（`pmi_manufacturing.xlsx`）                                                                                                                                                                                                                                                                                    | `src/fetch/demand/pmi_gdp.py`                                                                                                    | 图表·宏观先行指标 / KPI「美PMI(ISM)」                                                                                                                                                             |
 | 全球 GDP 增速预期                                | %，年度           | IMF《世界经济展望》（WEO，一年四期 1/4/7/10 月）。2026-10-13 起唯一事实源改为 **WOE_VINTAGES 期次矩阵**（**硬编码在脚本内，非 xlsx**）：2026 年四期对 2026/2027 的预测分别为 3.3/3.2（1月）、3.1/3.2（4月）、3.0/3.4（7月）、3.1/3.4（10月）；由它派生 gdp_expectation.json（最新期次快照，供 KPI）与 imf_woe.json（期次面板，供逐期修正图），页尾期次文案也由数据派生，不再另写一遍                                                                                                                                                                                                                                                                                                          | `src/fetch/demand/pmi_gdp.py`                                                                                                    | 图表·宏观先行指标 / KPI「全球GDP预期」                                                                                                                                                               |
 | 裂解价差（Crack Spread）                         | $/bbl，月度均值     | EIA 美国常规汽油零售价 × 42 − WTI 实时价派生                                                                                                                                                                                                                                                                                                                             | `build_html.py` 渲染期计算（无独立脚本）                                                                                                     | **定义：**&#x70BC;油厂将原油加工为汽油、柴油等成品油后，成品油价格与原油价格之间的价差，反映炼油业者的毛利空间，并反映市场对成品油需求与供给的预期。<br />市场上最常用的裂解价差组合是「3-2-1 裂解价差」，假设以 3 桶原油裂解成 2 桶汽油与 1 桶柴油。<br />裂解价差的快速扩大可能表示市场对成品油的需求增加，反之则可能指示需求减少。 |
-| 美国炼厂开工率（月度均值）/ 中国原油加工量                     | %，周度均值 / 万吨，月度 | EIA `PET.WPULEUS3.W` 月度均值 + 中国国家统计局（cn_crude_import and processing.xlsx（sheet 中国原油加工量）手动）                                                                                                                                                                                                                                                                                           | `src/fetch/demand/refinery.py`                                                                                                   | 原油被投入加工的比例，检修季会明显下降                                                                                                                                                                    |
+| 美国炼厂开工率（月均）/ 中国原油加工量 | % / 万吨/日 | EIA 周报按周五归月等权平均，中国加工量按月换算日均 | 美国由 dashboard.js 的 utilizationView 派生，中国由 src/fetch/demand/refinery.py 解析 | 中美双轴对照 |
 | 美国汽油成品油供应量                                 | 百万桶/日，周度       | <span style="color:rgb(222, 60, 54)">EIA 周度石油周报</span> `PET.WGFUPUS2.W`                                                                                                                                                                                                                                                                                    | `src/fetch/supply/eia_weekly.py`                                                                                                 | 图表·表观消费指标 / KPI「美国汽油供应」                                                                                                                                                                |
 | 中国原油进口量                                    | 万吨/月，月度（分年度）   | 中国原油进口量（cn_crude_import and processing.xlsx（sheet 中国原油进口量）手动）                                                                                                                                                                                                                                                                                                                           | `src/fetch/demand/refinery.py`                                                                                                   | 图表·表观消费指标 / KPI「中国原油进口」                                                                                                                                                                |
 | 美国汽油库存                                     | 百万桶，周度         | <span style="color:rgb(222, 60, 54)">EIA 周度石油周报</span> `PET.WGTSTUS1.W`                                                                                                                                                                                                                                                                                    | `src/fetch/supply/eia_weekly.py`                                                                                                 | 维度 KPI「汽油库存」（未单独成图）                                                                                                                                                                    |
-| 美开工率                                       | %，月度均值         | EIA `PET.WPULEUS3.W` 月度均值（同"美国炼厂开工率"序列）                                                                                                                                                                                                                                                                                                                    | `src/fetch/supply/eia_weekly.py`                                                                                                 | 维度 KPI「美开工率」（需求侧顶部）                                                                                                                                                                    |
+| 美国炼厂开工率 | %，周度 | EIA `PET.WPULEUS3.W` | `src/fetch/supply/eia_weekly.py` | 需求侧周度指标与评分 |
 | IEA 全球石油需求增量预测（逐月 OMR 修正）                  | 百万桶/日，年度同比增量   | IEA《Oil Market Report》各期 PDF（源文件原为 data/raw/iea_omr/，**2026-10-22 已清理出仓库**：该目录在 src/ 与 tools/ 中零引用，数值以下列手工维护文件为唯一事实源）：文末「Tables」章节的 **Table 2「Summary of Global Oil Demand」** 的 **World 行年度列**（⚠️ 不是 Table 1，Table 1 是「World Oil Supply and Demand」供需/库存总表；取两年年值相减得同比增量 Δ。最新 **10 月期（2026-10-14 发布）**：Δ2026 = **−2.62**、Δ2027 = **+2.0**（对应全球需求 2026 年 102.38、2027 年 104.38 mb/d；9 月期为 −2.5 / +2.6，即 2026 下调 120 kb/d、2027 下调 560 kb/d）。⚠️ 该页 Table 2 需订阅，10 月期数值取自报告 Highlights 正文「fall by 2.6 mb/d on average in 2026」「partial recovery of 2 mb/d」+ Argus 交叉校验（102.38 / 104.38），本地 `data/raw/iea_omr/` PDF 仅到 7 月期）                                                                                                                                 | 手工维护于 `data/dataset/iea_forecast.json`（`ieaOmr2026Demand` / `ieaOmr2027Demand`）；无独立 extract 脚本                                   | 图表·未来展望「IEA 全球石油需求增量预测（逐月 OMR 修正）」                                                                                                                                                     |
 | OPEC 全球石油需求增量预测（逐月 MOMR 修正）                | 百万桶/日，年度同比增量   | OPEC《Monthly Oil Market Report》各期 PDF（源文件 data/raw/opec_momr/）：章节「World Oil Demand」的 **Table 4-1「World oil demand in 2026」/ Table 4-2「World oil demand in 2027」** 的 **Total World 行 Change 列**（表头 `2026/25`、`2027/26` 即同比增量；10 月期 0.18 与 2.55，按记录原值展示）                                                                                                | `原 opec_momr.py（已下线，口径见「已下线口径留档」）`（原解析脚本已于 2026-10-23 移出仓库，口径见「已下线口径留档」）+ 手工维护于 `data/dataset/opec_forecast.json`；无独立 extract 脚本        | 图表·未来展望「OPEC 全球石油需求增量预测（逐月 MOMR 修正）」                                                                                                                                                   |
 | IEA《Oil 20XX》中期需求路径对比（至 2030）              | 百万桶/日，年度（多版次）  | IEA《Oil 2023 / 2024 / 2025》PDF（源文件 data/raw/iea_oil/）：各版「**Demand**」章的表「**Global / World oil demand by product**」（Oil 2023 表题为 Global、2024 起改 World）之 **Total products 行年度列**（⚠️ 同页另有一张「Growth in world oil demand by product」图，不含 Total products 行，勿取；各版按各自增长区间首年对齐到 2022–2030 窗口）                                                                        | `src/extract/iea_oil.py`（逐版扫描 PDF，可用 `--write` 回写）                                                                               | 图表·未来展望「IEA《Oil 20XX》中期需求路径对比（至 2030）」                                                                                                                                                 |
@@ -249,7 +249,7 @@ pdfplumber
 | IMF 油价基准假设（逐期 WEO 修正）                        | 美元/桶，年度（季度期次）  | IMF《World Economic Outlook》各期（源文件原为 data/raw/imf_weo/202601.pdf / 202604.pdf / 202607.pdf，**2026-10-22 已清理出仓库**：该目录零引用，油价面板的唯一事实源已是 pmi_gdp.py 的 `WOE_OIL_VINTAGES` 矩阵；**2025 辑四期无本地 PDF，取自官方发布报道 / WEO 数据库附录**）：「**全球假设**」中的石油价格基准值，口径 = **Brent / 迪拜法塔赫 / WTI 三品种简单平均**（⚠️ assumption 而非 forecast，由期货曲线推导；WEO 不做供需平衡）。**油价面板含 2025 辑 + 2026 辑共八期**：2025 辑四期对 2025/2026 的假设 = 69.76/67.96（1月）→ 66.94/62.38（4月）→ 68.18/64.33（7月）→ 68.92/65.84（10月）；2026 辑四期对 2026/2027 的假设 = 62.13/62.17（1月）→ 82.22/75.97（4月）→ 89.27/78.70（7月）→ **95.74/87.39**（10月）。⚠️ **按 WEO 辑（2025 / 2026）分组**，卡片右上角年份按钮切换各辑独立成图（2025 辑目标年 2025+2026、2026 辑目标年 2026+2027），2026 在 2025 辑为次年、2026 辑为当年，分属不同页面不撞线；2025 实际 **67.74** 作参考线 | 手工维护于 `src/fetch/demand/pmi_gdp.py` 的 `WOE_OIL_VINTAGES` 期次矩阵（**2025 四期 + 2026 四期；GDP 增速用独立 `WOE_VINTAGES` 矩阵，仅 2026 四期**，两套矩阵共用同一套期次轴）→ `data/processed/imf_woe_oil.json` → `data/dataset/imf_forecast.json` | 图表·未来展望「IMF 油价基准预测（逐期 WEO 修正）」 |
 | EIA 油价基准预测（逐月 STEO 修正）                       | 美元/桶，年度（月度期次）  | EIA《Short-Term Energy Outlook》各期 PDF（源文件 data/raw/eia_steo/steo_jan26…oct26.pdf）数据表区 **Table 2「Energy Prices」** Crude Oil 段的 **Brent Spot Average** 行**年度列**（2025 / 2026 / 2027；⚠️ 同行的季度列 2025Q1–2027Q4 多数期次里已有历史值，读成"预测"会高估先见之明，故图只取年度列）。十期数值：2026 年 55.87 → 57.69 → 78.84 → 96.00 → 94.85 → 95.39 → 81.91 → 86.81 → 91.01 → **96.32**，2027 年 54.02 → 53.00 → 64.47 → 76.09 → 79.39 → 79.39 → 64.76 → 69.39 → 73.74 → **83.74**；2025 实际 **69.04** 作参考线 | `src/extract/eia_steo_price.py`（读 `data/raw/eia_steo/steo_*.pdf` 表 2）→ `data/processed/eia_steo_price.json` → `data/dataset/eia_forecast.json`（`eiaSteoPrice*`） | 图表·未来展望「EIA 油价基准预测（逐月 STEO 修正）」 |
 
-> 注：美国炼厂开工率（`PET.WPULEUS3.W`）在供给侧 KPI 取**周度最新值**、在需求侧图表/KPI 取**月度均值**，属同源不同频；中国原油加工量/进口量、制造业 PMI 为手工录入（统计局 / 海关数值接口同源受限），统一维护在 `data/raw/` 的 xlsx 中。
+> 美国炼厂开工率只随 EIA 周报采集，月均趋势与中美月度对照共用原始周度值。按周五观测日归月，四周或五周齐全时显示月均，月内仅计算已到期的周值，缺周时该月留空。历史修订随周报重算。中国原油加工量及进口量仍由本地 Excel 维护。
 >
 > **手工维护数据（xlsx）与更新命令**
 >
@@ -632,7 +632,7 @@ const ec2Grid=function(){
 **换源内容**（`SUPPLY_RENDERERS.opecMonthly` 整体重写）：
 - **数据链**：`steo_monthly.py` 新增 `OPEC_MEMBERS`（11 组 `copr_*` 代码，⚠️ 大小写不统一：
   `copr_IR`/`copr_ag`）+ `extract_opec_members()`（解析 `3dtab`，脚本内自验 11 国恒等）→
-  `steo_world_monthly.json` 的 `opecMembers`（{中文名: [72 值]}）→ `build_dataset` 注入
+  `steo_monthly.json` 的 `data.steoOpecMembers`（{中文名: [72 值]}）→ `build_dataset` 注入
   `steoOpecMembers` / `steoOpecMembersMeta`（归 `world.json` 域）。
 - **轴**：分国行**只有历史段有值**（2026-10 起预测月为 null，STEO 不提供分国预测）→
   x 轴截到 `steoLastHistorical`（2026-09），**57 月 2022-01~2026-09**；合计的预测段不在此图
@@ -1124,20 +1124,21 @@ OPEC 非计划停产 2026 Q2 达 10.71 mb/d），不是统计误差。
 5. **逐月恒等校验**：`OPEC 原油 + 非 OPEC 原油 = 世界原油`（`steo_monthly.py:main()` 对
    crude 与 total 两套口径各验一遍，容差 0.05，实测 72 个月 0 违例），取错行会当场 FAIL。
 
-**落地链路（2026-10-16 起：xlsx 手工下载 → EIA STEO 官方 API）**：
-`src/fetch/supply/steo_monthly.py` 一次请求批量拉 25 条序列（`/v2/steo/data/?frequency=monthly`，
-与周度 WPSR 同为 EIA v2、同一把 `EIA_KEY`；起点按 `WINDOW_START=2022-01` 截断，API 实际
-从 1993-01 起）→ 预测边界由**分国行最后非空月**反推（分国行只有历史段有值，= `lastHistorical`，
-次月即 `forecastStart`）→ `data/processed/steo_world_monthly.json`。
-⚠️ **已从 `run.py` 的 `EXTRACTORS` 摘除**，改由 `build_dataset` 在 **dataset 步骤**调用
-`steo_monthly.fetch()`（挂在 extract 步骤时 `run.py build` 不会刷新，等于每月要手动跑一次）；
-API 失败/返回空时回落上次快照，流水线不中断。
-→ `build_dataset._offline_supply()` 注入 `steoMonths` / `steoWorldMonthly` / `steoOpecMonthly` /
-`steoNonOpecMonthly` / `steoForecastStart` / `steoForecastIndex` / `steoLastHistorical` →
-域 `dataio.GROUPS["world.json"]`（漏登记会 `KeyError: 未归入任何域文件的 key`）
-→ `dashboard.js` 的 `SUPPLY_RENDERERS.steoWorld` + `STAT_MAP.steoWorld` + `computeDerived` 三处登记
-（漏 `computeDerived` 只在「拉取实时」后才暴露，STATE 被整体替换后图会整条消失；
-⚠️ 标量键判空必须用 `!=null` —— `forecastIndex` 若为 0，`(S.x||...)` 会把 0 吞掉）。
+**当前月度供给采集**
+
+- `python3 run.py check --monthly` 只读检查，`python3 run.py update --monthly` 主动复查。
+  月度任务只有 `steo`。优先采用发布日历，缺省每月 8 日开始检查。看板手动周更在周批齐备后也会核对到期月报。
+- `src/fetch/supply/steo_monthly.py` 同批请求 25 项产量和 COPS_OPEC，
+  按月份和序列排序分页，分别保留 2022 年和 2015 年起的记录。单位为百万桶/日。
+  剩余产能为 Table 3d 的 OPEC 总量，中东 COPS_OPEC_R05 与其他地区 COPS_OPEC_ROT 之和。早期冻结评分按原中东代理口径保存。真实零值保留，缺失不补零。
+- 用 21 个分国序列的历史截止次月推定报告期，至少 20 项边界一致，历史分项必须齐备。
+  若接口提供报告版本，再核对月份。预测终点不能证明报告已发布。
+  三组合计允许的舍入偏差为 0.05 百万桶/日。缺失、跨期、截断、无预测或历史回退时整批保留旧版。
+- 正式数据集是恢复依据。统一缓存 `data/processed/steo_monthly.json` 包含报告期、
+  版本依据、指纹和两组数据。缓存与数据集同批发布，离线重建缓存时不伪造采集时间。
+  手工维护的 STEO Table 2 价格预测档案独立保留。
+- 离线验证用 `.venv/bin/python -m tools.verify_steo_forecast_guard`。
+
 旧季度脚本 `steo_world.py` 此前已不在链路里，2026-10-23 移出仓库（口径要点见「已下线口径留档」）。
 
 **已下线（勿回退）**：2026-10-08 曾按 MOMR 表 5-7 的 `Total DoC` / `Total Non-OPEC DoC`
@@ -1177,28 +1178,7 @@ EIA 既有周度 WPSR 的官方 API，那么 STEO 是否也有？有则直接换
 4. **⚠️ API 没有 vintage 维度**（无 vintage 字段、一期一月一行、`facets[vintage][]` 直接 400）
    → **outlook8「EIA 油价基准预测」必须继续用 PDF**（那张画的是逐期修订路径）；
    本三图只需「最新一期的历史+预测」，换源无影响。
-5. **预测边界不再依赖 `Dates` 表**：分国行只有历史段有值 → 其最后非空月即 `lastHistorical`
-   （2026-09），次月 `forecastStart`（2026-10 / index 57），由 `BOUNDARY_PROBE=COPR_SA` 反推。
-
-**改动**：
-- `src/fetch/supply/steo_monthly.py` 整体重写为 API 抓取（25 序列**一次批量请求**）；
-  新增**预测守卫**：API 若不给预测数据，`forecastStart/Index` 置 `None` 并把月份轴与全部数组
-  **截断到末个历史月**（用户明确要求「没有预测就直接把预测删除」）。
-- `build_dataset` 改在 **dataset 步骤**调 `steo_monthly.fetch()`（try/except + 回落上次快照）；
-  `run.py` 的 `EXTRACTORS` 摘除该条目（否则 `run.py build` 不刷新）。
-- 三图页尾改成与周报同款的简洁样式：
-  `数据源：EIA STEO 月度 API（序列 COPR_WORLD / COPR_OPEC / COPR_NONOPEC）· 实时抓取脚本 src/fetch/supply/steo_monthly.py`
-  （另两张分别写 `COPR_OPECPLUS_OTHER ＋ DoC 10 国分项` 与 `COPR_OPEC ＋ OPEC 11 国分项`）。
-
-**回归**：
-- `PYTHONPATH=. .venv/bin/python tools/verify_steo_forecast_guard.py` —— 新增，离线造数验
-  「有预测（72 月 / 2026-10 起）」与「无预测（截断 57 月）」两分支。
-  ⚠️ 它当场抓出一个真缺陷：无预测时 `fc_i=None` 但 `forecastStart` 仍残留 `2026-10`，
-  与截断后的月份轴矛盾 —— 已修（`fc_i is None ⇒ fc = None`）。
-- `verify_world_monthly` / `verify_world` / `verify_opec_tail` / `verify_nonopec_doc` 全绿
-  （前两者的 3 线时代旧断言本次一并更到 4 线：World / OPEC / Non-OPEC DoC / Others，
-  恒等式同步改为 OPEC+DoC+Others=世界，y 轴下界随 DoC 线由 15 变 10）。
-- `run.py html` 两次字节一致（md5 `712d73170bac1bd6c6191590e475d176`，896,730 B）。
+5. 上述为历史换源记录，现行批次及边界校验见「当前月度供给采集」。
 
 ## 已下线口径留档（2026-10-23）
 

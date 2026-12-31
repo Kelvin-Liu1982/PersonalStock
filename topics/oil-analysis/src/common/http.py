@@ -124,7 +124,11 @@ def fetch_fred_group(series_map, start, label):
     return out
 
 
-def fetch_json_curl(url, tries=1, pause=1, timeout=20, user_agent=None, *, strict=False, label=None):
+# tries 默认 3（request() 上限也是 3）：本地代理对 api.eia.gov 的 TLS 握手
+# 实测约一半概率被断连（2026-12-31），单发无重试会让整批频繁记失败；3 发
+# 全败的概率约 12%，配合 retryable() 的退避基本自愈。eia_weekly 用 strict=True
+# 自管重试，不受此默认值影响。
+def fetch_json_curl(url, tries=3, pause=1, timeout=20, user_agent=None, *, strict=False, label=None):
     endpoint=urlsplit(url)
     name=label or endpoint.hostname or 'HTTP'
     if not label and endpoint.hostname=='api.eia.gov' and '/seriesid/' in endpoint.path:

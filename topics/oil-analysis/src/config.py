@@ -26,7 +26,6 @@ START_DATE = "2024-01-01"   # FRED / EIA 日度序列起点（2024 起，供裂�
                             # 注：图表展示窗口默认由 build_html.py 的 RANGE(252≈1年) 控制，
                             #     拉长抓取起点只增加底层历史，不改变其它日度图的可见区间；
                             #     例外：宏观金融两张图配置 from:"2024-01" 全窗口展示。
-STEO_START = "2010-01"      # EIA STEO 接口请求起点
 SPARE_FROM = "2015-01"      # OPEC 剩余产能展示段起点（更早年份不呈现）
 BRENT_MONTHLY_START = "2015-01-01"   # Brent 月均序列（FRED DCOILBRENTEU）请求起点
 # ⚠️ 故意比 START_DATE 更早：Brent 月均只用于「OPEC 剩余产能」长周期图（x 轴 2015-01→2027-12）

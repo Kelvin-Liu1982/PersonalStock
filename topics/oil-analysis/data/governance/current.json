@@ -1,18 +1,18 @@
 {
-  "at": "2026-12-24T00:39:19+00:00",
+  "at": "2026-12-31T07:43:21+00:00",
   "stage": "html",
   "status": "ok",
-  "version": "e0ba4026f12fc9af1e94ba787d318f42fc7f72491ff419ae9de6b4458f556fc8",
-  "input": "e0ba4026f12fc9af1e94ba787d318f42fc7f72491ff419ae9de6b4458f556fc8",
-  "previous": "e0ba4026f12fc9af1e94ba787d318f42fc7f72491ff419ae9de6b4458f556fc8",
+  "version": "5eaf646f525c6d60477a89478d20c83aa6fc5d80963a252f3a427252d372a12e",
+  "input": "5eaf646f525c6d60477a89478d20c83aa6fc5d80963a252f3a427252d372a12e",
+  "previous": "5eaf646f525c6d60477a89478d20c83aa6fc5d80963a252f3a427252d372a12e",
   "periods": {},
   "changed": [],
   "sources": {
     "reused": []
   },
   "batch": {
-    "period": "2026-12-18",
-    "collectedAt": "2026-12-24T08:38:23+08:00",
+    "period": "2026-12-25",
+    "collectedAt": "2026-12-31T13:46:09+08:00",
     "retry": [],
     "daily": {
       "brent": "advanced",
@@ -27,7 +27,7 @@
     "published": null,
     "complete": true
   },
-  "scoreHistory": "576d3b5977135542e49299b87b690a13c795adfb7f07b2c3d3ef4c6c5b666a4e",
-  "judgment": "59a3eb1a772f8924f4b67b1aa3286ee31f6f6a1d4429a65927f2dd628bd4ef3a",
-  "editions": 2
+  "scoreHistory": "d33a5f177ae7077662452eedd9f12e8a1a6117d2f8f3f7aa6c4f62a99f8830a1",
+  "judgment": "8b7ea1f292ec033dc475ee37761be214586213ed58300a57842a4995d318963d",
+  "editions": 4
 }
